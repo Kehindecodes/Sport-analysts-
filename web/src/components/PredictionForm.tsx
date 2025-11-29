@@ -5,7 +5,7 @@ import { getTeams, getPlayerTeam } from '../api';
 interface PredictionFormProps {
     onSubmit: (data: PredictionRequest) => void;
     isLoading: boolean;
-    type: 'shots' | 'passes' | 'btts';
+    type: 'shots' | 'passes' | 'btts' | 'goals';
 }
 
 const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, type }) => {
@@ -58,13 +58,13 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        const playerToSend = type === 'btts' ? 'Match' : player;
+        const playerToSend = (type === 'btts' || type === 'goals') ? 'Match' : player;
         onSubmit({ player: playerToSend, team, opponent, date, is_home: isHome });
     };
 
     return (
         <form onSubmit={handleSubmit} className="prediction-form">
-            {type !== 'btts' && (
+            {(type !== 'btts' && type !== 'goals') && (
             <div className="form-group">
                 <label>Player Name:</label>
                 <div className="input-wrapper" style={{ position: 'relative' }}>
@@ -73,7 +73,7 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
                         value={player}
                         onChange={(e) => setPlayer(e.target.value)}
                         onBlur={handlePlayerBlur}
-                        required={type !== 'btts'}
+                        required={(type !== 'btts' && type !== 'goals')}
                         placeholder="e.g. Erling Haaland"
                         style={{ width: '100%', boxSizing: 'border-box' }}
                     />
@@ -128,7 +128,7 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
                 </select>
             </div>
             <button type="submit" disabled={isLoading}>
-                {isLoading ? 'Predicting...' : `Predict ${type === 'shots' ? 'Shots' : type === 'passes' ? 'Passes' : 'BTTS'}`}
+                {isLoading ? 'Predicting...' : `Predict ${type === 'shots' ? 'Shots' : type === 'passes' ? 'Passes' : type === 'btts' ? 'BTTS' : 'Goals'}`}
             </button>
         </form>
     );

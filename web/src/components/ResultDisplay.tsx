@@ -1,10 +1,10 @@
 import React from 'react';
-import type { PredictionResponse, PassPredictionResponse, BTTSPredictionResponse } from '../api';
+import type { PredictionResponse, PassPredictionResponse, BTTSPredictionResponse, GoalsPredictionResponse } from '../api';
 
 interface ResultDisplayProps {
-    result: PredictionResponse | PassPredictionResponse | null;
+    result: PredictionResponse | PassPredictionResponse | BTTSPredictionResponse | GoalsPredictionResponse | null;
     error: string | null;
-    type: 'shots' | 'passes' | 'btts';
+    type: 'shots' | 'passes' | 'btts' | 'goals';
 }
 
 const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, error, type }) => {
@@ -76,7 +76,7 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, error, type }) =>
                 </div>
             </div>
         );
-    } else {
+    } else if (type === 'btts') {
         const bttsResult = result as BTTSPredictionResponse;
         return (
             <div className="result-display success">
@@ -85,6 +85,29 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, error, type }) =>
                     <p className="label">Both Teams To Score?</p>
                     <p className="value">{bttsResult.btts_yes ? "YES" : "NO"}</p>
                     <p className="sub-label">Probability: {(bttsResult.btts_prob * 100).toFixed(1)}%</p>
+                </div>
+            </div>
+        );
+    } else {
+        const goalsResult = result as GoalsPredictionResponse;
+        return (
+            <div className="result-display success">
+                <h2>Total Goals Prediction</h2>
+                <div className="main-stat">
+                    <p className="label">Expected Goals</p>
+                    <p className="value">{goalsResult.predicted_goals.toFixed(2)}</p>
+                    <p className="sub-label">80% likely range: {goalsResult.lower_bound} – {goalsResult.upper_bound} goals</p>
+                </div>
+
+                <div className="stats-grid">
+                    <div className="stat-item">
+                        <span className="stat-label">Over 2.5</span>
+                        <span className="stat-value">{(goalsResult.prob_over_2_5 * 100).toFixed(1)}%</span>
+                    </div>
+                    <div className="stat-item">
+                        <span className="stat-label">Over 3.5</span>
+                        <span className="stat-value">{(goalsResult.prob_over_3_5 * 100).toFixed(1)}%</span>
+                    </div>
                 </div>
             </div>
         );

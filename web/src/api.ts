@@ -93,3 +93,20 @@ export const predictBTTS = async (
   );
   return response.data;
 };
+export interface GoalsPredictionResponse {
+  predicted_goals: number;
+  prob_over_2_5: number;
+  prob_over_3_5: number;
+  lower_bound: number;
+  upper_bound: number;
+}
+
+export const predictGoals = async (
+  data: PredictionRequest
+): Promise<GoalsPredictionResponse> => {
+  const response = await axios.post<GoalsPredictionResponse>(
+    `${API_URL}/predict_goals`,
+    data
+  );
+  return response.data;
+};

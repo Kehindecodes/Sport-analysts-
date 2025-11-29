@@ -2,12 +2,12 @@ import { useState } from 'react'
 import './App.css'
 import PredictionForm from './components/PredictionForm'
 import ResultDisplay from './components/ResultDisplay'
-import { predictShots, predictPasses, predictBTTS } from './api'
-import type { PredictionRequest, PredictionResponse, PassPredictionResponse, BTTSPredictionResponse } from './api'
+import { predictShots, predictPasses, predictBTTS, predictGoals } from './api'
+import type { PredictionRequest, PredictionResponse, PassPredictionResponse, BTTSPredictionResponse, GoalsPredictionResponse } from './api'
 
 function App() {
-  const [result, setResult] = useState<PredictionResponse | PassPredictionResponse | BTTSPredictionResponse | null>(null);
-  const [predictionType, setPredictionType] = useState<'shots' | 'passes' | 'btts'>('shots');
+  const [result, setResult] = useState<PredictionResponse | PassPredictionResponse | BTTSPredictionResponse | GoalsPredictionResponse | null>(null);
+  const [predictionType, setPredictionType] = useState<'shots' | 'passes' | 'btts' | 'goals'>('shots');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -21,8 +21,10 @@ function App() {
         response = await predictShots(data);
       } else if (predictionType === 'passes') {
         response = await predictPasses(data);
-      } else {
+      } else if (predictionType === 'btts') {
         response = await predictBTTS(data);
+      } else {
+        response = await predictGoals(data);
       }
       setResult(response);
     } catch (err: any) {
@@ -57,6 +59,12 @@ function App() {
                 onClick={() => setPredictionType('btts')}
             >
                 BTTS
+            </button>
+            <button
+                className={predictionType === 'goals' ? 'active' : ''}
+                onClick={() => setPredictionType('goals')}
+            >
+                Goals
             </button>
         </div>
         <PredictionForm onSubmit={handlePrediction} isLoading={isLoading} type={predictionType} />

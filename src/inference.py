@@ -4,6 +4,7 @@ import numpy as np
 from datetime import datetime
 import os
 import difflib
+from scipy.stats import poisson
 
 TEAM_ALIASES = {
     # Full Name -> Opponent Column Name
@@ -30,9 +31,14 @@ class ShotPredictor:
         base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
         if model_path is None:
-            model_path = os.path.join(base_dir, "models", "shot_prediction_model.pkl")
+            shot_model_path = os.path.join(base_dir, "models", "shot_prediction_model.pkl")
+        else:
+            shot_model_path = model_path
+
         if data_path is None:
-            data_path = os.path.join(base_dir, "data", "processed", "training_data.csv")
+            shot_data_path = os.path.join(base_dir, "data", "processed", "training_data.csv")
+        else:
+            shot_data_path = data_path
 
         if pass_model_path is None:
             pass_model_path = os.path.join(base_dir, "models", "pass_prediction_model.pkl")
@@ -40,20 +46,22 @@ class ShotPredictor:
             pass_data_path = os.path.join(base_dir, "data", "processed", "training_data_passes.csv")
 
         btts_model_path = os.path.join(base_dir, "models", "btts_model.pkl")
+        goals_model_path = os.path.join(base_dir, "models", "goals_model.pkl")
         schedule_path = os.path.join(base_dir, "data", "processed", "training_data_btts.csv")
+        goals_data_path = os.path.join(base_dir, "data", "processed", "training_data_goals.csv")
         # We might need possession stats too, but let's see if we can do without or load it
         poss_path = os.path.join(base_dir, "data", "raw", "team_possession_stats.csv")
 
-        print(f"Loading shot model from {model_path}...")
+        print(f"Loading shot model from {shot_model_path}...")
         try:
-            self.model = joblib.load(model_path)
-            self.data = pd.read_csv(data_path)
-            self.data['date'] = pd.to_datetime(self.data['date'])
+            self.shot_model = joblib.load(shot_model_path)
+            self.shot_data = pd.read_csv(shot_data_path)
+            self.shot_data['date'] = pd.to_datetime(self.shot_data['date'])
             print("Shot model and data loaded successfully.")
         except FileNotFoundError as e:
             print(f"Error loading shot resources: {e}")
-            self.model = None
-            self.data = None
+            self.shot_model = None
+            self.shot_data = None
 
         print(f"Loading pass model from {pass_model_path}...")
         try:
@@ -78,6 +86,17 @@ class ShotPredictor:
             print(f"Error loading BTTS resources: {e}")
             self.btts_model = None
             self.schedule = None
+
+        print(f"Loading Goals model from {goals_model_path}...")
+        try:
+            self.goals_model = joblib.load(goals_model_path)
+            self.goals_data = pd.read_csv(goals_data_path)
+            self.goals_data['date'] = pd.to_datetime(self.goals_data['date'])
+            print("Goals model and data loaded successfully.")
+        except FileNotFoundError as e:
+            print(f"Error loading Goals resources: {e}")
+            self.goals_model = None
+            self.goals_data = None
 
     def _find_best_match(self, name, candidates, cutoff=0.6):
         """Finds the best fuzzy match for a name in a list of candidates."""
@@ -530,6 +549,130 @@ class ShotPredictor:
         return {
             "btts_prob": prob_btts,
             "btts_yes": prob_btts > 0.5 # Simple threshold
+        }
+
+    def get_goals_features(self, home_team, away_team, date_str):
+        # 1. Get history for Home Team
+        home_history = self._get_team_history(home_team, date_str)
+        # 2. Get history for Away Team
+        away_history = self._get_team_history(away_team, date_str)
+
+        if home_history.empty or away_history.empty:
+            return None
+
+        # Calculate Rolling Features (Last 6 for xG, Last 5 for Goals/CS)
+        def get_avg(df, col, window):
+            return df[col].head(window).mean() if not df.empty else 1.5
+
+        # Home Stats
+        h_xg_last = get_avg(home_history, 'xg_for', 6)
+        h_xga_last = get_avg(home_history, 'xg_against', 6)
+        h_goals_last = get_avg(home_history, 'goals_for', 5)
+
+        # Clean sheets: opp_goals == 0
+        h_cs_last5 = home_history.head(5)[home_history.head(5)['goals_against'] == 0].shape[0]
+
+        # Away Stats
+        a_xg_last = get_avg(away_history, 'xg_for', 6)
+        a_xga_last = get_avg(away_history, 'xg_against', 6)
+        a_goals_last = get_avg(away_history, 'goals_for', 5)
+        a_cs_last5 = away_history.head(5)[away_history.head(5)['goals_against'] == 0].shape[0]
+
+        # H2H Total Goals
+        # Filter matches between these two
+        # We can search in self.goals_data if available, or just use history
+        # Using history is safer as it's already filtered by date
+        # Find matches in home_history where opponent is away_team
+        h2h = home_history[home_history['opponent'] == away_team]
+
+        if not h2h.empty:
+            # Calculate total goals for these matches
+            # goals_for + goals_against
+            h2h_goals = h2h.head(5).apply(lambda x: x['goals_for'] + x['goals_against'], axis=1).mean()
+        else:
+            h2h_goals = 2.5 # Default fallback
+
+        # Referee
+        # Use global average from goals_data if available
+        if self.goals_data is not None:
+             ref_avg = self.goals_data['total_goals'].mean()
+        else:
+             ref_avg = 2.5
+
+        # Combined
+        combined_xg = h_xg_last + a_xg_last
+        combined_xga = h_xga_last + a_xga_last
+        combined_cs = h_cs_last5 + a_cs_last5
+
+        features = {
+            'home_xg_last': h_xg_last,
+            'away_xg_last': a_xg_last,
+            'home_xga_last': h_xga_last,
+            'away_xga_last': a_xga_last,
+            'home_goals_last': h_goals_last,
+            'away_goals_last': a_goals_last,
+            'total_goals_h2h_last5': h2h_goals,
+            'is_home': 1,
+            'referee_avg_goals': ref_avg,
+            'combined_clean_sheets_last5': combined_cs,
+            'combined_xg': combined_xg,
+            'combined_xga': combined_xga
+        }
+
+        return pd.DataFrame([features])
+
+    def predict_goals(self, home_team, away_team, date_str):
+        if self.goals_model is None:
+            return None
+
+        # Fuzzy match
+        if self.schedule is not None:
+             unique_teams = pd.concat([self.schedule['home_team'], self.schedule['away_team']]).unique().astype(str)
+             matched_home = self._find_best_match(home_team, unique_teams)
+             if matched_home: home_team = matched_home
+             matched_away = self._find_best_match(away_team, unique_teams)
+             if matched_away: away_team = matched_away
+
+        features = self.get_goals_features(home_team, away_team, date_str)
+        if features is None:
+            return None
+
+        # Prepare DataFrame
+        feature_order = [
+            'home_xg_last', 'away_xg_last',
+            'home_xga_last', 'away_xga_last',
+            'home_goals_last', 'away_goals_last',
+            'total_goals_h2h_last5',
+            'is_home',
+            'referee_avg_goals',
+            'combined_clean_sheets_last5',
+            'combined_xg', 'combined_xga'
+        ]
+
+        # Ensure columns exist (fill missing with 0 if any, though get_goals_features should provide all)
+        for col in feature_order:
+            if col not in features.columns:
+                features[col] = 0
+
+        X = features[feature_order]
+
+        predicted_goals = self.goals_model.predict(X)[0]
+
+        # Poisson Probabilities
+        mean = predicted_goals
+        prob_over_2_5 = 1 - poisson.cdf(2, mean)
+        prob_over_3_5 = 1 - poisson.cdf(3, mean)
+
+        # 80% likely range
+        low = max(0, int(poisson.ppf(0.10, mean)))
+        high = int(poisson.ppf(0.90, mean))
+
+        return {
+            'predicted_goals': float(mean),
+            'prob_over_2_5': float(prob_over_2_5),
+            'prob_over_3_5': float(prob_over_3_5),
+            'lower_bound': int(low),
+            'upper_bound': int(high)
         }
 
 if __name__ == "__main__":

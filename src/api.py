@@ -171,6 +171,42 @@ def predict_btts(request: PredictionRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+class GoalsPredictionResponse(BaseModel):
+    predicted_goals: float
+    prob_over_2_5: float
+    prob_over_3_5: float
+    lower_bound: int
+    upper_bound: int
+
+@app.post("/predict_goals", response_model=GoalsPredictionResponse)
+def predict_goals(request: PredictionRequest):
+    try:
+        if request.is_home:
+            home_team = request.team
+            away_team = request.opponent
+        else:
+            home_team = request.opponent
+            away_team = request.team
+
+        prediction = predictor.predict_goals(
+            home_team=home_team,
+            away_team=away_team,
+            date_str=request.date
+        )
+
+        if prediction is None:
+             raise HTTPException(status_code=404, detail="Prediction failed. Check inputs or data availability.")
+
+        return GoalsPredictionResponse(
+            predicted_goals=prediction['predicted_goals'],
+            prob_over_2_5=prediction['prob_over_2_5'],
+            prob_over_3_5=prediction['prob_over_3_5'],
+            lower_bound=prediction['lower_bound'],
+            upper_bound=prediction['upper_bound']
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=8000)
