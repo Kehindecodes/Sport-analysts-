@@ -26,7 +26,7 @@ TEAM_ALIASES = {
 
 
 class ShotPredictor:
-    def __init__(self, model_path=None, data_path=None):
+    def __init__(self, model_path=None, data_path=None, pass_model_path=None, pass_data_path=None):
         base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
         if model_path is None:
@@ -34,17 +34,32 @@ class ShotPredictor:
         if data_path is None:
             data_path = os.path.join(base_dir, "data", "processed", "training_data.csv")
 
-        print(f"Loading model from {model_path}...")
+        if pass_model_path is None:
+            pass_model_path = os.path.join(base_dir, "models", "pass_prediction_model.pkl")
+        if pass_data_path is None:
+            pass_data_path = os.path.join(base_dir, "data", "processed", "training_data_passes.csv")
+
+        print(f"Loading shot model from {model_path}...")
         try:
             self.model = joblib.load(model_path)
             self.data = pd.read_csv(data_path)
             self.data['date'] = pd.to_datetime(self.data['date'])
-            print("Model and data loaded successfully.")
+            print("Shot model and data loaded successfully.")
         except FileNotFoundError as e:
-            print(f"Error loading resources: {e}")
+            print(f"Error loading shot resources: {e}")
             self.model = None
             self.data = None
-            self.data = None
+
+        print(f"Loading pass model from {pass_model_path}...")
+        try:
+            self.pass_model = joblib.load(pass_model_path)
+            self.pass_data = pd.read_csv(pass_data_path)
+            self.pass_data['date'] = pd.to_datetime(self.pass_data['date'])
+            print("Pass model and data loaded successfully.")
+        except FileNotFoundError as e:
+            print(f"Error loading pass resources: {e}")
+            self.pass_model = None
+            self.pass_data = None
 
     def _find_best_match(self, name, candidates, cutoff=0.6):
         """Finds the best fuzzy match for a name in a list of candidates."""
@@ -149,11 +164,7 @@ class ShotPredictor:
         # 3. Opponent Stats (Opponent_GA_Avg_L5, Opponent_Pressing_Avg_L5)
         # We need the opponent's stats. In our training data, 'Opponent_GA_Avg_L5' is the GA of the opponent *in that match*.
         # So we need to find the *opponent team's* recent form.
-        # We can look up the opponent team as a 'team' in our dataset to get their GA avg.
-        # Wait, 'Opponent_GA_Avg_L5' in the row is the rolling GA of the team in 'opponent' column.
-        # So if we want stats for 'Arsenal' (who is the opponent), we should look for rows where 'opponent' == 'Arsenal'
-        # AND check the 'Opponent_GA_Avg_L5' value.
-        # OR, simpler: Look up 'Arsenal' in the 'team' column, and calculate their GA avg?
+        # We can look up 'Arsenal' in the 'team' column, and calculate their GA avg?
         # Our training data has 'Opponent_GA_Avg_L5' pre-calculated.
         # Let's find the most recent match where 'opponent' was the requested opponent_name.
 
@@ -188,6 +199,73 @@ class ShotPredictor:
 
         return pd.DataFrame([features])
 
+    def get_pass_features(self, player_name, team_name, opponent_name, date_str, is_home=1, expected_mins=90):
+        if self.pass_data is None:
+            return None
+
+        target_date = pd.to_datetime(date_str)
+        past_data = self.pass_data[self.pass_data['date'] < target_date]
+
+        if past_data.empty:
+            print(f"Warning: No pass data found before {date_str}. Using most recent data available.")
+            past_data = self.pass_data
+
+        # Filter for current season
+        if not past_data.empty and 'season' in past_data.columns:
+            latest_date_in_past = past_data['date'].max()
+            latest_season = past_data.loc[past_data['date'] == latest_date_in_past, 'season'].iloc[0]
+            past_data = past_data[past_data['season'] == latest_season]
+
+        # Player Stats
+        player_rows = past_data[past_data['player'] == player_name].sort_values('date', ascending=False)
+        if player_rows.empty:
+            print(f"Player {player_name} not found in pass data.")
+            return None
+        latest_player_row = player_rows.iloc[0]
+
+        # Team Stats
+        unique_teams = self.pass_data['team'].unique().astype(str)
+        matched_team_name = self._find_best_match(team_name, unique_teams)
+        if matched_team_name:
+            print(f"Matched team '{team_name}' to '{matched_team_name}' for pass data.")
+            team_name = matched_team_name
+        else:
+            print(f"Warning: Could not find fuzzy match for team '{team_name}' in pass data.")
+
+        team_rows = past_data[past_data['team'] == team_name].sort_values('date', ascending=False)
+        if team_rows.empty:
+            print(f"Team {team_name} not found in pass data.")
+            return None
+        latest_team_row = team_rows.iloc[0]
+
+        # Opponent Stats
+        unique_opponents = self.pass_data['opponent'].unique().astype(str)
+        matched_opp_name = self._find_best_match(opponent_name, unique_opponents)
+        if matched_opp_name:
+            print(f"Matched opponent '{opponent_name}' to '{matched_opp_name}' for pass data.")
+            opponent_name = matched_opp_name
+        else:
+            print(f"Warning: Could not find fuzzy match for opponent '{opponent_name}' in pass data.")
+
+        opp_rows = past_data[past_data['opponent'] == opponent_name].sort_values('date', ascending=False)
+        if opp_rows.empty:
+             print(f"Opponent {opponent_name} not found in pass data.")
+             return None
+        latest_opp_row = opp_rows.iloc[0]
+
+        features = {
+            'avg_passes_last5_per90': latest_player_row['avg_passes_last5_per90'],
+            'expected_mins': expected_mins,
+            'team_possession_last5': latest_team_row['team_possession_last5'],
+            'team_short_long_ratio': latest_team_row['team_short_long_ratio'],
+            'opp_ppda_last5': latest_opp_row['opp_ppda_last5'],
+            'opp_def_line_height': latest_opp_row['opp_def_line_height'],
+            'home_game': is_home,
+            'is_playmaker': latest_player_row['is_playmaker'],
+            'pos': latest_player_row['pos']
+        }
+        return pd.DataFrame([features])
+
     def predict(self, player_name, team_name, opponent_name, date_str, is_home=1):
         if self.model is None:
             return None
@@ -198,8 +276,64 @@ class ShotPredictor:
 
 
         # Predict
-        prediction = self.model.predict(input_df)
-        return prediction[0]
+        mean_pred = self.model.predict(input_df)[0]
+
+        # Poisson Calibration
+        from scipy.stats import poisson
+
+        lower = poisson.ppf(0.10, mean_pred)   # 80% interval
+        upper = poisson.ppf(0.90, mean_pred)
+        if np.isnan(lower): lower = 0
+
+        over25 = 1 - poisson.cdf(2, mean_pred)
+        over35 = 1 - poisson.cdf(3, mean_pred)
+        over45 = 1 - poisson.cdf(4, mean_pred)
+        prob_0 = poisson.pmf(0, mean_pred)
+
+        return {
+            "mean_pred": mean_pred,
+            "lower_bound": int(lower),
+            "upper_bound": int(upper),
+            "prob_0": prob_0,
+            "prob_over_2_5": over25,
+            "prob_over_3_5": over35,
+            "prob_over_4_5": over45
+        }
+
+    def predict_passes(self, player_name, team_name, opponent_name, date_str, is_home=1, expected_mins=90):
+        if self.pass_model is None:
+            return None
+
+        input_df = self.get_pass_features(player_name, team_name, opponent_name, date_str, is_home, expected_mins)
+        if input_df is None:
+            return None
+
+        mean_pred = self.pass_model.predict(input_df)[0]
+
+        # Poisson Calibration for passes?
+        # Passes are also count data, so Poisson is appropriate.
+        # But ranges are much larger (e.g. 50 passes).
+        # Intervals might be wide.
+
+        from scipy.stats import poisson
+        lower = poisson.ppf(0.10, mean_pred)
+        upper = poisson.ppf(0.90, mean_pred)
+        if np.isnan(lower): lower = 0
+
+        # Probabilities for passes?
+        # Maybe Over 30, 50, 70?
+        over30 = 1 - poisson.cdf(30, mean_pred)
+        over50 = 1 - poisson.cdf(50, mean_pred)
+        over70 = 1 - poisson.cdf(70, mean_pred)
+
+        return {
+            "mean_pred": mean_pred,
+            "lower_bound": int(lower),
+            "upper_bound": int(upper),
+            "prob_over_30": over30,
+            "prob_over_50": over50,
+            "prob_over_70": over70
+        }
 
     def get_teams(self, season="2526"):
         """Returns a list of unique teams for the specified season."""
@@ -214,6 +348,26 @@ class ShotPredictor:
         # Ensure comparison works regardless of type (int vs str)
         teams = self.data[self.data['season'].astype(str) == str(season)]['team'].unique()
         return sorted(teams.tolist())
+
+    def get_player_team(self, player_name):
+        """Returns the most recent team for a given player."""
+        if self.data is None:
+            return None
+
+        # Filter for player
+        player_rows = self.data[self.data['player'] == player_name].sort_values('date', ascending=False)
+
+        if player_rows.empty:
+            # Try fuzzy match?
+            unique_players = self.data['player'].unique().astype(str)
+            matched_name = self._find_best_match(player_name, unique_players)
+            if matched_name:
+                player_rows = self.data[self.data['player'] == matched_name].sort_values('date', ascending=False)
+            else:
+                return None
+
+        # Return the team from the most recent match
+        return player_rows.iloc[0]['team']
 
 if __name__ == "__main__":
     # Test

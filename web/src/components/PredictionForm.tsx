@@ -1,19 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import type { PredictionRequest } from '../api';
-import { getTeams } from '../api';
+import { getTeams, getPlayerTeam } from '../api';
 
 interface PredictionFormProps {
     onSubmit: (data: PredictionRequest) => void;
     isLoading: boolean;
+    type: 'shots' | 'passes';
 }
 
-const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading }) => {
+const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, type }) => {
     const [player, setPlayer] = useState('');
     const [team, setTeam] = useState('');
     const [opponent, setOpponent] = useState('');
     const [date, setDate] = useState('');
     const [isHome, setIsHome] = useState(1);
     const [teams, setTeams] = useState<string[]>([]);
+    const [isSearchingTeam, setIsSearchingTeam] = useState(false);
 
     useEffect(() => {
         const fetchTeams = async () => {
@@ -32,6 +34,28 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading }) 
         fetchTeams();
     }, []);
 
+    const handlePlayerBlur = async () => {
+        if (player.trim().length > 2) {
+            setIsSearchingTeam(true);
+            const foundTeam = await getPlayerTeam(player);
+            if (foundTeam) {
+                // Check if found team is in our list (it should be if data is consistent)
+                // Even if not, we can set it, but the select might not show it if not in options.
+                // Ideally we should check if it's in 'teams'.
+                // Fuzzy match might return a team name slightly different from our list?
+                // The backend fuzzy match uses the same data source, so it should match.
+                setTeam(foundTeam);
+
+                // Auto-set opponent to something else if it was same
+                if (opponent === foundTeam && teams.length > 1) {
+                    const newOpponent = teams.find(t => t !== foundTeam);
+                    if (newOpponent) setOpponent(newOpponent);
+                }
+            }
+            setIsSearchingTeam(false);
+        }
+    };
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         onSubmit({ player, team, opponent, date, is_home: isHome });
@@ -41,13 +65,22 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading }) 
         <form onSubmit={handleSubmit} className="prediction-form">
             <div className="form-group">
                 <label>Player Name:</label>
-                <input
-                    type="text"
-                    value={player}
-                    onChange={(e) => setPlayer(e.target.value)}
-                    required
-                    placeholder="e.g. Erling Haaland"
-                />
+                <div className="input-wrapper" style={{ position: 'relative' }}>
+                    <input
+                        type="text"
+                        value={player}
+                        onChange={(e) => setPlayer(e.target.value)}
+                        onBlur={handlePlayerBlur}
+                        required
+                        placeholder="e.g. Erling Haaland"
+                        style={{ width: '100%', boxSizing: 'border-box' }}
+                    />
+                    {isSearchingTeam && (
+                        <span style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', fontSize: '0.8rem', color: '#7f8c8d' }}>
+                            Finding team...
+                        </span>
+                    )}
+                </div>
             </div>
             <div className="form-group">
                 <label>Team:</label>
@@ -92,7 +125,7 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading }) 
                 </select>
             </div>
             <button type="submit" disabled={isLoading}>
-                {isLoading ? 'Predicting...' : 'Predict Shots'}
+                {isLoading ? 'Predicting...' : `Predict ${type === 'shots' ? 'Shots' : 'Passes'}`}
             </button>
         </form>
     );

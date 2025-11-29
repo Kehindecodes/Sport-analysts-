@@ -13,6 +13,12 @@ export interface PredictionRequest {
 export interface PredictionResponse {
   player: string;
   predicted_shots: number;
+  lower_bound: number;
+  upper_bound: number;
+  prob_0: number;
+  prob_over_2_5: number;
+  prob_over_3_5: number;
+  prob_over_4_5: number;
 }
 
 export const predictShots = async (
@@ -25,6 +31,26 @@ export const predictShots = async (
   return response.data;
 };
 
+export interface PassPredictionResponse {
+  player: string;
+  predicted_passes: number;
+  lower_bound: number;
+  upper_bound: number;
+  prob_over_30: number;
+  prob_over_50: number;
+  prob_over_70: number;
+}
+
+export const predictPasses = async (
+  data: PredictionRequest
+): Promise<PassPredictionResponse> => {
+  const response = await axios.post<PassPredictionResponse>(
+    `${API_URL}/predict_passes`,
+    data
+  );
+  return response.data;
+};
+
 export interface TeamsResponse {
   teams: string[];
 }
@@ -32,4 +58,22 @@ export interface TeamsResponse {
 export const getTeams = async (): Promise<string[]> => {
   const response = await axios.get<TeamsResponse>(`${API_URL}/teams`);
   return response.data.teams;
+};
+
+export interface PlayerTeamResponse {
+  team: string;
+}
+
+export const getPlayerTeam = async (player: string): Promise<string | null> => {
+  try {
+    const response = await axios.get<PlayerTeamResponse>(
+      `${API_URL}/player_team`,
+      {
+        params: { player },
+      }
+    );
+    return response.data.team;
+  } catch (error) {
+    return null;
+  }
 };

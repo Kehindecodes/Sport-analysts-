@@ -361,15 +361,27 @@ def fetch_data():
     try:
         # Fetch for each season separately to ensure we get both
         team_stats_list = []
+        team_passing_list = []
         for season in ["2324", "2425", "2526"]:
             print(f"Fetching team stats for season {season}...")
             fbref_season = soccerdata.FBref(leagues="ENG-Premier League", seasons=season)
+
+            # Possession
             ts = fbref_season.read_team_match_stats(stat_type="possession")
             team_stats_list.append(ts)
+
+            # Passing
+            tp = fbref_season.read_team_match_stats(stat_type="passing")
+            team_passing_list.append(tp)
 
         team_match_stats = pd.concat(team_stats_list)
         team_match_stats.to_csv(os.path.join(raw_data_dir, "team_possession_stats.csv"))
         print("Team possession stats saved.")
+
+        team_passing_stats = pd.concat(team_passing_list)
+        team_passing_stats.to_csv(os.path.join(raw_data_dir, "team_passing_stats.csv"))
+        print("Team passing stats saved.")
+
     except Exception as e:
         print(f"Error fetching team stats: {e}")
 

@@ -35,6 +35,21 @@ class PredictionRequest(BaseModel):
 class PredictionResponse(BaseModel):
     player: str
     predicted_shots: float
+    lower_bound: int
+    upper_bound: int
+    prob_0: float
+    prob_over_2_5: float
+    prob_over_3_5: float
+    prob_over_4_5: float
+
+class PassPredictionResponse(BaseModel):
+    player: str
+    predicted_passes: float
+    lower_bound: int
+    upper_bound: int
+    prob_over_30: float
+    prob_over_50: float
+    prob_over_70: float
 
 @app.get("/")
 def read_root():
@@ -59,7 +74,41 @@ def predict_shots(request: PredictionRequest):
 
         return PredictionResponse(
             player=request.player,
-            predicted_shots=prediction
+            predicted_shots=prediction["mean_pred"],
+            lower_bound=prediction["lower_bound"],
+            upper_bound=prediction["upper_bound"],
+            prob_0=prediction["prob_0"],
+            prob_over_2_5=prediction["prob_over_2_5"],
+            prob_over_3_5=prediction["prob_over_3_5"],
+            prob_over_4_5=prediction["prob_over_4_5"]
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/predict_passes", response_model=PassPredictionResponse)
+def predict_passes(request: PredictionRequest):
+    try:
+        # Call the predictor
+        prediction = predictor.predict_passes(
+            player_name=request.player,
+            team_name=request.team,
+            opponent_name=request.opponent,
+            date_str=request.date,
+            is_home=request.is_home,
+            expected_mins=90 # Default to 90 for now, or add to request model
+        )
+
+        if prediction is None:
+            raise HTTPException(status_code=404, detail="Could not make pass prediction. Data might be missing.")
+
+        return PassPredictionResponse(
+            player=request.player,
+            predicted_passes=prediction["mean_pred"],
+            lower_bound=prediction["lower_bound"],
+            upper_bound=prediction["upper_bound"],
+            prob_over_30=prediction["prob_over_30"],
+            prob_over_50=prediction["prob_over_50"],
+            prob_over_70=prediction["prob_over_70"]
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -70,6 +119,17 @@ def get_teams():
         # Get teams for the current season (25/26)
         teams = predictor.get_teams(season="2526")
         return {"teams": teams}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/player_team")
+def get_player_team(player: str):
+    try:
+        team = predictor.get_player_team(player)
+        if team:
+            return {"team": team}
+        else:
+            raise HTTPException(status_code=404, detail="Player not found")
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
