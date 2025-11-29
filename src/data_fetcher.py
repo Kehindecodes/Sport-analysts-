@@ -9,8 +9,10 @@ def fetch_data():
     os.makedirs(raw_data_dir, exist_ok=True)
 
     # Initialize FBref scraper for Premier League 2018-2026
-    seasons = ["1819", "1920", "2021", "2122", "2223", "2324", "2425", "2526"]
-    fbref = soccerdata.FBref(leagues="ENG-Premier League", seasons=seasons)
+    # Initialize FBref scraper for Top 5 Leagues, last 3 seasons
+    seasons = ["2324", "2425", "2526"]
+    leagues = ["ENG-Premier League", "ESP-La Liga", "ITA-Serie A", "GER-Bundesliga", "FRA-Ligue 1"]
+    fbref = soccerdata.FBref(leagues=leagues, seasons=seasons)
 
     print("Fetching schedule...")
     schedule = fbref.read_schedule()
@@ -365,7 +367,7 @@ def fetch_data():
         team_passing_list = []
         for season in seasons:
             print(f"Fetching team stats for season {season}...")
-            fbref_season = soccerdata.FBref(leagues="ENG-Premier League", seasons=season)
+            fbref_season = soccerdata.FBref(leagues=leagues, seasons=season)
 
             # Possession
             ts = fbref_season.read_team_match_stats(stat_type="possession")

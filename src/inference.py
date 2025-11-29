@@ -57,11 +57,13 @@ class ShotPredictor:
             self.shot_model = joblib.load(shot_model_path)
             self.shot_data = pd.read_csv(shot_data_path)
             self.shot_data['date'] = pd.to_datetime(self.shot_data['date'])
+            self.data = self.shot_data
             print("Shot model and data loaded successfully.")
         except FileNotFoundError as e:
             print(f"Error loading shot resources: {e}")
             self.shot_model = None
             self.shot_data = None
+            self.data = None
 
         print(f"Loading pass model from {pass_model_path}...")
         try:

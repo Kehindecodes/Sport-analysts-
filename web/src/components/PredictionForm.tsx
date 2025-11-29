@@ -39,14 +39,7 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
             setIsSearchingTeam(true);
             const foundTeam = await getPlayerTeam(player);
             if (foundTeam) {
-                // Check if found team is in our list (it should be if data is consistent)
-                // Even if not, we can set it, but the select might not show it if not in options.
-                // Ideally we should check if it's in 'teams'.
-                // Fuzzy match might return a team name slightly different from our list?
-                // The backend fuzzy match uses the same data source, so it should match.
                 setTeam(foundTeam);
-
-                // Auto-set opponent to something else if it was same
                 if (opponent === foundTeam && teams.length > 1) {
                     const newOpponent = teams.find(t => t !== foundTeam);
                     if (newOpponent) setOpponent(newOpponent);
@@ -73,7 +66,7 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
                         value={player}
                         onChange={(e) => setPlayer(e.target.value)}
                         onBlur={handlePlayerBlur}
-                        required={(type !== 'btts' && type !== 'goals')}
+                        required
                         placeholder="e.g. Erling Haaland"
                         style={{ width: '100%', boxSizing: 'border-box' }}
                     />
