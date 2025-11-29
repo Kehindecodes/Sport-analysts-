@@ -8,8 +8,9 @@ def fetch_data():
     raw_data_dir = os.path.join(base_dir, "data", "raw")
     os.makedirs(raw_data_dir, exist_ok=True)
 
-    # Initialize FBref scraper for Premier League 2023-2024, 2024-2025, and 2025-2026
-    fbref = soccerdata.FBref(leagues="ENG-Premier League", seasons=["2324", "2425", "2526"])
+    # Initialize FBref scraper for Premier League 2018-2026
+    seasons = ["1819", "1920", "2021", "2122", "2223", "2324", "2425", "2526"]
+    fbref = soccerdata.FBref(leagues="ENG-Premier League", seasons=seasons)
 
     print("Fetching schedule...")
     schedule = fbref.read_schedule()
@@ -362,7 +363,7 @@ def fetch_data():
         # Fetch for each season separately to ensure we get both
         team_stats_list = []
         team_passing_list = []
-        for season in ["2324", "2425", "2526"]:
+        for season in seasons:
             print(f"Fetching team stats for season {season}...")
             fbref_season = soccerdata.FBref(leagues="ENG-Premier League", seasons=season)
 

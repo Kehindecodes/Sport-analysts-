@@ -77,3 +77,19 @@ export const getPlayerTeam = async (player: string): Promise<string | null> => {
     return null;
   }
 };
+export interface BTTSPredictionResponse {
+  home_team: string;
+  away_team: string;
+  btts_prob: number;
+  btts_yes: boolean;
+}
+
+export const predictBTTS = async (
+  data: PredictionRequest
+): Promise<BTTSPredictionResponse> => {
+  const response = await axios.post<BTTSPredictionResponse>(
+    `${API_URL}/predict_btts`,
+    data
+  );
+  return response.data;
+};

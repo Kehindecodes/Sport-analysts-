@@ -5,7 +5,7 @@ import { getTeams, getPlayerTeam } from '../api';
 interface PredictionFormProps {
     onSubmit: (data: PredictionRequest) => void;
     isLoading: boolean;
-    type: 'shots' | 'passes';
+    type: 'shots' | 'passes' | 'btts';
 }
 
 const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, type }) => {
@@ -58,11 +58,13 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        onSubmit({ player, team, opponent, date, is_home: isHome });
+        const playerToSend = type === 'btts' ? 'Match' : player;
+        onSubmit({ player: playerToSend, team, opponent, date, is_home: isHome });
     };
 
     return (
         <form onSubmit={handleSubmit} className="prediction-form">
+            {type !== 'btts' && (
             <div className="form-group">
                 <label>Player Name:</label>
                 <div className="input-wrapper" style={{ position: 'relative' }}>
@@ -71,7 +73,7 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
                         value={player}
                         onChange={(e) => setPlayer(e.target.value)}
                         onBlur={handlePlayerBlur}
-                        required
+                        required={type !== 'btts'}
                         placeholder="e.g. Erling Haaland"
                         style={{ width: '100%', boxSizing: 'border-box' }}
                     />
@@ -82,6 +84,7 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
                     )}
                 </div>
             </div>
+            )}
             <div className="form-group">
                 <label>Team:</label>
                 <select
@@ -125,7 +128,7 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
                 </select>
             </div>
             <button type="submit" disabled={isLoading}>
-                {isLoading ? 'Predicting...' : `Predict ${type === 'shots' ? 'Shots' : 'Passes'}`}
+                {isLoading ? 'Predicting...' : `Predict ${type === 'shots' ? 'Shots' : type === 'passes' ? 'Passes' : 'BTTS'}`}
             </button>
         </form>
     );

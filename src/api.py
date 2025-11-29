@@ -133,6 +133,44 @@ def get_player_team(player: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+class BTTSPredictionResponse(BaseModel):
+    home_team: str
+    away_team: str
+    btts_prob: float
+    btts_yes: bool
+
+@app.post("/predict_btts", response_model=BTTSPredictionResponse)
+def predict_btts(request: PredictionRequest):
+    try:
+        # For BTTS, we use team and opponent as Home and Away
+        # Assuming request.team is Home and request.opponent is Away if is_home=1
+        # If is_home=0, then request.team is Away.
+
+        if request.is_home:
+            home_team = request.team
+            away_team = request.opponent
+        else:
+            home_team = request.opponent
+            away_team = request.team
+
+        prediction = predictor.predict_btts(
+            home_team=home_team,
+            away_team=away_team,
+            date_str=request.date
+        )
+
+        if prediction is None:
+             raise HTTPException(status_code=404, detail="Prediction failed. Check inputs or data availability.")
+
+        return BTTSPredictionResponse(
+            home_team=home_team,
+            away_team=away_team,
+            btts_prob=prediction['btts_prob'],
+            btts_yes=bool(prediction['btts_yes'])
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=8000)

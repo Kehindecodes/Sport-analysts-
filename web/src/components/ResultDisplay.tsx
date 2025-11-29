@@ -1,10 +1,10 @@
 import React from 'react';
-import type { PredictionResponse, PassPredictionResponse } from '../api';
+import type { PredictionResponse, PassPredictionResponse, BTTSPredictionResponse } from '../api';
 
 interface ResultDisplayProps {
     result: PredictionResponse | PassPredictionResponse | null;
     error: string | null;
-    type: 'shots' | 'passes';
+    type: 'shots' | 'passes' | 'btts';
 }
 
 const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, error, type }) => {
@@ -48,7 +48,7 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, error, type }) =>
                 </div>
             </div>
         );
-    } else {
+    } else if (type === 'passes') {
         const passResult = result as PassPredictionResponse;
         return (
             <div className="result-display success">
@@ -73,6 +73,18 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, error, type }) =>
                         <span className="stat-label">Over 70</span>
                         <span className="stat-value">{(passResult.prob_over_70 * 100).toFixed(1)}%</span>
                     </div>
+                </div>
+            </div>
+        );
+    } else {
+        const bttsResult = result as BTTSPredictionResponse;
+        return (
+            <div className="result-display success">
+                <h2>{bttsResult.home_team} vs {bttsResult.away_team}</h2>
+                <div className="main-stat">
+                    <p className="label">Both Teams To Score?</p>
+                    <p className="value">{bttsResult.btts_yes ? "YES" : "NO"}</p>
+                    <p className="sub-label">Probability: {(bttsResult.btts_prob * 100).toFixed(1)}%</p>
                 </div>
             </div>
         );

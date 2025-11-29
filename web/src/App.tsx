@@ -2,12 +2,12 @@ import { useState } from 'react'
 import './App.css'
 import PredictionForm from './components/PredictionForm'
 import ResultDisplay from './components/ResultDisplay'
-import { predictShots, predictPasses } from './api'
-import type { PredictionRequest, PredictionResponse, PassPredictionResponse } from './api'
+import { predictShots, predictPasses, predictBTTS } from './api'
+import type { PredictionRequest, PredictionResponse, PassPredictionResponse, BTTSPredictionResponse } from './api'
 
 function App() {
-  const [result, setResult] = useState<PredictionResponse | PassPredictionResponse | null>(null);
-  const [predictionType, setPredictionType] = useState<'shots' | 'passes'>('shots');
+  const [result, setResult] = useState<PredictionResponse | PassPredictionResponse | BTTSPredictionResponse | null>(null);
+  const [predictionType, setPredictionType] = useState<'shots' | 'passes' | 'btts'>('shots');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -19,8 +19,10 @@ function App() {
       let response;
       if (predictionType === 'shots') {
         response = await predictShots(data);
-      } else {
+      } else if (predictionType === 'passes') {
         response = await predictPasses(data);
+      } else {
+        response = await predictBTTS(data);
       }
       setResult(response);
     } catch (err: any) {
@@ -49,6 +51,12 @@ function App() {
                 onClick={() => setPredictionType('passes')}
             >
                 Passes
+            </button>
+            <button
+                className={predictionType === 'btts' ? 'active' : ''}
+                onClick={() => setPredictionType('btts')}
+            >
+                BTTS
             </button>
         </div>
         <PredictionForm onSubmit={handlePrediction} isLoading={isLoading} type={predictionType} />

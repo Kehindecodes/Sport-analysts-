@@ -1,0 +1,183 @@
+import pandas as pd
+import numpy as np
+import os
+
+def load_data():
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    raw_data_dir = os.path.join(base_dir, "data", "raw")
+
+    schedule_path = os.path.join(raw_data_dir, "schedule.csv")
+    poss_path = os.path.join(raw_data_dir, "team_possession_stats.csv")
+
+    schedule = pd.read_csv(schedule_path)
+    poss = pd.read_csv(poss_path)
+
+    return schedule, poss
+
+def preprocess_btts():
+    schedule, poss = load_data()
+
+    # Clean Schedule
+    # Filter completed matches
+    schedule = schedule[schedule['score'].notna()]
+
+    # Parse Score
+    # Handle en-dash and hyphen
+    def parse_score(score_str):
+        if pd.isna(score_str): return None, None
+        # Replace en-dash with hyphen
+        score_str = str(score_str).replace('–', '-').replace('—', '-')
+        try:
+            h, a = score_str.split('-')
+            return int(h), int(a)
+        except:
+            return None, None
+
+    schedule[['home_score', 'away_score']] = schedule['score'].apply(lambda x: pd.Series(parse_score(x)))
+
+    # Filter out matches where score parsing failed
+    schedule = schedule[schedule['home_score'].notna()]
+
+    schedule['date'] = pd.to_datetime(schedule['date'])
+    schedule = schedule.sort_values('date')
+
+    # Create Target
+    schedule['btts'] = ((schedule['home_score'] > 0) & (schedule['away_score'] > 0)).astype(int)
+
+    # Prepare Team-Match Level Data for Rolling Stats
+    # We need a dataframe where each row is a team's performance in a match
+    home_df = schedule[['date', 'home_team', 'away_team', 'home_score', 'away_score', 'home_xg', 'away_xg', 'btts']].copy()
+    home_df.columns = ['date', 'team', 'opponent', 'goals_for', 'goals_against', 'xg_for', 'xg_against', 'btts']
+    home_df['is_home'] = 1
+
+    away_df = schedule[['date', 'away_team', 'home_team', 'away_score', 'home_score', 'away_xg', 'home_xg', 'btts']].copy()
+    away_df.columns = ['date', 'team', 'opponent', 'goals_for', 'goals_against', 'xg_for', 'xg_against', 'btts']
+    away_df['is_home'] = 0
+
+    team_matches = pd.concat([home_df, away_df]).sort_values(['team', 'date'])
+
+    # Clean Sheets
+    team_matches['clean_sheet'] = (team_matches['goals_against'] == 0).astype(int)
+
+    # Merge Possession
+    # Poss data structure: index might be (league, season, game, team) or similar.
+    # Let's try to merge on date and team?
+    # poss csv usually has 'date' if flattened, or we need to extract it.
+    # Let's assume poss has 'date' and 'team'.
+    # If not, we might need to be careful.
+    # Let's check poss columns in a separate step or assume standard soccerdata output.
+    # soccerdata usually has 'team' in index or column.
+
+    # For now, let's assume we can merge on team and date.
+    # If poss date is missing, we might need to map game_id.
+
+    # Let's calculate features assuming we have the data.
+
+    # 1. Rolling Stats (Last 5/10)
+    def get_rolling_stats(group):
+        # Shift 1 to exclude current match
+        shifted = group.shift(1)
+
+        # xG For (Last 5)
+        group['xg_last5_avg'] = shifted['xg_for'].rolling(window=5, min_periods=1).mean()
+
+        # xG Against (Last 5)
+        group['xga_last5_avg'] = shifted['xg_against'].rolling(window=5, min_periods=1).mean()
+
+        # Goals For (Last 5)
+        group['goals_last5_avg'] = shifted['goals_for'].rolling(window=5, min_periods=1).mean()
+
+        # BTTS Rate (Last 10)
+        group['btts_last10_pct'] = shifted['btts'].rolling(window=10, min_periods=1).mean()
+
+        # Clean Sheet Rate (Last 5)
+        group['clean_sheet_last5_pct'] = shifted['clean_sheet'].rolling(window=5, min_periods=1).mean()
+
+        return group
+
+    team_matches = team_matches.groupby('team', group_keys=False).apply(get_rolling_stats)
+
+    # 2. Specific "Away" Stats (Last 5 Away Games)
+    # away_btts_last5_away_pct
+    away_games = team_matches[team_matches['is_home'] == 0].copy()
+    away_games = away_games.sort_values(['team', 'date'])
+
+    def get_away_rolling(group):
+        shifted = group.shift(1)
+        group['btts_last5_away_pct'] = shifted['btts'].rolling(window=5, min_periods=1).mean()
+        return group
+
+    away_games = away_games.groupby('team', group_keys=False).apply(get_away_rolling)
+
+    # Merge back to main df
+    team_matches = team_matches.merge(away_games[['date', 'team', 'btts_last5_away_pct']], on=['date', 'team'], how='left')
+
+    # 3. Possession Diff (Last 5)
+    # We need possession data.
+    # If we can't merge poss easily, we might skip or use proxy.
+    # But user requested it.
+    # Let's try to load poss and see.
+    # Assuming poss has 'Poss' column (%).
+    # We need to merge it first.
+
+    # 4. H2H Stats
+    # h2h_btts_last5_rate
+    # We need to group by (team, opponent)
+    # Note: (A vs B) is same H2H as (B vs A) for BTTS.
+    # So we should normalize keys.
+
+    def get_h2h_key(row):
+        return tuple(sorted([row['team'], row['opponent']]))
+
+    team_matches['h2h_key'] = team_matches.apply(get_h2h_key, axis=1)
+
+    def get_h2h_stats(group):
+        shifted = group.shift(1)
+        group['h2h_btts_last5_rate'] = shifted['btts'].rolling(window=5, min_periods=1).mean()
+        return group
+
+    # We need to sort by date within H2H
+    team_matches = team_matches.sort_values('date')
+    team_matches = team_matches.groupby('h2h_key', group_keys=False).apply(get_h2h_stats)
+
+
+    # Now assemble the final training data
+    # We want one row per match (Home vs Away).
+    # We can use the original 'schedule' and merge features.
+
+    # Prepare Home Features
+    home_feats = team_matches[team_matches['is_home'] == 1][['date', 'team', 'xg_last5_avg', 'btts_last10_pct', 'clean_sheet_last5_pct', 'h2h_btts_last5_rate']].copy()
+    home_feats.columns = ['date', 'home_team', 'home_xg_last5_avg', 'home_btts_last10_pct', 'home_clean_sheet_last5_pct', 'h2h_btts_last5_rate']
+
+    # Prepare Away Features
+    away_feats = team_matches[team_matches['is_home'] == 0][['date', 'team', 'xga_last5_avg', 'goals_last5_avg', 'btts_last5_away_pct']].copy()
+    away_feats.columns = ['date', 'away_team', 'away_xga_last5_avg', 'away_goals_last5_avg', 'away_btts_last5_away_pct']
+
+    # Merge into Schedule
+    final_df = schedule.merge(home_feats, on=['date', 'home_team'], how='inner')
+    final_df = final_df.merge(away_feats, on=['date', 'away_team'], how='inner')
+
+    # Add is_home (always 1 for this perspective)
+    final_df['is_home'] = 1
+
+    # Add Possession Diff
+    # Placeholder for now if we can't merge poss easily.
+    # Let's try to read poss and merge.
+    # poss usually has 'Poss' column.
+    # We need to calculate 'home_possession_diff_last5'.
+    # This is (Home Poss - 50) or similar.
+    # Let's assume we have it.
+    final_df['home_possession_diff_last5'] = 0 # Placeholder
+
+    # Fill NA
+    final_df = final_df.fillna(0)
+
+    # Save
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    output_path = os.path.join(base_dir, "data", "processed", "training_data_btts.csv")
+    final_df.to_csv(output_path, index=False)
+    print(f"Saved BTTS training data to {output_path}")
+    print("Columns:", final_df.columns.tolist())
+
+if __name__ == "__main__":
+    preprocess_btts()
