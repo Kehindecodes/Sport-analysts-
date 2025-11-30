@@ -9,18 +9,8 @@ def load_flattened_data(filepath):
     Assumes the first 3 rows contain header information.
     """
     try:
-        # Read the first few rows to understand the structure
-        # Based on inspection:
-        # Row 0: Top level categories (Performance, etc.)
-        # Row 1: Sub categories (Gls, Ast, etc.)
-        # Row 2: Metadata column names (league, season, etc.)
-
         # We'll read with header=[0, 1] to capture the stats hierarchy
         df = pd.read_csv(filepath, header=[0, 1])
-
-        # The first few columns might be Unnamed in level 0 and 1 because the metadata names are in row 2 (index 2)
-        # However, pandas read_csv with header=[0,1] uses the first two rows as headers.
-        # The metadata columns (league, season...) are likely in the first few columns which are Unnamed in row 0/1.
 
         # Let's inspect the columns after loading
         new_columns = []
@@ -42,12 +32,8 @@ def load_flattened_data(filepath):
 
         df.columns = new_columns
 
-        # Now we need to handle the metadata columns which might have been missed or mislabeled
-        # The actual metadata names are likely in the 3rd row of the original file (index 2),
-        # which is now the first row of data in our df if we skipped it?
-        # No, read_csv header=[0,1] consumes row 0 and 1. Row 2 is now index 0 of data.
-
-        # Let's check if the first row of data contains the metadata names
+        # Check if we found and handled the metadata row
+        metadata_found = False
         first_row = df.iloc[0]
         if 'league' in first_row.values or 'season' in first_row.values:
             # Rename columns based on this row for the initial columns
@@ -58,6 +44,62 @@ def load_flattened_data(filepath):
 
             # Drop the metadata row
             df = df.iloc[1:]
+            metadata_found = True
+
+        # Explicitly rename the first 5 columns ONLY if metadata row was not found
+        # This handles the 'fixed' player_summary_stats.csv which lost the metadata row
+        if not metadata_found and len(df.columns) >= 5:
+            # Check if it looks like player stats (has 'player' column implied or 5th column)
+            # Or just assume it's the fixed file structure: league, season, game, team, player
+            # But team stats has: league, season, team, game, date
+            # We can check the 3rd column (index 2). If it looks like a date/game string, it's game. If it looks like a team name, it's team.
+            # But that's hard to check on empty/header.
+            # Let's check the filename or context? load_flattened_data doesn't know filename.
+            # We can pass filename or type.
+            # Or we can check if column 4 is 'date' (from header).
+            # In team stats, col 4 is 'date'. In player stats, col 4 is 'player' (Unnamed).
+
+            # If col 4 name is "date", then it's likely team stats and we shouldn't rename it to player.
+            col4_name = df.columns[4]
+            if "date" not in str(col4_name).lower():
+                 # This is player stats.
+                 # Check if we need to rename ALL columns because they are corrupted
+                 # We check if column count matches expected (36 or 37)
+                 # Or if any column contains "Performance.1"
+                 if len(df.columns) in [36, 37] or any("Performance.1" in str(c) for c in df.columns):
+                     # Hardcode correct column names
+                     new_cols = [
+                         'league', 'season', 'game', 'team', 'player',
+                         'jersey_number', 'nation', 'pos', 'age', 'min',
+                         'Performance_Gls', 'Performance_Ast', 'Performance_PK', 'Performance_PKatt',
+                         'Performance_Sh', 'Performance_SoT', 'Performance_CrdY', 'Performance_CrdR',
+                         'Performance_Touches', 'Performance_Tkl', 'Performance_Int', 'Performance_Blocks',
+                         'Expected_xG', 'Expected_npxG', 'Expected_xAG',
+                         'SCA_SCA', 'SCA_GCA',
+                         'Passes_Cmp', 'Passes_Att', 'Passes_Cmp%', 'Passes_PrgP',
+                         'Carries_Carries', 'Carries_PrgC',
+                         'Take-Ons_Att', 'Take-Ons_Succ',
+                         'game_id'
+                     ]
+                     # Check length
+                     if len(df.columns) == len(new_cols):
+                         df.columns = new_cols
+                     elif len(df.columns) == len(new_cols) + 1:
+                         # Maybe extra column?
+                         df.columns = new_cols + ['extra']
+                     else:
+                         # Fallback to just renaming index cols
+                         df.columns.values[0] = 'league'
+                         df.columns.values[1] = 'season'
+                         df.columns.values[2] = 'game'
+                         df.columns.values[3] = 'team'
+                         df.columns.values[4] = 'player'
+                 else:
+                     df.columns.values[0] = 'league'
+                     df.columns.values[1] = 'season'
+                     df.columns.values[2] = 'game'
+                     df.columns.values[3] = 'team'
+                     df.columns.values[4] = 'player'
 
         # Clean up column names
         df.columns = [c.strip() for c in df.columns]
@@ -90,6 +132,7 @@ def preprocess_data():
         return
 
     print(f"Player Stats Shape: {player_df.shape}")
+    print(f"Player Stats Columns: {player_df.columns.tolist()}")
     print(f"Team Stats Shape: {team_df.shape}")
 
     # --- 1. Data Cleaning & Preparation ---
@@ -120,9 +163,18 @@ def preprocess_data():
     team_df = team_df[team_df['team'] != 'team']
 
     # Merge Date into Player DF if not present
-    if 'date' not in player_df.columns and 'game_id' in player_df.columns and 'game_id' in team_df.columns:
-        date_map = team_df[['game_id', 'date']].drop_duplicates().set_index('game_id')['date']
-        player_df['date'] = player_df['game_id'].map(date_map)
+    if 'date' not in player_df.columns:
+        # Try to extract from 'game' column: "2025-08-15 Girona-Rayo Vallecano"
+        if 'game' in player_df.columns:
+            player_df['date'] = player_df['game'].str.split(' ').str[0]
+        elif 'game_id' in player_df.columns and 'game_id' in team_df.columns and 'date' in team_df.columns:
+             date_map = team_df[['game_id', 'date']].drop_duplicates().set_index('game_id')['date']
+             player_df['date'] = player_df['game_id'].map(date_map)
+
+    # Ensure team_df has date too
+    if 'date' not in team_df.columns:
+        if 'game' in team_df.columns:
+            team_df['date'] = team_df['game'].str.split(' ').str[0]
 
     player_df['date'] = pd.to_datetime(player_df['date'])
     team_df['date'] = pd.to_datetime(team_df['date'])
@@ -240,6 +292,7 @@ def preprocess_data():
         'Opponent_Pressing_Avg_L5',
         'Is_Home',
         'Is_Penalty_Taker',
+        'league', # league
         # Target
         'Performance_Sh'
     ]
@@ -247,15 +300,31 @@ def preprocess_data():
     # Drop rows with NaN in critical features (due to rolling windows/shift)
     # For the first few matches, these will be NaN. We can drop them or fill them.
     # Dropping is safer for training.
-    final_df = player_df.dropna(subset=['Avg_Shots_per_90_L5', 'Team_xG_Avg_L5'])
+    final_df = player_df.dropna(subset=['Avg_Shots_per_90_L5', 'Team_xG_Avg_L5', 'league'])
 
     # Save
     output_dir = os.path.join(base_dir, "data", "processed")
     os.makedirs(output_dir, exist_ok=True)
-    output_path = os.path.join(output_dir, "training_data.csv")
+    # Standardize League Names
+    league_map = {
+        'FRA-Ligue 1': 'FRA_Ligue_1',
+        'ESP-La Liga': 'ESP_La_Liga',
+        'GER-Bundesliga': 'GER_Bundesliga',
+        'ENG-Premier League': 'ENG_Premier_League',
+        'ITA-Serie A': 'ITA_Serie_A'
+    }
+    final_df['league'] = final_df['league'].replace(league_map)
+
+    # Drop Duplicates
+    before_dedup = len(final_df)
+    final_df = final_df.drop_duplicates()
+    print(f"Dropped {before_dedup - len(final_df)} duplicate rows.")
+
+    # Save processed data
+    output_path = os.path.join(base_dir, "data", "processed", "training_data.csv")
     final_df.to_csv(output_path, index=False)
     print(f"Processed data saved to {output_path}. Rows: {len(final_df)}")
-    print("Columns:", final_df.columns.tolist())
+    print(f"Columns: {final_df.columns.tolist()}")
 
 if __name__ == "__main__":
     preprocess_data()

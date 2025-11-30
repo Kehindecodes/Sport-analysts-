@@ -29,8 +29,8 @@ class PredictionRequest(BaseModel):
     team: str
     opponent: str
     date: str
-    date: str
     is_home: int = 1 # Default to 1 (Home) if not provided
+    league: str = None # Optional league
 
 class PredictionResponse(BaseModel):
     player: str
@@ -59,13 +59,13 @@ def read_root():
 def predict_shots(request: PredictionRequest):
     try:
         # Call the predictor
-        # Note: predictor.predict returns None if data is missing, we should handle that
         prediction = predictor.predict(
             player_name=request.player,
             team_name=request.team,
             opponent_name=request.opponent,
             date_str=request.date,
-            is_home=request.is_home
+            is_home=request.is_home,
+            league=request.league
         )
 
 
@@ -95,7 +95,8 @@ def predict_passes(request: PredictionRequest):
             opponent_name=request.opponent,
             date_str=request.date,
             is_home=request.is_home,
-            expected_mins=90 # Default to 90 for now, or add to request model
+            expected_mins=90, # Default to 90 for now, or add to request model
+            league=request.league
         )
 
         if prediction is None:
@@ -114,10 +115,10 @@ def predict_passes(request: PredictionRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/teams")
-def get_teams():
+def get_teams(league: str = None):
     try:
         # Get teams for the current season (25/26)
-        teams = predictor.get_teams(season="2526")
+        teams = predictor.get_teams(season="2526", league=league)
         return {"teams": teams}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -156,7 +157,8 @@ def predict_btts(request: PredictionRequest):
         prediction = predictor.predict_btts(
             home_team=home_team,
             away_team=away_team,
-            date_str=request.date
+            date_str=request.date,
+            league=request.league
         )
 
         if prediction is None:
@@ -178,6 +180,37 @@ class GoalsPredictionResponse(BaseModel):
     lower_bound: int
     upper_bound: int
 
+class CornersPredictionResponse(BaseModel):
+    predicted_corners: float
+    prob_over_5_5: float
+    prob_over_8_5: float
+    prob_over_9_5: float
+    prob_over_10_5: float
+    lower_bound: int
+    upper_bound: int
+
+@app.post("/predict_corners", response_model=CornersPredictionResponse)
+async def predict_corners(request: PredictionRequest):
+    try:
+        prediction = predictor.predict_corners(
+            team=request.team,
+            opponent=request.opponent,
+            is_home=request.is_home,
+            date=request.date,
+            league=request.league
+        )
+        return CornersPredictionResponse(
+            predicted_corners=prediction['predicted_corners'],
+            prob_over_5_5=prediction['prob_over_5_5'],
+            prob_over_8_5=prediction['prob_over_8_5'],
+            prob_over_9_5=prediction['prob_over_9_5'],
+            prob_over_10_5=prediction['prob_over_10_5'],
+            lower_bound=prediction['lower_bound'],
+            upper_bound=prediction['upper_bound']
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 @app.post("/predict_goals", response_model=GoalsPredictionResponse)
 def predict_goals(request: PredictionRequest):
     try:
@@ -191,7 +224,8 @@ def predict_goals(request: PredictionRequest):
         prediction = predictor.predict_goals(
             home_team=home_team,
             away_team=away_team,
-            date_str=request.date
+            date_str=request.date,
+            league=request.league
         )
 
         if prediction is None:

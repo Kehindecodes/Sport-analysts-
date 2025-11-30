@@ -1,10 +1,10 @@
 import React from 'react';
-import type { PredictionResponse, PassPredictionResponse, BTTSPredictionResponse, GoalsPredictionResponse } from '../api';
+import type { PredictionResponse, PassPredictionResponse, BTTSPredictionResponse, GoalsPredictionResponse, CornersPredictionResponse } from '../api';
 
 interface ResultDisplayProps {
-    result: PredictionResponse | PassPredictionResponse | BTTSPredictionResponse | GoalsPredictionResponse | null;
+    result: PredictionResponse | PassPredictionResponse | BTTSPredictionResponse | GoalsPredictionResponse | CornersPredictionResponse | null;
     error: string | null;
-    type: 'shots' | 'passes' | 'btts' | 'goals';
+    type: 'shots' | 'passes' | 'btts' | 'goals' | 'corners';
 }
 
 const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, error, type }) => {
@@ -85,6 +85,37 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, error, type }) =>
                     <p className="label">Both Teams To Score?</p>
                     <p className="value">{bttsResult.btts_yes ? "YES" : "NO"}</p>
                     <p className="sub-label">Probability: {(bttsResult.btts_prob * 100).toFixed(1)}%</p>
+                </div>
+            </div>
+        );
+    } else if (type === 'corners') {
+        const cornersResult = result as CornersPredictionResponse;
+        return (
+            <div className="result-display success">
+                <h2>Corners Prediction</h2>
+                <div className="main-stat">
+                    <p className="label">Expected Corners</p>
+                    <p className="value">{cornersResult.predicted_corners.toFixed(1)}</p>
+                    <p className="sub-label">80% likely range: {cornersResult.lower_bound} – {cornersResult.upper_bound} corners</p>
+                </div>
+
+                <div className="stats-grid">
+                    <div className="stat-item">
+                        <span className="stat-label">Over 5.5</span>
+                        <span className="stat-value">{(cornersResult.prob_over_5_5 * 100).toFixed(1)}%</span>
+                    </div>
+                    <div className="stat-item">
+                        <span className="stat-label">Over 8.5</span>
+                        <span className="stat-value">{(cornersResult.prob_over_8_5 * 100).toFixed(1)}%</span>
+                    </div>
+                    <div className="stat-item">
+                        <span className="stat-label">Over 9.5</span>
+                        <span className="stat-value">{(cornersResult.prob_over_9_5 * 100).toFixed(1)}%</span>
+                    </div>
+                    <div className="stat-item">
+                        <span className="stat-label">Over 10.5</span>
+                        <span className="stat-value">{(cornersResult.prob_over_10_5 * 100).toFixed(1)}%</span>
+                    </div>
                 </div>
             </div>
         );

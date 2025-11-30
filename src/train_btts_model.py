@@ -27,7 +27,8 @@ def train_btts_model():
         'home_clean_sheet_last5_pct',
         'is_home',
         'home_possession_diff_last5',
-        'away_btts_last5_away_pct'
+        'away_btts_last5_away_pct',
+        'league'
     ]
 
     target = 'btts'
@@ -48,6 +49,30 @@ def train_btts_model():
         X = df[features]
         y = df[target]
 
+    # Preprocessing Pipeline
+    from sklearn.compose import ColumnTransformer
+    from sklearn.preprocessing import OneHotEncoder
+    from sklearn.impute import SimpleImputer
+    from sklearn.pipeline import Pipeline
+
+    categorical_features = ['league']
+    numerical_features = [f for f in features if f not in categorical_features]
+
+    numeric_transformer = Pipeline(steps=[
+        ('imputer', SimpleImputer(strategy='mean'))
+    ])
+
+    categorical_transformer = Pipeline(steps=[
+        ('imputer', SimpleImputer(strategy='constant', fill_value='missing')),
+        ('onehot', OneHotEncoder(handle_unknown='ignore'))
+    ])
+
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ('num', numeric_transformer, numerical_features),
+            ('cat', categorical_transformer, categorical_features)
+        ])
+
     # Split
     # Use last 20% for testing
     split_idx = int(len(df) * 0.8)
@@ -59,11 +84,8 @@ def train_btts_model():
 
     # Train RandomForest
     print("Training RandomForest model...")
-    model = RandomForestClassifier(
-        n_estimators=100,
-        max_depth=5,
-        random_state=42
-    )
+    model = Pipeline(steps=[('preprocessor', preprocessor),
+                            ('classifier', RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42))])
 
     model.fit(X_train, y_train)
 
@@ -80,7 +102,7 @@ def train_btts_model():
     print(classification_report(y_test, y_pred))
 
     # Save model
-    joblib.dump(model, model_path)
+    joblib.dump(model, model_path, compress=3)
     print(f"Model saved to {model_path}")
 
 if __name__ == "__main__":

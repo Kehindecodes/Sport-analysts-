@@ -8,9 +8,8 @@ def fetch_data():
     raw_data_dir = os.path.join(base_dir, "data", "raw")
     os.makedirs(raw_data_dir, exist_ok=True)
 
-    # Initialize FBref scraper for Premier League 2018-2026
-    # Initialize FBref scraper for Top 5 Leagues, last 3 seasons
-    seasons = ["2324", "2425", "2526"]
+    # Initialize FBref scraper for Top 5 Leagues, last 5 seasons
+    seasons = ["2122", "2223", "2324", "2425", "2526"]
     leagues = ["ENG-Premier League", "ESP-La Liga", "ITA-Serie A", "GER-Bundesliga", "FRA-Ligue 1"]
     fbref = soccerdata.FBref(leagues=leagues, seasons=seasons)
 

@@ -35,7 +35,8 @@ def train_pass_model():
         'opp_def_line_height',
         'home_game',
         'is_playmaker',
-        'pos'
+        'pos',
+        'league' # Added league
     ]
     target = 'Passes_Att'
 
@@ -44,7 +45,7 @@ def train_pass_model():
     y = df[target]
 
     # Preprocessing Pipeline
-    categorical_features = ['pos']
+    categorical_features = ['pos', 'league']
     numerical_features = [f for f in features if f not in categorical_features]
 
     numeric_transformer = Pipeline(steps=[
@@ -66,8 +67,19 @@ def train_pass_model():
     model = Pipeline(steps=[('preprocessor', preprocessor),
                             ('regressor', RandomForestRegressor(n_estimators=100, random_state=42))])
 
-    # Split data
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+    # Split data (Time-based)
+    # Ensure data is sorted by date
+    if 'date' in df.columns:
+        df = df.sort_values('date')
+
+    # Split 80/20
+    split_idx = int(len(df) * 0.8)
+    X_train = X.iloc[:split_idx]
+    X_test = X.iloc[split_idx:]
+    y_train = y.iloc[:split_idx]
+    y_test = y.iloc[split_idx:]
+
+    print(f"Train size: {len(X_train)}, Test size: {len(X_test)}")
 
     print("Training pass prediction model...")
     model.fit(X_train, y_train)
@@ -102,7 +114,7 @@ def train_pass_model():
     models_dir = os.path.join(base_dir, "models")
     os.makedirs(models_dir, exist_ok=True)
     model_path = os.path.join(models_dir, "pass_prediction_model.pkl")
-    joblib.dump(model, model_path)
+    joblib.dump(model, model_path, compress=3)
     print(f"\nModel saved to {model_path}")
 
 if __name__ == "__main__":

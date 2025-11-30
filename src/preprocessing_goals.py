@@ -23,8 +23,17 @@ def add_rolling_features_pro(df, window_xg=6, window_goals=5):
     df = df.sort_values('date').reset_index(drop=True)
 
     # Create team history view (one row per team per match)
-    home = df[['date','home_team','home_xg','away_xg','home_score','away_score']].copy()
-    away = df[['date','away_team','away_xg','home_xg','away_score','home_score']].copy()
+    # Create team history view (one row per team per match)
+    # Ensure league is preserved if present
+    cols = ['date','home_team','home_xg','away_xg','home_score','away_score']
+    if 'league' in df.columns: cols.append('league')
+
+    home = df[cols].copy()
+    away = df[[c.replace('home','temp').replace('away','home').replace('temp','away') if 'home' in c or 'away' in c else c for c in cols]].copy()
+    # Fix column names for away manually to be safe
+    away_cols = ['date','away_team','away_xg','home_xg','away_score','home_score']
+    if 'league' in df.columns: away_cols.append('league')
+    away = df[away_cols].copy()
 
     home.rename(columns={'home_team':'team', 'home_xg':'team_xg', 'away_xg':'opp_xg',
                          'home_score':'team_goals', 'away_score':'opp_goals'}, inplace=True)
@@ -198,6 +207,22 @@ def preprocess_goals():
 
     # Is Home (always 1 for this dataset structure)
     df['is_home'] = 1
+
+    # Standardize League Names
+    league_map = {
+        'FRA-Ligue 1': 'FRA_Ligue_1',
+        'ESP-La Liga': 'ESP_La_Liga',
+        'GER-Bundesliga': 'GER_Bundesliga',
+        'ENG-Premier League': 'ENG_Premier_League',
+        'ITA-Serie A': 'ITA_Serie_A'
+    }
+    if 'league' in df.columns:
+        df['league'] = df['league'].replace(league_map)
+
+    # Drop Duplicates
+    before_dedup = len(df)
+    df = df.drop_duplicates()
+    print(f"Dropped {before_dedup - len(df)} duplicate rows.")
 
     # Save
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

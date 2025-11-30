@@ -5,7 +5,7 @@ import { getTeams, getPlayerTeam } from '../api';
 interface PredictionFormProps {
     onSubmit: (data: PredictionRequest) => void;
     isLoading: boolean;
-    type: 'shots' | 'passes' | 'btts' | 'goals';
+    type: 'shots' | 'passes' | 'btts' | 'goals' | 'corners';
 }
 
 const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, type }) => {
@@ -14,25 +14,36 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
     const [opponent, setOpponent] = useState('');
     const [date, setDate] = useState('');
     const [isHome, setIsHome] = useState(1);
+    const [league, setLeague] = useState('ENG-Premier League');
     const [teams, setTeams] = useState<string[]>([]);
     const [isSearchingTeam, setIsSearchingTeam] = useState(false);
+
+    const leagues = [
+        "ENG-Premier League",
+        "ESP-La Liga",
+        "ITA-Serie A",
+        "GER-Bundesliga",
+        "FRA-Ligue 1"
+    ];
 
     useEffect(() => {
         const fetchTeams = async () => {
             try {
-                const teamList = await getTeams();
+                const teamList = await getTeams(league);
                 setTeams(teamList);
                 if (teamList.length > 0) {
                     setTeam(teamList[0]);
-                    // Set opponent to second team if available, else first (but logic will handle equality)
                     setOpponent(teamList.length > 1 ? teamList[1] : teamList[0]);
+                } else {
+                    setTeam('');
+                    setOpponent('');
                 }
             } catch (error) {
                 console.error("Failed to fetch teams:", error);
             }
         };
         fetchTeams();
-    }, []);
+    }, [league]);
 
     const handlePlayerBlur = async () => {
         if (player.trim().length > 2) {
@@ -51,13 +62,26 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        const playerToSend = (type === 'btts' || type === 'goals') ? 'Match' : player;
-        onSubmit({ player: playerToSend, team, opponent, date, is_home: isHome });
+        const playerToSend = (type === 'btts' || type === 'goals' || type === 'corners') ? 'Match' : player;
+        onSubmit({ player: playerToSend, team, opponent, date, is_home: isHome, league });
     };
 
     return (
         <form onSubmit={handleSubmit} className="prediction-form">
-            {(type !== 'btts' && type !== 'goals') && (
+            <div className="form-group">
+                <label>League:</label>
+                <select
+                    value={league}
+                    onChange={(e) => setLeague(e.target.value)}
+                    required
+                >
+                    {leagues.map(l => (
+                        <option key={l} value={l}>{l}</option>
+                    ))}
+                </select>
+            </div>
+
+            {(type !== 'btts' && type !== 'goals' && type !== 'corners') && (
             <div className="form-group">
                 <label>Player Name:</label>
                 <div className="input-wrapper" style={{ position: 'relative' }}>
@@ -121,7 +145,7 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
                 </select>
             </div>
             <button type="submit" disabled={isLoading}>
-                {isLoading ? 'Predicting...' : `Predict ${type === 'shots' ? 'Shots' : type === 'passes' ? 'Passes' : type === 'btts' ? 'BTTS' : 'Goals'}`}
+                {isLoading ? 'Predicting...' : `Predict ${type === 'shots' ? 'Shots' : type === 'passes' ? 'Passes' : type === 'btts' ? 'BTTS' : type === 'goals' ? 'Goals' : 'Corners'}`}
             </button>
         </form>
     );

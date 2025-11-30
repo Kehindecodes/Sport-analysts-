@@ -21,6 +21,7 @@ def load_flattened_data(filepath):
         df.columns = new_columns
 
         # Handle metadata row if present (row 0 of data)
+        metadata_found = False
         if not df.empty:
             first_row = df.iloc[0]
             if 'league' in first_row.values or 'season' in first_row.values:
@@ -29,6 +30,43 @@ def load_flattened_data(filepath):
                     if isinstance(val, str) and val in ['league', 'season', 'game', 'team', 'player', 'date', 'opponent', 'venue']:
                         df.columns.values[i] = val
                 df = df.iloc[1:]
+                metadata_found = True
+
+        # Explicitly rename ONLY if metadata not found
+        if not metadata_found and len(df.columns) >= 5:
+             col4_name = df.columns[4]
+             if "date" not in str(col4_name).lower():
+                 # Player stats
+                 if len(df.columns) in [36, 37] or any("Performance.1" in str(c) for c in df.columns):
+                     new_cols = [
+                         'league', 'season', 'game', 'team', 'player',
+                         'jersey_number', 'nation', 'pos', 'age', 'min',
+                         'Performance_Gls', 'Performance_Ast', 'Performance_PK', 'Performance_PKatt',
+                         'Performance_Sh', 'Performance_SoT', 'Performance_CrdY', 'Performance_CrdR',
+                         'Performance_Touches', 'Performance_Tkl', 'Performance_Int', 'Performance_Blocks',
+                         'Expected_xG', 'Expected_npxG', 'Expected_xAG',
+                         'SCA_SCA', 'SCA_GCA',
+                         'Passes_Cmp', 'Passes_Att', 'Passes_Cmp%', 'Passes_PrgP',
+                         'Carries_Carries', 'Carries_PrgC',
+                         'Take-Ons_Att', 'Take-Ons_Succ',
+                         'game_id'
+                     ]
+                     if len(df.columns) == len(new_cols):
+                         df.columns = new_cols
+                     elif len(df.columns) == len(new_cols) + 1:
+                         df.columns = new_cols + ['extra']
+                     else:
+                        df.columns.values[0] = 'league'
+                        df.columns.values[1] = 'season'
+                        df.columns.values[2] = 'game'
+                        df.columns.values[3] = 'team'
+                        df.columns.values[4] = 'player'
+                 else:
+                    df.columns.values[0] = 'league'
+                    df.columns.values[1] = 'season'
+                    df.columns.values[2] = 'game'
+                    df.columns.values[3] = 'team'
+                    df.columns.values[4] = 'player'
 
         df.columns = [c.strip() for c in df.columns]
         return df
@@ -64,6 +102,7 @@ def preprocess_passes_data():
     print(f"Player Stats Shape: {player_df.shape}")
     print(f"Team Poss Stats Shape: {team_poss_df.shape}")
     print(f"Team Pass Stats Shape: {team_pass_df.shape}")
+    print(f"Team Pass Stats Columns: {team_pass_df.columns.tolist()}")
 
     # --- Data Cleaning ---
 
@@ -77,13 +116,31 @@ def preprocess_passes_data():
     team_pass_df = team_pass_df[team_pass_df['team'] != 'team']
 
     # Dates
-    if 'date' not in player_df.columns and 'game_id' in player_df.columns and 'game_id' in team_poss_df.columns:
-        date_map = team_poss_df[['game_id', 'date']].drop_duplicates().set_index('game_id')['date']
-        player_df['date'] = player_df['game_id'].map(date_map)
+    if 'date' not in player_df.columns:
+        if 'game' in player_df.columns:
+            player_df['date'] = player_df['game'].str.split(' ').str[0]
+        elif 'game_id' in player_df.columns and 'game_id' in team_poss_df.columns:
+            date_map = team_poss_df[['game_id', 'date']].drop_duplicates().set_index('game_id')['date']
+            player_df['date'] = player_df['game_id'].map(date_map)
 
-    for df in [player_df, team_poss_df, team_pass_df]:
+    if 'date' not in team_poss_df.columns and 'game' in team_poss_df.columns:
+        team_poss_df['date'] = team_poss_df['game'].str.split(' ').str[0]
+
+    if 'date' not in team_pass_df.columns and 'game' in team_pass_df.columns:
+        team_pass_df['date'] = team_pass_df['game'].str.split(' ').str[0]
+
+    for name, df in [("player", player_df), ("team_poss", team_poss_df), ("team_pass", team_pass_df)]:
         if 'date' in df.columns:
-            df['date'] = pd.to_datetime(df['date'])
+            print(f"Converting date for {name}...")
+            try:
+                df['date'] = pd.to_datetime(df['date'])
+            except Exception as e:
+                print(f"Error converting date for {name}: {e}")
+                print(f"First few dates: {df['date'].head().tolist()}")
+                # Print rows where date parsing fails?
+                # It's hard to catch individual rows with to_datetime unless we iterate.
+                # But head() should show if it's "Sun".
+                raise e
 
     # Sort
     player_df = player_df.sort_values(['player', 'date'])
@@ -100,6 +157,15 @@ def preprocess_passes_data():
     for col in cols_team_poss:
         if col in team_poss_df.columns:
             team_poss_df[col] = pd.to_numeric(team_poss_df[col], errors='coerce').fillna(0)
+
+    # Rename columns to standard names if needed
+    rename_map = {
+        'Long.1_Att': 'Long_Att',
+        'Short.1_Att': 'Short_Att',
+        'Medium.1_Att': 'Medium_Att',
+        'Total.1_Att': 'Total_Att'
+    }
+    team_pass_df = team_pass_df.rename(columns=rename_map)
 
     # Team Passing Cols: Short_Att, Long_Att
     # Check columns in team_pass_df
@@ -225,17 +291,43 @@ def preprocess_passes_data():
         'home_game',
         'is_playmaker',
         'pos', # position
+        'league', # league
         'Passes_Att' # Target
     ]
 
-    final_df = player_df.dropna(subset=['avg_passes_last5_per90', 'team_possession_last5'])
+    final_df = player_df.copy() # Start with a copy of player_df
+
+    # Fill missing team stats with defaults
+    final_df['team_possession_last5'] = final_df['team_possession_last5'].fillna(50.0)
+    final_df['team_short_long_ratio'] = final_df['team_short_long_ratio'].fillna(1.0) # Equal split default
+    final_df['opp_ppda_last5'] = final_df['opp_ppda_last5'].fillna(10.0) # Average PPDA default
+
+    final_df = final_df.dropna(subset=['avg_passes_last5_per90'])
+
+    # Select only the required features
+    final_df = final_df[features]
 
     # Save
     output_dir = os.path.join(base_dir, "data", "processed")
-    os.makedirs(output_dir, exist_ok=True)
-    output_path = os.path.join(output_dir, "training_data_passes.csv")
+    os.makedirs(output_dir, exist_ok=True)    # Standardize League Names
+    league_map = {
+        'FRA-Ligue 1': 'FRA_Ligue_1',
+        'ESP-La Liga': 'ESP_La_Liga',
+        'GER-Bundesliga': 'GER_Bundesliga',
+        'ENG-Premier League': 'ENG_Premier_League',
+        'ITA-Serie A': 'ITA_Serie_A'
+    }
+    final_df['league'] = final_df['league'].replace(league_map)
+
+    # Drop Duplicates
+    before_dedup = len(final_df)
+    final_df = final_df.drop_duplicates()
+    print(f"Dropped {before_dedup - len(final_df)} duplicate rows.")
+
+    # Save processed data
+    output_path = os.path.join(base_dir, "data", "processed", "training_data_passes.csv")
     final_df.to_csv(output_path, index=False)
-    print(f"Processed pass data saved to {output_path}. Rows: {len(final_df)}")
+    print(f"Processed data saved to {output_path}. Rows: {len(final_df)}")
     print("Columns:", final_df.columns.tolist())
 
 if __name__ == "__main__":

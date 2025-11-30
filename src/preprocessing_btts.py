@@ -38,6 +38,10 @@ def preprocess_btts():
     # Filter out matches where score parsing failed
     schedule = schedule[schedule['home_score'].notna()]
 
+    # Filter out invalid dates (e.g. time strings)
+    # Valid dates should be YYYY-MM-DD
+    schedule = schedule[schedule['date'].str.match(r'^\d{4}-\d{2}-\d{2}$', na=False)]
+
     schedule['date'] = pd.to_datetime(schedule['date'])
     schedule = schedule.sort_values('date')
 
@@ -46,12 +50,26 @@ def preprocess_btts():
 
     # Prepare Team-Match Level Data for Rolling Stats
     # We need a dataframe where each row is a team's performance in a match
-    home_df = schedule[['date', 'home_team', 'away_team', 'home_score', 'away_score', 'home_xg', 'away_xg', 'btts']].copy()
-    home_df.columns = ['date', 'team', 'opponent', 'goals_for', 'goals_against', 'xg_for', 'xg_against', 'btts']
+    # Ensure league is included if present in schedule
+    cols = ['date', 'home_team', 'away_team', 'home_score', 'away_score', 'home_xg', 'away_xg', 'btts']
+    if 'league' in schedule.columns:
+        cols.append('league')
+
+    home_df = schedule[cols].copy()
+    # Rename columns
+    new_cols = ['date', 'team', 'opponent', 'goals_for', 'goals_against', 'xg_for', 'xg_against', 'btts']
+    if 'league' in schedule.columns:
+        new_cols.append('league')
+    home_df.columns = new_cols
     home_df['is_home'] = 1
 
-    away_df = schedule[['date', 'away_team', 'home_team', 'away_score', 'home_score', 'away_xg', 'home_xg', 'btts']].copy()
-    away_df.columns = ['date', 'team', 'opponent', 'goals_for', 'goals_against', 'xg_for', 'xg_against', 'btts']
+    # For away_df, we swap home/away
+    away_cols = ['date', 'away_team', 'home_team', 'away_score', 'home_score', 'away_xg', 'home_xg', 'btts']
+    if 'league' in schedule.columns:
+        away_cols.append('league')
+
+    away_df = schedule[away_cols].copy()
+    away_df.columns = new_cols # Same structure as home_df
     away_df['is_home'] = 0
 
     team_matches = pd.concat([home_df, away_df]).sort_values(['team', 'date'])
@@ -110,7 +128,17 @@ def preprocess_btts():
     away_games = away_games.groupby('team', group_keys=False).apply(get_away_rolling)
 
     # Merge back to main df
-    team_matches = team_matches.merge(away_games[['date', 'team', 'btts_last5_away_pct']], on=['date', 'team'], how='left')
+    # We want to add 'btts_last5_away_pct' to team_matches.
+    # The column exists in away_games.
+    # We merge on ['date', 'team']
+
+    if 'btts_last5_away_pct' in away_games.columns:
+        # Select only necessary columns to avoid duplicates
+        away_stats_to_merge = away_games[['date', 'team', 'btts_last5_away_pct']]
+        team_matches = team_matches.merge(away_stats_to_merge, on=['date', 'team'], how='left')
+        team_matches['btts_last5_away_pct'] = team_matches['btts_last5_away_pct'].fillna(0)
+    else:
+        team_matches['btts_last5_away_pct'] = 0
 
     # 3. Possession Diff (Last 5)
     # We need possession data.
@@ -146,14 +174,19 @@ def preprocess_btts():
     # We can use the original 'schedule' and merge features.
 
     # Prepare Home Features
-    home_feats = team_matches[team_matches['is_home'] == 1][['date', 'team', 'xg_last5_avg', 'btts_last10_pct', 'clean_sheet_last5_pct', 'h2h_btts_last5_rate']].copy()
-    home_feats.columns = ['date', 'home_team', 'home_xg_last5_avg', 'home_btts_last10_pct', 'home_clean_sheet_last5_pct', 'h2h_btts_last5_rate']
+    home_feats = team_matches[team_matches['is_home'] == 1][['date', 'team', 'xg_last5_avg', 'btts_last10_pct', 'clean_sheet_last5_pct', 'h2h_btts_last5_rate', 'league']].copy()
+    home_feats.columns = ['date', 'home_team', 'home_xg_last5_avg', 'home_btts_last10_pct', 'home_clean_sheet_last5_pct', 'h2h_btts_last5_rate', 'league']
 
     # Prepare Away Features
     away_feats = team_matches[team_matches['is_home'] == 0][['date', 'team', 'xga_last5_avg', 'goals_last5_avg', 'btts_last5_away_pct']].copy()
     away_feats.columns = ['date', 'away_team', 'away_xga_last5_avg', 'away_goals_last5_avg', 'away_btts_last5_away_pct']
 
     # Merge into Schedule
+    # We need to preserve league. schedule has it, home_feats has it.
+    # We can drop it from home_feats to avoid duplication.
+    if 'league' in home_feats.columns and 'league' in schedule.columns:
+        home_feats = home_feats.drop(columns=['league'])
+
     final_df = schedule.merge(home_feats, on=['date', 'home_team'], how='inner')
     final_df = final_df.merge(away_feats, on=['date', 'away_team'], how='inner')
 
@@ -171,6 +204,21 @@ def preprocess_btts():
 
     # Fill NA
     final_df = final_df.fillna(0)
+
+    # Standardize League Names
+    league_map = {
+        'FRA-Ligue 1': 'FRA_Ligue_1',
+        'ESP-La Liga': 'ESP_La_Liga',
+        'GER-Bundesliga': 'GER_Bundesliga',
+        'ENG-Premier League': 'ENG_Premier_League',
+        'ITA-Serie A': 'ITA_Serie_A'
+    }
+    final_df['league'] = final_df['league'].replace(league_map)
+
+    # Drop Duplicates
+    before_dedup = len(final_df)
+    final_df = final_df.drop_duplicates()
+    print(f"Dropped {before_dedup - len(final_df)} duplicate rows.")
 
     # Save
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

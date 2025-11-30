@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || "/api";
 
 export interface PredictionRequest {
   player: string;
@@ -8,6 +8,7 @@ export interface PredictionRequest {
   opponent: string;
   date: string;
   is_home: number;
+  league?: string;
 }
 
 export interface PredictionResponse {
@@ -55,8 +56,10 @@ export interface TeamsResponse {
   teams: string[];
 }
 
-export const getTeams = async (): Promise<string[]> => {
-  const response = await axios.get<TeamsResponse>(`${API_URL}/teams`);
+export const getTeams = async (league?: string): Promise<string[]> => {
+  const response = await axios.get<TeamsResponse>(`${API_URL}/teams`, {
+    params: { league },
+  });
   return response.data.teams;
 };
 
@@ -106,6 +109,26 @@ export const predictGoals = async (
 ): Promise<GoalsPredictionResponse> => {
   const response = await axios.post<GoalsPredictionResponse>(
     `${API_URL}/predict_goals`,
+    data
+  );
+  return response.data;
+};
+
+export interface CornersPredictionResponse {
+  predicted_corners: number;
+  prob_over_5_5: number;
+  prob_over_8_5: number;
+  prob_over_9_5: number;
+  prob_over_10_5: number;
+  lower_bound: number;
+  upper_bound: number;
+}
+
+export const predictCorners = async (
+  data: PredictionRequest
+): Promise<CornersPredictionResponse> => {
+  const response = await axios.post<CornersPredictionResponse>(
+    `${API_URL}/predict_corners`,
     data
   );
   return response.data;

@@ -2,12 +2,12 @@ import { useState } from 'react'
 import './App.css'
 import PredictionForm from './components/PredictionForm'
 import ResultDisplay from './components/ResultDisplay'
-import { predictShots, predictPasses, predictBTTS, predictGoals } from './api'
-import type { PredictionRequest, PredictionResponse, PassPredictionResponse, BTTSPredictionResponse, GoalsPredictionResponse } from './api'
+import { predictShots, predictPasses, predictBTTS, predictGoals, predictCorners } from './api'
+import type { PredictionRequest, PredictionResponse, PassPredictionResponse, BTTSPredictionResponse, GoalsPredictionResponse, CornersPredictionResponse } from './api'
 
 function App() {
-  const [result, setResult] = useState<PredictionResponse | PassPredictionResponse | BTTSPredictionResponse | GoalsPredictionResponse | null>(null);
-  const [predictionType, setPredictionType] = useState<'shots' | 'passes' | 'btts' | 'goals'>('shots');
+  const [result, setResult] = useState<PredictionResponse | PassPredictionResponse | BTTSPredictionResponse | GoalsPredictionResponse | CornersPredictionResponse | null>(null);
+  const [predictionType, setPredictionType] = useState<'shots' | 'passes' | 'btts' | 'goals' | 'corners'>('shots');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -23,8 +23,10 @@ function App() {
         response = await predictPasses(data);
       } else if (predictionType === 'btts') {
         response = await predictBTTS(data);
-      } else {
+      } else if (predictionType === 'goals') {
         response = await predictGoals(data);
+      } else {
+        response = await predictCorners(data);
       }
       setResult(response);
     } catch (err: any) {
@@ -65,6 +67,12 @@ function App() {
                 onClick={() => setPredictionType('goals')}
             >
                 Goals
+            </button>
+            <button
+                className={predictionType === 'corners' ? 'active' : ''}
+                onClick={() => setPredictionType('corners')}
+            >
+                Corners
             </button>
         </div>
         <PredictionForm onSubmit={handlePrediction} isLoading={isLoading} type={predictionType} />

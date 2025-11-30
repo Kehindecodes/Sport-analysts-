@@ -35,7 +35,8 @@ def train_model():
         'Opponent_GA_Avg_L5',
         'Opponent_Pressing_Avg_L5',
         'Is_Home',
-        'Is_Penalty_Taker'
+        'Is_Penalty_Taker',
+        'league' # Added league
     ]
     target = 'Performance_Sh'
 
@@ -44,10 +45,10 @@ def train_model():
     y = df[target]
 
     # Preprocessing Pipeline
-    # Categorical features: 'pos'
+    # Categorical features: 'pos', 'league'
     # Numerical features: Others
 
-    categorical_features = ['pos']
+    categorical_features = ['pos', 'league']
     numerical_features = [f for f in features if f not in categorical_features]
 
     numeric_transformer = Pipeline(steps=[
@@ -69,8 +70,19 @@ def train_model():
     model = Pipeline(steps=[('preprocessor', preprocessor),
                             ('regressor', RandomForestRegressor(n_estimators=100, random_state=42))])
 
-    # Split data
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+    # Split data (Time-based)
+    # Ensure data is sorted by date
+    if 'date' in df.columns:
+        df = df.sort_values('date')
+
+    # Split 80/20
+    split_idx = int(len(df) * 0.8)
+    X_train = X.iloc[:split_idx]
+    X_test = X.iloc[split_idx:]
+    y_train = y.iloc[:split_idx]
+    y_test = y.iloc[split_idx:]
+
+    print(f"Train size: {len(X_train)}, Test size: {len(X_test)}")
 
     print("Training model...")
     model.fit(X_train, y_train)
@@ -92,7 +104,14 @@ def train_model():
 
     # Feature Importance (Extract from pipeline)
     regressor = model.named_steps['regressor']
-    feature_names = numerical_features + list(model.named_steps['preprocessor'].named_transformers_['cat'].named_steps['onehot'].get_feature_names_out(categorical_features))
+
+    # Get feature names from preprocessor
+    try:
+        feature_names = model.named_steps['preprocessor'].get_feature_names_out()
+    except AttributeError:
+        # Fallback for older sklearn versions or if get_feature_names_out not available
+        feature_names = numerical_features + list(model.named_steps['preprocessor'].named_transformers_['cat'].named_steps['onehot'].get_feature_names_out(categorical_features))
+
 
     importances = regressor.feature_importances_
     feature_importance_df = pd.DataFrame({'feature': feature_names, 'importance': importances})
@@ -105,7 +124,7 @@ def train_model():
     models_dir = os.path.join(base_dir, "models")
     os.makedirs(models_dir, exist_ok=True)
     model_path = os.path.join(models_dir, "shot_prediction_model.pkl")
-    joblib.dump(model, model_path)
+    joblib.dump(model, model_path, compress=3)
     print(f"\nModel saved to {model_path}")
 
 if __name__ == "__main__":

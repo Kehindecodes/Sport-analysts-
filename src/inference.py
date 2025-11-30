@@ -64,6 +64,7 @@ class ShotPredictor:
             self.shot_model = None
             self.shot_data = None
             self.data = None
+        self.corners_model = None
 
         print(f"Loading pass model from {pass_model_path}...")
         try:
@@ -122,7 +123,7 @@ class ShotPredictor:
         return None
 
 
-    def get_latest_stats(self, player_name, team_name, opponent_name, date_str, is_home=1):
+    def get_latest_stats(self, player_name, team_name, opponent_name, date_str, is_home=1, league=None):
         if self.data is None:
             return None
 
@@ -233,12 +234,13 @@ class ShotPredictor:
             'Opponent_GA_Avg_L5': latest_opp_row['Opponent_GA_Avg_L5'],
             'Opponent_Pressing_Avg_L5': latest_opp_row['Opponent_Pressing_Avg_L5'],
             'Is_Home': is_home,
-            'Is_Penalty_Taker': is_penalty_taker
+            'Is_Penalty_Taker': is_penalty_taker,
+            'league': league if league else (latest_player_row['league'] if 'league' in latest_player_row else 'ENG-Premier League')
         }
 
         return pd.DataFrame([features])
 
-    def get_pass_features(self, player_name, team_name, opponent_name, date_str, is_home=1, expected_mins=90):
+    def get_pass_features(self, player_name, team_name, opponent_name, date_str, is_home=1, expected_mins=90, league=None):
         if self.pass_data is None:
             return None
 
@@ -301,21 +303,22 @@ class ShotPredictor:
             'opp_def_line_height': latest_opp_row['opp_def_line_height'],
             'home_game': is_home,
             'is_playmaker': latest_player_row['is_playmaker'],
-            'pos': latest_player_row['pos']
+            'pos': latest_player_row['pos'],
+            'league': league if league else (latest_player_row['league'] if 'league' in latest_player_row else 'ENG-Premier League')
         }
         return pd.DataFrame([features])
 
-    def predict(self, player_name, team_name, opponent_name, date_str, is_home=1):
-        if self.model is None:
+    def predict(self, player_name, team_name, opponent_name, date_str, is_home=1, league=None):
+        if self.shot_model is None:
             return None
 
-        input_df = self.get_latest_stats(player_name, team_name, opponent_name, date_str, is_home=is_home)
+        input_df = self.get_latest_stats(player_name, team_name, opponent_name, date_str, is_home=is_home, league=league)
         if input_df is None:
             return None
 
 
         # Predict
-        mean_pred = self.model.predict(input_df)[0]
+        mean_pred = self.shot_model.predict(input_df)[0]
 
         # Poisson Calibration
         from scipy.stats import poisson
@@ -339,11 +342,11 @@ class ShotPredictor:
             "prob_over_4_5": over45
         }
 
-    def predict_passes(self, player_name, team_name, opponent_name, date_str, is_home=1, expected_mins=90):
+    def predict_passes(self, player_name, team_name, opponent_name, date_str, is_home=1, expected_mins=90, league=None):
         if self.pass_model is None:
             return None
 
-        input_df = self.get_pass_features(player_name, team_name, opponent_name, date_str, is_home, expected_mins)
+        input_df = self.get_pass_features(player_name, team_name, opponent_name, date_str, is_home, expected_mins, league)
         if input_df is None:
             return None
 
@@ -374,18 +377,39 @@ class ShotPredictor:
             "prob_over_70": over70
         }
 
-    def get_teams(self, season="2526"):
-        """Returns a list of unique teams for the specified season."""
-        if self.data is None:
+    def get_teams(self, season="2526", league=None):
+        """Returns a list of unique teams for the specified season and optional league."""
+        # Prioritize self.schedule as it contains multi-league data
+        if self.schedule is not None:
+            df = self.schedule
+        elif self.data is not None:
+            df = self.data
+        else:
             return []
 
         # Check if season column exists
-        if 'season' not in self.data.columns:
-            # Fallback: return all unique teams if season not found
-            return sorted(self.data['team'].unique().tolist())
+        if 'season' not in df.columns:
+            # Fallback
+            if 'team' in df.columns:
+                teams = df['team'].unique()
+            elif 'home_team' in df.columns:
+                teams = pd.concat([df['home_team'], df['away_team']]).unique()
+            else:
+                return []
+            return sorted(teams.tolist())
 
-        # Ensure comparison works regardless of type (int vs str)
-        teams = self.data[self.data['season'].astype(str) == str(season)]['team'].unique()
+        df = df[df['season'].astype(str) == str(season)]
+
+        if league and 'league' in df.columns:
+            df = df[df['league'] == league]
+
+        if 'team' in df.columns:
+            teams = df['team'].unique()
+        elif 'home_team' in df.columns:
+            teams = pd.concat([df['home_team'], df['away_team']]).unique()
+        else:
+            teams = []
+
         return sorted(teams.tolist())
 
     def get_player_team(self, player_name):
@@ -459,7 +483,7 @@ class ShotPredictor:
 
         return matches.apply(normalize, axis=1)
 
-    def get_btts_features(self, home_team, away_team, date_str):
+    def get_btts_features(self, home_team, away_team, date_str, league=None):
         if self.schedule is None:
             return None
 
@@ -476,25 +500,32 @@ class ShotPredictor:
             pass
 
         # Calculate Features
+        # Defaults (League Averages approx)
+        avg_xg = 1.35
+        avg_xga = 1.35
+        avg_btts = 0.52
+        avg_goals = 1.4
+        avg_cs = 0.25
+
         # 'home_xg_last5_avg'
-        home_xg_last5 = home_history.head(5)['xg_for'].mean() if not home_history.empty else 0
+        home_xg_last5 = home_history.head(5)['xg_for'].mean() if not home_history.empty else avg_xg
 
         # 'away_xga_last5_avg'
-        away_xga_last5 = away_history.head(5)['xg_against'].mean() if not away_history.empty else 0
+        away_xga_last5 = away_history.head(5)['xg_against'].mean() if not away_history.empty else avg_xga
 
         # 'home_btts_last10_pct'
-        home_btts_last10 = home_history.head(10)['btts'].mean() if not home_history.empty else 0
+        home_btts_last10 = home_history.head(10)['btts'].mean() if not home_history.empty else avg_btts
 
         # 'h2h_btts_last5_rate'
         # Filter home_history for opponent == away_team
         h2h = home_history[home_history['opponent'] == away_team]
-        h2h_btts_last5 = h2h.head(5)['btts'].mean() if not h2h.empty else 0
+        h2h_btts_last5 = h2h.head(5)['btts'].mean() if not h2h.empty else avg_btts
 
         # 'away_goals_last5_avg'
-        away_goals_last5 = away_history.head(5)['goals_for'].mean() if not away_history.empty else 0
+        away_goals_last5 = away_history.head(5)['goals_for'].mean() if not away_history.empty else avg_goals
 
         # 'home_clean_sheet_last5_pct'
-        home_cs_last5 = home_history.head(5)['clean_sheet'].mean() if not home_history.empty else 0
+        home_cs_last5 = home_history.head(5)['clean_sheet'].mean() if not home_history.empty else avg_cs
 
         # 'is_home'
         is_home = 1
@@ -509,7 +540,7 @@ class ShotPredictor:
         # 'away_btts_last5_away_pct'
         # Filter away_history for is_home == 0
         away_away_history = away_history[away_history['is_home'] == 0]
-        away_btts_last5_away = away_away_history.head(5)['btts'].mean() if not away_away_history.empty else 0
+        away_btts_last5_away = away_away_history.head(5)['btts'].mean() if not away_away_history.empty else avg_btts
 
         features = {
             'home_xg_last5_avg': home_xg_last5,
@@ -520,12 +551,13 @@ class ShotPredictor:
             'home_clean_sheet_last5_pct': home_cs_last5,
             'is_home': is_home,
             'home_possession_diff_last5': home_poss_diff_last5,
-            'away_btts_last5_away_pct': away_btts_last5_away
+            'away_btts_last5_away_pct': away_btts_last5_away,
+            'league': league if league else 'ENG-Premier League' # Default
         }
 
         return pd.DataFrame([features])
 
-    def predict_btts(self, home_team, away_team, date_str):
+    def predict_btts(self, home_team, away_team, date_str, league=None):
         if self.btts_model is None:
             return None
 
@@ -533,14 +565,14 @@ class ShotPredictor:
         # Assuming inputs are clean or we use _find_best_match
         # Let's use _find_best_match against schedule teams
         if self.schedule is not None:
-             unique_teams = pd.concat([self.schedule['home_team'], self.schedule['away_team']]).unique().astype(str)
-             matched_home = self._find_best_match(home_team, unique_teams)
-             if matched_home: home_team = matched_home
+            unique_teams = pd.concat([self.schedule['home_team'], self.schedule['away_team']]).unique().astype(str)
+            matched_home = self._find_best_match(home_team, unique_teams)
+            if matched_home: home_team = matched_home
 
-             matched_away = self._find_best_match(away_team, unique_teams)
-             if matched_away: away_team = matched_away
+            matched_away = self._find_best_match(away_team, unique_teams)
+            if matched_away: away_team = matched_away
 
-        input_df = self.get_btts_features(home_team, away_team, date_str)
+        input_df = self.get_btts_features(home_team, away_team, date_str, league=league)
         if input_df is None:
             return None
 
@@ -553,7 +585,7 @@ class ShotPredictor:
             "btts_yes": prob_btts > 0.5 # Simple threshold
         }
 
-    def get_goals_features(self, home_team, away_team, date_str):
+    def get_goals_features(self, home_team, away_team, date_str, league=None):
         # 1. Get history for Home Team
         home_history = self._get_team_history(home_team, date_str)
         # 2. Get history for Away Team
@@ -618,12 +650,150 @@ class ShotPredictor:
             'referee_avg_goals': ref_avg,
             'combined_clean_sheets_last5': combined_cs,
             'combined_xg': combined_xg,
-            'combined_xga': combined_xga
+            'combined_xga': combined_xga,
+            'league': league if league else 'ENG-Premier League' # Default
         }
 
         return pd.DataFrame([features])
 
-    def predict_goals(self, home_team, away_team, date_str):
+    def predict_corners(self, team, opponent, is_home, date, league):
+        """
+        Predict the number of corners for a team.
+        """
+        # Load model if not loaded
+        if self.corners_model is None:
+            model_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models", "corners_model.pkl")
+            if os.path.exists(model_path):
+                self.corners_model = joblib.load(model_path)
+            else:
+                raise FileNotFoundError(f"Corners model not found at {model_path}")
+
+        # Get features
+        # We need to construct the feature vector expected by the model
+        # Features: ['opp_corners_conceded', 'team_shots_on_target', 'implied_total_goals', 'goal_supremacy', 'team_possession', 'team_crosses', 'referee_avg_corners', 'is_home', 'league_avg_corners']
+
+        # We need to fetch stats for team and opponent from our data
+        # This requires looking up the latest stats (last 5 games) for the given team and opponent
+        # We can reuse get_team_stats logic or similar.
+
+        # For simplicity, let's assume we have a helper to get these stats.
+        # But wait, get_team_stats returns general stats. We need specific corners stats (corners conceded, crosses).
+        # We might need to load the training data or a stats lookup table to get the latest values.
+        # Or we can calculate them on the fly if we have the full history loaded.
+
+        # Let's load the latest stats from the processed training data for simplicity/speed
+        # or better, from the raw data.
+        # But the processed data has the "last 5" features pre-calculated!
+        # So we can look up the MOST RECENT row for the team and opponent in `training_data_corners.csv`.
+
+        data_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "processed", "training_data_corners.csv")
+        if not os.path.exists(data_path):
+             raise FileNotFoundError("Training data for corners not found.")
+
+        df = pd.read_csv(data_path)
+        df['date'] = pd.to_datetime(df['date'])
+
+        # Get Team Stats (Latest)
+        team_stats = df[df['team'] == team].sort_values('date').iloc[-1] if not df[df['team'] == team].empty else None
+
+        # Get Opponent Stats (Latest)
+        opp_stats = df[df['team'] == opponent].sort_values('date').iloc[-1] if not df[df['team'] == opponent].empty else None
+
+        if team_stats is None or opp_stats is None:
+             # Fallback to averages if team not found
+             # This is a simplification. Ideally we handle new teams better.
+             mean = 5.0
+             return {
+                'predicted_corners': float(mean),
+                'prob_over_5_5': 0.5, # Default 50%
+                'prob_over_8_5': 0.2,
+                'prob_over_9_5': 0.1,
+                'prob_over_10_5': 0.05,
+                'lower_bound': 2,
+                'upper_bound': 8
+             }
+
+        # Construct Features
+        # 'opp_corners_conceded' -> We want to know how many corners the Opponent (e.g. Liverpool) usually concedes.
+        # We look at Liverpool's latest match stats.
+        # If Liverpool was Home in their last match, their conceded form is 'home_corners_conceded_last5'.
+        # If Liverpool was Away, it is 'away_corners_conceded_last5'.
+
+        if opp_stats['is_home'] == 1:
+            opp_corners_conceded = opp_stats['home_corners_conceded_last5']
+        else:
+            opp_corners_conceded = opp_stats['away_corners_conceded_last5']
+
+        # team_shots_on_target
+        # Similarly, we want the Team's (e.g. Arsenal) offensive form.
+        # If Arsenal was Home, 'home_sot_last5'. If Away, 'away_sot_last5'.
+        # But wait, 'team_shots_on_target' is already mapped in the stacked dataframe?
+        # Yes, 'team_shots_on_target' column in training_data IS the mapped value for that match.
+        # BUT that value represents the form *entering* that match.
+        # So taking 'team_shots_on_target' from the latest row gives us the form entering the *last* match.
+        # That is the best proxy we have for "current form".
+        # So we can just use team_stats['team_shots_on_target'].
+
+        team_shots_on_target = team_stats['team_shots_on_target']
+        team_possession = team_stats['team_possession']
+        team_crosses = team_stats['team_crosses']
+
+        # implied_total_goals & goal_supremacy
+        # We use the defaults 1.5 as before because we don't have easy access to 'team_goals_last5' raw components
+        # (unless we extract them similarly from home/away cols).
+        # Let's try to extract them for better accuracy.
+
+        if team_stats['is_home'] == 1:
+            team_goals_last5 = team_stats['home_goals_last5']
+        else:
+            team_goals_last5 = team_stats['away_goals_last5']
+
+        if opp_stats['is_home'] == 1:
+            opp_goals_last5 = opp_stats['home_goals_last5']
+        else:
+            opp_goals_last5 = opp_stats['away_goals_last5']
+
+        implied_total_goals = (team_goals_last5 + opp_goals_last5) / 2
+        goal_supremacy = team_goals_last5 - opp_goals_last5
+
+        # Prepare input vector
+        input_data = pd.DataFrame([{
+            'opp_corners_conceded': opp_corners_conceded,
+            'team_shots_on_target': team_shots_on_target,
+            'implied_total_goals': implied_total_goals,
+            'goal_supremacy': goal_supremacy,
+            'team_possession': team_possession,
+            'team_crosses': team_crosses,
+            'referee_avg_corners': 10.0, # Default
+            'is_home': 1 if is_home else 0,
+            'league_avg_corners': team_stats['league_avg_corners']
+        }])
+
+        prediction = self.corners_model.predict(input_data)[0]
+
+        # Poisson Probabilities
+        mean = prediction
+        # Common corner lines: 5.5, 8.5, 9.5, 10.5
+        prob_over_5_5 = 1 - poisson.cdf(5, mean)
+        prob_over_8_5 = 1 - poisson.cdf(8, mean)
+        prob_over_9_5 = 1 - poisson.cdf(9, mean)
+        prob_over_10_5 = 1 - poisson.cdf(10, mean)
+
+        # 80% likely range
+        low = max(0, int(poisson.ppf(0.10, mean)))
+        high = int(poisson.ppf(0.90, mean))
+
+        return {
+            'predicted_corners': float(mean),
+            'prob_over_5_5': float(prob_over_5_5),
+            'prob_over_8_5': float(prob_over_8_5),
+            'prob_over_9_5': float(prob_over_9_5),
+            'prob_over_10_5': float(prob_over_10_5),
+            'lower_bound': int(low),
+            'upper_bound': int(high)
+        }
+
+    def predict_goals(self, home_team, away_team, date_str, league=None):
         if self.goals_model is None:
             return None
 
@@ -635,7 +805,7 @@ class ShotPredictor:
              matched_away = self._find_best_match(away_team, unique_teams)
              if matched_away: away_team = matched_away
 
-        features = self.get_goals_features(home_team, away_team, date_str)
+        features = self.get_goals_features(home_team, away_team, date_str, league)
         if features is None:
             return None
 
@@ -648,7 +818,8 @@ class ShotPredictor:
             'is_home',
             'referee_avg_goals',
             'combined_clean_sheets_last5',
-            'combined_xg', 'combined_xga'
+            'combined_xg', 'combined_xga',
+            'league'
         ]
 
         # Ensure columns exist (fill missing with 0 if any, though get_goals_features should provide all)
