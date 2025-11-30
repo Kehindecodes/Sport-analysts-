@@ -17,6 +17,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy Backend Code
 COPY src/ src/
+# Data is REQUIRED for inference (feature engineering) and team listing
+COPY data/ data/
 COPY models/ models/
 
 # Copy Frontend Build from Stage 1

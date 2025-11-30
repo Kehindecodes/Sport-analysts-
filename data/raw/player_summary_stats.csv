@@ -1,0 +1,604 @@
+Unnamed: 0,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,jersey_number,nation,pos,age,min,Performance,Performance.1,Performance.2,Performance.3,Performance.4,Performance.5,Performance.6,Performance.7,Performance.8,Performance.9,Performance.10,Performance.11,Expected,Expected.1,Expected.2,SCA,SCA.1,Passes,Passes.1,Passes.2,Passes.3,Carries,Carries.1,Take-Ons,Take-Ons.1,game_id,league
+ENG-Premier League,2526.0,2025-08-15 Liverpool-Bournemouth,Bournemouth,Adam Smith,15.0,ENG,RB,34-108,89.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,47.0,1.0,1.0,0.0,0.0,0.0,0.3,1.0,0.0,20.0,32.0,62.5,1.0,11.0,1.0,1.0,0.0,a071faa8,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-16 Aston Villa-Newcastle Utd,Aston Villa,Amadou Onana,24.0,BEL,"DM,CM",24-000,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,54.0,2.0,2.0,1.0,0.0,0.0,0.0,0.0,0.0,36.0,43.0,83.7,5.0,39.0,2.0,2.0,2.0,bbdf4739,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-16 Brighton-Fulham,Brighton & Hove Albion,Bart Verbruggen,1.0,NED,GK,22-363,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,44.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,32.0,42.0,76.2,0.0,32.0,0.0,0.0,0.0,57c49bae,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-16 Sunderland-West Ham,Sunderland,Chemsdine Talbi,7.0,MAR,RW,20-099,89.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,31.0,1.0,0.0,0.0,0.0,0.0,0.0,2.0,1.0,24.0,25.0,96.0,1.0,23.0,0.0,0.0,0.0,e1058522,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-16 Tottenham-Burnley,Burnley,Hannibal Mejbri,28.0,TUN,RM,22-207,62.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,18.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,9.0,10.0,90.0,1.0,7.0,0.0,3.0,2.0,d41bb8b3,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-16 Wolves-Manchester City,Manchester City,Abdukodir Khusanov,45.0,UZB,CB,21-168,9.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,4.0,100.0,0.0,4.0,0.0,1.0,1.0,8613020d,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-17 Chelsea-Crystal Palace,Chelsea,Andrey Santos,17.0,BRA,DM,21-106,12.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,8.0,0.0,0.0,0.0,0.3,0.3,0.0,0.0,0.0,4.0,6.0,66.7,0.0,6.0,0.0,0.0,0.0,2185fc64,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-17 Manchester Utd-Arsenal,Arsenal,Ben White,4.0,ENG,RB,27-313,70.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,38.0,2.0,1.0,2.0,0.0,0.0,0.0,2.0,0.0,21.0,27.0,77.8,4.0,13.0,1.0,1.0,1.0,643d26fd,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-17 Nott'ham Forest-Brentford,Brentford,Aaron Hickey,2.0,SCO,LB,23-068,3.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,7.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,50.0,0.0,2.0,0.0,1.0,0.0,855f8b5e,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-18 Leeds United-Everton,Everton,Beto,9.0,GNB,FW,27-199,90.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,22.0,1.0,0.0,1.0,0.1,0.1,0.0,2.0,0.0,5.0,9.0,55.6,0.0,6.0,0.0,1.0,0.0,0701e218,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-22 West Ham-Chelsea,Chelsea,Andrey Santos,17.0,BRA,AM,21-111,29.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,13.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,10.0,11.0,90.9,2.0,9.0,1.0,0.0,0.0,57b35843,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-23 Arsenal-Leeds United,Arsenal,Bukayo Saka,7.0,ENG,RW,23-352,52.0,1.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,26.0,0.0,0.0,0.0,0.1,0.1,0.1,2.0,0.0,17.0,19.0,89.5,0.0,21.0,3.0,2.0,0.0,e8724659,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-23 Bournemouth-Wolves,Bournemouth,Adam Smith,15.0,ENG,RB,34-116,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,55.0,0.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,45.0,51.0,88.2,5.0,20.0,0.0,0.0,0.0,a515fb3a,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-23 Brentford-Aston Villa,Aston Villa,Amadou Onana,24.0,BEL,DM,24-007,63.0,0.0,0.0,0.0,0.0,2.0,1.0,1.0,0.0,41.0,2.0,3.0,1.0,0.2,0.2,0.0,2.0,0.0,25.0,29.0,86.2,3.0,24.0,0.0,0.0,0.0,860c7af2,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-23 Burnley-Sunderland,Burnley,Hannibal Mejbri,28.0,TUN,AM,22-214,82.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,40.0,3.0,2.0,1.0,0.0,0.0,0.2,1.0,0.0,18.0,24.0,75.0,2.0,23.0,4.0,1.0,0.0,4e287736,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-23 Manchester City-Tottenham,Manchester City,Bernardo Silva,20.0,POR,"CM,RM",31-013,37.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,27.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,18.0,21.0,85.7,1.0,19.0,2.0,0.0,0.0,f7e2c9c7,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-24 Crystal Palace-Nott'ham Forest,Crystal Palace,Adam Wharton,20.0,ENG,CM,21-199,81.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,49.0,1.0,2.0,2.0,0.0,0.0,0.1,2.0,1.0,34.0,45.0,75.6,5.0,28.0,1.0,0.0,0.0,a3984be1,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-24 Everton-Brighton,Brighton & Hove Albion,Bart Verbruggen,1.0,NED,GK,23-006,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,43.0,0.0,0.0,0.0,0.0,0.0,0.1,1.0,0.0,31.0,43.0,72.1,0.0,36.0,0.0,0.0,0.0,0bad74e2,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-24 Fulham-Manchester Utd,Fulham,Alex Iwobi,17.0,NGA,LW,29-113,90.0,0.0,1.0,0.0,0.0,3.0,1.0,0.0,0.0,64.0,0.0,1.0,1.0,0.1,0.1,0.7,4.0,1.0,43.0,56.0,76.8,9.0,44.0,8.0,2.0,0.0,fc45a8b2,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-25 Newcastle Utd-Liverpool,Liverpool,Alisson,1.0,BRA,GK,32-327,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,39.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,26.0,38.0,68.4,0.0,27.0,0.0,0.0,0.0,2c75d21a,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-30 Chelsea-Fulham,Chelsea,Andrey Santos,17.0,BRA,AM,21-119,10.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,9.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,6.0,8.0,75.0,1.0,7.0,1.0,0.0,0.0,2dbd7fbd,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-30 Leeds United-Newcastle Utd,Leeds United,Anton Stach,18.0,GER,LM,26-288,90.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0.0,42.0,2.0,1.0,1.0,0.2,0.2,0.1,4.0,0.0,21.0,31.0,67.7,5.0,13.0,1.0,0.0,0.0,bc110e0b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-30 Manchester Utd-Burnley,Burnley,Hannibal Mejbri,28.0,TUN,AM,22-221,64.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,26.0,2.0,0.0,2.0,0.1,0.1,0.0,0.0,0.0,13.0,18.0,72.2,2.0,13.0,0.0,0.0,0.0,0050df89,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-30 Sunderland-Brentford,Brentford,Caoimhín Kelleher,1.0,IRL,GK,26-280,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,46.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,28.0,44.0,63.6,0.0,24.0,0.0,0.0,0.0,f03152d1,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-30 Tottenham-Bournemouth,Bournemouth,Adam Smith,15.0,ENG,RB,34-123,25.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,4.0,100.0,0.0,1.0,0.0,0.0,0.0,0e30cf4b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-30 Wolves-Everton,Everton,Beto,9.0,GNB,FW,27-211,75.0,1.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,21.0,0.0,0.0,1.0,0.6,0.6,0.2,1.0,0.0,9.0,15.0,60.0,1.0,9.0,0.0,0.0,0.0,3c399f5e,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-31 Aston Villa-Crystal Palace,Aston Villa,Bradley Burrowes,83.0,ENG,WB,17-180,17.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,12.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,3.0,8.0,37.5,0.0,7.0,1.0,2.0,0.0,cd51ed93,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-31 Brighton-Manchester City,Brighton & Hove Albion,Bart Verbruggen,1.0,NED,GK,23-013,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,46.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,27.0,44.0,61.4,0.0,33.0,0.0,0.0,0.0,810d81e7,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-31 Liverpool-Arsenal,Arsenal,Cristhian Mosquera,3.0,ESP,CB,21-065,86.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,62.0,4.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,47.0,51.0,92.2,2.0,45.0,1.0,1.0,0.0,b0005978,ENG_Premier_League
+ENG-Premier League,2526.0,2025-08-31 Nott'ham Forest-West Ham,Nottingham Forest,Arnaud Kalimuendo,15.0,FRA,FW,23-223,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,4.0,100.0,0.0,3.0,1.0,0.0,0.0,299beb27,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-13 Arsenal-Nott'ham Forest,Arsenal,Cristhian Mosquera,3.0,ESP,CB,21-078,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,89.0,2.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,75.0,83.0,90.4,2.0,58.0,1.0,0.0,0.0,4fe3e679,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-13 Bournemouth-Brighton,Bournemouth,Adrien Truffert,3.0,FRA,LB,23-297,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,46.0,1.0,0.0,2.0,0.0,0.0,0.1,2.0,0.0,29.0,37.0,78.4,4.0,28.0,2.0,0.0,0.0,8398bbef,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-13 Brentford-Chelsea,Brentford,Aaron Hickey,2.0,SCO,RB,23-095,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,3.0,33.3,0.0,2.0,0.0,0.0,0.0,d8104c65,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-13 Crystal Palace-Sunderland,Crystal Palace,Chris Richards,26.0,USA,CB,25-169,90.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,74.0,1.0,0.0,2.0,0.2,0.2,0.0,1.0,0.0,57.0,65.0,87.7,1.0,48.0,0.0,0.0,0.0,e3cade07,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-13 Everton-Aston Villa,Aston Villa,Donyell Malen,17.0,NED,FW,26-247,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,100.0,0.0,1.0,0.0,0.0,0.0,a624dc89,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-13 Fulham-Leeds United,Fulham,Adama Traoré,11.0,ESP,RW,29-231,31.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,11.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,4.0,9.0,44.4,0.0,8.0,2.0,1.0,0.0,ab8543fb,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-13 Newcastle Utd-Wolves,Newcastle United,Anthony Elanga,20.0,SWE,LW,23-139,11.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,5.0,7.0,71.4,0.0,4.0,0.0,0.0,0.0,55fbbbe6,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-13 West Ham-Tottenham,Tottenham Hotspur,Brennan Johnson,22.0,WAL,RW,24-113,11.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,4.0,6.0,66.7,0.0,3.0,1.0,0.0,0.0,86c7261a,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-14 Burnley-Liverpool,Burnley,Armando Broja,27.0,ALB,"FW,RM",24-004,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,fed27aaa,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-14 Manchester City-Manchester Utd,Manchester City,Abdukodir Khusanov,45.0,UZB,RB,21-197,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,68.0,2.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,42.0,55.0,76.4,0.0,23.0,0.0,1.0,1.0,f2b1061a,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-20 Brighton-Tottenham,Brighton & Hove Albion,Bart Verbruggen,1.0,NED,GK,23-033,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,39.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,19.0,38.0,50.0,0.0,32.0,0.0,0.0,0.0,fa03feeb,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-20 Burnley-Nott'ham Forest,Burnley,Florentino Luís,16.0,POR,CM,26-032,90.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,44.0,4.0,2.0,1.0,0.0,0.0,0.0,3.0,0.0,29.0,34.0,85.3,5.0,19.0,1.0,1.0,1.0,e523c1cd,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-20 Fulham-Brentford,Brentford,Caoimhín Kelleher,1.0,IRL,GK,26-301,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,46.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,33.0,44.0,75.0,0.0,25.0,0.0,0.0,0.0,295b388b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-20 Liverpool-Everton,Everton,Beto,9.0,GNB,FW,27-232,45.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,10.0,0.0,0.0,1.0,0.2,0.2,0.0,0.0,0.0,2.0,5.0,40.0,0.0,5.0,0.0,0.0,0.0,5da72d0e,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-20 Manchester Utd-Chelsea,Chelsea,Andrey Santos,17.0,BRA,"CM,DM,RW",21-140,70.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,68.0,1.0,0.0,1.0,0.1,0.1,0.0,1.0,0.0,51.0,58.0,87.9,7.0,32.0,1.0,1.0,1.0,a562da13,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-20 West Ham-Crystal Palace,Crystal Palace,Adam Wharton,20.0,ENG,CM,21-226,74.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,38.0,1.0,1.0,0.0,0.0,0.0,0.5,4.0,0.0,28.0,33.0,84.8,4.0,21.0,0.0,0.0,0.0,15b707b3,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-20 Wolves-Leeds United,Leeds United,Anton Stach,18.0,GER,"RM,CM",26-309,90.0,1.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,58.0,3.0,1.0,1.0,0.1,0.1,0.1,2.0,2.0,32.0,45.0,71.1,7.0,31.0,3.0,2.0,0.0,45650a33,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-21 Arsenal-Manchester City,Arsenal,Bukayo Saka,7.0,ENG,"RW,LW,LM",24-016,45.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,37.0,0.0,0.0,3.0,0.0,0.0,0.1,4.0,0.0,24.0,29.0,82.8,2.0,25.0,7.0,4.0,3.0,2045939c,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-21 Bournemouth-Newcastle Utd,Bournemouth,Adrien Truffert,3.0,FRA,LB,23-305,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,75.0,0.0,2.0,2.0,0.0,0.0,0.0,1.0,0.0,55.0,63.0,87.3,7.0,52.0,1.0,2.0,0.0,f55b1b65,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-21 Sunderland-Aston Villa,Aston Villa,Boubacar Kamara,44.0,FRA,DM,25-302,81.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,75.0,2.0,1.0,1.0,0.0,0.0,0.1,3.0,1.0,63.0,68.0,92.6,8.0,54.0,1.0,0.0,0.0,4e615d10,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-27 Brentford-Manchester Utd,Brentford,Aaron Hickey,2.0,SCO,LB,23-109,74.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,42.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,33.0,35.0,94.3,3.0,18.0,0.0,0.0,0.0,f96a49ea,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-27 Chelsea-Brighton,Brighton & Hove Albion,Bart Verbruggen,1.0,NED,GK,23-040,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,29.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,21.0,25.0,84.0,0.0,18.0,0.0,0.0,0.0,b3a3df9a,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-27 Crystal Palace-Liverpool,Crystal Palace,Adam Wharton,20.0,ENG,CM,21-233,61.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,27.0,1.0,0.0,0.0,0.0,0.0,0.9,6.0,0.0,15.0,23.0,65.2,5.0,9.0,2.0,3.0,3.0,8a5edb7f,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-27 Leeds United-Bournemouth,Bournemouth,Adrien Truffert,3.0,FRA,LB,23-311,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,86.0,5.0,1.0,3.0,0.0,0.0,0.0,0.0,0.0,58.0,69.0,84.1,5.0,49.0,2.0,3.0,1.0,d2fc69e6,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-27 Manchester City-Burnley,Burnley,Armando Broja,27.0,ALB,FW,24-017,11.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,3.0,100.0,0.0,2.0,0.0,0.0,0.0,53db8cb5,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-27 Nott'ham Forest-Sunderland,Nottingham Forest,Arnaud Kalimuendo,15.0,FRA,FW,23-250,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,50.0,0.0,1.0,0.0,0.0,0.0,78970349,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-27 Tottenham-Wolves,Tottenham Hotspur,Brennan Johnson,22.0,WAL,RW,24-127,29.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,9.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,8.0,37.5,0.0,8.0,1.0,0.0,0.0,116cff7d,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-28 Aston Villa-Fulham,Aston Villa,Boubacar Kamara,44.0,FRA,DM,25-309,19.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,13.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,5.0,7.0,71.4,1.0,6.0,0.0,1.0,0.0,7345f259,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-28 Newcastle Utd-Arsenal,Arsenal,Bukayo Saka,7.0,ENG,RW,24-023,69.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,42.0,0.0,0.0,1.0,0.1,0.1,0.0,5.0,0.0,20.0,33.0,60.6,0.0,23.0,5.0,5.0,3.0,e851cb5c,ENG_Premier_League
+ENG-Premier League,2526.0,2025-09-29 Everton-West Ham,Everton,Beto,9.0,GNB,FW,27-241,68.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,15.0,1.0,0.0,0.0,0.2,0.2,0.0,0.0,0.0,3.0,5.0,60.0,0.0,7.0,0.0,2.0,0.0,1163f46d,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-03 Bournemouth-Fulham,Bournemouth,Adrien Truffert,3.0,FRA,"LB,CB",23-317,90.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,82.0,1.0,0.0,1.0,0.0,0.0,0.1,2.0,1.0,59.0,72.0,81.9,5.0,40.0,2.0,4.0,2.0,200f4acc,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-04 Arsenal-West Ham,Arsenal,Bukayo Saka,7.0,ENG,"RW,RM",24-029,90.0,1.0,0.0,1.0,1.0,3.0,0.0,0.0,0.0,45.0,2.0,1.0,1.0,0.8,0.1,0.6,5.0,0.0,22.0,32.0,68.8,2.0,27.0,2.0,3.0,0.0,266bddc6,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-04 Chelsea-Liverpool,Chelsea,Alejandro Garnacho,49.0,ARG,LW,21-095,74.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,30.0,1.0,0.0,0.0,0.1,0.1,0.0,2.0,0.0,20.0,23.0,87.0,1.0,25.0,5.0,5.0,2.0,780d534e,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-04 Leeds United-Tottenham,Leeds United,Anton Stach,18.0,GER,LM,26-323,66.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,33.0,2.0,0.0,5.0,0.0,0.0,0.0,3.0,0.0,17.0,25.0,68.0,3.0,16.0,0.0,1.0,1.0,3e588df8,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-04 Manchester Utd-Sunderland,Manchester United,Amad Diallo,16.0,CIV,WB,23-085,90.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,54.0,2.0,0.0,0.0,0.6,0.6,0.1,7.0,2.0,43.0,44.0,97.7,3.0,32.0,9.0,6.0,3.0,e33ea33d,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-05 Aston Villa-Burnley,Aston Villa,Amadou Onana,24.0,BEL,DM,24-050,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,4.0,50.0,0.0,1.0,0.0,0.0,0.0,db870461,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-05 Brentford-Manchester City,Brentford,Aaron Hickey,2.0,SCO,LB,23-117,90.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,52.0,1.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,32.0,43.0,74.4,1.0,26.0,0.0,1.0,0.0,8c0ee359,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-05 Everton-Crystal Palace,Crystal Palace,Adam Wharton,20.0,ENG,CM,21-241,90.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,61.0,3.0,3.0,0.0,0.0,0.0,0.1,3.0,0.0,38.0,48.0,79.2,8.0,38.0,3.0,0.0,0.0,88e53add,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-05 Newcastle Utd-Nott'ham Forest,Newcastle United,Anthony Elanga,20.0,SWE,RW,23-161,69.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,54.0,0.0,0.0,0.0,0.0,0.0,0.2,2.0,0.0,25.0,39.0,64.1,2.0,41.0,5.0,6.0,1.0,e33f1657,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-05 Wolves-Brighton,Brighton & Hove Albion,Bart Verbruggen,1.0,NED,GK,23-048,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,43.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,36.0,41.0,87.8,0.0,26.0,0.0,0.0,0.0,1314f9fd,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-18 Brighton-Newcastle Utd,Brighton & Hove Albion,Bart Verbruggen,1.0,NED,GK,23-061,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,35.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,17.0,33.0,51.5,0.0,29.0,0.0,0.0,0.0,7c25388b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-18 Burnley-Leeds United,Burnley,Ashley Barnes,35.0,ENG,FW,35-353,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,5.0,20.0,0.0,3.0,0.0,1.0,1.0,a31356f3,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-18 Crystal Palace-Bournemouth,Bournemouth,Adrien Truffert,3.0,FRA,"LB,WB",23-332,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,59.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,38.0,52.0,73.1,6.0,30.0,4.0,1.0,1.0,7a0ab06b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-18 Fulham-Arsenal,Arsenal,Bukayo Saka,7.0,ENG,RW,24-043,90.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,74.0,2.0,0.0,2.0,0.1,0.1,0.6,7.0,0.0,34.0,58.0,58.6,5.0,42.0,6.0,8.0,6.0,94eefc1d,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-18 Manchester City-Everton,Everton,Beto,9.0,GNB,FW,27-260,74.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,24.0,1.0,0.0,0.0,0.8,0.8,0.0,1.0,0.0,10.0,16.0,62.5,0.0,15.0,0.0,1.0,0.0,1340e41a,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-18 Nott'ham Forest-Chelsea,Chelsea,Alejandro Garnacho,49.0,ARG,LW,21-109,45.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,16.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,7.0,9.0,77.8,1.0,14.0,1.0,2.0,1.0,b3ac7e40,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-18 Sunderland-Wolves,Sunderland,Bertrand Traoré,25.0,BFA,RW,30-042,62.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,11.0,16.0,68.8,0.0,17.0,0.0,3.0,2.0,fe212874,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-19 Liverpool-Manchester Utd,Liverpool,Alexander Isak,9.0,SWE,FW,26-028,71.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,19.0,0.0,0.0,1.0,0.3,0.3,0.0,0.0,0.0,7.0,11.0,63.6,2.0,8.0,0.0,0.0,0.0,cbec79a5,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-19 Tottenham-Aston Villa,Aston Villa,Amadou Onana,24.0,BEL,DM,24-064,81.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,52.0,3.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,28.0,33.0,84.8,1.0,18.0,0.0,2.0,0.0,810c0cb9,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-20 West Ham-Brentford,Brentford,Caoimhín Kelleher,1.0,IRL,GK,26-331,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,34.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,28.0,33.0,84.8,0.0,21.0,0.0,0.0,0.0,3322a47b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-24 Leeds United-West Ham,Leeds United,Ao Tanaka,22.0,JPN,LM,27-044,71.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,36.0,0.0,1.0,1.0,0.1,0.1,0.0,1.0,0.0,25.0,29.0,86.2,3.0,19.0,0.0,0.0,0.0,236e3e4c,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-25 Brentford-Liverpool,Brentford,Caoimhín Kelleher,1.0,IRL,GK,26-336,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,39.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,24.0,39.0,61.5,0.0,19.0,0.0,0.0,0.0,26e5ca72,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-25 Chelsea-Sunderland,Chelsea,Alejandro Garnacho,49.0,ARG,LW,21-116,57.0,1.0,0.0,0.0,0.0,4.0,2.0,0.0,0.0,36.0,0.0,0.0,2.0,0.2,0.2,0.0,0.0,0.0,18.0,26.0,69.2,0.0,27.0,10.0,1.0,0.0,cfda878f,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-25 Manchester Utd-Brighton,Brighton & Hove Albion,Bart Verbruggen,1.0,NED,GK,23-068,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,47.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,37.0,42.0,88.1,0.0,33.0,0.0,0.0,0.0,a190da2c,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-25 Newcastle Utd-Fulham,Fulham,Adama Traoré,11.0,ESP,RW,29-273,75.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,26.0,1.0,0.0,0.0,0.1,0.1,0.0,0.0,0.0,12.0,18.0,66.7,0.0,21.0,6.0,3.0,1.0,0f6b6849,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-26 Arsenal-Crystal Palace,Arsenal,Bukayo Saka,7.0,ENG,RW,24-051,65.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,31.0,2.0,0.0,1.0,0.0,0.0,0.0,1.0,1.0,15.0,21.0,71.4,0.0,19.0,1.0,2.0,1.0,8e08b6c9,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-26 Aston Villa-Manchester City,Aston Villa,Amadou Onana,24.0,BEL,DM,24-071,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,57.0,3.0,1.0,4.0,0.0,0.0,0.0,0.0,0.0,42.0,43.0,97.7,3.0,30.0,0.0,2.0,0.0,2324c097,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-26 Bournemouth-Nott'ham Forest,Bournemouth,Adrien Truffert,3.0,FRA,LB,23-340,90.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,69.0,3.0,4.0,3.0,0.0,0.0,0.0,1.0,0.0,41.0,52.0,78.8,1.0,31.0,2.0,2.0,1.0,0676a57a,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-26 Everton-Tottenham,Everton,Beto,9.0,GNB,FW,27-268,65.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,16.0,0.0,0.0,0.0,0.6,0.6,0.2,0.0,0.0,4.0,5.0,80.0,0.0,6.0,1.0,2.0,0.0,4234aaa9,ENG_Premier_League
+ENG-Premier League,2526.0,2025-10-26 Wolves-Burnley,Burnley,Axel Tuanzebe,6.0,COD,CB,27-346,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,54.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,37.0,44.0,84.1,1.0,34.0,0.0,0.0,0.0,28244556,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-01 Brighton-Leeds United,Brighton & Hove Albion,Bart Verbruggen,1.0,NED,GK,23-075,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,48.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,39.0,45.0,86.7,0.0,35.0,0.0,0.0,0.0,40e608f4,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-01 Burnley-Arsenal,Arsenal,Bukayo Saka,7.0,ENG,"RW,LW",24-057,90.0,0.0,0.0,0.0,0.0,2.0,2.0,0.0,0.0,34.0,1.0,0.0,1.0,0.6,0.6,0.1,3.0,0.0,19.0,25.0,76.0,2.0,15.0,3.0,2.0,0.0,2e2f2939,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-01 Crystal Palace-Brentford,Brentford,Caoimhín Kelleher,1.0,IRL,GK,26-343,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,39.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,33.0,39.0,84.6,0.0,29.0,0.0,0.0,0.0,96c4864b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-01 Fulham-Wolves,Fulham,Adama Traoré,11.0,ESP,LW,29-280,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,5.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,4.0,100.0,0.0,2.0,1.0,0.0,0.0,03f6bccd,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-01 Liverpool-Aston Villa,Aston Villa,Amadou Onana,24.0,BEL,DM,24-077,90.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,57.0,2.0,0.0,2.0,0.0,0.0,0.0,3.0,0.0,44.0,49.0,89.8,7.0,33.0,1.0,0.0,0.0,c15115cb,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-01 Nott'ham Forest-Manchester Utd,Manchester United,Amad Diallo,16.0,CIV,WB,23-113,90.0,1.0,0.0,0.0,0.0,4.0,2.0,0.0,0.0,66.0,1.0,0.0,1.0,0.2,0.2,0.0,4.0,0.0,41.0,51.0,80.4,5.0,36.0,3.0,2.0,0.0,6f99be65,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-01 Tottenham-Chelsea,Chelsea,Alejandro Garnacho,49.0,ARG,LW,21-123,65.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,35.0,2.0,0.0,1.0,0.0,0.0,0.7,2.0,0.0,18.0,22.0,81.8,0.0,27.0,5.0,3.0,1.0,cb498e0b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-02 Manchester City-Bournemouth,Bournemouth,Adrien Truffert,3.0,FRA,LB,23-347,90.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,88.0,4.0,1.0,3.0,0.1,0.1,0.0,0.0,0.0,57.0,72.0,79.2,5.0,54.0,1.0,3.0,1.0,cc77588b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-02 West Ham-Newcastle Utd,Newcastle United,Anthony Elanga,20.0,SWE,RW,23-189,14.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,10.0,0.0,0.0,0.0,0.0,0.0,0.1,1.0,0.0,7.0,10.0,70.0,1.0,9.0,0.0,0.0,0.0,55587dfc,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-03 Sunderland-Everton,Everton,Beto,9.0,GNB,FW,27-276,34.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,9.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,100.0,0.0,2.0,0.0,1.0,0.0,bb37daa2,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-08 Chelsea-Wolves,Chelsea,Alejandro Garnacho,49.0,ARG,LW,21-130,90.0,0.0,2.0,0.0,0.0,3.0,1.0,0.0,0.0,56.0,1.0,0.0,0.0,0.5,0.5,1.4,7.0,3.0,37.0,47.0,78.7,3.0,42.0,8.0,3.0,1.0,098d4b9c,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-08 Everton-Fulham,Everton,Beto,9.0,GNB,FW,27-281,12.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,7.0,1.0,0.0,0.0,0.2,0.2,0.0,2.0,1.0,3.0,4.0,75.0,0.0,3.0,1.0,0.0,0.0,0e46b968,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-08 Sunderland-Arsenal,Arsenal,Bukayo Saka,7.0,ENG,"RW,RM",24-064,90.0,1.0,0.0,0.0,0.0,3.0,2.0,0.0,0.0,68.0,2.0,0.0,0.0,0.5,0.5,0.4,3.0,0.0,40.0,48.0,83.3,4.0,34.0,3.0,6.0,1.0,34884979,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-08 Tottenham-Manchester Utd,Manchester United,Amad Diallo,16.0,CIV,"AM,WB",23-120,90.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,41.0,2.0,0.0,0.0,0.0,0.0,0.5,3.0,1.0,26.0,34.0,76.5,3.0,31.0,1.0,0.0,0.0,ad74e791,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-08 West Ham-Burnley,Burnley,Armando Broja,27.0,ALB,FW,24-059,20.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,3.0,5.0,60.0,0.0,6.0,1.0,0.0,0.0,9a904d13,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-09 Aston Villa-Bournemouth,Aston Villa,Amadou Onana,24.0,BEL,CM,24-085,70.0,1.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,36.0,3.0,0.0,0.0,0.0,0.0,0.0,2.0,1.0,21.0,27.0,77.8,3.0,17.0,0.0,1.0,1.0,b333094b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-09 Brentford-Newcastle Utd,Brentford,Aaron Hickey,2.0,SCO,LB,23-152,69.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,41.0,2.0,3.0,0.0,0.1,0.1,0.0,1.0,0.0,27.0,32.0,84.4,1.0,11.0,0.0,0.0,0.0,7398b723,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-09 Crystal Palace-Brighton,Brighton & Hove Albion,Bart Verbruggen,1.0,NED,GK,23-083,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,41.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,36.0,39.0,92.3,0.0,31.0,0.0,0.0,0.0,d6740601,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-09 Manchester City-Liverpool,Liverpool,Alexis Mac Allister,10.0,ARG,DM,26-320,73.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,38.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,28.0,33.0,84.8,1.0,25.0,0.0,0.0,0.0,a126a64c,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-09 Nott'ham Forest-Leeds United,Leeds United,Anton Stach,18.0,GER,"LM,DM",26-359,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,67.0,1.0,0.0,1.0,0.0,0.0,0.1,2.0,0.0,37.0,47.0,78.7,3.0,34.0,1.0,3.0,0.0,c2217a56,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-22 Bournemouth-West Ham,Bournemouth,Adam Smith,15.0,ENG,RB,34-207,5.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,100.0,0.0,1.0,0.0,0.0,0.0,f5c9621e,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-22 Brighton-Brentford,Brentford,Aaron Hickey,2.0,SCO,LB,23-165,11.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,4.0,5.0,80.0,0.0,4.0,1.0,0.0,0.0,3ad15355,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-22 Burnley-Chelsea,Burnley,Armando Broja,27.0,ALB,FW,24-073,19.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,13.0,0.0,0.0,0.0,0.1,0.1,0.0,1.0,0.0,7.0,9.0,77.8,1.0,5.0,0.0,0.0,0.0,43c673dd,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-22 Fulham-Sunderland,Fulham,Alex Iwobi,17.0,NGA,DM,29-203,88.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,66.0,3.0,0.0,0.0,0.1,0.1,0.0,1.0,0.0,47.0,56.0,83.9,7.0,37.0,3.0,2.0,0.0,5cd7ef12,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-22 Liverpool-Nott'ham Forest,Liverpool,Alexander Isak,9.0,SWE,FW,26-062,67.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,12.0,0.0,0.0,0.0,0.2,0.2,0.0,1.0,0.0,5.0,8.0,62.5,1.0,8.0,1.0,1.0,0.0,2180fc9b,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-22 Newcastle Utd-Manchester City,Manchester City,Bernardo Silva,20.0,POR,"LM,RM",31-104,76.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,73.0,2.0,1.0,0.0,0.1,0.1,0.0,1.0,0.0,61.0,66.0,92.4,6.0,54.0,2.0,0.0,0.0,efd005dc,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-22 Wolves-Crystal Palace,Crystal Palace,Adam Wharton,20.0,ENG,CM,21-289,89.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,70.0,2.0,2.0,0.0,0.1,0.1,0.1,5.0,2.0,47.0,62.0,75.8,12.0,46.0,0.0,1.0,0.0,c90ed936,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-23 Arsenal-Tottenham,Arsenal,Bukayo Saka,7.0,ENG,RW,24-079,90.0,0.0,0.0,0.0,0.0,3.0,2.0,0.0,0.0,55.0,3.0,2.0,3.0,0.1,0.1,0.3,7.0,0.0,27.0,37.0,73.0,2.0,28.0,3.0,2.0,0.0,51a5792d,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-23 Leeds United-Aston Villa,Aston Villa,Boubacar Kamara,44.0,FRA,"CM,DM",26-000,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,66.0,2.0,2.0,1.0,0.0,0.0,0.1,4.0,0.0,41.0,54.0,75.9,6.0,36.0,0.0,1.0,1.0,53a69c4e,ENG_Premier_League
+ENG-Premier League,2526.0,2025-11-24 Manchester Utd-Everton,Everton,Beto,9.0,GNB,FW,27-297,10.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,2.0,0.0,0.0,0.0,69a9c9a3,ENG_Premier_League
+ITA-Serie A,2526.0,2025-08-23 Genoa-Lecce,Genoa,Aarón Martín,3.0,ESP,LB,28-123,90.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,62.0,2.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,47.0,56.0,83.9,5.0,41.0,0.0,1.0,1.0,87b7c76e,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-23 Milan-Cremonese,Cremonese,Alberto Grassi,33.0,ITA,CM,30-169,55.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,28.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,19.0,22.0,86.4,1.0,18.0,0.0,0.0,0.0,f12e0a33,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-23 Roma-Bologna,Bologna,Charalampos Lykogiannis,22.0,GRE,LB,31-305,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,73.0,3.0,0.0,0.0,0.0,0.0,0.1,2.0,0.0,47.0,64.0,73.4,2.0,19.0,1.0,2.0,2.0,1d23e909,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-23 Sassuolo-Napoli,Napoli,Alex Meret,1.0,ITA,GK,28-154,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,37.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,31.0,37.0,83.8,0.0,28.0,0.0,0.0,0.0,07e76b58,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-24 Atalanta-Pisa,Atalanta,Berat Djimsiti,19.0,ALB,CB,32-186,90.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,98.0,2.0,1.0,2.0,0.4,0.4,0.0,3.0,0.0,75.0,85.0,88.2,3.0,69.0,2.0,1.0,1.0,3f9d236d,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-24 Cagliari-Fiorentina,Cagliari,Adam Obert,33.0,SVK,LB,23-001,74.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,33.0,3.0,0.0,0.0,0.0,0.0,0.3,1.0,0.0,23.0,29.0,79.3,4.0,19.0,0.0,1.0,0.0,87bdf9a2,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-24 Como-Lazio,Como,Anastasios Douvikas,11.0,GRE,FW,26-022,69.0,1.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,20.0,0.0,1.0,0.0,0.3,0.3,0.1,2.0,0.0,13.0,16.0,81.3,3.0,17.0,2.0,1.0,1.0,7d1f5f92,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-24 Juventus-Parma,Juventus,Andrea Cambiaso,27.0,ITA,WB,25-185,82.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,82.0,3.0,1.0,1.0,0.3,0.3,0.3,7.0,0.0,61.0,70.0,87.1,3.0,48.0,6.0,4.0,2.0,c81450f5,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-25 Inter-Torino,Internazionale,Alessandro Bastoni,95.0,ITA,CB,26-134,85.0,1.0,1.0,0.0,0.0,2.0,1.0,0.0,0.0,86.0,1.0,2.0,1.0,0.1,0.1,0.2,1.0,1.0,67.0,75.0,89.3,3.0,47.0,0.0,1.0,0.0,e31fc71f,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-25 Udinese-Hellas Verona,Hellas Verona,Abdou Harroui,21.0,NED,CM,27-224,25.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,12.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.0,11.0,72.7,0.0,7.0,1.0,2.0,1.0,daabb1e7,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-29 Cremonese-Sassuolo,Cremonese,Alberto Grassi,33.0,ITA,CM,30-175,24.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,17.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,11.0,15.0,73.3,2.0,3.0,0.0,1.0,1.0,a1a06adb,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-29 Lecce-Milan,Lecce,Antonino Gallo,25.0,ITA,LB,25-236,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,55.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,35.0,51.0,68.6,7.0,25.0,0.0,0.0,0.0,52bcfb92,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-30 Bologna-Como,Bologna,Charalampos Lykogiannis,22.0,GRE,LB,31-312,81.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,43.0,1.0,0.0,1.0,0.0,0.0,0.2,7.0,0.0,13.0,35.0,37.1,1.0,17.0,0.0,0.0,0.0,3915059e,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-30 Napoli-Cagliari,Cagliari,Adam Obert,33.0,SVK,"WB,CB",23-007,90.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,43.0,2.0,1.0,3.0,0.0,0.0,0.0,1.0,0.0,23.0,28.0,82.1,1.0,20.0,3.0,0.0,0.0,3b406c14,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-30 Parma-Atalanta,Atalanta,Berat Djimsiti,19.0,ALB,CB,32-192,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,51.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,29.0,38.0,76.3,2.0,17.0,1.0,0.0,0.0,f480af1b,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-30 Pisa-Roma,Pisa,Adrian Šemper,1.0,CRO,GK,27-230,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,37.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,18.0,35.0,51.4,0.0,22.0,0.0,0.0,0.0,320ed988,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-31 Genoa-Juventus,Genoa,Aarón Martín,3.0,ESP,"LB,WB",28-131,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,63.0,3.0,1.0,1.0,0.0,0.0,0.1,3.0,0.0,32.0,52.0,61.5,1.0,37.0,1.0,1.0,1.0,c32d8523,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-31 Inter-Udinese,Internazionale,Alessandro Bastoni,95.0,ITA,CB,26-140,90.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,108.0,2.0,0.0,0.0,0.1,0.1,0.0,0.0,0.0,76.0,97.0,78.4,11.0,51.0,2.0,0.0,0.0,b75698d3,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-31 Lazio-Hellas Verona,Hellas Verona,Abdou Harroui,21.0,NED,CM,27-230,45.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,21.0,1.0,0.0,0.0,0.1,0.1,0.0,2.0,0.0,13.0,15.0,86.7,0.0,5.0,1.0,0.0,0.0,69e1ae6c,ITA_Serie_A
+ITA-Serie A,2526.0,2025-08-31 Torino-Fiorentina,Fiorentina,Albert Guðmundsson,10.0,ISL,AM,28-077,82.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,24.0,0.0,0.0,1.0,0.0,0.0,0.0,6.0,0.0,16.0,21.0,76.2,2.0,15.0,3.0,1.0,1.0,783774f4,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-13 Cagliari-Parma,Cagliari,Adam Obert,33.0,SVK,LB,23-021,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,70.0,0.0,4.0,2.0,0.0,0.0,0.2,4.0,0.0,49.0,58.0,84.5,6.0,21.0,0.0,0.0,0.0,5fc86d3a,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-13 Fiorentina-Napoli,Fiorentina,David de Gea,43.0,ESP,GK,34-310,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,44.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,30.0,38.0,78.9,0.0,31.0,0.0,0.0,0.0,4ce66016,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-13 Juventus-Inter,Internazionale,Alessandro Bastoni,95.0,ITA,CB,26-153,90.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,99.0,0.0,0.0,1.0,0.1,0.1,0.0,3.0,1.0,77.0,90.0,85.6,4.0,52.0,3.0,0.0,0.0,078df490,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-14 Atalanta-Lecce,Atalanta,Charles De Ketelaere,17.0,BEL,AM,24-188,74.0,2.0,0.0,0.0,0.0,2.0,2.0,0.0,0.0,50.0,2.0,0.0,0.0,0.5,0.5,0.7,9.0,1.0,35.0,45.0,77.8,8.0,39.0,6.0,5.0,4.0,503f0f68,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-14 Milan-Bologna,Bologna,Charalampos Lykogiannis,22.0,GRE,LB,31-327,61.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,38.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,24.0,32.0,75.0,1.0,22.0,1.0,0.0,0.0,cc788bff,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-14 Pisa-Udinese,Pisa,Adrian Šemper,1.0,CRO,GK,27-245,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,33.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,25.0,32.0,78.1,0.0,24.0,0.0,0.0,0.0,1446d418,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-14 Roma-Torino,Roma,Angeliño,3.0,ESP,WB,28-253,78.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,56.0,3.0,0.0,0.0,0.1,0.1,0.0,0.0,0.0,38.0,47.0,80.9,4.0,26.0,1.0,1.0,0.0,c55daa56,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-14 Sassuolo-Lazio,Lazio,Adam Marušić,77.0,MNE,RB,32-332,90.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,74.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,60.0,68.0,88.2,5.0,28.0,0.0,1.0,0.0,0eaeb316,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-15 Como-Genoa,Como,Anastasios Douvikas,11.0,GRE,FW,26-044,26.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,12.0,1.0,0.0,0.0,0.3,0.3,0.0,1.0,0.0,4.0,6.0,66.7,1.0,2.0,0.0,0.0,0.0,a483a5a9,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-15 Hellas Verona-Cremonese,Cremonese,Alberto Grassi,33.0,ITA,"DM,CM",30-192,32.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,40.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,31.0,34.0,91.2,1.0,24.0,1.0,1.0,1.0,af69bfa1,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-19 Lecce-Cagliari,Cagliari,Adam Obert,33.0,SVK,"CB,LB",23-027,90.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,56.0,5.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,41.0,47.0,87.2,0.0,30.0,0.0,1.0,1.0,30bdd9a6,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-20 Bologna-Genoa,Bologna,Benjamín Domínguez,30.0,ARG,LW,22-001,58.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,35.0,0.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,20.0,24.0,83.3,3.0,23.0,3.0,3.0,1.0,2db7ade4,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-20 Hellas Verona-Juventus,Hellas Verona,Amin Sarr,9.0,SWE,FW,24-193,28.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,16.0,0.0,0.0,0.0,0.1,0.1,0.0,2.0,0.0,8.0,13.0,61.5,0.0,8.0,1.0,0.0,0.0,7ffb9c39,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-20 Udinese-Milan,Milan,Adrien Rabiot,12.0,FRA,CM,30-170,90.0,0.0,1.0,0.0,0.0,2.0,0.0,0.0,0.0,85.0,1.0,0.0,0.0,0.2,0.2,0.1,6.0,1.0,66.0,75.0,88.0,8.0,46.0,4.0,3.0,1.0,b0146cfe,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-21 Cremonese-Parma,Cremonese,Alberto Grassi,33.0,ITA,CM,30-198,75.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,45.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,39.0,41.0,95.1,2.0,29.0,0.0,1.0,1.0,c8173faf,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-21 Fiorentina-Como,Como,Anastasios Douvikas,11.0,GRE,FW,26-050,30.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,13.0,1.0,0.0,0.0,0.0,0.0,0.1,2.0,1.0,4.0,7.0,57.1,0.0,7.0,0.0,2.0,0.0,f504548c,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-21 Inter-Sassuolo,Internazionale,Ange-Yoan Bonny,14.0,FRA,FW,21-331,14.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,0.0,0.2,2.0,0.0,2.0,4.0,50.0,1.0,3.0,1.0,0.0,0.0,a11e9855,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-21 Lazio-Roma,Lazio,Adam Marušić,77.0,MNE,RB,32-339,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,63.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,46.0,60.0,76.7,3.0,24.0,1.0,0.0,0.0,9bb3234c,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-21 Torino-Atalanta,Atalanta,Ademola Lookman,11.0,NGA,AM,27-336,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,100.0,0.0,1.0,0.0,0.0,0.0,033d3773,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-22 Napoli-Pisa,Napoli,Alessandro Buongiorno,4.0,ITA,CB,26-108,80.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,66.0,2.0,1.0,1.0,0.1,0.1,0.0,1.0,0.0,46.0,52.0,88.5,4.0,49.0,0.0,0.0,0.0,9c366f0d,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-27 Cagliari-Inter,Cagliari,Adam Obert,33.0,SVK,"WB,LB",23-035,76.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.0,2.0,2.0,1.0,0.0,0.0,0.0,1.0,0.0,38.0,51.0,74.5,5.0,32.0,0.0,0.0,0.0,45413eb5,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-27 Como-Cremonese,Como,Anastasios Douvikas,11.0,GRE,FW,26-056,65.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,20.0,2.0,1.0,0.0,0.1,0.1,0.1,2.0,1.0,8.0,10.0,80.0,1.0,11.0,1.0,3.0,0.0,53d0ff6b,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-27 Juventus-Atalanta,Atalanta,Berat Djimsiti,19.0,ALB,CB,32-220,90.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,45.0,0.0,2.0,2.0,0.1,0.1,0.0,0.0,0.0,21.0,25.0,84.0,2.0,9.0,0.0,0.0,0.0,b08d79e5,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-28 Lecce-Bologna,Bologna,Emil Holm,2.0,SWE,RB,25-138,82.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,59.0,2.0,1.0,0.0,0.0,0.0,0.1,1.0,1.0,37.0,48.0,77.1,6.0,30.0,0.0,2.0,1.0,6a9877df,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-28 Milan-Napoli,Milan,Adrien Rabiot,12.0,FRA,CM,30-178,90.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,48.0,1.0,1.0,2.0,0.0,0.0,0.0,2.0,0.0,31.0,37.0,83.8,4.0,24.0,0.0,1.0,0.0,57465d62,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-28 Pisa-Fiorentina,Fiorentina,Albert Guðmundsson,10.0,ISL,AM,28-105,73.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,36.0,0.0,0.0,0.0,0.0,0.0,0.1,3.0,0.0,23.0,26.0,88.5,4.0,26.0,1.0,2.0,0.0,cbdbd24f,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-28 Roma-Hellas Verona,Hellas Verona,Amin Sarr,9.0,SWE,FW,24-201,17.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,9.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,3.0,3.0,100.0,0.0,7.0,2.0,1.0,0.0,078aaaeb,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-28 Sassuolo-Udinese,Sassuolo,Alieu Fadera,20.0,GAM,LW,23-329,33.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,11.0,1.0,0.0,1.0,0.0,0.0,0.3,2.0,1.0,9.0,9.0,100.0,1.0,11.0,3.0,2.0,1.0,67e999eb,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-29 Genoa-Lazio,Genoa,Aarón Martín,3.0,ESP,LB,28-160,83.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,73.0,1.0,0.0,0.0,0.0,0.0,0.9,6.0,0.0,53.0,70.0,75.7,8.0,38.0,2.0,1.0,1.0,5d6a80f9,ITA_Serie_A
+ITA-Serie A,2526.0,2025-09-29 Parma-Torino,Parma,Abdoulaye Niakhate Ndiaye,3.0,SEN,CB,23-172,90.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,46.0,3.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,30.0,35.0,85.7,4.0,23.0,0.0,0.0,0.0,0e5a5b81,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-03 Hellas Verona-Sassuolo,Hellas Verona,Amin Sarr,9.0,SWE,FW,24-206,15.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.1,2.0,0.0,2.0,5.0,40.0,0.0,0.0,0.0,0.0,0.0,60eda0bf,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-04 Atalanta-Como,Atalanta,Ademola Lookman,11.0,NGA,FW,27-349,72.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0.0,27.0,0.0,0.0,0.0,0.4,0.4,0.1,4.0,0.0,16.0,20.0,80.0,1.0,18.0,3.0,3.0,3.0,92c1aa5d,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-04 Inter-Cremonese,Cremonese,Alberto Grassi,33.0,ITA,CM,30-211,90.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,44.0,0.0,0.0,1.0,0.1,0.1,0.0,1.0,0.0,25.0,33.0,75.8,0.0,19.0,2.0,1.0,0.0,ccebb38d,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-04 Lazio-Torino,Lazio,Alessio Romagnoli,13.0,ITA,CB,30-265,90.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,58.0,1.0,1.0,0.0,0.0,0.0,0.0,2.0,0.0,46.0,51.0,90.2,1.0,37.0,0.0,0.0,0.0,05baf688,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-04 Parma-Lecce,Lecce,Antonino Gallo,25.0,ITA,LB,25-272,90.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,42.0,2.0,0.0,1.0,0.0,0.0,0.0,2.0,1.0,26.0,34.0,76.5,4.0,13.0,0.0,2.0,1.0,e57e2e5d,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-05 Bologna-Pisa,Bologna,Benjamín Domínguez,30.0,ARG,AM,22-016,16.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,9.0,0.0,0.0,1.0,0.3,0.3,0.0,1.0,0.0,3.0,4.0,75.0,0.0,4.0,0.0,1.0,1.0,314efeda,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-05 Fiorentina-Roma,Fiorentina,Albert Guðmundsson,10.0,ISL,AM,28-112,45.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,14.0,0.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,7.0,9.0,77.8,2.0,10.0,0.0,0.0,0.0,a6a044a7,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-05 Juventus-Milan,Juventus,Andrea Cambiaso,27.0,ITA,"WB,LW,RW",25-227,90.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,54.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,45.0,51.0,88.2,5.0,32.0,3.0,0.0,0.0,e730a21b,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-05 Napoli-Genoa,Genoa,Alessandro Marcandalli,27.0,ITA,CB,22-345,45.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,12.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.0,7.0,100.0,0.0,2.0,0.0,0.0,0.0,ed7a3a22,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-05 Udinese-Cagliari,Cagliari,Adam Obert,33.0,SVK,CB,23-043,81.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,50.0,5.0,1.0,2.0,0.0,0.0,0.1,1.0,0.0,23.0,32.0,71.9,0.0,16.0,0.0,0.0,0.0,7a86db95,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-18 Lecce-Sassuolo,Lecce,Antonino Gallo,25.0,ITA,LB,25-286,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,53.0,2.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,27.0,43.0,62.8,7.0,31.0,6.0,2.0,2.0,181b13ba,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-18 Pisa-Hellas Verona,Hellas Verona,Amin Sarr,9.0,SWE,FW,24-221,24.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,13.0,2.0,0.0,0.0,0.1,0.1,0.0,1.0,0.0,3.0,6.0,50.0,0.0,6.0,0.0,1.0,0.0,2a702242,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-18 Roma-Inter,Internazionale,Alessandro Bastoni,95.0,ITA,CB,26-188,90.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,58.0,5.0,0.0,2.0,0.0,0.0,0.1,2.0,0.0,36.0,46.0,78.3,4.0,21.0,0.0,0.0,0.0,4c6f281b,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-18 Torino-Napoli,Napoli,Alessandro Buongiorno,4.0,ITA,CB,26-134,28.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,36.0,0.0,1.0,1.0,0.0,0.0,0.0,2.0,0.0,28.0,31.0,90.3,2.0,20.0,3.0,0.0,0.0,a4f462bf,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-19 Atalanta-Lazio,Atalanta,Ademola Lookman,11.0,NGA,"FW,AM",27-364,81.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,37.0,2.0,1.0,0.0,0.6,0.6,0.1,5.0,0.0,21.0,28.0,75.0,5.0,25.0,5.0,4.0,1.0,91028675,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-19 Cagliari-Bologna,Bologna,Benjamín Domínguez,30.0,ARG,LW,22-030,14.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,3.0,3.0,100.0,0.0,2.0,0.0,0.0,0.0,fc8bf90c,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-19 Como-Juventus,Como,Alberto Moreno,18.0,ESP,LB,33-106,67.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,36.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,26.0,31.0,83.9,2.0,18.0,2.0,0.0,0.0,0a3078e3,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-19 Genoa-Parma,Genoa,Brooke Norton-Cuffy,15.0,ENG,"RB,WB",21-280,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,66.0,2.0,1.0,2.0,0.0,0.0,0.0,2.0,0.0,45.0,52.0,86.5,4.0,42.0,7.0,3.0,1.0,c2eeb537,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-19 Milan-Fiorentina,Fiorentina,Albert Guðmundsson,10.0,ISL,FW,28-126,21.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,5.0,5.0,100.0,0.0,3.0,0.0,0.0,0.0,8f89d740,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-20 Cremonese-Udinese,Cremonese,Alessio Zerbin,7.0,ITA,WB,26-231,60.0,0.0,0.0,0.0,0.0,2.0,1.0,1.0,0.0,29.0,2.0,0.0,0.0,0.1,0.1,0.0,0.0,0.0,12.0,19.0,63.2,1.0,9.0,0.0,3.0,0.0,28d35f76,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-24 Milan-Pisa,Milan,Alexis Saelemaekers,56.0,BEL,RW,26-119,90.0,0.0,0.0,0.0,0.0,3.0,1.0,0.0,0.0,86.0,3.0,2.0,1.0,0.3,0.3,0.2,8.0,1.0,62.0,72.0,86.1,7.0,59.0,7.0,12.0,7.0,2c3918d3,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-25 Cremonese-Atalanta,Atalanta,Ademola Lookman,11.0,NGA,LW,28-005,90.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0,0.0,46.0,0.0,0.0,1.0,0.2,0.2,0.2,6.0,0.0,27.0,31.0,87.1,2.0,33.0,4.0,5.0,1.0,fdcf0c36,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-25 Napoli-Inter,Internazionale,Alessandro Bastoni,95.0,ITA,CB,26-195,90.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,101.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,76.0,90.0,84.4,5.0,61.0,1.0,0.0,0.0,1e975b6e,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-25 Parma-Como,Como,Alberto Moreno,18.0,ESP,LB,33-112,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,73.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,56.0,64.0,87.5,2.0,42.0,0.0,2.0,0.0,b4f4cda0,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-25 Udinese-Lecce,Lecce,Antonino Gallo,25.0,ITA,LB,25-293,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,76.0,1.0,0.0,0.0,0.0,0.0,0.1,1.0,0.0,45.0,70.0,64.3,7.0,49.0,3.0,1.0,0.0,74672e61,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-26 Fiorentina-Bologna,Bologna,Emil Holm,2.0,SWE,RB,25-166,82.0,0.0,1.0,0.0,0.0,0.0,0.0,2.0,1.0,54.0,2.0,1.0,1.0,0.0,0.0,0.7,1.0,1.0,32.0,42.0,76.2,4.0,23.0,4.0,0.0,0.0,f56ae8ca,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-26 Hellas Verona-Cagliari,Cagliari,Adam Obert,33.0,SVK,CB,23-064,90.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,94.0,3.0,2.0,1.0,0.0,0.0,0.2,1.0,1.0,69.0,77.0,89.6,12.0,51.0,0.0,0.0,0.0,117df459,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-26 Lazio-Juventus,Juventus,Andrea Cambiaso,27.0,ITA,WB,25-248,45.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,35.0,0.0,0.0,1.0,0.0,0.0,0.4,3.0,0.0,24.0,33.0,72.7,3.0,21.0,2.0,1.0,1.0,e2c30d84,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-26 Sassuolo-Roma,Roma,Artem Dovbyk,9.0,UKR,FW,28-127,41.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,12.0,0.0,0.0,0.0,0.0,0.0,0.8,4.0,0.0,6.0,8.0,75.0,2.0,5.0,0.0,0.0,0.0,c22f5ded,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-26 Torino-Genoa,Genoa,Brooke Norton-Cuffy,15.0,ENG,WB,21-287,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,47.0,0.0,0.0,2.0,0.0,0.0,0.0,3.0,0.0,26.0,34.0,76.5,2.0,21.0,5.0,4.0,3.0,17b6db46,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-28 Atalanta-Milan,Atalanta,Ademola Lookman,11.0,NGA,FW,28-008,90.0,1.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,47.0,1.0,1.0,1.0,0.1,0.1,0.1,6.0,0.0,21.0,27.0,77.8,6.0,33.0,6.0,10.0,3.0,2018e1c7,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-28 Lecce-Napoli,Lecce,Antonino Gallo,25.0,ITA,LB,25-296,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,59.0,6.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,34.0,44.0,77.3,6.0,24.0,0.0,0.0,0.0,03883326,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-29 Bologna-Torino,Bologna,Benjamín Domínguez,30.0,ARG,LW,22-040,24.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,18.0,3.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,2.0,4.0,50.0,0.0,10.0,0.0,2.0,0.0,549ef1c4,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-29 Como-Hellas Verona,Como,Anastasios Douvikas,11.0,GRE,FW,26-088,88.0,1.0,0.0,0.0,0.0,3.0,2.0,0.0,0.0,28.0,0.0,0.0,0.0,0.3,0.3,0.0,2.0,0.0,13.0,17.0,76.5,1.0,20.0,0.0,5.0,3.0,e5fb2641,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-29 Genoa-Cremonese,Cremonese,Emil Audero,1.0,IDN,GK,28-284,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,45.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,17.0,43.0,39.5,0.0,21.0,0.0,0.0,0.0,c68595cb,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-29 Inter-Fiorentina,Fiorentina,Albert Guðmundsson,10.0,ISL,FW,28-136,62.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,16.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,8.0,11.0,72.7,1.0,9.0,0.0,1.0,1.0,a087caa6,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-29 Juventus-Udinese,Juventus,Andrea Cambiaso,27.0,ITA,"RW,LW",25-251,90.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,53.0,4.0,0.0,3.0,0.0,0.0,0.2,3.0,1.0,38.0,42.0,90.5,4.0,26.0,1.0,0.0,0.0,97aaca72,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-29 Roma-Parma,Parma,Adrian Benedyczak,7.0,POL,"FW,LW",24-339,31.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,9.0,0.0,0.0,0.0,0.0,0.0,0.5,1.0,1.0,5.0,8.0,62.5,0.0,2.0,0.0,0.0,0.0,1fec4552,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-30 Cagliari-Sassuolo,Cagliari,Adam Obert,33.0,SVK,CB,23-068,90.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,56.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,41.0,49.0,83.7,4.0,34.0,0.0,1.0,0.0,6977986d,ITA_Serie_A
+ITA-Serie A,2526.0,2025-10-30 Pisa-Lazio,Lazio,Adam Marušić,77.0,MNE,"RB,LB",33-013,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,75.0,6.0,1.0,1.0,0.0,0.0,0.0,3.0,0.0,64.0,67.0,95.5,7.0,30.0,0.0,0.0,0.0,a30341fc,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-01 Cremonese-Juventus,Cremonese,Dennis Johnsen,11.0,NOR,LM,27-257,10.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,9.0,0.0,0.0,0.0,0.0,0.0,0.3,1.0,1.0,2.0,5.0,40.0,0.0,4.0,0.0,0.0,0.0,4c499de2,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-01 Napoli-Como,Como,Anastasios Douvikas,11.0,GRE,FW,26-091,9.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,100.0,0.0,3.0,0.0,0.0,0.0,fc09dacb,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-01 Udinese-Atalanta,Atalanta,Ademola Lookman,11.0,NGA,AM,28-012,32.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,11.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0,10.0,60.0,0.0,9.0,2.0,0.0,0.0,a0927a27,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-02 Fiorentina-Lecce,Fiorentina,Albert Guðmundsson,10.0,ISL,"CM,LM",28-140,45.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,20.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,11.0,14.0,78.6,2.0,11.0,3.0,1.0,0.0,5d7865bc,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-02 Hellas Verona-Inter,Hellas Verona,Abdou Harroui,21.0,NED,CM,27-293,3.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,4.0,50.0,1.0,3.0,0.0,0.0,0.0,66df4003,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-02 Milan-Roma,Milan,Alexis Saelemaekers,56.0,BEL,WB,26-128,86.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,31.0,2.0,0.0,2.0,0.0,0.0,0.1,1.0,0.0,18.0,23.0,78.3,3.0,19.0,2.0,7.0,4.0,3e236205,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-02 Parma-Bologna,Bologna,Emil Holm,2.0,SWE,RB,25-173,90.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,75.0,2.0,0.0,1.0,0.0,0.0,0.3,2.0,1.0,47.0,62.0,75.8,8.0,29.0,1.0,2.0,0.0,fb0da82e,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-02 Torino-Pisa,Pisa,Adrian Šemper,1.0,CRO,GK,27-294,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,33.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,18.0,32.0,56.3,0.0,20.0,0.0,0.0,0.0,237e2dfe,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-03 Lazio-Cagliari,Cagliari,Elia Caprile,1.0,ITA,GK,24-070,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,34.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,26.0,31.0,83.9,0.0,23.0,0.0,0.0,0.0,cb48c188,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-03 Sassuolo-Genoa,Genoa,Aarón Martín,3.0,ESP,WB,28-195,90.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,54.0,1.0,1.0,0.0,0.0,0.0,1.3,10.0,1.0,31.0,49.0,63.3,7.0,23.0,1.0,2.0,1.0,7bc7b76b,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-07 Pisa-Cremonese,Cremonese,Dennis Johnsen,11.0,NOR,CB,27-263,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,50.0,1.0,2.0,1.0,1.0,0.0,8b8c12ba,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-08 Como-Cagliari,Cagliari,Adam Obert,33.0,SVK,LB,23-077,78.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,41.0,1.0,2.0,2.0,0.0,0.0,0.1,0.0,0.0,20.0,32.0,62.5,0.0,18.0,1.0,0.0,0.0,78d4af3f,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-08 Juventus-Torino,Juventus,Andrea Cambiaso,27.0,ITA,WB,25-261,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,94.0,1.0,1.0,0.0,0.0,0.0,0.0,4.0,0.0,78.0,91.0,85.7,2.0,64.0,5.0,0.0,0.0,0d208329,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-08 Lecce-Hellas Verona,Hellas Verona,Abdou Harroui,21.0,NED,CM,27-299,54.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,28.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,10.0,16.0,62.5,0.0,10.0,0.0,2.0,0.0,39665a43,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-08 Parma-Milan,Milan,Alexis Saelemaekers,56.0,BEL,"WB,LW",26-134,90.0,1.0,0.0,0.0,0.0,3.0,1.0,0.0,0.0,63.0,2.0,2.0,1.0,0.6,0.6,0.0,5.0,2.0,38.0,44.0,86.4,2.0,34.0,4.0,4.0,2.0,50c9822c,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-09 Atalanta-Sassuolo,Atalanta,Ademola Lookman,11.0,NGA,AM,28-020,77.0,0.0,0.0,0.0,0.0,3.0,1.0,0.0,0.0,25.0,1.0,0.0,0.0,0.2,0.2,0.0,2.0,0.0,12.0,19.0,63.2,4.0,19.0,6.0,1.0,0.0,54b07109,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-09 Bologna-Napoli,Bologna,Emil Holm,2.0,SWE,"RB,RW",25-180,90.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,52.0,3.0,2.0,1.0,0.0,0.0,0.4,3.0,1.0,29.0,43.0,67.4,2.0,18.0,0.0,0.0,0.0,a127befd,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-09 Genoa-Fiorentina,Fiorentina,Albert Guðmundsson,10.0,ISL,FW,28-147,74.0,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,29.0,1.0,0.0,0.0,0.8,0.0,0.2,2.0,1.0,20.0,23.0,87.0,1.0,19.0,1.0,1.0,0.0,287df745,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-09 Inter-Lazio,Internazionale,Alessandro Bastoni,95.0,ITA,CB,26-210,90.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,79.0,2.0,0.0,2.0,0.0,0.0,0.0,1.0,1.0,62.0,73.0,84.9,4.0,34.0,1.0,0.0,0.0,fe4ac3bc,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-09 Roma-Udinese,Roma,Artem Dovbyk,9.0,UKR,FW,28-141,41.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,5.0,0.0,0.0,0.0,0.0,0.0,0.1,1.0,0.0,0.0,1.0,0.0,0.0,2.0,1.0,0.0,0.0,4c0b25fe,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-22 Cagliari-Genoa,Cagliari,Alessandro Deiola,14.0,ITA,CM,30-113,75.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,0.0,38.0,1.0,0.0,2.0,0.1,0.1,0.1,2.0,2.0,22.0,30.0,73.3,1.0,22.0,0.0,1.0,0.0,3f5f7b00,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-22 Fiorentina-Juventus,Fiorentina,Albert Guðmundsson,10.0,ISL,FW,28-160,31.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,7.0,7.0,100.0,2.0,6.0,0.0,0.0,0.0,13b835d6,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-22 Napoli-Atalanta,Atalanta,Ademola Lookman,11.0,NGA,FW,28-033,81.0,0.0,0.0,0.0,0.0,2.0,1.0,0.0,0.0,31.0,0.0,0.0,0.0,0.1,0.1,0.0,3.0,0.0,18.0,26.0,69.2,0.0,21.0,7.0,3.0,3.0,665fced2,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-22 Udinese-Bologna,Bologna,Benjamín Domínguez,30.0,ARG,LW,22-064,84.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,27.0,2.0,1.0,1.0,0.1,0.1,0.0,1.0,0.0,10.0,14.0,71.4,1.0,15.0,1.0,4.0,1.0,d5f11afb,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-23 Cremonese-Roma,Cremonese,Alberto Grassi,33.0,ITA,CM,30-261,21.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,14.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,10.0,12.0,83.3,1.0,10.0,0.0,0.0,0.0,3b3c9609,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-23 Hellas Verona-Parma,Hellas Verona,Abdou Harroui,21.0,NED,"CM,CB",27-314,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,50.0,0.0,3.0,2.0,0.0,0.0,52e9d094,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-23 Inter-Milan,Internazionale,Alessandro Bastoni,95.0,ITA,CB,26-224,90.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,114.0,3.0,0.0,0.0,0.0,0.0,0.1,7.0,0.0,98.0,106.0,92.5,12.0,79.0,4.0,1.0,1.0,feebb815,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-23 Lazio-Lecce,Lazio,Adam Marušić,77.0,MNE,"RB,LB",33-037,90.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,74.0,0.0,2.0,2.0,0.1,0.1,0.0,3.0,0.0,52.0,64.0,81.3,5.0,43.0,3.0,0.0,0.0,00b49fb9,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-24 Sassuolo-Pisa,Pisa,Adrian Šemper,1.0,CRO,GK,27-316,90.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,47.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,27.0,45.0,60.0,0.0,30.0,0.0,0.0,0.0,38051b0b,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-24 Torino-Como,Como,Anastasios Douvikas,11.0,GRE,FW,26-114,16.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0.0,0.0,0.0,0.1,2.0,1.0,3.0,3.0,100.0,2.0,2.0,0.0,0.0,0.0,2feb34d6,ITA_Serie_A
+ITA-Serie A,2526.0,2025-11-28 Como-Sassuolo,Como,Alberto Moreno,18.0,ESP,LB,33-146,90.0,1.0,0.0,0.0,0.0,3.0,1.0,0.0,0.0,79.0,0.0,0.0,0.0,0.7,0.7,0.1,3.0,1.0,57.0,67.0,85.1,3.0,54.0,1.0,2.0,1.0,d845e989,ITA_Serie_A
+league,season,game,team,player,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ESP-La Liga,2526,2025-08-15 Girona-Rayo Vallecano,Rayo Vallecano,Óscar Valentín,23.0,ESP,DM,30-360,10.0,0,0,0,0,1,0,0,0,10,1,1,0,0.1,0.1,0.0,0,0,3,4,75.0,0,5,1,0,0,12c8079e,
+ESP-La Liga,2526,2025-08-15 Villarreal-Oviedo,Villarreal,Yeremi Pino,21.0,ESP,"LM,LW",22-299,90.0,0,0,0,0,2,1,0,0,73,0,2,1,0.2,0.2,0.7,9,0,51,65,78.5,12,37,3,1,0,094ea75e,
+ESP-La Liga,2526,2025-08-16 Alavés-Levante,Levante,Víctor García,17.0,ESP,"RM,LM",27-334,53.0,0,0,0,0,0,0,0,0,7,1,0,0,0.0,0.0,0.0,0,0,4,5,80.0,0,3,0,0,0,a0d1ca80,
+ESP-La Liga,2526,2025-08-16 Mallorca-Barcelona,Mallorca,Vedat Muriqi,7.0,KVX,FW,31-114,38.0,0,0,0,0,1,1,0,1,6,0,0,0,0.1,0.1,0.0,0,0,1,4,25.0,0,5,0,0,0,64fa5074,
+ESP-La Liga,2526,2025-08-16 Valencia-Real Sociedad,Valencia,Luis Rioja,11.0,ESP,"RM,RW",31-304,90.0,0,0,0,0,2,0,0,0,43,0,0,0,0.1,0.1,0.0,2,0,23,32,71.9,5,27,4,5,1,06f5a9d0,
+ESP-La Liga,2526,2025-08-17 Athletic Club-Sevilla,Sevilla,Ørjan Nyland,13.0,NOR,GK,34-341,90.0,0,0,0,0,0,0,0,0,44,0,0,0,0.0,0.0,0.0,1,0,28,41,68.3,0,26,0,0,0,74a1258d,
+ESP-La Liga,2526,2025-08-17 Celta Vigo-Getafe,Getafe,Mauro Arambarri,8.0,URU,CM,29-321,90.0,0,0,0,0,2,1,0,0,25,1,1,1,0.1,0.1,0.1,1,0,11,15,73.3,3,11,0,3,2,16d1156b,
+ESP-La Liga,2526,2025-08-17 Espanyol-Atlético Madrid,Espanyol,Tyrhys Dolan,24.0,ENG,RW,23-232,45.0,0,0,0,0,0,0,0,0,15,0,0,1,0.0,0.0,0.0,1,0,6,11,54.5,1,11,4,2,1,4ab0ead6,
+ESP-La Liga,2526,2025-08-18 Elche-Betis,Real Betis,Sergi Altimira,6.0,ESP,DM,23-358,90.0,0,0,0,0,0,0,0,0,51,5,0,1,0.0,0.0,0.0,3,0,38,41,92.7,0,18,1,0,0,717ca22c,
+ESP-La Liga,2526,2025-08-19 Real Madrid-Osasuna,Real Madrid,Éder Militão,3.0,BRA,CB,27-213,90.0,0,0,0,0,1,1,0,0,88,2,1,1,0.0,0.0,0.0,1,0,69,76,90.8,4,58,1,0,0,d34e407e,
+ESP-La Liga,2526,2025-08-22 Betis-Alavés,Real Betis,Valentín Gómez,16.0,ARG,DM,22-057,5.0,0,0,0,0,0,0,0,0,4,1,0,0,0.0,0.0,0.0,0,0,2,3,66.7,2,0,0,0,0,6ca13ea8,
+ESP-La Liga,2526,2025-08-23 Atlético Madrid-Elche,Elche,Álvaro Rodríguez,20.0,URU,FW,21-040,90.0,0,1,0,0,1,0,0,0,40,1,0,1,0.0,0.0,0.3,1,1,13,21,61.9,1,20,2,9,2,11a8655e,
+ESP-La Liga,2526,2025-08-23 Levante-Barcelona,Levante,Víctor García,17.0,ESP,RB,27-341,5.0,0,0,0,0,0,0,0,0,4,0,0,0,0.0,0.0,0.0,0,0,2,3,66.7,0,3,0,1,1,28628853,
+ESP-La Liga,2526,2025-08-23 Mallorca-Celta Vigo,Mallorca,Takuma Asano,11.0,JPN,"RW,FW",30-286,67.0,0,0,0,0,1,0,1,0,24,0,0,1,0.0,0.0,0.0,0,0,12,17,70.6,1,14,2,1,0,cb91c0c1,
+ESP-La Liga,2526,2025-08-24 Osasuna-Valencia,Valencia,Mouctar Diakhaby,4.0,GUI,CB,28-248,24.0,0,0,0,0,0,0,0,0,27,0,0,0,0.0,0.0,0.0,0,0,18,25,72.0,3,20,0,0,0,e18c5fb3,
+ESP-La Liga,2526,2025-08-24 Oviedo-Real Madrid,Real Madrid,Álvaro Carreras,18.0,ESP,LB,22-154,90.0,0,0,0,0,0,0,0,0,73,0,1,0,0.0,0.0,0.1,4,0,58,66,87.9,8,51,5,5,2,fde70dd0,
+ESP-La Liga,2526,2025-08-24 Real Sociedad-Espanyol,Real Sociedad,Álex Remiro,1.0,ESP,GK,30-153,90.0,0,0,0,0,0,0,0,0,25,0,0,0,0.0,0.0,0.0,0,0,21,24,87.5,0,16,0,0,0,1fc3309b,
+ESP-La Liga,2526,2025-08-24 Villarreal-Girona,Villarreal,Yeremi Pino,21.0,ESP,LM,22-308,69.0,0,1,0,0,0,0,0,0,46,2,0,1,0.0,0.0,0.2,6,2,26,37,70.3,6,27,3,2,0,8a4d023a,
+ESP-La Liga,2526,2025-08-25 Athletic Club-Rayo Vallecano,Rayo Vallecano,Óscar Trejo,8.0,ARG,CM,37-121,9.0,0,0,0,0,0,0,0,0,12,0,0,0,0.0,0.0,0.0,0,0,9,11,81.8,2,7,2,0,0,0fcd5ff0,
+ESP-La Liga,2526,2025-08-25 Sevilla-Getafe,Sevilla,Ørjan Nyland,13.0,NOR,GK,34-349,90.0,0,0,0,0,0,0,0,0,35,0,0,0,0.0,0.0,0.0,0,0,25,32,78.1,0,25,0,0,0,205e01a7,
+ESP-La Liga,2526,2025-08-27 Celta Vigo-Betis,Real Betis,Álvaro Vallés,1.0,ESP,GK,28-033,90.0,0,0,0,0,0,0,0,0,43,0,0,0,0.0,0.0,0.0,0,0,31,40,77.5,0,22,0,1,1,d8457042,
+ESP-La Liga,2526,2025-08-29 Elche-Levante,Levante,Víctor García,17.0,ESP,RB,27-347,23.0,0,0,0,0,1,1,0,0,29,2,1,0,0.0,0.0,0.0,0,0,12,21,57.1,2,15,2,2,0,1b1ae5a7,
+ESP-La Liga,2526,2025-08-29 Valencia-Getafe,Valencia,Mouctar Diakhaby,4.0,GUI,CB,28-253,90.0,1,0,0,0,1,1,1,0,69,1,0,1,0.3,0.3,0.0,2,2,54,59,91.5,6,38,1,0,0,abb1b26b,
+ESP-La Liga,2526,2025-08-30 Alavés-Atlético Madrid,Atlético Madrid,Thiago Almada,11.0,ARG,LM,24-126,72.0,0,0,0,0,2,1,0,0,34,3,1,1,0.2,0.2,0.0,2,1,18,22,81.8,3,19,1,3,2,74cf6cb4,
+ESP-La Liga,2526,2025-08-30 Girona-Sevilla,Sevilla,Ørjan Nyland,13.0,NOR,GK,34-354,90.0,0,0,0,0,0,0,1,0,39,0,0,0,0.0,0.0,0.0,1,0,21,35,60.0,0,23,0,0,0,9bf5115e,
+ESP-La Liga,2526,2025-08-30 Oviedo-Real Sociedad,Real Sociedad,Álex Remiro,1.0,ESP,GK,30-159,90.0,0,0,0,0,0,0,0,0,39,0,0,0,0.0,0.0,0.0,0,0,32,39,82.1,1,27,0,0,0,a87f3bf5,
+ESP-La Liga,2526,2025-08-30 Real Madrid-Mallorca,Real Madrid,Éder Militão,3.0,BRA,CB,27-224,90.0,0,0,0,0,0,0,1,0,60,2,0,1,0.0,0.0,0.0,0,0,44,47,93.6,4,33,0,0,0,9c0a49c5,
+ESP-La Liga,2526,2025-08-31 Betis-Athletic Club,Real Betis,Ángel Ortíz,40.0,ESP,RB,21-037,87.0,0,0,0,0,0,0,0,0,49,4,1,0,0.0,0.0,0.0,0,0,29,37,78.4,2,28,1,3,2,d305cd4d,
+ESP-La Liga,2526,2025-08-31 Celta Vigo-Villarreal,Villarreal,Thomas Partey,16.0,GHA,CM,32-079,23.0,0,0,0,0,0,0,0,0,11,0,0,0,0.0,0.0,0.0,0,0,8,8,100.0,1,4,0,0,0,5b403787,
+ESP-La Liga,2526,2025-08-31 Espanyol-Osasuna,Osasuna,Víctor Muñoz,21.0,ESP,RW,22-049,73.0,0,0,0,0,2,0,1,0,37,1,1,0,0.0,0.0,0.2,1,0,15,19,78.9,0,22,2,4,2,fedc1653,
+ESP-La Liga,2526,2025-08-31 Rayo Vallecano-Barcelona,Rayo Vallecano,Óscar Valentín,23.0,ESP,CM,31-011,15.0,0,0,0,0,0,0,0,0,7,2,0,1,0.0,0.0,0.0,0,0,1,3,33.3,0,1,0,0,0,38c8e28a,
+ESP-La Liga,2526,2025-09-12 Sevilla-Elche,Sevilla,Ørjan Nyland,13.0,NOR,GK,35-002,90.0,0,0,0,0,0,0,0,0,24,0,0,0,0.0,0.0,0.0,0,0,18,23,78.3,0,11,0,0,0,13448b32,
+ESP-La Liga,2526,2025-09-13 Athletic Club-Alavés,Athletic Club,Álex Berenguer,7.0,ESP,"RW,LW",30-071,79.0,0,0,0,0,1,1,0,0,66,3,1,2,0.1,0.1,0.3,6,0,34,51,66.7,4,26,3,3,3,7ac36542,
+ESP-La Liga,2526,2025-09-13 Atlético Madrid-Villarreal,Villarreal,Thomas Partey,16.0,GHA,CM,32-092,63.0,0,0,0,0,0,0,0,0,37,1,2,1,0.0,0.0,0.0,0,0,26,31,83.9,2,19,1,0,0,a84e557e,
+ESP-La Liga,2526,2025-09-13 Getafe-Oviedo,Oviedo,Álex Forés,19.0,ESP,FW,24-154,57.0,0,0,0,0,1,0,0,0,20,0,0,0,0.2,0.2,0.0,1,0,10,15,66.7,0,11,1,2,2,a25dff66,
+ESP-La Liga,2526,2025-09-13 Real Sociedad-Real Madrid,Real Sociedad,Álex Remiro,1.0,ESP,GK,30-173,90.0,0,0,0,0,0,0,0,0,31,0,0,0,0.0,0.0,0.0,0,0,25,29,86.2,0,18,0,0,0,980d729f,
+ESP-La Liga,2526,2025-09-14 Barcelona-Valencia,Valencia,Thierry Correia,12.0,POR,RB,26-189,26.0,0,0,0,0,0,0,0,0,12,0,0,0,0.0,0.0,0.0,1,0,8,12,66.7,1,5,1,0,0,2ed529d8,
+ESP-La Liga,2526,2025-09-14 Celta Vigo-Girona,Girona,Álex Moreno,24.0,ESP,LB,32-098,90.0,0,0,0,0,0,0,0,0,60,3,1,1,0.0,0.0,0.0,1,0,35,48,72.9,2,31,3,1,1,43519521,
+ESP-La Liga,2526,2025-09-14 Levante-Betis,Real Betis,Álvaro Vallés,1.0,ESP,GK,28-051,90.0,0,0,0,0,0,0,0,0,35,0,0,0,0.0,0.0,0.0,0,0,30,33,90.9,0,14,0,0,0,a9cd9aa4,
+ESP-La Liga,2526,2025-09-14 Osasuna-Rayo Vallecano,Rayo Vallecano,Óscar Trejo,8.0,ARG,CM,37-141,10.0,0,0,0,0,0,0,0,0,19,1,0,0,0.0,0.0,0.1,2,0,12,17,70.6,0,12,0,1,0,ba5552a6,
+ESP-La Liga,2526,2025-09-15 Espanyol-Mallorca,Mallorca,Vedat Muriqi,7.0,KVX,FW,31-144,90.0,2,0,1,1,12,6,0,0,45,0,0,0,1.6,0.8,0.0,1,0,21,27,77.8,1,16,1,0,0,d0c88999,
+ESP-La Liga,2526,2025-09-19 Betis-Real Sociedad,Real Sociedad,Álex Remiro,1.0,ESP,GK,30-179,90.0,0,0,0,0,0,0,0,0,42,0,0,0,0.0,0.0,0.0,0,0,29,38,76.3,0,25,0,0,0,98cdf1bd,
+ESP-La Liga,2526,2025-09-20 Alavés-Sevilla,Sevilla,Tanguy Nianzou,5.0,FRA,CB,23-105,74.0,0,0,0,0,1,0,1,0,47,1,0,2,0.0,0.0,0.0,0,0,36,39,92.3,1,31,0,0,0,b509a1bd,
+ESP-La Liga,2526,2025-09-20 Girona-Levante,Levante,Unai Vencedor Paris,12.0,ESP,CM,24-309,54.0,0,0,0,0,0,0,1,0,43,0,0,0,0.0,0.0,0.0,0,0,42,43,97.7,5,37,0,0,0,99926e5a,
+ESP-La Liga,2526,2025-09-20 Real Madrid-Espanyol,Real Madrid,Éder Militão,3.0,BRA,CB,27-245,90.0,1,0,0,0,2,1,0,0,113,2,0,6,0.1,0.1,0.1,2,0,94,101,93.1,8,88,1,1,0,965b0ab3,
+ESP-La Liga,2526,2025-09-20 Valencia-Athletic Club,Valencia,Mouctar Diakhaby,4.0,GUI,CB,28-275,90.0,0,0,0,0,2,1,0,0,53,1,0,0,0.2,0.2,0.0,1,0,35,39,89.7,4,25,1,0,0,d748045b,
+ESP-La Liga,2526,2025-09-20 Villarreal-Osasuna,Villarreal,Thomas Partey,16.0,GHA,CM,32-099,57.0,0,0,0,0,1,0,0,0,47,2,1,0,0.0,0.0,0.0,0,0,37,42,88.1,1,23,0,0,0,dc81b56c,
+ESP-La Liga,2526,2025-09-21 Barcelona-Getafe,Getafe,Álex Sancris,18.0,ESP,FW,28-246,11.0,0,0,0,0,0,0,0,0,6,0,0,0,0.0,0.0,0.0,0,0,3,4,75.0,0,5,0,0,0,0c64b4c3,
+ESP-La Liga,2526,2025-09-21 Elche-Oviedo,Oviedo,Álex Forés,19.0,ESP,RW,24-162,20.0,0,0,0,0,2,2,0,0,8,0,0,0,0.1,0.1,0.0,1,0,3,4,75.0,0,5,2,0,0,c533e103,
+ESP-La Liga,2526,2025-09-21 Mallorca-Atlético Madrid,Mallorca,Vedat Muriqi,7.0,KVX,FW,31-150,90.0,1,0,0,0,1,1,0,0,35,0,0,0,0.4,0.4,0.0,1,0,14,26,53.8,1,21,0,2,1,9b780361,
+ESP-La Liga,2526,2025-09-21 Rayo Vallecano-Celta Vigo,Rayo Vallecano,Óscar Valentín,23.0,ESP,CM,31-032,90.0,0,0,0,0,0,0,0,0,62,5,0,2,0.0,0.0,0.0,2,0,47,51,92.2,6,37,1,0,0,ec3f1f8d,
+ESP-La Liga,2526,2025-09-23 Athletic Club-Girona,Girona,Álex Moreno,24.0,ESP,LB,32-107,90.0,0,0,0,0,0,0,0,0,44,0,2,2,0.0,0.0,0.0,0,0,24,30,80.0,2,11,1,0,0,c573f04e,
+ESP-La Liga,2526,2025-09-23 Espanyol-Valencia,Valencia,Thierry Correia,12.0,POR,RB,26-198,20.0,0,0,0,0,0,0,0,0,4,0,0,0,0.0,0.0,0.0,0,0,2,3,66.7,0,2,1,0,0,4866d782,
+ESP-La Liga,2526,2025-09-23 Levante-Real Madrid,Real Madrid,Álvaro Carreras,18.0,ESP,CB,22-184,81.0,0,0,0,0,0,0,1,0,102,1,2,1,0.0,0.0,0.3,1,1,83,91,91.2,7,54,0,3,2,74a8527b,
+ESP-La Liga,2526,2025-09-23 Sevilla-Villarreal,Villarreal,Thomas Partey,16.0,GHA,CM,32-102,7.0,0,0,0,0,0,0,0,0,4,0,1,0,0.0,0.0,0.0,0,0,1,1,100.0,0,1,0,0,0,c458c61d,
+ESP-La Liga,2526,2025-09-24 Atlético Madrid-Rayo Vallecano,Rayo Vallecano,Óscar Valentín,23.0,ESP,CM,31-035,65.0,0,0,0,0,1,0,0,0,31,4,1,1,0.0,0.0,0.0,1,1,17,20,85.0,1,10,0,0,0,16153495,
+ESP-La Liga,2526,2025-09-24 Getafe-Alavés,Getafe,Álex Sancris,18.0,ESP,LW,28-249,45.0,0,0,0,0,1,0,0,0,15,0,0,0,0.0,0.0,0.0,1,0,6,11,54.5,0,11,0,1,0,eaae4ec9,
+ESP-La Liga,2526,2025-09-24 Real Sociedad-Mallorca,Real Sociedad,Álex Remiro,1.0,ESP,GK,30-184,90.0,0,0,0,0,0,0,0,0,36,0,0,0,0.0,0.0,0.0,0,0,27,35,77.1,0,24,0,0,0,7c305a21,
+ESP-La Liga,2526,2025-09-25 Osasuna-Elche,Osasuna,Víctor Muñoz,21.0,ESP,"FW,AM",22-074,71.0,1,0,0,0,3,2,0,0,36,1,0,3,0.2,0.2,0.0,3,0,12,16,75.0,1,18,2,5,1,f9d04c1d,
+ESP-La Liga,2526,2025-09-25 Oviedo-Barcelona,Oviedo,Álex Forés,19.0,ESP,FW,24-166,16.0,0,0,0,0,0,0,0,0,2,0,0,0,0.0,0.0,0.0,0,0,1,1,100.0,0,0,0,0,0,fa8efe81,
+ESP-La Liga,2526,2025-09-26 Girona-Espanyol,Girona,Álex Moreno,24.0,ESP,"WB,LB,LM",32-110,90.0,0,0,0,0,2,0,0,0,62,0,0,1,0.0,0.0,0.0,4,0,37,51,72.5,3,31,5,3,2,c3953d4e,
+ESP-La Liga,2526,2025-09-27 Atlético Madrid-Real Madrid,Real Madrid,Éder Militão,3.0,BRA,CB,27-252,45.0,0,0,0,0,0,0,0,0,35,2,0,0,0.0,0.0,0.0,0,0,31,34,91.2,0,17,0,0,0,33523b09,
+ESP-La Liga,2526,2025-09-27 Getafe-Levante,Levante,Unai Vencedor Paris,12.0,ESP,CM,24-316,61.0,0,0,0,0,0,0,0,0,25,2,0,2,0.0,0.0,0.2,2,0,9,17,52.9,1,8,0,0,0,8093d85d,
+ESP-La Liga,2526,2025-09-27 Mallorca-Alavés,Mallorca,Vedat Muriqi,7.0,KVX,FW,31-156,67.0,0,0,0,0,1,0,0,0,24,0,0,0,0.0,0.0,0.0,1,0,12,18,66.7,2,11,1,2,2,61231d2f,
+ESP-La Liga,2526,2025-09-27 Villarreal-Athletic Club,Villarreal,Thomas Partey,16.0,GHA,CM,32-106,71.0,0,0,0,0,2,1,0,0,43,0,2,2,0.0,0.0,0.0,3,0,26,35,74.3,4,23,1,0,0,69831ee1,
+ESP-La Liga,2526,2025-09-28 Barcelona-Real Sociedad,Real Sociedad,Álvaro Odriozola,20.0,ESP,RB,29-288,56.0,1,0,0,0,1,1,0,0,23,3,0,2,0.6,0.6,0.0,0,0,12,14,85.7,0,7,2,0,0,65ee8953,
+ESP-La Liga,2526,2025-09-28 Betis-Osasuna,Real Betis,Ángel Ortíz,40.0,ESP,RB,21-065,14.0,0,0,0,0,0,0,0,0,12,1,0,0,0.0,0.0,0.0,0,0,8,9,88.9,0,4,0,0,0,a54a3fcb,
+ESP-La Liga,2526,2025-09-28 Elche-Celta Vigo,Elche,Álvaro Rodríguez,20.0,URU,FW,21-076,27.0,0,0,0,0,4,2,0,0,13,0,0,0,0.8,0.8,0.0,3,1,7,9,77.8,0,12,1,3,3,fdaa9b8b,
+ESP-La Liga,2526,2025-09-28 Rayo Vallecano-Sevilla,Sevilla,Ruben Vargas,11.0,SUI,"RW,LW",27-054,68.0,0,0,0,0,1,0,0,0,35,2,2,0,0.1,0.1,0.0,1,0,10,22,45.5,2,15,3,5,1,01a13602,
+ESP-La Liga,2526,2025-09-30 Valencia-Oviedo,Valencia,Mouctar Diakhaby,4.0,GUI,CB,28-285,90.0,0,0,0,0,1,1,0,0,78,0,1,0,0.0,0.0,0.0,3,0,61,70,87.1,4,54,0,1,1,e405826e,
+ESP-La Liga,2526,2025-10-03 Osasuna-Getafe,Osasuna,Víctor Muñoz,21.0,ESP,FW,22-082,83.0,0,1,0,0,0,0,0,0,29,0,0,0,0.0,0.0,0.1,3,1,14,22,63.6,0,21,2,8,4,522fce4d,
+ESP-La Liga,2526,2025-10-04 Athletic Club-Mallorca,Mallorca,Vedat Muriqi,7.0,KVX,FW,31-163,90.0,0,0,0,0,2,0,1,0,27,0,1,1,0.3,0.3,0.0,0,0,10,15,66.7,0,15,1,0,0,a0548327,
+ESP-La Liga,2526,2025-10-04 Girona-Valencia,Valencia,Thierry Correia,12.0,POR,RB,26-209,71.0,0,0,0,0,1,1,0,0,44,1,1,0,0.0,0.0,0.0,2,0,34,39,87.2,2,25,0,0,0,20544d69,
+ESP-La Liga,2526,2025-10-04 Oviedo-Levante,Oviedo,Álex Forés,19.0,ESP,FW,24-175,8.0,0,0,0,0,1,0,0,0,4,0,0,0,0.1,0.1,0.0,0,0,0,2,0.0,0,2,1,0,0,f534cd59,
+ESP-La Liga,2526,2025-10-04 Real Madrid-Villarreal,Villarreal,Thomas Partey,16.0,GHA,CM,32-113,90.0,0,0,0,0,2,0,0,0,54,3,1,4,0.0,0.0,0.0,2,0,35,42,83.3,4,33,2,3,1,2aff6c8b,
+ESP-La Liga,2526,2025-10-05 Alavés-Elche,Elche,Álvaro Rodríguez,20.0,URU,FW,21-083,84.0,0,0,0,0,0,0,0,0,32,0,0,0,0.0,0.0,0.0,0,0,15,20,75.0,0,15,0,5,3,35cfade6,
+ESP-La Liga,2526,2025-10-05 Celta Vigo-Atlético Madrid,Celta Vigo,Óscar Mingueza,3.0,ESP,WB,26-145,90.0,0,0,0,0,1,0,0,0,99,2,0,2,0.0,0.0,0.5,4,0,77,93,82.8,5,63,1,0,0,07058ac6,
+ESP-La Liga,2526,2025-10-05 Espanyol-Betis,Real Betis,Valentín Gómez,16.0,ARG,CB,22-101,90.0,0,0,0,0,1,0,1,0,59,2,0,1,0.1,0.1,0.0,0,0,35,42,83.3,1,33,0,0,0,a8f0fd7e,
+ESP-La Liga,2526,2025-10-05 Real Sociedad-Rayo Vallecano,Real Sociedad,Álex Remiro,1.0,ESP,GK,30-195,90.0,0,0,0,0,0,0,0,0,48,0,0,0,0.0,0.0,0.0,0,0,37,45,82.2,0,34,0,0,0,301cda5f,
+ESP-La Liga,2526,2025-10-05 Sevilla-Barcelona,Sevilla,Ruben Vargas,11.0,SUI,LW,27-061,72.0,0,1,0,0,0,0,0,0,37,1,0,0,0.0,0.0,0.5,3,2,23,32,71.9,0,15,3,2,1,bc939aab,
+ESP-La Liga,2526,2025-10-17 Oviedo-Espanyol,Oviedo,Álex Forés,19.0,ESP,LW,24-188,11.0,0,0,0,0,1,0,0,0,6,0,0,0,0.1,0.1,0.0,1,0,3,3,100.0,0,4,0,0,0,8dcc7a17,
+ESP-La Liga,2526,2025-10-18 Atlético Madrid-Osasuna,Osasuna,Víctor Muñoz,21.0,ESP,"LW,FW,CM",22-097,84.0,0,0,0,0,2,0,0,0,34,1,0,1,0.2,0.2,0.2,3,0,14,22,63.6,0,24,2,5,1,d8332af4,
+ESP-La Liga,2526,2025-10-18 Barcelona-Girona,Girona,Álex Moreno,24.0,ESP,LB,32-132,90.0,0,0,0,0,0,0,1,0,46,2,0,1,0.0,0.0,0.2,2,0,25,34,73.5,5,20,2,2,0,e1d1e807,
+ESP-La Liga,2526,2025-10-18 Sevilla-Mallorca,Sevilla,Ruben Vargas,11.0,SUI,LW,27-074,87.0,1,0,0,0,5,2,0,0,52,0,1,0,0.3,0.3,0.2,4,0,25,41,61.0,2,31,3,1,1,feb28348,
+ESP-La Liga,2526,2025-10-18 Villarreal-Betis,Villarreal,Tani Oluwaseyi,21.0,CAN,FW,25-156,62.0,0,0,0,0,1,1,0,0,12,1,0,2,0.0,0.0,0.0,0,0,1,2,50.0,0,4,0,0,0,2cb774e5,
+ESP-La Liga,2526,2025-10-19 Celta Vigo-Real Sociedad,Real Sociedad,Álex Remiro,1.0,ESP,GK,30-209,90.0,0,0,0,0,0,0,0,0,28,0,0,0,0.0,0.0,0.0,0,0,24,27,88.9,0,19,0,0,0,80c28734,
+ESP-La Liga,2526,2025-10-19 Elche-Athletic Club,Elche,Álvaro Núñez,15.0,ESP,RB,25-104,88.0,0,0,0,0,0,0,0,0,61,0,2,0,0.0,0.0,0.0,1,0,51,58,87.9,7,32,1,0,0,f76197a8,
+ESP-La Liga,2526,2025-10-19 Getafe-Real Madrid,Real Madrid,Éder Militão,3.0,BRA,CB,27-274,90.0,0,0,0,0,1,1,0,0,91,1,2,0,0.0,0.0,0.0,5,1,68,79,86.1,4,32,0,0,0,cc0d078a,
+ESP-La Liga,2526,2025-10-19 Levante-Rayo Vallecano,Rayo Vallecano,Óscar Valentín,23.0,ESP,DM,31-060,90.0,0,0,0,0,0,0,0,0,49,5,1,1,0.0,0.0,0.0,0,0,28,29,96.6,6,19,0,0,0,f38a8a8a,
+ESP-La Liga,2526,2025-10-20 Alavés-Valencia,Valencia,Thierry Correia,12.0,POR,RB,26-225,90.0,0,0,0,0,0,0,0,0,51,3,2,1,0.0,0.0,0.0,0,0,27,39,69.2,2,18,0,0,0,a11ac76d,
+ESP-La Liga,2526,2025-10-24 Real Sociedad-Sevilla,Sevilla,Ruben Vargas,11.0,SUI,"LW,LM",27-080,90.0,0,0,0,0,2,0,0,0,50,0,0,1,0.1,0.1,0.0,3,0,31,40,77.5,2,30,0,3,0,1de126e4,
+ESP-La Liga,2526,2025-10-25 Athletic Club-Getafe,Getafe,Mauro Arambarri,8.0,URU,DM,30-025,90.0,0,0,0,0,1,0,0,0,39,4,0,1,0.1,0.1,0.0,2,0,17,27,63.0,2,10,0,3,1,8ba16a61,
+ESP-La Liga,2526,2025-10-25 Espanyol-Elche,Espanyol,Urko González,4.0,ESP,"CM,DM",24-219,16.0,0,0,0,0,0,0,0,0,6,0,2,0,0.0,0.0,0.0,0,0,2,2,100.0,0,1,0,0,0,01f0d9f3,
+ESP-La Liga,2526,2025-10-25 Girona-Oviedo,Oviedo,Santiago Colombatto,11.0,ARG,RM,28-281,90.0,0,1,0,0,0,0,1,0,51,3,1,3,0.0,0.0,0.3,3,1,32,39,82.1,5,25,0,0,0,c0381411,
+ESP-La Liga,2526,2025-10-25 Valencia-Villarreal,Villarreal,Thomas Partey,16.0,GHA,CM,32-134,23.0,0,0,0,0,0,0,0,0,18,0,0,1,0.0,0.0,0.0,0,0,13,16,81.3,1,16,1,0,0,8a811174,
+ESP-La Liga,2526,2025-10-26 Mallorca-Levante,Mallorca,Vedat Muriqi,7.0,KVX,FW,31-185,82.0,0,0,0,0,2,1,0,0,25,0,0,1,0.2,0.2,0.1,2,0,13,16,81.3,1,16,0,0,0,8aeb0904,
+ESP-La Liga,2526,2025-10-26 Osasuna-Celta Vigo,Osasuna,Víctor Muñoz,21.0,ESP,RW,22-105,81.0,0,0,0,0,3,2,0,0,45,1,0,1,0.1,0.1,0.0,1,1,24,33,72.7,1,32,5,1,0,da9da8f5,
+ESP-La Liga,2526,2025-10-26 Rayo Vallecano-Alavés,Rayo Vallecano,Óscar Valentín,23.0,ESP,CM,31-067,82.0,0,0,0,0,0,0,0,0,53,2,1,2,0.0,0.0,0.0,1,0,38,41,92.7,2,32,0,2,0,1447fc04,
+ESP-La Liga,2526,2025-10-26 Real Madrid-Barcelona,Real Madrid,Éder Militão,3.0,BRA,CB,27-281,90.0,0,1,0,0,2,0,1,0,38,4,0,1,0.1,0.1,0.8,1,1,23,25,92.0,1,15,0,1,0,9c9d1f09,
+ESP-La Liga,2526,2025-10-27 Betis-Atlético Madrid,Real Betis,Sofyan Amrabat,14.0,MAR,DM,29-067,90.0,0,0,0,0,0,0,1,0,83,2,0,0,0.0,0.0,0.1,5,0,68,78,87.2,9,57,2,0,0,4ed4de50,
+ESP-La Liga,2526,2025-10-31 Getafe-Girona,Girona,Álex Moreno,24.0,ESP,LB,32-145,90.0,0,0,0,0,0,0,0,0,61,1,3,0,0.0,0.0,0.0,0,0,28,44,63.6,3,29,3,3,0,5fd9bc05,
+ESP-La Liga,2526,2025-11-01 Atlético Madrid-Sevilla,Sevilla,Tanguy Nianzou,5.0,FRA,CB,23-147,45.0,0,0,0,0,1,0,1,0,38,2,0,0,0.0,0.0,0.0,0,0,29,30,96.7,0,22,0,0,0,25430036,
+ESP-La Liga,2526,2025-11-01 Real Madrid-Valencia,Valencia,Thierry Correia,12.0,POR,RB,26-237,54.0,0,0,0,0,0,0,0,0,38,4,1,0,0.0,0.0,0.0,0,0,17,25,68.0,0,10,1,0,0,5333666a,
+ESP-La Liga,2526,2025-11-01 Real Sociedad-Athletic Club,Real Sociedad,Álex Remiro,1.0,ESP,GK,30-222,90.0,0,0,0,0,0,0,0,0,56,0,0,0,0.0,0.0,0.0,0,0,41,54,75.9,0,40,0,0,0,78cc3134,
+ESP-La Liga,2526,2025-11-01 Villarreal-Rayo Vallecano,Villarreal,Thomas Partey,16.0,GHA,CM,32-141,90.0,0,0,0,0,0,0,0,0,58,0,1,2,0.0,0.0,0.0,1,0,46,51,90.2,2,27,3,1,0,5524deb2,
+ESP-La Liga,2526,2025-11-02 Alavés-Espanyol,Espanyol,Urko González,4.0,ESP,CM,24-227,11.0,0,0,0,0,0,0,0,0,9,0,0,0,0.0,0.0,0.0,0,0,6,8,75.0,0,5,0,0,0,641ac213,
+ESP-La Liga,2526,2025-11-02 Barcelona-Elche,Elche,Álvaro Rodríguez,20.0,URU,FW,21-111,17.0,0,0,0,0,0,0,0,0,2,0,0,0,0.0,0.0,0.0,0,0,1,1,100.0,0,3,1,0,0,3af93275,
+ESP-La Liga,2526,2025-11-02 Betis-Mallorca,Real Betis,Álvaro Vallés,1.0,ESP,GK,28-100,90.0,0,0,0,0,0,0,0,0,42,0,0,0,0.0,0.0,0.0,0,0,34,41,82.9,0,24,0,0,0,f12eb85f,
+ESP-La Liga,2526,2025-11-02 Levante-Celta Vigo,Levante,Víctor García,17.0,ESP,"RW,RM",28-047,45.0,0,0,0,0,0,0,0,0,20,0,0,0,0.0,0.0,0.1,1,0,11,18,61.1,0,10,2,1,1,44957334,
+ESP-La Liga,2526,2025-11-03 Oviedo-Osasuna,Oviedo,Santiago Colombatto,11.0,ARG,DM,28-290,90.0,0,0,0,0,1,0,1,0,46,2,0,0,0.0,0.0,0.7,2,0,30,40,75.0,2,17,0,0,0,1a73a7a7,
+ESP-La Liga,2526,2025-11-07 Elche-Real Sociedad,Real Sociedad,Álex Remiro,1.0,ESP,GK,30-228,90.0,0,0,0,0,0,0,0,0,40,0,0,0,0.0,0.0,0.0,1,0,26,39,66.7,0,26,0,0,0,7e562e60,
+ESP-La Liga,2526,2025-11-08 Atlético Madrid-Levante,Levante,Víctor García,17.0,ESP,RB,28-053,5.0,0,0,0,0,0,0,0,0,8,0,0,0,0.0,0.0,0.0,0,0,6,7,85.7,0,4,0,0,0,8929b733,
+ESP-La Liga,2526,2025-11-08 Espanyol-Villarreal,Villarreal,Thomas Partey,16.0,GHA,CM,32-148,90.0,0,0,0,0,1,0,0,0,57,3,0,0,0.1,0.1,0.0,1,0,41,47,87.2,8,40,2,0,0,20adddf1,
+ESP-La Liga,2526,2025-11-08 Girona-Alavés,Girona,Álex Moreno,24.0,ESP,LB,32-153,90.0,0,0,0,0,0,0,0,0,53,2,2,0,0.0,0.0,0.0,3,1,38,43,88.4,7,29,3,3,1,a9b7c284,
+ESP-La Liga,2526,2025-11-08 Sevilla-Osasuna,Sevilla,Tanguy Nianzou,5.0,FRA,CB,23-154,90.0,0,0,0,0,1,0,1,0,64,2,0,0,0.0,0.0,0.0,0,0,40,47,85.1,3,34,0,0,0,615a800e,
+ESP-La Liga,2526,2025-11-09 Athletic Club-Oviedo,Oviedo,Álex Forés,19.0,ESP,LW,24-211,6.0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0,0,0,0,,0,0,0,0,0,7c8c63b7,
+ESP-La Liga,2526,2025-11-09 Celta Vigo-Barcelona,Celta Vigo,Óscar Mingueza,3.0,ESP,RM,26-180,45.0,0,0,0,0,0,0,0,0,36,1,0,1,0.0,0.0,0.0,2,1,24,33,72.7,3,23,0,1,1,12962665,
+ESP-La Liga,2526,2025-11-09 Mallorca-Getafe,Mallorca,Vedat Muriqi,7.0,KVX,FW,31-199,87.0,1,0,0,0,2,1,0,0,29,0,0,0,0.6,0.6,0.0,0,0,9,15,60.0,1,15,0,2,0,26d939ed,
+ESP-La Liga,2526,2025-11-09 Rayo Vallecano-Real Madrid,Real Madrid,Éder Militão,3.0,BRA,CB,27-295,45.0,0,0,0,0,3,1,0,0,25,0,0,0,0.1,0.1,0.0,2,0,15,19,78.9,1,10,0,0,0,3ecfed22,
+ESP-La Liga,2526,2025-11-09 Valencia-Betis,Valencia,Thierry Correia,12.0,POR,RB,26-245,90.0,0,0,0,0,0,0,0,0,62,1,3,3,0.0,0.0,0.0,3,0,39,47,83.0,2,31,2,3,1,4d62f580,
+ESP-La Liga,2526,2025-11-21 Valencia-Levante,Valencia,Thierry Correia,12.0,POR,RB,26-257,84.0,0,0,0,0,1,0,1,0,69,3,1,0,0.0,0.0,0.1,5,0,51,56,91.1,8,35,2,1,1,108224dc,
+ESP-La Liga,2526,2025-11-22 Alavés-Celta Vigo,Celta Vigo,Óscar Mingueza,3.0,ESP,RM,26-193,25.0,0,0,0,0,0,0,0,0,22,3,0,0,0.0,0.0,0.0,1,0,12,17,70.6,1,8,0,1,0,6cfad186,
+ESP-La Liga,2526,2025-11-22 Barcelona-Athletic Club,Barcelona,Ronald Araújo,4.0,URU,CB,26-260,45.0,0,0,0,0,0,0,0,0,49,0,0,0,0.0,0.0,0.0,0,0,43,47,91.5,2,36,1,0,0,4dfa8af6,
+ESP-La Liga,2526,2025-11-22 Osasuna-Real Sociedad,Real Sociedad,Álex Remiro,1.0,ESP,GK,30-243,90.0,0,0,0,0,0,0,0,0,44,0,0,0,0.0,0.0,0.0,0,0,26,41,63.4,0,28,0,0,0,5a54dd68,
+ESP-La Liga,2526,2025-11-22 Villarreal-Mallorca,Villarreal,Thomas Partey,16.0,GHA,CM,32-162,62.0,0,0,0,0,0,0,0,0,48,1,2,0,0.0,0.0,0.2,4,0,37,41,90.2,3,25,2,1,1,420389dd,
+ESP-La Liga,2526,2025-11-23 Betis-Girona,Real Betis,Álvaro Vallés,1.0,ESP,GK,28-121,90.0,0,0,0,0,0,0,0,0,42,0,0,0,0.0,0.0,0.0,0,0,30,42,71.4,0,29,0,0,0,9741ae27,
+ESP-La Liga,2526,2025-11-23 Elche-Real Madrid,Real Madrid,Álvaro Carreras,18.0,ESP,"CB,LB",22-245,87.0,0,0,0,0,0,0,0,0,64,2,1,1,0.0,0.0,0.0,1,0,49,59,83.1,10,34,1,0,0,5a7f1446,
+ESP-La Liga,2526,2025-11-23 Getafe-Atlético Madrid,Getafe,Álex Sancris,18.0,ESP,"RM,CM",28-309,5.0,0,0,0,0,0,0,0,0,10,0,1,1,0.0,0.0,0.0,1,0,5,9,55.6,0,5,1,0,0,bbf0b969,
+ESP-La Liga,2526,2025-11-23 Oviedo-Rayo Vallecano,Rayo Vallecano,Óscar Valentín,23.0,ESP,DM,31-095,85.0,0,0,0,0,0,0,0,0,50,1,3,0,0.0,0.0,0.0,0,0,36,40,90.0,6,31,1,0,0,b71d49f4,
+ESP-La Liga,2526,2025-11-24 Espanyol-Sevilla,Sevilla,Ruben Vargas,11.0,SUI,LW,27-111,53.0,0,0,0,0,1,0,0,0,33,1,0,1,0.1,0.1,0.0,0,0,12,23,52.2,3,21,1,5,2,0fea36e0,
+ESP-La Liga,2526,2025-11-28 Getafe-Elche,Getafe,Álex Sancris,18.0,ESP,LM,28-314,79.0,0,0,0,0,3,1,0,0,25,1,0,1,0.2,0.2,0.0,0,0,6,18,33.3,0,13,1,0,0,e3e0f00b,
+ESP-La Liga,2526,2025-11-29 Atlético Madrid-Oviedo,Oviedo,Álex Forés,19.0,ESP,FW,24-231,16.0,0,0,0,0,0,0,0,0,4,0,1,0,0.0,0.0,0.0,0,0,3,3,100.0,0,1,0,0,0,c7d4ed0a,
+ESP-La Liga,2526,2025-11-29 Barcelona-Alavés,Barcelona,Robert Lewandowski,9.0,POL,FW,37-100,59.0,0,1,0,0,2,2,0,0,20,1,0,0,0.2,0.2,0.5,2,0,11,12,91.7,2,12,1,1,1,29e7e630,
+ESP-La Liga,2526,2025-11-29 Levante-Athletic Club,Levante,Víctor García,17.0,ESP,"CB,RB",28-074,33.0,0,0,0,0,1,1,0,0,27,0,2,0,0.1,0.1,0.2,2,0,19,24,79.2,0,12,1,2,1,47e1baed,
+ESP-La Liga,2526,2025-11-29 Mallorca-Osasuna,Osasuna,Víctor Muñoz,21.0,ESP,"RW,LW",22-139,75.0,0,0,0,0,1,0,0,0,31,2,0,0,0.0,0.0,0.1,1,0,10,21,47.6,1,20,5,3,0,6fbf6e83,
+FRA-Ligue 1,2526,2025-08-15 Rennes-Marseille,Rennes,Valentin Rongier,21.0,FRA,CM,30-251,90.0,0,0,0,0,1,1,1,0,34,1,0,1,0.0,0.0,0.0,2,1,25,26,96.2,0,10,0,0,0,fbd5fc84,
+FRA-Ligue 1,2526,2025-08-16 Lens-Lyon,Lyon,Tyler Morton,23.0,ENG,DM,22-289,90.0,0,0,0,0,0,0,0,0,59,3,0,0,0.0,0.0,0.1,2,0,35,51,68.6,0,31,0,2,2,5959d3ad,
+FRA-Ligue 1,2526,2025-08-16 Monaco-Le Havre,Monaco,Vanderson,2.0,BRA,RB,24-056,28.0,0,0,0,0,0,0,0,0,24,3,0,0,0.0,0.0,0.0,1,1,15,18,83.3,1,9,1,0,0,772d8629,
+FRA-Ligue 1,2526,2025-08-16 Nice-Toulouse,Toulouse,Yann Gboho,10.0,FRA,LW,24-214,90.0,0,0,0,0,2,0,0,0,27,1,0,2,0.1,0.1,0.1,6,2,13,17,76.5,3,21,5,8,7,086666a1,
+FRA-Ligue 1,2526,2025-08-17 Angers-Paris FC,Paris FC,Vincent Marchetti,4.0,FRA,CM,28-044,30.0,0,0,0,0,2,0,0,0,19,0,0,1,0.1,0.1,0.0,2,0,14,15,93.3,3,12,3,1,1,c69996e3,
+FRA-Ligue 1,2526,2025-08-17 Auxerre-Lorient,Lorient,Tosin Aiyegun,15.0,BEN,RW,27-052,90.0,0,0,0,0,4,0,0,0,26,0,0,0,0.9,0.9,0.0,3,0,13,18,72.2,2,17,0,3,2,460d3465,
+FRA-Ligue 1,2526,2025-08-17 Brest-Lille,Lille,Vincent Burlet,41.0,BEL,LB,19-328,19.0,0,0,0,0,0,0,0,0,18,0,0,0,0.0,0.0,0.5,2,0,15,16,93.8,2,13,0,1,0,d26fb352,
+FRA-Ligue 1,2526,2025-08-17 Metz-Strasbourg,Strasbourg,Valentín Barco,32.0,ARG,"CM,CB",21-025,90.0,0,0,0,0,0,0,0,0,85,1,0,0,0.0,0.0,0.0,4,1,57,75,76.0,14,62,3,8,4,df64d32a,
+FRA-Ligue 1,2526,2025-08-17 Nantes-Paris S-G,Paris Saint-Germain,Warren Zaïre-Emery,33.0,FRA,"RB,RM",19-162,90.0,0,0,0,0,0,0,0,0,98,2,1,2,0.0,0.0,0.0,2,0,85,92,92.4,15,56,6,1,0,8ed2fa41,
+FRA-Ligue 1,2526,2025-08-22 Paris S-G-Angers,Paris Saint-Germain,Willian Pacho,51.0,ECU,CB,23-310,90.0,0,0,0,0,0,0,0,0,73,1,0,1,0.0,0.0,0.0,0,0,68,69,98.6,2,42,0,0,0,d1b5836d,
+FRA-Ligue 1,2526,2025-08-23 Lyon-Metz,Metz,Sadibou Sané,38.0,SEN,CB,21-074,90.0,0,0,0,0,0,0,0,0,80,3,1,2,0.0,0.0,0.0,0,0,67,71,94.4,3,45,0,0,0,6df797c8,
+FRA-Ligue 1,2526,2025-08-23 Marseille-Paris FC,Paris FC,Willem Geubbels,9.0,FRA,FW,24-007,63.0,0,0,0,0,1,0,0,0,10,0,0,0,0.1,0.1,0.0,1,0,5,6,83.3,1,3,0,0,0,7c56af85,
+FRA-Ligue 1,2526,2025-08-23 Nice-Auxerre,Nice,Yehvann Diouf,80.0,SEN,GK,25-280,90.0,0,0,0,0,0,0,0,0,29,0,0,0,0.0,0.0,0.0,0,0,19,22,86.4,0,16,0,0,0,1a63326e,
+FRA-Ligue 1,2526,2025-08-24 Le Havre-Lens,Lens,Wesley Saïd,22.0,FRA,AM,30-127,88.0,1,1,1,1,2,1,0,0,34,0,0,0,0.9,0.1,0.1,1,1,20,22,90.9,5,19,3,1,0,ecb4ebba,
+FRA-Ligue 1,2526,2025-08-24 Lille-Monaco,Monaco,Vanderson,2.0,BRA,RB,24-064,17.0,0,0,0,0,1,0,0,0,21,0,2,0,0.1,0.1,0.4,1,0,12,16,75.0,1,9,1,2,1,1c61c286,
+FRA-Ligue 1,2526,2025-08-24 Lorient-Rennes,Rennes,Valentin Rongier,21.0,FRA,CM,30-260,90.0,0,0,0,0,0,0,0,0,72,1,0,3,0.0,0.0,0.0,3,0,54,64,84.4,4,29,0,1,0,c085ae64,
+FRA-Ligue 1,2526,2025-08-24 Strasbourg-Nantes,Strasbourg,Valentín Barco,32.0,ARG,CB,21-032,50.0,0,0,0,0,0,0,0,0,33,0,1,0,0.0,0.0,0.0,0,0,25,29,86.2,5,12,0,1,0,f5b0aa33,
+FRA-Ligue 1,2526,2025-08-24 Toulouse-Brest,Toulouse,Yann Gboho,10.0,FRA,"LW,LM",24-222,70.0,0,0,0,0,0,0,0,0,26,2,0,0,0.0,0.0,0.0,1,0,8,12,66.7,3,19,3,10,3,d9a23dcd,
+FRA-Ligue 1,2526,2025-08-29 Lens-Brest,Lens,Wesley Saïd,22.0,FRA,AM,30-132,89.0,0,0,0,0,1,1,0,0,29,0,0,1,0.2,0.2,0.3,3,0,18,26,69.2,7,19,0,2,2,ccf514b7,
+FRA-Ligue 1,2526,2025-08-30 Lorient-Lille,Lorient,Tosin Aiyegun,15.0,BEN,AM,27-065,67.0,1,0,0,0,1,1,0,0,10,0,0,0,0.4,0.0,0.0,0,0,6,9,66.7,1,4,1,0,0,fecb23de,
+FRA-Ligue 1,2526,2025-08-30 Nantes-Auxerre,Nantes,Yassine Benhattab,90.0,FRA,RW,22-285,86.0,0,0,0,0,0,0,0,0,34,2,0,0,0.0,0.0,0.0,1,0,16,23,69.6,2,15,2,2,2,9db213a2,
+FRA-Ligue 1,2526,2025-08-30 Toulouse-Paris S-G,Toulouse,Yann Gboho,10.0,FRA,LM,24-228,90.0,1,0,0,0,1,1,0,0,37,1,1,0,0.6,0.6,0.0,4,0,19,28,67.9,4,28,2,5,3,3a38fbf2,
+FRA-Ligue 1,2526,2025-08-31 Angers-Rennes,Rennes,Valentin Rongier,21.0,FRA,CM,30-267,90.0,0,0,0,0,0,0,0,0,83,1,1,1,0.0,0.0,0.0,4,0,72,80,90.0,10,30,0,1,1,e7cbffb3,
+FRA-Ligue 1,2526,2025-08-31 Le Havre-Nice,Nice,Yehvann Diouf,80.0,SEN,GK,25-288,90.0,0,0,0,0,0,0,0,0,36,0,0,0,0.0,0.0,0.0,0,0,34,36,94.4,0,30,0,0,0,d7190d58,
+FRA-Ligue 1,2526,2025-08-31 Lyon-Marseille,Marseille,Ulisses Garcia,6.0,SUI,LB,29-232,45.0,0,0,0,0,0,0,0,0,23,1,0,1,0.0,0.0,0.0,0,0,15,18,83.3,1,10,2,1,1,2e7d7c7d,
+FRA-Ligue 1,2526,2025-08-31 Monaco-Strasbourg,Strasbourg,Valentín Barco,32.0,ARG,"CB,AM",21-039,90.0,0,0,0,0,1,0,0,0,76,4,0,1,0.0,0.0,0.4,6,0,55,65,84.6,8,50,2,3,1,9fadc7e1,
+FRA-Ligue 1,2526,2025-08-31 Paris FC-Metz,Paris FC,Willem Geubbels,9.0,FRA,FW,24-015,65.0,0,0,0,0,1,0,0,0,22,0,0,2,0.0,0.0,0.2,2,0,11,16,68.8,1,8,2,0,0,adae2347,
+FRA-Ligue 1,2526,2025-09-12 Marseille-Lorient,Marseille,Timothy Weah,22.0,USA,LW,25-202,60.0,0,0,0,0,1,1,0,0,38,1,0,0,0.1,0.1,0.1,2,0,30,34,88.2,1,22,4,0,0,eaff4ee4,
+FRA-Ligue 1,2526,2025-09-13 Auxerre-Monaco,Monaco,Vanderson,2.0,BRA,RB,24-084,90.0,0,1,0,0,0,0,0,0,94,2,3,0,0.0,0.0,0.2,2,1,62,77,80.5,7,46,4,4,1,f3a8d388,
+FRA-Ligue 1,2526,2025-09-13 Nice-Nantes,Nice,Yehvann Diouf,80.0,SEN,GK,25-301,90.0,0,0,0,0,0,0,0,0,37,0,0,0,0.0,0.0,0.0,0,0,22,35,62.9,0,24,0,0,0,3bd330c7,
+FRA-Ligue 1,2526,2025-09-14 Brest-Paris FC,Paris FC,Willem Geubbels,9.0,FRA,FW,24-029,59.0,1,0,0,0,1,1,0,0,23,0,0,0,0.4,0.4,0.2,1,0,10,14,71.4,0,7,1,1,0,52e5e5bd,
+FRA-Ligue 1,2526,2025-09-14 Lille-Toulouse,Toulouse,Yann Gboho,10.0,FRA,LW,24-243,90.0,0,0,0,0,0,0,0,0,26,0,1,0,0.0,0.0,0.0,1,0,19,21,90.5,4,20,0,3,1,6c0057cb,
+FRA-Ligue 1,2526,2025-09-14 Metz-Angers,Metz,Terry Yegbe,15.0,GHA,CB,24-232,90.0,0,0,0,0,1,1,0,0,103,3,0,0,0.2,0.2,0.0,0,0,80,94,85.1,2,76,0,0,0,80b1df7f,
+FRA-Ligue 1,2526,2025-09-14 Paris S-G-Lens,Paris Saint-Germain,Warren Zaïre-Emery,33.0,FRA,RM,19-190,70.0,0,0,0,0,0,0,0,0,72,3,0,1,0.0,0.0,0.0,0,0,60,65,92.3,3,47,1,4,4,e8f63a9b,
+FRA-Ligue 1,2526,2025-09-14 Rennes-Lyon,Rennes,Valentin Rongier,21.0,FRA,CM,30-281,90.0,0,0,0,0,1,0,0,0,69,0,0,0,0.0,0.0,0.1,5,1,58,64,90.6,8,34,2,2,1,e8a7d6a7,
+FRA-Ligue 1,2526,2025-09-14 Strasbourg-Le Havre,Strasbourg,Valentín Barco,32.0,ARG,CM,21-053,90.0,0,0,0,0,2,2,0,0,75,4,0,1,0.2,0.2,0.0,1,0,54,63,85.7,5,43,3,1,0,78ee6527,
+FRA-Ligue 1,2526,2025-09-19 Lyon-Angers,Lyon,Tanner Tessmann,6.0,USA,DM,23-360,90.0,1,0,0,0,4,1,0,0,78,1,0,1,0.2,0.2,0.0,1,0,52,60,86.7,8,44,0,3,0,3d321db7,
+FRA-Ligue 1,2526,2025-09-20 Brest-Nice,Nice,Yehvann Diouf,80.0,SEN,GK,25-308,90.0,0,0,0,0,0,0,0,0,25,0,0,0,0.0,0.0,0.0,0,0,24,24,100.0,0,14,0,0,0,cd6a399a,
+FRA-Ligue 1,2526,2025-09-20 Lens-Lille,Lille,Romain Perraud,15.0,FRA,LB,27-363,17.0,0,0,0,0,0,0,0,0,16,0,1,1,0.0,0.0,0.1,1,0,11,14,78.6,1,5,0,0,0,f940c93e,
+FRA-Ligue 1,2526,2025-09-20 Nantes-Rennes,Rennes,Valentin Rongier,21.0,FRA,CM,30-287,45.0,0,0,0,0,1,0,0,0,46,1,0,1,0.1,0.1,0.0,0,0,31,37,83.8,5,18,1,0,0,23cfe985,
+FRA-Ligue 1,2526,2025-09-21 Auxerre-Toulouse,Toulouse,Yann Gboho,10.0,FRA,LW,24-250,81.0,0,0,0,0,3,0,0,0,40,0,0,1,0.3,0.2,0.0,0,0,21,26,80.8,4,25,3,1,1,a2ea8dfd,
+FRA-Ligue 1,2526,2025-09-21 Le Havre-Lorient,Lorient,Yvon Mvogo,38.0,SUI,GK,31-107,90.0,0,0,0,0,0,0,0,0,40,0,0,0,0.0,0.0,0.0,0,0,24,37,64.9,0,22,0,0,0,d6f698f7,
+FRA-Ligue 1,2526,2025-09-21 Monaco-Metz,Monaco,Thilo Kehrer,5.0,GER,CB,29-000,90.0,0,0,0,0,1,0,0,0,74,1,0,0,0.1,0.1,0.0,1,1,57,68,83.8,6,40,2,0,0,08aea0af,
+FRA-Ligue 1,2526,2025-09-21 Paris FC-Strasbourg,Strasbourg,Valentín Barco,32.0,ARG,CM,21-060,90.0,0,0,0,0,0,0,1,0,46,3,0,1,0.0,0.0,0.2,2,0,28,38,73.7,6,12,1,2,1,08bc19be,
+FRA-Ligue 1,2526,2025-09-22 Marseille-Paris S-G,Paris Saint-Germain,Willian Pacho,51.0,ECU,CB,23-341,63.0,0,0,0,0,0,0,0,0,73,0,0,2,0.0,0.0,0.0,1,0,66,66,100.0,4,57,0,0,0,e53e3ae2,
+FRA-Ligue 1,2526,2025-09-26 Strasbourg-Marseille,Strasbourg,Valentín Barco,32.0,ARG,DM,21-065,83.0,0,0,0,0,1,0,0,0,63,3,2,0,0.5,0.5,0.0,1,0,44,52,84.6,3,36,0,4,2,13d407ad,
+FRA-Ligue 1,2526,2025-09-27 Lorient-Monaco,Monaco,Vanderson,2.0,BRA,"WB,RB",24-098,45.0,0,0,0,0,0,0,1,0,41,0,0,0,0.0,0.0,0.0,1,0,31,37,83.8,3,28,3,0,0,ce237644,
+FRA-Ligue 1,2526,2025-09-27 Paris S-G-Auxerre,Paris Saint-Germain,Warren Zaïre-Emery,33.0,FRA,"CM,RB",19-203,90.0,0,0,0,0,1,1,0,0,83,1,2,2,0.0,0.0,0.5,3,0,71,73,97.3,8,47,3,1,1,1012a2a6,
+FRA-Ligue 1,2526,2025-09-27 Toulouse-Nantes,Toulouse,Yann Gboho,10.0,FRA,AM,24-256,45.0,1,0,0,0,1,1,0,0,22,0,0,0,0.2,0.2,0.2,2,0,8,15,53.3,1,20,4,3,3,30f98e8d,
+FRA-Ligue 1,2526,2025-09-28 Angers-Brest,Brest,Rémy Labeau Lascary,14.0,GLP,LW,22-209,62.0,1,0,0,0,2,1,0,0,23,0,1,1,0.6,0.6,0.0,2,0,11,13,84.6,1,17,0,1,0,40e25494,
+FRA-Ligue 1,2526,2025-09-28 Lille-Lyon,Lyon,Tyler Morton,23.0,ENG,RM,22-332,90.0,1,0,0,0,1,1,0,0,45,2,0,0,0.3,0.3,0.0,0,0,25,34,73.5,2,21,1,0,0,ee984aec,
+FRA-Ligue 1,2526,2025-09-28 Metz-Le Havre,Metz,Terry Yegbe,15.0,GHA,CB,24-246,90.0,0,0,0,0,0,0,0,0,76,0,1,1,0.0,0.0,0.0,0,0,54,61,88.5,2,31,0,0,0,9c7203aa,
+FRA-Ligue 1,2526,2025-09-28 Nice-Paris FC,Paris FC,Willem Geubbels,9.0,FRA,FW,24-043,77.0,0,0,0,0,5,1,0,0,34,0,0,1,0.6,0.6,0.0,2,0,16,21,76.2,1,16,1,1,0,5be99991,
+FRA-Ligue 1,2526,2025-09-28 Rennes-Lens,Rennes,Seko Fofana,8.0,CIV,CM,30-144,90.0,0,0,0,0,2,0,0,0,70,1,0,1,0.0,0.0,0.2,4,0,43,51,84.3,8,50,6,5,0,2516801b,
+FRA-Ligue 1,2526,2025-10-03 Paris FC-Lorient,Paris FC,Willem Geubbels,9.0,FRA,FW,24-048,23.0,0,0,0,0,1,0,0,0,12,0,0,0,0.2,0.2,0.0,1,0,5,7,71.4,1,5,2,0,0,9c3f352c,
+FRA-Ligue 1,2526,2025-10-04 Auxerre-Lens,Lens,Wesley Saïd,22.0,FRA,AM,30-168,80.0,0,0,0,0,1,0,0,0,39,0,2,2,0.1,0.1,0.0,1,0,24,29,82.8,1,23,0,1,1,7a29fd59,
+FRA-Ligue 1,2526,2025-10-04 Brest-Nantes,Nantes,Youssef El-Arabi,19.0,MAR,FW,38-243,6.0,0,0,0,0,0,0,0,0,2,0,0,0,0.0,0.0,0.0,0,0,0,1,0.0,0,3,0,0,0,329f92b2,
+FRA-Ligue 1,2526,2025-10-04 Metz-Marseille,Metz,Terry Yegbe,15.0,GHA,CB,24-252,90.0,0,0,0,0,0,0,0,0,53,0,2,2,0.0,0.0,0.0,0,0,38,45,84.4,2,31,0,0,0,0dfe9c56,
+FRA-Ligue 1,2526,2025-10-05 Le Havre-Rennes,Rennes,Valentin Rongier,21.0,FRA,CM,30-302,90.0,0,0,0,0,0,0,1,0,96,1,1,1,0.0,0.0,0.0,0,0,77,87,88.5,12,50,1,2,1,7bb1158d,
+FRA-Ligue 1,2526,2025-10-05 Lille-Paris S-G,Paris Saint-Germain,Willian Pacho,51.0,ECU,CB,23-354,90.0,0,0,0,0,0,0,0,0,114,3,0,3,0.0,0.0,0.0,0,0,91,94,96.8,0,81,1,1,0,d476968b,
+FRA-Ligue 1,2526,2025-10-05 Lyon-Toulouse,Toulouse,Yann Gboho,10.0,FRA,LW,24-264,90.0,0,0,0,0,2,0,0,0,25,2,1,0,0.2,0.2,0.2,7,0,9,15,60.0,2,14,3,4,2,60ecc64f,
+FRA-Ligue 1,2526,2025-10-05 Monaco-Nice,Nice,Yehvann Diouf,80.0,SEN,GK,25-323,90.0,0,0,0,0,0,0,0,0,44,0,0,0,0.0,0.0,0.0,0,0,16,39,41.0,0,22,0,0,0,93639c78,
+FRA-Ligue 1,2526,2025-10-05 Strasbourg-Angers,Strasbourg,Valentín Barco,32.0,ARG,CM,21-074,72.0,0,1,0,0,1,0,1,0,90,3,1,0,0.0,0.0,1.2,7,3,71,82,86.6,4,67,0,1,0,e2b6bcc0,
+FRA-Ligue 1,2526,2025-10-17 Paris S-G-Strasbourg,Strasbourg,Valentín Barco,32.0,ARG,CM,21-086,90.0,0,1,0,0,0,0,0,0,50,3,0,0,0.0,0.0,0.3,3,1,35,40,87.5,10,34,1,3,1,99baddf3,
+FRA-Ligue 1,2526,2025-10-18 Angers-Monaco,Monaco,Thilo Kehrer,5.0,GER,CB,29-027,90.0,0,0,0,0,1,1,0,0,121,4,1,7,0.0,0.0,0.0,0,0,89,102,87.3,3,73,1,0,0,aeed11a9,
+FRA-Ligue 1,2526,2025-10-18 Marseille-Le Havre,Marseille,Timothy Weah,22.0,USA,LW,25-238,20.0,0,0,0,0,0,0,0,0,16,0,0,0,0.0,0.0,0.0,0,0,12,16,75.0,0,14,1,0,0,0d90c694,
+FRA-Ligue 1,2526,2025-10-18 Nice-Lyon,Nice,Yehvann Diouf,80.0,SEN,GK,25-336,90.0,0,0,0,0,0,0,0,0,42,0,0,0,0.0,0.0,0.0,1,0,22,33,66.7,0,26,0,0,0,b4b8f430,
+FRA-Ligue 1,2526,2025-10-19 Lens-Paris FC,Paris FC,Willem Geubbels,9.0,FRA,FW,24-064,28.0,0,0,0,0,1,0,0,0,14,0,1,0,0.0,0.0,0.0,1,0,4,6,66.7,1,5,0,1,0,3c82b9ba,
+FRA-Ligue 1,2526,2025-10-19 Lorient-Brest,Lorient,Yvon Mvogo,38.0,SUI,GK,31-135,90.0,0,0,0,0,0,0,0,0,24,0,0,0,0.0,0.0,0.0,0,0,17,22,77.3,0,17,0,0,0,d9620be4,
+FRA-Ligue 1,2526,2025-10-19 Nantes-Lille,Nantes,Youssef El-Arabi,19.0,MAR,FW,38-258,28.0,0,0,0,0,0,0,0,0,10,0,0,0,0.0,0.0,0.0,1,0,5,6,83.3,1,5,1,1,0,98c265c0,
+FRA-Ligue 1,2526,2025-10-19 Rennes-Auxerre,Rennes,Valentin Rongier,21.0,FRA,CM,30-316,90.0,0,0,0,0,1,0,0,0,75,2,0,2,0.0,0.0,0.3,7,0,56,63,88.9,13,47,0,3,2,4bebc386,
+FRA-Ligue 1,2526,2025-10-19 Toulouse-Metz,Toulouse,Yann Gboho,10.0,FRA,LW,24-278,82.0,1,0,0,0,4,2,0,0,40,1,0,1,0.4,0.4,0.3,3,0,20,27,74.1,6,29,8,4,2,c8f84615,
+FRA-Ligue 1,2526,2025-10-24 Paris FC-Nantes,Paris FC,Willem Geubbels,9.0,FRA,FW,24-069,18.0,0,0,0,0,0,0,0,0,6,0,0,0,0.0,0.0,0.0,1,0,3,6,50.0,1,6,1,0,0,e38cdc1f,
+FRA-Ligue 1,2526,2025-10-25 Brest-Paris S-G,Paris Saint-Germain,Willian Pacho,51.0,ECU,CB,24-009,66.0,0,0,0,0,0,0,0,0,46,1,0,0,0.0,0.0,0.0,0,0,38,40,95.0,0,37,0,0,0,c95d53be,
+FRA-Ligue 1,2526,2025-10-25 Lens-Marseille,Marseille,Timothy Weah,22.0,USA,WB,25-245,51.0,0,1,0,0,0,0,0,0,27,0,0,0,0.0,0.0,0.1,3,1,18,20,90.0,1,19,4,4,2,401a34e7,
+FRA-Ligue 1,2526,2025-10-25 Monaco-Toulouse,Toulouse,Yann Gboho,10.0,FRA,AM,24-284,90.0,0,0,0,0,3,2,0,0,41,1,0,0,0.1,0.1,0.3,5,0,20,29,69.0,8,30,2,8,4,fe7036bb,
+FRA-Ligue 1,2526,2025-10-26 Angers-Lorient,Lorient,Yvon Mvogo,38.0,SUI,GK,31-142,90.0,0,0,0,0,0,0,0,0,51,0,0,0,0.0,0.0,0.0,0,0,51,51,100.0,1,42,0,0,0,57e8593d,
+FRA-Ligue 1,2526,2025-10-26 Auxerre-Le Havre,Le Havre,Younes Namli,21.0,DEN,FW,31-128,29.0,0,0,0,0,0,0,0,0,12,0,1,1,0.0,0.0,0.0,0,0,4,9,44.4,1,4,1,0,0,b5814fa4,
+FRA-Ligue 1,2526,2025-10-26 Lille-Metz,Metz,Terry Yegbe,15.0,GHA,CB,24-274,90.0,0,0,0,0,0,0,0,0,48,1,2,0,0.0,0.0,0.1,2,0,35,39,89.7,3,28,0,0,0,513ba656,
+FRA-Ligue 1,2526,2025-10-26 Lyon-Strasbourg,Strasbourg,Valentín Barco,32.0,ARG,CM,21-095,90.0,0,0,0,0,0,0,0,0,56,1,1,1,0.0,0.0,0.1,4,1,37,46,80.4,4,41,0,2,1,cd22fe80,
+FRA-Ligue 1,2526,2025-10-26 Rennes-Nice,Rennes,Valentin Rongier,21.0,FRA,CM,30-323,90.0,0,0,0,0,2,1,0,0,73,1,4,1,0.1,0.1,0.2,4,0,55,63,87.3,2,36,1,3,2,b111d632,
+FRA-Ligue 1,2526,2025-10-29 Le Havre-Brest,Le Havre,Yassine Kechta,8.0,MAR,RM,23-246,19.0,0,0,0,0,0,0,0,0,9,1,1,0,0.0,0.0,0.0,0,0,1,3,33.3,0,4,0,0,0,ee77c6a4,
+FRA-Ligue 1,2526,2025-10-29 Lorient-Paris S-G,Paris Saint-Germain,Warren Zaïre-Emery,33.0,FRA,"CM,LM",19-235,76.0,0,0,0,0,1,0,0,0,79,1,0,0,0.0,0.0,0.0,4,0,73,75,97.3,13,65,5,2,1,fae0cebf,
+FRA-Ligue 1,2526,2025-10-29 Marseille-Angers,Marseille,Robinio Vaz,34.0,FRA,"FW,LW",18-254,45.0,2,0,0,0,2,2,0,0,19,0,0,0,0.6,0.6,0.0,2,1,12,13,92.3,0,11,2,1,1,4e9cae04,
+FRA-Ligue 1,2526,2025-10-29 Metz-Lens,Metz,Terry Yegbe,15.0,GHA,CB,24-277,90.0,0,0,0,0,0,0,0,0,66,1,0,1,0.0,0.0,0.0,0,0,50,57,87.7,1,51,0,0,0,e7ee16a0,
+FRA-Ligue 1,2526,2025-10-29 Nantes-Monaco,Nantes,Youssef El-Arabi,19.0,MAR,FW,38-268,70.0,0,0,0,0,2,1,0,0,24,1,0,1,0.4,0.4,0.0,4,2,11,17,64.7,1,14,0,0,0,61307c58,
+FRA-Ligue 1,2526,2025-10-29 Nice-Lille,Nice,Yehvann Diouf,80.0,SEN,GK,25-347,90.0,0,0,0,0,0,0,0,0,37,0,0,0,0.0,0.0,0.0,0,0,21,32,65.6,0,22,0,0,0,79a943de,
+FRA-Ligue 1,2526,2025-10-29 Paris FC-Lyon,Paris FC,Willem Geubbels,9.0,FRA,FW,24-074,70.0,0,0,0,0,1,0,0,0,20,1,1,0,0.1,0.1,0.0,0,0,8,15,53.3,1,5,0,0,0,43400423,
+FRA-Ligue 1,2526,2025-10-29 Strasbourg-Auxerre,Strasbourg,Valentín Barco,32.0,ARG,CM,21-098,61.0,1,1,0,0,1,1,0,0,79,2,2,0,0.1,0.1,1.0,5,2,57,71,80.3,7,69,3,1,0,92626eca,
+FRA-Ligue 1,2526,2025-10-29 Toulouse-Rennes,Toulouse,Yann Gboho,10.0,FRA,AM,24-288,90.0,0,1,0,0,1,0,0,0,42,0,1,1,0.0,0.0,0.3,5,1,24,30,80.0,6,33,6,6,3,f1f10fa5,
+FRA-Ligue 1,2526,2025-11-01 Auxerre-Marseille,Marseille,Ulisses Garcia,6.0,SUI,WB,29-294,64.0,0,0,0,0,1,1,0,1,34,0,0,1,0.1,0.1,0.1,1,0,27,29,93.1,2,20,0,2,0,e98babb3,
+FRA-Ligue 1,2526,2025-11-01 Monaco-Paris FC,Paris FC,Willem Geubbels,9.0,FRA,FW,24-077,16.0,0,0,0,0,0,0,0,0,7,0,0,1,0.0,0.0,0.0,0,0,3,4,75.0,0,4,0,0,0,a6e9b50e,
+FRA-Ligue 1,2526,2025-11-01 Paris S-G-Nice,Paris Saint-Germain,Willian Pacho,51.0,ECU,CB,24-016,90.0,0,0,0,0,0,0,0,0,88,1,2,2,0.0,0.0,0.1,2,0,78,82,95.1,4,49,0,0,0,3f271d67,
+FRA-Ligue 1,2526,2025-11-02 Brest-Lyon,Lyon,Tyler Morton,23.0,ENG,DM,23-002,90.0,0,0,0,0,2,1,0,0,61,1,0,1,0.1,0.1,0.0,1,0,40,50,80.0,3,30,2,0,0,167e4077,
+FRA-Ligue 1,2526,2025-11-02 Lens-Lorient,Lorient,Yvon Mvogo,38.0,SUI,GK,31-149,90.0,0,0,0,0,0,0,0,0,41,0,0,0,0.0,0.0,0.0,0,0,33,38,86.8,0,32,0,0,0,537900ec,
+FRA-Ligue 1,2526,2025-11-02 Lille-Angers,Lille,Thomas Meunier,12.0,BEL,RB,34-051,90.0,0,0,0,0,0,0,0,0,80,3,2,1,0.0,0.0,0.7,4,0,62,71,87.3,8,38,4,0,0,990dd8fe,
+FRA-Ligue 1,2526,2025-11-02 Nantes-Metz,Nantes,Youssef El-Arabi,19.0,MAR,FW,38-272,78.0,0,0,0,0,1,0,0,0,29,1,1,0,0.0,0.0,0.2,4,0,14,19,73.7,3,21,2,3,2,1d6a5a0b,
+FRA-Ligue 1,2526,2025-11-02 Rennes-Strasbourg,Strasbourg,Valentín Barco,32.0,ARG,CM,21-102,90.0,0,1,0,0,4,1,0,0,84,3,0,2,0.3,0.3,0.2,8,2,56,71,78.9,11,60,3,6,2,34522872,
+FRA-Ligue 1,2526,2025-11-02 Toulouse-Le Havre,Toulouse,Yann Gboho,10.0,FRA,AM,24-292,90.0,0,0,0,0,4,0,0,0,53,0,1,1,0.2,0.2,0.2,6,0,21,33,63.6,4,33,6,9,4,75cf1ad9,
+FRA-Ligue 1,2526,2025-11-07 Paris FC-Rennes,Rennes,Valentin Rongier,21.0,FRA,CM,30-335,90.0,0,1,0,0,0,0,0,0,68,2,1,2,0.0,0.0,0.3,2,1,50,59,84.7,5,30,2,0,0,3feea3e9,
+FRA-Ligue 1,2526,2025-11-08 Le Havre-Nantes,Nantes,Youssef El-Arabi,19.0,MAR,FW,38-278,70.0,0,0,0,0,0,0,0,0,24,0,0,1,0.0,0.0,0.0,0,0,8,15,53.3,2,13,1,3,1,dd1c75e9,
+FRA-Ligue 1,2526,2025-11-08 Marseille-Brest,Marseille,Tadjidine Mmadi,76.0,FRA,LW,18-250,5.0,0,0,0,0,0,0,0,0,5,1,1,0,0.0,0.0,0.0,1,0,2,2,100.0,0,1,0,0,0,a42f9bcd,
+FRA-Ligue 1,2526,2025-11-08 Monaco-Lens,Monaco,Thilo Kehrer,5.0,GER,CB,29-048,90.0,0,0,0,0,1,0,0,0,67,2,0,1,0.0,0.0,0.0,1,0,50,59,84.7,5,28,2,1,1,8351b4ea,
+FRA-Ligue 1,2526,2025-11-09 Angers-Auxerre,Auxerre,Sekou Mara,9.0,FRA,"FW,RM",23-102,19.0,0,0,0,0,1,1,0,0,8,0,0,0,0.0,0.0,0.0,1,0,6,6,100.0,2,4,0,1,1,9575a044,
+FRA-Ligue 1,2526,2025-11-09 Lorient-Toulouse,Toulouse,Yann Gboho,10.0,FRA,AM,24-299,89.0,0,0,0,0,0,0,0,0,45,0,0,1,0.0,0.0,0.0,1,0,33,38,86.8,12,33,3,5,2,3b9a668d,
+FRA-Ligue 1,2526,2025-11-09 Lyon-Paris S-G,Paris Saint-Germain,Willian Pacho,51.0,ECU,"CB,LB",24-024,90.0,0,0,0,0,1,0,0,0,113,0,0,1,0.1,0.1,0.0,1,1,97,105,92.4,3,93,0,0,0,76c23d28,
+FRA-Ligue 1,2526,2025-11-09 Metz-Nice,Nice,Yehvann Diouf,80.0,SEN,GK,25-358,90.0,0,0,0,0,0,0,0,0,38,0,0,0,0.0,0.0,0.0,0,0,35,37,94.6,0,24,0,0,0,958a0a33,
+FRA-Ligue 1,2526,2025-11-09 Strasbourg-Lille,Strasbourg,Valentín Barco,32.0,ARG,"CM,AM",21-109,90.0,0,0,0,0,1,0,0,0,46,2,0,2,0.0,0.0,0.0,0,0,24,34,70.6,4,20,2,2,1,9ec5732e,
+FRA-Ligue 1,2526,2025-11-21 Nice-Marseille,Nice,Yehvann Diouf,80.0,SEN,GK,26-005,90.0,0,0,0,0,0,0,0,0,30,0,0,0,0.0,0.0,0.0,0,0,24,26,92.3,0,21,0,0,0,9fbe6212,
+FRA-Ligue 1,2526,2025-11-22 Lens-Strasbourg,Strasbourg,Valentín Barco,32.0,ARG,CM,21-122,76.0,0,0,0,0,2,0,0,1,56,0,0,1,0.1,0.1,0.0,1,0,40,51,78.4,7,44,1,4,3,4d943a9e,
+FRA-Ligue 1,2526,2025-11-22 Paris S-G-Le Havre,Paris Saint-Germain,Warren Zaïre-Emery,33.0,FRA,RB,19-259,90.0,0,0,0,0,0,0,0,0,94,4,0,3,0.0,0.0,0.5,5,0,74,83,89.2,10,50,5,3,1,a64360fe,
+FRA-Ligue 1,2526,2025-11-22 Rennes-Monaco,Rennes,Valentin Rongier,21.0,FRA,CM,30-350,90.0,0,0,0,0,1,0,0,0,104,1,1,2,0.1,0.1,0.0,1,0,84,93,90.3,6,49,2,0,0,7d63a57f,
+FRA-Ligue 1,2526,2025-11-23 Auxerre-Lyon,Lyon,Tanner Tessmann,6.0,USA,"DM,CB",24-060,90.0,0,0,0,0,3,1,0,0,81,2,2,0,0.2,0.2,0.0,3,0,58,69,84.1,7,44,1,0,0,f9cdf8a6,
+FRA-Ligue 1,2526,2025-11-23 Brest-Metz,Metz,Terry Yegbe,15.0,GHA,CB,24-302,90.0,0,1,0,0,0,0,0,0,73,0,0,1,0.0,0.0,0.4,1,1,50,61,82.0,0,50,0,0,0,10782105,
+FRA-Ligue 1,2526,2025-11-23 Lille-Paris FC,Paris FC,Willem Geubbels,9.0,FRA,FW,24-099,59.0,1,0,0,0,2,1,0,0,21,0,0,0,0.7,0.7,0.0,0,0,7,13,53.8,0,7,1,2,0,bda1b915,
+FRA-Ligue 1,2526,2025-11-23 Nantes-Lorient,Nantes,Youssef El-Arabi,19.0,MAR,FW,38-293,58.0,0,0,0,0,0,0,0,0,20,0,0,0,0.0,0.0,0.0,0,0,9,15,60.0,0,15,1,0,0,85a0e019,
+FRA-Ligue 1,2526,2025-11-23 Toulouse-Angers,Toulouse,Yann Gboho,10.0,FRA,"AM,CM",24-313,90.0,0,0,0,0,1,0,0,0,52,0,1,1,0.0,0.0,0.2,7,0,33,43,76.7,7,43,7,3,1,4399d22e,
+FRA-Ligue 1,2526,2025-11-28 Metz-Rennes,Rennes,Valentin Rongier,21.0,FRA,CM,30-356,90.0,1,0,0,0,3,1,0,0,68,1,4,1,0.1,0.1,0.0,2,0,47,57,82.5,5,44,1,0,0,c25f4acf,
+FRA-Ligue 1,2526,2025-11-29 Marseille-Toulouse,Toulouse,Warren Kamanzi,12.0,NOR,WB,25-018,13.0,0,0,0,0,0,0,0,0,7,1,0,0,0.0,0.0,0.0,0,0,5,6,83.3,0,3,0,0,0,8fedda5c,
+FRA-Ligue 1,2526,2025-11-29 Monaco-Paris S-G,Paris Saint-Germain,Willian Pacho,51.0,ECU,CB,24-044,90.0,0,0,0,0,1,0,0,0,64,0,1,0,0.0,0.0,0.0,0,0,49,59,83.1,0,34,0,0,0,6ed4169c,
+FRA-Ligue 1,2526,2025-11-29 Paris FC-Auxerre,Paris FC,Willem Geubbels,9.0,FRA,FW,24-105,12.0,0,0,0,0,1,0,0,0,1,0,0,0,0.1,0.1,0.0,0,0,0,0,,0,0,0,0,0,f3bd6b47,
+GER-Bundesliga,2526,2025-08-22 Bayern Munich-RB Leipzig,RB Leipzig,Yan Diomandé,49.0,CIV,LW,18-281,45.0,0,0,0,0,0,0,0,0,16,0,0,1,0.0,0.0,0.0,0,0,9,11,81.8,0,10,2,2,2,8eb0f477,
+GER-Bundesliga,2526,2025-08-23 Eint Frankfurt-Werder Bremen,Werder Bremen,Senne Lynen,14.0,BEL,DM,26-185,90.0,0,0,0,0,0,0,0,0,50,1,3,0,0.0,0.0,0.0,1,1,40,44,90.9,2,29,0,1,0,c5a0f8ab,
+GER-Bundesliga,2526,2025-08-23 Freiburg-Augsburg,Freiburg,Yuito Suzuki,14.0,JPN,AM,23-302,69.0,0,0,0,0,3,0,0,0,29,0,0,0,0.7,0.7,0.2,4,1,15,22,68.2,0,16,3,0,0,88a38ef6,
+GER-Bundesliga,2526,2025-08-23 Heidenheim-Wolfsburg,Wolfsburg,Yannick Gerhardt,31.0,GER,RB,31-163,2.0,0,0,0,0,0,0,0,0,1,0,0,0,0.0,0.0,0.0,0,0,1,1,100.0,0,0,0,0,0,6e029e9d,
+GER-Bundesliga,2526,2025-08-23 Leverkusen-Hoffenheim,Hoffenheim,Wouter Burger,18.0,NED,RM,24-188,45.0,0,0,0,0,0,0,0,0,32,0,0,1,0.0,0.0,0.1,2,0,24,30,80.0,3,15,0,0,0,78cc44a5,
+GER-Bundesliga,2526,2025-08-23 St. Pauli-Dortmund,St. Pauli,Oladapo Afolayan,17.0,ENG,FW,27-192,4.0,0,0,0,0,0,0,0,0,6,0,0,0,0.0,0.0,0.0,0,0,1,4,25.0,0,3,0,1,0,243e124a,
+GER-Bundesliga,2526,2025-08-23 Union Berlin-Stuttgart,Union Berlin,Tom Rothe,15.0,GER,CB,20-298,90.0,0,0,0,0,1,0,0,0,28,2,0,0,0.0,0.0,0.0,1,0,13,16,81.3,3,6,0,0,0,b7adc246,
+GER-Bundesliga,2526,2025-08-24 Gladbach-Hamburger SV,Mönchengladbach,Shuto Machino,18.0,JPN,FW,25-328,8.0,0,0,0,0,0,0,0,0,5,0,0,0,0.0,0.0,0.0,0,0,2,5,40.0,0,2,0,0,0,fd0e77f1,
+GER-Bundesliga,2526,2025-08-24 Mainz 05-Köln,Mainz 05,Stefan Bell,16.0,GER,CB,34-000,26.0,0,0,0,0,1,0,0,0,11,1,0,0,0.1,0.1,0.3,2,0,4,9,44.4,0,1,0,0,0,1118532c,
+GER-Bundesliga,2526,2025-08-29 Hamburger SV-St. Pauli,St. Pauli,Nikola Vasilj,22.0,BIH,GK,29-270,90.0,0,0,0,0,0,0,0,0,37,0,0,0,0.0,0.0,0.0,0,0,27,35,77.1,0,31,0,0,0,c2913887,
+GER-Bundesliga,2526,2025-08-30 Augsburg-Bayern Munich,Bayern Munich,Serge Gnabry,7.0,GER,AM,30-047,85.0,1,0,0,0,2,1,0,0,48,3,0,1,0.4,0.4,0.0,1,0,32,41,78.0,6,39,2,2,1,ea3ae751,
+GER-Bundesliga,2526,2025-08-30 Hoffenheim-Eint Frankfurt,Hoffenheim,Vladimír Coufal,34.0,CZE,RB,33-008,90.0,0,0,0,0,0,0,0,0,51,1,1,1,0.0,0.0,0.1,3,0,35,43,81.4,3,17,2,2,2,3dd41a40,
+GER-Bundesliga,2526,2025-08-30 RB Leipzig-Heidenheim,RB Leipzig,Yan Diomandé,49.0,CIV,RW,18-289,24.0,0,0,0,0,1,0,0,0,22,1,0,1,0.3,0.3,0.0,1,1,12,16,75.0,2,14,5,6,4,81523ca0,
+GER-Bundesliga,2526,2025-08-30 Stuttgart-Gladbach,Stuttgart,Tiago Tomás,8.0,POR,"AM,RW",23-075,73.0,0,0,0,0,7,2,0,0,42,1,0,2,0.4,0.4,0.1,2,0,20,25,80.0,2,31,2,2,0,cc790c96,
+GER-Bundesliga,2526,2025-08-30 Werder Bremen-Leverkusen,Werder Bremen,Yukinari Sugawara,3.0,JPN,RB,25-063,90.0,0,0,0,0,1,1,0,0,63,0,0,0,0.0,0.0,0.0,2,0,47,54,87.0,7,39,2,0,0,8d20b088,
+GER-Bundesliga,2526,2025-08-31 Dortmund-Union Berlin,Union Berlin,Tom Rothe,15.0,GER,CB,20-306,90.0,0,0,0,0,1,1,0,0,50,1,1,2,0.2,0.2,0.0,0,0,33,41,80.5,2,27,0,1,0,217ef044,
+GER-Bundesliga,2526,2025-08-31 Köln-Freiburg,Köln,Ísak Jóhannesson,18.0,ISL,"AM,RM",22-161,90.0,0,0,0,0,1,0,0,0,47,0,1,0,0.1,0.1,0.0,3,1,34,40,85.0,5,32,0,0,0,4291408f,
+GER-Bundesliga,2526,2025-08-31 Wolfsburg-Mainz 05,Wolfsburg,Václav Černý,18.0,CZE,RW,27-318,45.0,0,0,0,0,1,0,0,0,15,0,0,1,0.0,0.0,0.0,1,0,6,9,66.7,0,11,2,2,1,e8d01789,
+GER-Bundesliga,2526,2025-09-12 Leverkusen-Eint Frankfurt,Eintracht Frankfurt,Robin Koch,4.0,GER,CB,29-057,90.0,0,0,0,0,1,0,0,0,87,0,2,1,0.0,0.0,0.1,3,0,68,76,89.5,1,44,0,0,0,09882b39,
+GER-Bundesliga,2526,2025-09-13 Bayern Munich-Hamburger SV,Hamburger SV,William Mikelbrencis,2.0,FRA,RB,21-200,90.0,0,0,0,0,2,2,0,0,37,0,0,4,0.3,0.3,0.0,1,0,19,26,73.1,0,16,4,1,1,91e6a499,
+GER-Bundesliga,2526,2025-09-13 Freiburg-Stuttgart,Stuttgart,Tiago Tomás,8.0,POR,RW,23-089,28.0,0,0,0,0,0,0,0,0,15,0,0,0,0.0,0.0,0.1,0,0,8,10,80.0,2,5,0,3,0,47deb66f,
+GER-Bundesliga,2526,2025-09-13 Heidenheim-Dortmund,Heidenheim,Tim Siersleben,4.0,GER,CM,25-188,10.0,0,0,0,0,0,0,0,0,5,0,0,2,0.0,0.0,0.0,0,0,1,1,100.0,1,1,0,0,0,906ce9a1,
+GER-Bundesliga,2526,2025-09-13 Mainz 05-RB Leipzig,RB Leipzig,Yan Diomandé,49.0,CIV,RW,18-303,25.0,0,0,0,0,1,0,0,0,21,0,1,1,0.1,0.1,0.0,1,0,10,15,66.7,3,12,2,1,0,f99e3c2d,
+GER-Bundesliga,2526,2025-09-13 Union Berlin-Hoffenheim,Union Berlin,Tom Rothe,15.0,GER,CB,20-319,81.0,1,0,0,0,2,1,0,1,48,0,4,0,0.1,0.1,0.0,0,0,19,32,59.4,2,24,1,0,0,09242157,
+GER-Bundesliga,2526,2025-09-13 Wolfsburg-Köln,Wolfsburg,Vinicius Souza,5.0,BRA,"DM,CM",26-088,90.0,0,0,0,0,0,0,0,0,50,3,2,1,0.0,0.0,0.0,1,0,24,34,70.6,7,20,0,0,0,a7819671,
+GER-Bundesliga,2526,2025-09-14 Gladbach-Werder Bremen,Werder Bremen,Yukinari Sugawara,3.0,JPN,RB,25-078,90.0,0,1,0,0,2,1,0,0,62,3,0,0,0.4,0.4,0.1,2,1,35,50,70.0,3,40,4,2,1,3b5873a4,
+GER-Bundesliga,2526,2025-09-14 St. Pauli-Augsburg,St. Pauli,Oladapo Afolayan,17.0,ENG,FW,27-214,3.0,0,0,0,0,0,0,0,0,2,0,0,0,0.0,0.0,0.0,0,0,0,0,,0,0,0,0,0,940c2e4e,
+GER-Bundesliga,2526,2025-09-19 Stuttgart-St. Pauli,Stuttgart,Tiago Tomás,8.0,POR,RW,23-095,72.0,0,0,0,0,1,0,0,0,28,0,0,2,0.0,0.0,0.3,3,0,10,13,76.9,2,18,2,7,3,44d66179,
+GER-Bundesliga,2526,2025-09-20 Augsburg-Mainz 05,Mainz 05,Stefan Bell,16.0,GER,CB,34-027,35.0,0,0,0,0,0,0,0,0,13,1,0,1,0.0,0.0,0.0,1,0,3,4,75.0,0,2,0,1,0,a959bbb1,
+GER-Bundesliga,2526,2025-09-20 Hamburger SV-Heidenheim,Heidenheim,Yannik Wagner,38.0,GER,AM,18-134,13.0,0,0,0,0,1,0,0,0,8,1,0,0,0.0,0.0,0.4,3,0,4,4,100.0,1,2,0,0,0,bca86606,
+GER-Bundesliga,2526,2025-09-20 Hoffenheim-Bayern Munich,Hoffenheim,Wouter Burger,18.0,NED,CM,24-216,77.0,0,0,0,0,1,0,0,0,43,2,0,1,0.0,0.0,0.1,2,0,22,34,64.7,4,23,1,0,0,f7a59cca,
+GER-Bundesliga,2526,2025-09-20 RB Leipzig-Köln,RB Leipzig,Yan Diomandé,49.0,CIV,"LW,RW",18-310,89.0,0,0,0,0,2,1,0,0,52,1,1,6,0.3,0.3,0.2,2,0,28,32,87.5,2,33,4,3,1,41b85666,
+GER-Bundesliga,2526,2025-09-20 Werder Bremen-Freiburg,Werder Bremen,Yukinari Sugawara,3.0,JPN,RB,25-084,72.0,0,0,0,0,1,0,0,0,53,0,0,1,0.1,0.1,0.0,1,0,39,48,81.3,4,39,2,1,0,a7e96019,
+GER-Bundesliga,2526,2025-09-21 Dortmund-Wolfsburg,Wolfsburg,Vinicius Souza,5.0,BRA,DM,26-096,59.0,0,0,0,0,1,0,0,0,28,1,1,0,0.0,0.0,0.0,0,0,17,19,89.5,1,15,0,0,0,d3e98705,
+GER-Bundesliga,2526,2025-09-21 Eint Frankfurt-Union Berlin,Union Berlin,Tim Skarke,21.0,GER,WB,29-014,18.0,0,0,0,0,0,0,0,0,11,1,0,1,0.0,0.0,0.0,0,0,3,4,75.0,0,0,0,0,0,448ea72f,
+GER-Bundesliga,2526,2025-09-21 Leverkusen-Gladbach,Mönchengladbach,Yannik Engelhardt,6.0,GER,CM,24-226,90.0,0,0,0,0,1,0,0,0,45,1,1,0,0.1,0.1,0.0,2,0,37,39,94.9,0,28,3,1,0,9d5112e8,
+GER-Bundesliga,2526,2025-09-26 Bayern Munich-Werder Bremen,Werder Bremen,Yukinari Sugawara,3.0,JPN,RB,25-090,90.0,0,0,0,0,5,3,0,0,54,2,0,3,0.3,0.3,0.1,2,0,30,37,81.1,1,30,2,1,1,a50ce74d,
+GER-Bundesliga,2526,2025-09-27 Gladbach-Eint Frankfurt,Mönchengladbach,Yannik Engelhardt,6.0,GER,"CM,DM,LM",24-232,90.0,1,0,0,0,1,1,0,0,49,2,0,3,0.4,0.4,0.0,1,0,26,34,76.5,2,22,0,0,0,5212aa89,
+GER-Bundesliga,2526,2025-09-27 Heidenheim-Augsburg,Heidenheim,Tim Siersleben,4.0,GER,CB,25-202,90.0,0,0,0,0,1,1,0,0,65,4,1,0,0.1,0.1,0.0,1,0,36,48,75.0,4,34,1,0,0,d445268d,
+GER-Bundesliga,2526,2025-09-27 Mainz 05-Dortmund,Mainz 05,Stefan Bell,16.0,GER,CB,34-034,28.0,0,0,0,0,1,0,0,0,18,2,0,1,0.1,0.1,0.0,0,0,9,13,69.2,1,8,0,0,0,92fc78f1,
+GER-Bundesliga,2526,2025-09-27 St. Pauli-Leverkusen,St. Pauli,Oladapo Afolayan,17.0,ENG,FW,27-227,10.0,0,0,0,0,0,0,0,0,5,0,0,1,0.0,0.0,0.0,0,0,3,3,100.0,1,4,1,0,0,a35c04e4,
+GER-Bundesliga,2526,2025-09-27 Wolfsburg-RB Leipzig,Wolfsburg,Vinicius Souza,5.0,BRA,DM,26-102,89.0,0,0,0,0,0,0,0,0,46,4,0,3,0.0,0.0,0.0,5,0,30,33,90.9,6,16,0,1,0,914fabb2,
+GER-Bundesliga,2526,2025-09-28 Freiburg-Hoffenheim,Hoffenheim,Wouter Burger,18.0,NED,DM,24-224,84.0,0,0,0,0,1,0,0,0,58,3,1,0,0.1,0.1,0.4,1,0,29,40,72.5,4,17,0,0,0,a20222e0,
+GER-Bundesliga,2526,2025-09-28 Köln-Stuttgart,Stuttgart,Tiago Tomás,8.0,POR,RW,23-104,70.0,0,0,0,0,4,1,0,0,36,1,0,1,0.3,0.3,0.0,3,0,20,24,83.3,4,14,1,1,0,00e4ff0d,
+GER-Bundesliga,2526,2025-09-28 Union Berlin-Hamburger SV,Union Berlin,Tom Rothe,15.0,GER,WB,20-334,11.0,0,0,0,0,1,0,0,0,14,1,0,1,0.1,0.1,0.0,0,0,7,11,63.6,0,6,0,0,0,1c8580bc,
+GER-Bundesliga,2526,2025-10-03 Hoffenheim-Köln,Köln,Ísak Jóhannesson,18.0,ISL,CM,22-194,83.0,0,0,0,0,1,0,0,0,49,2,1,1,0.1,0.1,0.3,4,0,32,41,78.0,5,17,0,0,0,a3d6d7e4,
+GER-Bundesliga,2526,2025-10-04 Augsburg-Wolfsburg,Wolfsburg,Vinicius Souza,5.0,BRA,DM,26-109,45.0,0,0,0,0,0,0,0,0,19,4,0,2,0.0,0.0,0.0,3,0,7,9,77.8,1,7,0,1,0,30d2fc3a,
+GER-Bundesliga,2526,2025-10-04 Dortmund-RB Leipzig,RB Leipzig,Yan Diomandé,49.0,CIV,LW,18-324,24.0,0,0,0,0,0,0,0,0,15,1,1,0,0.0,0.0,0.0,0,0,6,9,66.7,1,9,4,5,5,76f8a93f,
+GER-Bundesliga,2526,2025-10-04 Eint Frankfurt-Bayern Munich,Eintracht Frankfurt,Robin Koch,4.0,GER,CB,29-079,90.0,0,0,0,0,0,0,0,0,90,0,1,3,0.0,0.0,0.0,1,0,71,80,88.8,2,52,0,0,0,96ea3861,
+GER-Bundesliga,2526,2025-10-04 Leverkusen-Union Berlin,Union Berlin,Tom Rothe,15.0,GER,CB,20-340,20.0,0,0,0,0,0,0,0,0,17,0,1,0,0.0,0.0,0.0,2,0,11,16,68.8,1,11,0,0,0,a88c0cfc,
+GER-Bundesliga,2526,2025-10-04 Werder Bremen-St. Pauli,Werder Bremen,Yukinari Sugawara,3.0,JPN,RB,25-098,90.0,0,0,0,0,1,1,0,0,57,2,0,0,0.1,0.1,0.0,1,0,32,43,74.4,2,21,1,2,1,86cee779,
+GER-Bundesliga,2526,2025-10-05 Gladbach-Freiburg,Mönchengladbach,Yannik Engelhardt,6.0,GER,CM,24-240,90.0,0,0,0,0,1,1,0,0,55,3,0,1,0.0,0.0,0.0,1,0,43,45,95.6,3,31,1,0,0,bacd63d5,
+GER-Bundesliga,2526,2025-10-05 Hamburger SV-Mainz 05,Mainz 05,Stefan Bell,16.0,GER,CB,34-042,29.0,0,0,0,0,1,0,0,0,36,0,1,1,0.1,0.1,0.0,0,0,27,29,93.1,3,22,0,0,0,5fa2c71d,
+GER-Bundesliga,2526,2025-10-05 Stuttgart-Heidenheim,Stuttgart,Tiago Tomás,8.0,POR,"RW,AM",23-111,34.0,0,0,0,0,2,0,0,0,22,0,0,0,0.1,0.1,0.0,0,0,16,18,88.9,2,12,0,0,0,a0f25ade,
+GER-Bundesliga,2526,2025-10-17 Union Berlin-Gladbach,Union Berlin,Tom Rothe,15.0,GER,WB,20-353,22.0,0,0,0,0,0,0,0,0,11,1,0,0,0.0,0.0,0.0,0,0,3,6,50.0,0,4,0,2,0,ff4f138c,
+GER-Bundesliga,2526,2025-10-18 Bayern Munich-Dortmund,Dortmund,Waldemar Anton,3.0,GER,CB,29-090,90.0,0,0,0,0,0,0,1,0,63,2,0,4,0.0,0.0,0.0,0,0,38,52,73.1,6,34,0,3,1,2b1ceae8,
+GER-Bundesliga,2526,2025-10-18 Heidenheim-Werder Bremen,Werder Bremen,Yukinari Sugawara,3.0,JPN,RB,25-112,90.0,0,0,0,0,0,0,0,0,63,1,0,2,0.0,0.0,0.0,2,0,37,50,74.0,4,24,0,1,0,cbbd67c2,
+GER-Bundesliga,2526,2025-10-18 Köln-Augsburg,Köln,Ísak Jóhannesson,18.0,ISL,"CM,WB",22-209,90.0,0,0,0,0,0,0,1,0,76,2,0,0,0.0,0.0,0.0,3,0,49,71,69.0,7,50,2,0,0,cc14e577,
+GER-Bundesliga,2526,2025-10-18 Mainz 05-Leverkusen,Mainz 05,William Bøving,14.0,DEN,"FW,AM",22-231,10.0,0,0,0,0,0,0,1,0,8,0,0,1,0.0,0.0,0.0,0,0,6,7,85.7,0,2,0,0,0,cbacd84f,
+GER-Bundesliga,2526,2025-10-18 RB Leipzig-Hamburger SV,RB Leipzig,Yan Diomandé,49.0,CIV,RW,18-338,30.0,0,0,0,0,0,0,1,0,16,0,1,0,0.0,0.0,0.0,0,0,8,12,66.7,0,11,1,3,2,98feecfc,
+GER-Bundesliga,2526,2025-10-18 Wolfsburg-Stuttgart,Wolfsburg,Vinicius Souza,5.0,BRA,DM,26-123,90.0,0,0,0,0,0,0,0,0,56,2,1,2,0.0,0.0,0.0,2,0,29,40,72.5,5,18,0,0,0,b835211e,
+GER-Bundesliga,2526,2025-10-19 Freiburg-Eint Frankfurt,Freiburg,Yuito Suzuki,14.0,JPN,AM,23-359,27.0,0,0,0,0,0,0,0,0,11,2,0,1,0.0,0.0,0.0,1,0,5,6,83.3,0,3,0,1,0,1285edc1,
+GER-Bundesliga,2526,2025-10-19 St. Pauli-Hoffenheim,St. Pauli,Oladapo Afolayan,17.0,ENG,"LM,FW",27-249,28.0,0,0,0,0,1,0,0,0,24,0,0,1,0.0,0.0,0.0,0,0,10,16,62.5,1,15,1,2,0,b4f6e363,
+GER-Bundesliga,2526,2025-10-24 Werder Bremen-Union Berlin,Werder Bremen,Yukinari Sugawara,3.0,JPN,RB,25-118,89.0,0,1,0,0,3,0,0,0,88,2,2,2,0.1,0.1,0.1,4,1,49,70,70.0,8,37,2,1,0,e69d535e,
+GER-Bundesliga,2526,2025-10-25 Augsburg-RB Leipzig,RB Leipzig,Yan Diomandé,49.0,CIV,RW,18-345,62.0,1,2,0,0,1,1,0,0,41,0,0,0,0.3,0.3,0.4,4,3,19,26,73.1,1,24,6,7,3,4ce34326,
+GER-Bundesliga,2526,2025-10-25 Dortmund-Köln,Köln,Ísak Jóhannesson,18.0,ISL,CM,22-216,71.0,0,0,0,0,0,0,1,0,27,1,0,1,0.0,0.0,0.1,2,0,16,21,76.2,1,10,1,0,0,eeacfafc,
+GER-Bundesliga,2526,2025-10-25 Eint Frankfurt-St. Pauli,St. Pauli,Oladapo Afolayan,17.0,ENG,"AM,LW",27-255,31.0,0,0,0,0,2,1,0,0,31,1,0,0,0.1,0.1,0.0,3,0,16,21,76.2,3,23,2,6,1,0c04c6a6,
+GER-Bundesliga,2526,2025-10-25 Gladbach-Bayern Munich,Mönchengladbach,Yannik Engelhardt,6.0,GER,CM,24-260,90.0,0,0,0,0,0,0,0,0,36,3,1,2,0.0,0.0,0.0,0,0,16,22,72.7,2,13,1,1,0,bcdd851c,
+GER-Bundesliga,2526,2025-10-25 Hamburger SV-Wolfsburg,Wolfsburg,Vinicius Souza,5.0,BRA,DM,26-130,55.0,0,0,0,0,0,0,1,0,27,1,1,0,0.0,0.0,0.0,0,0,15,17,88.2,1,10,1,1,0,e3020e39,
+GER-Bundesliga,2526,2025-10-25 Hoffenheim-Heidenheim,Hoffenheim,Wouter Burger,18.0,NED,CM,24-251,66.0,0,0,0,0,1,1,0,0,45,1,0,0,0.2,0.2,0.0,2,0,32,40,80.0,3,22,0,0,0,482ddc24,
+GER-Bundesliga,2526,2025-10-26 Leverkusen-Freiburg,Freiburg,Yuito Suzuki,14.0,JPN,"AM,CM",24-001,45.0,0,0,0,0,0,0,0,0,9,0,1,0,0.0,0.0,0.1,1,0,6,7,85.7,2,5,1,0,0,f42e0743,
+GER-Bundesliga,2526,2025-10-26 Stuttgart-Mainz 05,Stuttgart,Tiago Tomás,8.0,POR,AM,23-132,19.0,0,0,0,0,0,0,1,0,12,0,0,1,0.0,0.0,0.0,0,0,5,7,71.4,0,7,0,1,1,b3cf49e5,
+GER-Bundesliga,2526,2025-10-31 Augsburg-Dortmund,Dortmund,Yan Couto,2.0,BRA,RM,23-150,73.0,0,0,0,0,0,0,0,0,54,3,0,2,0.0,0.0,0.0,1,0,33,42,78.6,0,21,2,1,0,598fe99f,
+GER-Bundesliga,2526,2025-11-01 Bayern Munich-Leverkusen,Bayern Munich,Tom Bischof,20.0,GER,LB,20-126,90.0,0,1,0,0,3,0,0,0,101,3,1,2,0.1,0.1,0.5,4,1,80,90,88.9,6,56,3,1,1,23eeabbb,
+GER-Bundesliga,2526,2025-11-01 Heidenheim-Eint Frankfurt,Heidenheim,Tim Siersleben,4.0,GER,CB,25-237,90.0,0,0,0,0,0,0,0,0,38,4,3,0,0.0,0.0,0.0,0,0,10,17,58.8,3,10,2,0,0,334ac0b2,
+GER-Bundesliga,2526,2025-11-01 Mainz 05-Werder Bremen,Werder Bremen,Yukinari Sugawara,3.0,JPN,RB,25-126,90.0,0,0,0,0,0,0,0,0,68,1,1,1,0.0,0.0,0.0,0,0,40,56,71.4,3,23,3,1,0,af4d208e,
+GER-Bundesliga,2526,2025-11-01 RB Leipzig-Stuttgart,Stuttgart,Tiago Tomás,8.0,POR,FW,23-138,33.0,1,0,0,0,1,1,0,0,10,0,0,0,0.7,0.7,0.0,1,0,6,8,75.0,0,5,1,0,0,86253a51,
+GER-Bundesliga,2526,2025-11-01 St. Pauli-Gladbach,St. Pauli,Oladapo Afolayan,17.0,ENG,AM,27-262,45.0,0,0,0,0,0,0,0,0,29,2,0,1,0.0,0.0,0.1,2,0,16,23,69.6,2,26,1,3,0,582bbd5d,
+GER-Bundesliga,2526,2025-11-01 Union Berlin-Freiburg,Union Berlin,Tom Rothe,15.0,GER,WB,21-003,11.0,0,0,0,0,1,0,1,0,10,0,0,0,0.1,0.1,0.1,1,0,6,9,66.7,0,4,0,0,0,c63fd3ef,
+GER-Bundesliga,2526,2025-11-02 Köln-Hamburger SV,Köln,Ísak Jóhannesson,18.0,ISL,CM,22-224,66.0,0,0,0,0,1,0,0,0,45,1,0,0,0.1,0.1,0.1,4,0,32,39,82.1,2,21,0,0,0,5b856721,
+GER-Bundesliga,2526,2025-11-02 Wolfsburg-Hoffenheim,Wolfsburg,Vinicius Souza,5.0,BRA,"DM,LB",26-138,90.0,0,0,0,0,1,1,0,0,57,2,1,1,0.0,0.0,0.0,1,0,38,44,86.4,6,33,1,0,0,69d3f972,
+GER-Bundesliga,2526,2025-11-07 Werder Bremen-Wolfsburg,Wolfsburg,Vinicius Souza,5.0,BRA,DM,26-143,90.0,0,0,0,0,0,0,0,0,54,2,2,2,0.0,0.0,0.0,1,0,35,36,97.2,4,29,1,2,1,42691ed8,
+GER-Bundesliga,2526,2025-11-08 Gladbach-Köln,Mönchengladbach,Yannik Engelhardt,6.0,GER,CM,24-274,90.0,0,0,0,0,0,0,0,0,45,3,2,2,0.0,0.0,0.1,1,0,27,31,87.1,1,20,0,0,0,546be97e,
+GER-Bundesliga,2526,2025-11-08 Hamburger SV-Dortmund,Hamburger SV,Yussuf Poulsen,15.0,DEN,FW,31-146,61.0,0,0,0,0,1,1,1,0,16,0,0,0,0.0,0.0,0.0,1,0,5,11,45.5,0,7,0,0,0,52d75dc1,
+GER-Bundesliga,2526,2025-11-08 Hoffenheim-RB Leipzig,RB Leipzig,Yan Diomandé,49.0,CIV,RW,18-359,66.0,1,0,0,0,3,2,0,0,43,2,0,1,0.4,0.4,0.1,5,1,23,29,79.3,2,31,7,6,4,f05fd061,
+GER-Bundesliga,2526,2025-11-08 Leverkusen-Heidenheim,Heidenheim,Tim Siersleben,4.0,GER,CB,25-244,90.0,0,0,0,0,0,0,0,0,48,1,5,2,0.0,0.0,0.0,0,0,27,35,77.1,1,25,0,0,0,8e4a9eea,
+GER-Bundesliga,2526,2025-11-08 Union Berlin-Bayern Munich,Union Berlin,Tom Rothe,15.0,GER,WB,21-010,78.0,0,0,0,0,1,0,0,0,58,2,2,1,0.1,0.1,0.0,1,0,24,46,52.2,2,10,2,1,1,4ceaf237,
+GER-Bundesliga,2526,2025-11-09 Eint Frankfurt-Mainz 05,Mainz 05,Sota Kawasaki,24.0,JPN,LB,24-102,4.0,0,0,0,0,1,0,0,0,8,1,0,0,0.1,0.1,0.0,0,0,4,5,80.0,1,1,0,0,0,934c7914,
+GER-Bundesliga,2526,2025-11-09 Freiburg-St. Pauli,St. Pauli,Nikola Vasilj,22.0,BIH,GK,29-342,90.0,0,0,0,0,0,0,0,0,37,0,0,0,0.0,0.0,0.0,0,0,25,34,73.5,0,26,0,0,0,9b9ef973,
+GER-Bundesliga,2526,2025-11-09 Stuttgart-Augsburg,Stuttgart,Tiago Tomás,8.0,POR,"RW,FW",23-146,23.0,0,0,0,0,1,0,0,0,15,1,0,0,0.6,0.6,0.0,0,0,7,9,77.8,0,7,1,3,2,1c06d4ba,
+GER-Bundesliga,2526,2025-11-21 Mainz 05-Hoffenheim,Mainz 05,Stefan Bell,16.0,GER,AM,34-089,1.0,0,0,0,0,0,0,0,0,3,0,0,0,0.0,0.0,0.0,0,0,1,3,33.3,0,0,0,0,0,9fc01308,
+GER-Bundesliga,2526,2025-11-22 Augsburg-Hamburger SV,Hamburger SV,Robert Glatzel,9.0,GER,AM,31-318,9.0,0,0,0,0,0,0,0,0,3,0,0,0,0.0,0.0,0.0,0,0,1,2,50.0,1,1,0,0,0,2ac33c25,
+GER-Bundesliga,2526,2025-11-22 Bayern Munich-Freiburg,Freiburg,Yuito Suzuki,14.0,JPN,FW,24-028,76.0,1,0,0,0,3,1,0,0,25,0,1,1,0.3,0.3,0.0,3,1,7,11,63.6,1,11,3,6,2,1ed265a3,
+GER-Bundesliga,2526,2025-11-22 Dortmund-Stuttgart,Stuttgart,Tiago Tomás,8.0,POR,RW,23-159,72.0,0,0,0,0,3,1,0,0,42,1,0,0,0.3,0.3,0.1,5,0,21,28,75.0,2,24,3,5,2,0a591c86,
+GER-Bundesliga,2526,2025-11-22 Heidenheim-Gladbach,Mönchengladbach,Yannik Engelhardt,6.0,GER,DM,24-288,81.0,0,0,0,0,1,0,0,0,50,1,0,0,0.1,0.1,0.0,0,0,39,43,90.7,3,26,0,1,1,75601473,
+GER-Bundesliga,2526,2025-11-22 Köln-Eint Frankfurt,Köln,Ísak Jóhannesson,18.0,ISL,"RM,CM",22-244,90.0,0,0,0,0,0,0,0,0,57,0,0,0,0.0,0.0,0.1,4,1,51,57,89.5,4,43,2,1,1,1cdc182e,
+GER-Bundesliga,2526,2025-11-22 Wolfsburg-Leverkusen,Wolfsburg,Yannick Gerhardt,31.0,GER,DM,31-254,60.0,0,0,0,0,2,0,0,0,27,1,1,0,0.1,0.1,0.1,1,0,16,22,72.7,2,14,1,0,0,7da89746,
+GER-Bundesliga,2526,2025-11-23 RB Leipzig-Werder Bremen,Werder Bremen,Yukinari Sugawara,3.0,JPN,RB,25-148,90.0,0,0,0,0,0,0,0,0,70,0,1,0,0.0,0.0,0.0,3,0,56,66,84.8,7,37,0,0,0,c1e7c407,
+GER-Bundesliga,2526,2025-11-23 St. Pauli-Union Berlin,Union Berlin,Tom Rothe,15.0,GER,WB,21-025,72.0,0,0,0,0,1,0,0,0,52,2,3,1,0.1,0.1,0.0,0,0,25,35,71.4,5,24,1,3,2,8819acc2,
+GER-Bundesliga,2526,2025-11-28 Gladbach-RB Leipzig,RB Leipzig,Yan Diomandé,49.0,CIV,"RW,LW",19-014,90.0,0,0,0,0,2,0,0,0,53,1,1,1,0.2,0.2,0.2,7,0,34,39,87.2,6,31,3,3,2,4c313506,
+GER-Bundesliga,2526,2025-11-29 Bayern Munich-St. Pauli,St. Pauli,Nikola Vasilj,22.0,BIH,GK,29-362,90.0,0,0,0,0,0,0,0,0,37,0,0,0,0.0,0.0,0.0,0,0,20,35,57.1,0,24,0,0,0,8c986b0e,
+GER-Bundesliga,2526,2025-11-29 Hoffenheim-Augsburg,Hoffenheim,Wouter Burger,18.0,NED,"LM,CM",24-286,90.0,1,1,0,0,2,1,0,0,101,1,3,3,0.6,0.6,0.3,6,1,66,85,77.6,8,39,0,0,0,f44b0b62,
+GER-Bundesliga,2526,2025-11-29 Leverkusen-Dortmund,Dortmund,Yan Couto,2.0,BRA,WB,23-179,11.0,0,0,0,0,0,0,1,0,7,1,0,0,0.0,0.0,0.0,0,0,3,5,60.0,0,1,0,0,0,17573d46,
+GER-Bundesliga,2526,2025-11-29 Union Berlin-Heidenheim,Union Berlin,Tom Rothe,15.0,GER,"WB,LB",21-031,18.0,0,0,0,0,1,0,0,0,17,1,2,1,0.1,0.1,0.0,0,0,1,3,33.3,0,9,0,0,0,725f87d9,
+GER-Bundesliga,2526,2025-11-29 Werder Bremen-Köln,Werder Bremen,Yukinari Sugawara,3.0,JPN,RB,25-154,90.0,0,0,0,0,5,0,0,0,66,3,1,2,0.2,0.2,0.0,2,0,40,55,72.7,2,34,4,1,1,b71d523d,
