@@ -121,7 +121,7 @@ def preprocess_data():
     # Determine project root
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-    player_stats_path = os.path.join(base_dir, "data", "raw", "player_summary_stats.csv")
+    player_stats_path = os.path.join(base_dir, "data", "raw", "player_summary_stats_new.csv")
     team_stats_path = os.path.join(base_dir, "data", "raw", "team_possession_stats.csv")
 
     player_df = load_flattened_data(player_stats_path)

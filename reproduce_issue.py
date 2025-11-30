@@ -21,12 +21,11 @@ def test_api_endpoint(name):
         print(f"Error for '{name}': {e}")
 
 if __name__ == "__main__":
-    # Test with correct name (should work)
+    # Test with the previously missing player
+    test_api_endpoint("Martín Zubimendi")
+
+    # Test with URL encoded version
+    test_api_endpoint("Mart%C3%ADn+Zubimendi")
+
+    # Test with another player
     test_api_endpoint("Aarón Martín")
-
-    # Test with URL encoded name (should now work)
-    # Aarón Martín -> Aar%C3%B3n+Mart%C3%ADn
-    test_api_endpoint("Aar%C3%B3n+Mart%C3%ADn")
-
-    # Test with partially encoded
-    test_api_endpoint("Aarón+Martín")

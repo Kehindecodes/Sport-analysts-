@@ -91,9 +91,11 @@ def read_root():
 def predict_shots(request: PredictionRequest):
     try:
         # Decode inputs
-        player = unquote_plus(request.player)
-        team = unquote_plus(request.team)
-        opponent = unquote_plus(request.opponent)
+        # Use unquote_plus to handle URL encoding and + -> space
+        # Also explicitly replace + with space just in case unquote_plus didn't (e.g. if it wasn't encoded but had +)
+        player = unquote_plus(request.player).replace('+', ' ')
+        team = unquote_plus(request.team).replace('+', ' ')
+        opponent = unquote_plus(request.opponent).replace('+', ' ')
 
         prediction = predictor.predict(
             player_name=player,
@@ -105,7 +107,7 @@ def predict_shots(request: PredictionRequest):
         )
 
         if prediction is None:
-            raise HTTPException(status_code=404, detail="Could not make prediction. Player or Team data might be missing for the specified date.")
+            raise HTTPException(status_code=404, detail=f"Could not make prediction for player '{player}'. Player or Team data might be missing for the specified date.")
 
         return PredictionResponse(
             player=player,
@@ -126,9 +128,9 @@ def predict_shots(request: PredictionRequest):
 def predict_passes(request: PredictionRequest):
     try:
         # Decode inputs
-        player = unquote_plus(request.player)
-        team = unquote_plus(request.team)
-        opponent = unquote_plus(request.opponent)
+        player = unquote_plus(request.player).replace('+', ' ')
+        team = unquote_plus(request.team).replace('+', ' ')
+        opponent = unquote_plus(request.opponent).replace('+', ' ')
 
         prediction = predictor.predict_passes(
             player_name=player,
@@ -141,7 +143,7 @@ def predict_passes(request: PredictionRequest):
         )
 
         if prediction is None:
-            raise HTTPException(status_code=404, detail="Could not make pass prediction. Data might be missing.")
+            raise HTTPException(status_code=404, detail=f"Could not make pass prediction for player '{player}'. Data might be missing.")
 
         return PassPredictionResponse(
             player=player,
@@ -166,13 +168,15 @@ def get_teams(league: str = None):
 @api_router.get("/player_team")
 def get_player_team(player: str):
     try:
-        player_decoded = unquote_plus(player)
+        player_decoded = unquote_plus(player).replace('+', ' ')
         team = predictor.get_player_team(player_decoded)
         if team:
             return {"team": team}
         else:
-            raise HTTPException(status_code=404, detail="Player not found")
+            raise HTTPException(status_code=404, detail=f"Player '{player_decoded}' not found")
     except Exception as e:
+        if isinstance(e, HTTPException):
+            raise e
         raise HTTPException(status_code=500, detail=str(e))
 
 @api_router.post("/predict_btts", response_model=BTTSPredictionResponse)
