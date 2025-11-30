@@ -770,9 +770,7 @@ class ShotPredictor:
             'goal_supremacy': goal_supremacy,
             'team_possession': team_possession,
             'team_crosses': team_crosses,
-            'referee_avg_corners': 10.0, # Default
-            'is_home': 1 if is_home else 0,
-            'league_avg_corners': team_stats['league_avg_corners']
+            'is_home': 1 if is_home else 0
         }])
 
         prediction = self.corners_model.predict(input_data)[0]
