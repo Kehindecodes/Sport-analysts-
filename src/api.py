@@ -77,6 +77,12 @@ class CornersPredictionResponse(BaseModel):
     lower_bound: int
     upper_bound: int
 
+from urllib.parse import unquote_plus
+
+# ... (imports)
+
+# ... (app setup)
+
 @api_router.get("/")
 def read_root():
     return {"message": "Football Shot Predictor API is running"}
@@ -84,10 +90,15 @@ def read_root():
 @api_router.post("/predict", response_model=PredictionResponse)
 def predict_shots(request: PredictionRequest):
     try:
+        # Decode inputs
+        player = unquote_plus(request.player)
+        team = unquote_plus(request.team)
+        opponent = unquote_plus(request.opponent)
+
         prediction = predictor.predict(
-            player_name=request.player,
-            team_name=request.team,
-            opponent_name=request.opponent,
+            player_name=player,
+            team_name=team,
+            opponent_name=opponent,
             date_str=request.date,
             is_home=request.is_home,
             league=request.league
@@ -97,7 +108,7 @@ def predict_shots(request: PredictionRequest):
             raise HTTPException(status_code=404, detail="Could not make prediction. Player or Team data might be missing for the specified date.")
 
         return PredictionResponse(
-            player=request.player,
+            player=player,
             predicted_shots=prediction["mean_pred"],
             lower_bound=prediction["lower_bound"],
             upper_bound=prediction["upper_bound"],
@@ -114,10 +125,15 @@ def predict_shots(request: PredictionRequest):
 @api_router.post("/predict_passes", response_model=PassPredictionResponse)
 def predict_passes(request: PredictionRequest):
     try:
+        # Decode inputs
+        player = unquote_plus(request.player)
+        team = unquote_plus(request.team)
+        opponent = unquote_plus(request.opponent)
+
         prediction = predictor.predict_passes(
-            player_name=request.player,
-            team_name=request.team,
-            opponent_name=request.opponent,
+            player_name=player,
+            team_name=team,
+            opponent_name=opponent,
             date_str=request.date,
             is_home=request.is_home,
             expected_mins=90,
@@ -128,7 +144,7 @@ def predict_passes(request: PredictionRequest):
             raise HTTPException(status_code=404, detail="Could not make pass prediction. Data might be missing.")
 
         return PassPredictionResponse(
-            player=request.player,
+            player=player,
             predicted_passes=prediction["mean_pred"],
             lower_bound=prediction["lower_bound"],
             upper_bound=prediction["upper_bound"],
@@ -150,7 +166,8 @@ def get_teams(league: str = None):
 @api_router.get("/player_team")
 def get_player_team(player: str):
     try:
-        team = predictor.get_player_team(player)
+        player_decoded = unquote_plus(player)
+        team = predictor.get_player_team(player_decoded)
         if team:
             return {"team": team}
         else:
@@ -161,12 +178,16 @@ def get_player_team(player: str):
 @api_router.post("/predict_btts", response_model=BTTSPredictionResponse)
 def predict_btts(request: PredictionRequest):
     try:
+        # Decode inputs
+        team = unquote_plus(request.team)
+        opponent = unquote_plus(request.opponent)
+
         if request.is_home:
-            home_team = request.team
-            away_team = request.opponent
+            home_team = team
+            away_team = opponent
         else:
-            home_team = request.opponent
-            away_team = request.team
+            home_team = opponent
+            away_team = team
 
         prediction = predictor.predict_btts(
             home_team=home_team,
@@ -190,9 +211,13 @@ def predict_btts(request: PredictionRequest):
 @api_router.post("/predict_corners", response_model=CornersPredictionResponse)
 async def predict_corners(request: PredictionRequest):
     try:
+        # Decode inputs
+        team = unquote_plus(request.team)
+        opponent = unquote_plus(request.opponent)
+
         prediction = predictor.predict_corners(
-            team=request.team,
-            opponent=request.opponent,
+            team=team,
+            opponent=opponent,
             is_home=request.is_home,
             date=request.date,
             league=request.league
@@ -212,12 +237,16 @@ async def predict_corners(request: PredictionRequest):
 @api_router.post("/predict_goals", response_model=GoalsPredictionResponse)
 def predict_goals(request: PredictionRequest):
     try:
+        # Decode inputs
+        team = unquote_plus(request.team)
+        opponent = unquote_plus(request.opponent)
+
         if request.is_home:
-            home_team = request.team
-            away_team = request.opponent
+            home_team = team
+            away_team = opponent
         else:
-            home_team = request.opponent
-            away_team = request.team
+            home_team = opponent
+            away_team = team
 
         prediction = predictor.predict_goals(
             home_team=home_team,
