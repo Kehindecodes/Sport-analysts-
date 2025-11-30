@@ -161,6 +161,8 @@ button:disabled {
   display: flex;
   gap: 1rem;
   margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .type-selector button {
@@ -169,6 +171,7 @@ button:disabled {
   border: 1px solid #bdc3c7;
   padding: 0.8rem 1.5rem;
   font-weight: bold;
+  flex: 1 1 auto; /* Allow buttons to grow and shrink */
 }
 
 .type-selector button.active {
@@ -179,4 +182,23 @@ button:disabled {
 
 .type-selector button:hover:not(.active) {
   background-color: #dfe6e9;
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-container {
+    padding: 1rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .prediction-form,
+  .result-display {
+    padding: 1.5rem;
+  }
 }

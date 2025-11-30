@@ -107,6 +107,8 @@ def predict_shots(request: PredictionRequest):
             prob_over_4_5=prediction["prob_over_4_5"]
         )
     except Exception as e:
+        if isinstance(e, HTTPException):
+            raise e
         raise HTTPException(status_code=500, detail=str(e))
 
 @api_router.post("/predict_passes", response_model=PassPredictionResponse)
