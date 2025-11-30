@@ -1,4 +1,6 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, APIRouter
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import sys
 import os
@@ -21,8 +23,10 @@ app.add_middleware(
 )
 
 # Initialize predictor
-# We initialize it once at startup
 predictor = ShotPredictor()
+
+# Create API Router
+api_router = APIRouter(prefix="/api")
 
 class PredictionRequest(BaseModel):
     player: str
@@ -51,14 +55,35 @@ class PassPredictionResponse(BaseModel):
     prob_over_50: float
     prob_over_70: float
 
-@app.get("/")
+class BTTSPredictionResponse(BaseModel):
+    home_team: str
+    away_team: str
+    btts_prob: float
+    btts_yes: bool
+
+class GoalsPredictionResponse(BaseModel):
+    predicted_goals: float
+    prob_over_2_5: float
+    prob_over_3_5: float
+    lower_bound: int
+    upper_bound: int
+
+class CornersPredictionResponse(BaseModel):
+    predicted_corners: float
+    prob_over_5_5: float
+    prob_over_8_5: float
+    prob_over_9_5: float
+    prob_over_10_5: float
+    lower_bound: int
+    upper_bound: int
+
+@api_router.get("/")
 def read_root():
     return {"message": "Football Shot Predictor API is running"}
 
-@app.post("/predict", response_model=PredictionResponse)
+@api_router.post("/predict", response_model=PredictionResponse)
 def predict_shots(request: PredictionRequest):
     try:
-        # Call the predictor
         prediction = predictor.predict(
             player_name=request.player,
             team_name=request.team,
@@ -67,7 +92,6 @@ def predict_shots(request: PredictionRequest):
             is_home=request.is_home,
             league=request.league
         )
-
 
         if prediction is None:
             raise HTTPException(status_code=404, detail="Could not make prediction. Player or Team data might be missing for the specified date.")
@@ -85,17 +109,16 @@ def predict_shots(request: PredictionRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.post("/predict_passes", response_model=PassPredictionResponse)
+@api_router.post("/predict_passes", response_model=PassPredictionResponse)
 def predict_passes(request: PredictionRequest):
     try:
-        # Call the predictor
         prediction = predictor.predict_passes(
             player_name=request.player,
             team_name=request.team,
             opponent_name=request.opponent,
             date_str=request.date,
             is_home=request.is_home,
-            expected_mins=90, # Default to 90 for now, or add to request model
+            expected_mins=90,
             league=request.league
         )
 
@@ -114,16 +137,15 @@ def predict_passes(request: PredictionRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.get("/teams")
+@api_router.get("/teams")
 def get_teams(league: str = None):
     try:
-        # Get teams for the current season (25/26)
         teams = predictor.get_teams(season="2526", league=league)
         return {"teams": teams}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.get("/player_team")
+@api_router.get("/player_team")
 def get_player_team(player: str):
     try:
         team = predictor.get_player_team(player)
@@ -134,19 +156,9 @@ def get_player_team(player: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-class BTTSPredictionResponse(BaseModel):
-    home_team: str
-    away_team: str
-    btts_prob: float
-    btts_yes: bool
-
-@app.post("/predict_btts", response_model=BTTSPredictionResponse)
+@api_router.post("/predict_btts", response_model=BTTSPredictionResponse)
 def predict_btts(request: PredictionRequest):
     try:
-        # For BTTS, we use team and opponent as Home and Away
-        # Assuming request.team is Home and request.opponent is Away if is_home=1
-        # If is_home=0, then request.team is Away.
-
         if request.is_home:
             home_team = request.team
             away_team = request.opponent
@@ -173,23 +185,7 @@ def predict_btts(request: PredictionRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-class GoalsPredictionResponse(BaseModel):
-    predicted_goals: float
-    prob_over_2_5: float
-    prob_over_3_5: float
-    lower_bound: int
-    upper_bound: int
-
-class CornersPredictionResponse(BaseModel):
-    predicted_corners: float
-    prob_over_5_5: float
-    prob_over_8_5: float
-    prob_over_9_5: float
-    prob_over_10_5: float
-    lower_bound: int
-    upper_bound: int
-
-@app.post("/predict_corners", response_model=CornersPredictionResponse)
+@api_router.post("/predict_corners", response_model=CornersPredictionResponse)
 async def predict_corners(request: PredictionRequest):
     try:
         prediction = predictor.predict_corners(
@@ -211,7 +207,7 @@ async def predict_corners(request: PredictionRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.post("/predict_goals", response_model=GoalsPredictionResponse)
+@api_router.post("/predict_goals", response_model=GoalsPredictionResponse)
 def predict_goals(request: PredictionRequest):
     try:
         if request.is_home:
@@ -240,6 +236,28 @@ def predict_goals(request: PredictionRequest):
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+# Include API Router
+app.include_router(api_router)
+
+# Serve Static Files (Frontend)
+# Check if static directory exists (for local dev vs docker)
+static_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
+if not os.path.exists(static_dir):
+    # Fallback for Docker where we copy to /app/static
+    static_dir = "/app/static"
+
+if os.path.exists(static_dir):
+    app.mount("/assets", StaticFiles(directory=os.path.join(static_dir, "assets")), name="assets")
+
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        # Check if file exists in static root (e.g. vite.svg)
+        file_path = os.path.join(static_dir, full_path)
+        if os.path.isfile(file_path):
+            return FileResponse(file_path)
+        # Otherwise serve index.html
+        return FileResponse(os.path.join(static_dir, "index.html"))
 
 if __name__ == "__main__":
     import uvicorn

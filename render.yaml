@@ -1,23 +1,12 @@
 services:
-  # Backend Service
+  # Fullstack Service (Docker)
   - type: web
-    name: football-analyst-api
-    runtime: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn src.api:app --host 0.0.0.0 --port $PORT
+    name: football-analyst-fullstack
+    runtime: docker
+    dockerfilePath: ./Dockerfile
     envVars:
+      - key: PORT
+        value: 8000
       - key: PYTHON_VERSION
         value: 3.9.0
 
-  # Frontend Service
-  - type: static
-    name: football-analyst-web
-    runtime: node
-    buildCommand: cd web && npm install && npm run build
-    publishDir: web/dist
-    envVars:
-      - key: VITE_API_URL
-        fromService:
-          type: web
-          name: football-analyst-api
-          property: url

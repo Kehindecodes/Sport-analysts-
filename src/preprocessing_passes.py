@@ -292,7 +292,12 @@ def preprocess_passes_data():
         'is_playmaker',
         'pos', # position
         'league', # league
-        'Passes_Att' # Target
+        'Passes_Att', # Target
+        'date',
+        'player',
+        'team',
+        'opponent',
+        'season'
     ]
 
     final_df = player_df.copy() # Start with a copy of player_df
