@@ -14,16 +14,16 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
     const [opponent, setOpponent] = useState('');
     const [date, setDate] = useState('');
     const [isHome, setIsHome] = useState(1);
-    const [league, setLeague] = useState('ENG-Premier League');
+    const [league, setLeague] = useState('ENG_Premier_League');
     const [teams, setTeams] = useState<string[]>([]);
     const [isSearchingTeam, setIsSearchingTeam] = useState(false);
 
     const leagues = [
-        "ENG-Premier League",
-        "ESP-La Liga",
-        "ITA-Serie A",
-        "GER-Bundesliga",
-        "FRA-Ligue 1"
+        { name: "Premier League", value: "ENG_Premier_League" },
+        { name: "La Liga", value: "ESP_La_Liga" },
+        { name: "Serie A", value: "ITA_Serie_A" },
+        { name: "Bundesliga", value: "GER_Bundesliga" },
+        { name: "Ligue 1", value: "FRA_Ligue_1" }
     ];
 
     useEffect(() => {
@@ -76,7 +76,7 @@ const PredictionForm: React.FC<PredictionFormProps> = ({ onSubmit, isLoading, ty
                     required
                 >
                     {leagues.map(l => (
-                        <option key={l} value={l}>{l}</option>
+                        <option key={l.value} value={l.value}>{l.name}</option>
                     ))}
                 </select>
             </div>
