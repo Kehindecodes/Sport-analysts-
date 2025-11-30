@@ -387,6 +387,10 @@ class ShotPredictor:
         else:
             return []
 
+        # Filter by league first if provided
+        if league and 'league' in df.columns:
+            df = df[df['league'] == league]
+
         # Check if season column exists
         if 'season' not in df.columns:
             # Fallback
@@ -400,14 +404,10 @@ class ShotPredictor:
 
         # Filter by season
         # Handle float/string mismatch (e.g. 2526.0 vs "2526")
-        if 'season' in df.columns:
-            # Convert column to string and strip .0
-            df_season_str = df['season'].astype(str).str.replace(r'\.0$', '', regex=True)
-            target_season_str = str(season).replace('.0', '')
-            df = df[df_season_str == target_season_str]
-
-        if league and 'league' in df.columns:
-            df = df[df['league'] == league]
+        # Convert column to string and strip .0
+        df_season_str = df['season'].astype(str).str.replace(r'\.0$', '', regex=True)
+        target_season_str = str(season).replace('.0', '')
+        df = df[df_season_str == target_season_str]
 
         if 'team' in df.columns:
             teams = df['team'].unique()
