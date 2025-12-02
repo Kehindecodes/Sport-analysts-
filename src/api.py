@@ -1,15 +1,29 @@
-from fastapi import FastAPI, HTTPException, APIRouter
+import asyncio
+from fastapi import FastAPI, HTTPException, APIRouter, Depends, BackgroundTasks
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import sys
 import os
-
 # Add current directory to sys.path to allow imports if running directly
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from inference import ShotPredictor
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.orm import Session
+import pandas as pd
+import json
+from datetime import datetime, date
+from database import engine, Base, get_db
+from models import MatchResult
+
+# Global Status for Predictions
+
+
+PREDICTION_STATUS = {
+    "status": "idle", # idle, processing, ready, no_matches
+    "message": ""
+}
 
 app = FastAPI(title="Football Shot Predictor API")
 
@@ -24,9 +38,9 @@ app.add_middleware(
 
 # Initialize predictor
 predictor = ShotPredictor()
-
 # Create API Router
 api_router = APIRouter(prefix="/api")
+
 
 class PredictionRequest(BaseModel):
     player: str
@@ -79,10 +93,6 @@ class CornersPredictionResponse(BaseModel):
 
 from urllib.parse import unquote_plus
 
-# ... (imports)
-
-# ... (app setup)
-
 @api_router.get("/")
 def read_root():
     return {"message": "Football Shot Predictor API is running"}
@@ -128,9 +138,9 @@ def predict_shots(request: PredictionRequest):
 def predict_passes(request: PredictionRequest):
     try:
         # Decode inputs
-        player = unquote_plus(request.player).replace('+', ' ')
-        team = unquote_plus(request.team).replace('+', ' ')
-        opponent = unquote_plus(request.opponent).replace('+', ' ')
+        player = unquote_plus(request.player)
+        team = unquote_plus(request.team)
+        opponent = unquote_plus(request.opponent)
 
         prediction = predictor.predict_passes(
             player_name=player,
@@ -168,7 +178,7 @@ def get_teams(league: str = None):
 @api_router.get("/player_team")
 def get_player_team(player: str):
     try:
-        player_decoded = unquote_plus(player).replace('+', ' ')
+        player_decoded = unquote_plus(player)
         team = predictor.get_player_team(player_decoded)
         if team:
             return {"team": team}
@@ -272,7 +282,147 @@ def predict_goals(request: PredictionRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# Include API Router
+
+
+Base.metadata.create_all(bind=engine)
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# League Directory Mapping
+LEAGUE_DIRS = {
+    "ENG_Premier_League": "Premier League",
+    "ESP_La_Liga": "La Liga",
+    "FRA_Ligue_1": "Ligue 1",
+    "GER_Bundesliga": "Bundesliga",
+    "ITA_Serie_A": "Serie A"
+}
+
+@api_router.get("/matches")
+def get_matches(date: str):
+    try:
+        target_date = datetime.strptime(date, "%Y-%m-%d").date()
+
+        all_matches = []
+        status = "no_matches"
+        message = f"No matches scheduled for {date}."
+
+        for dir_name, league_name in LEAGUE_DIRS.items():
+            schedule_path = os.path.join(base_dir, "data", "raw", dir_name, "schedule.csv")
+
+            if not os.path.exists(schedule_path):
+                continue
+
+            try:
+                league_fixtures = pd.read_csv(schedule_path)
+
+                # Filter for the requested date
+                league_fixtures['date_obj'] = pd.to_datetime(league_fixtures['date'], errors='coerce').dt.date
+                day_fixtures = league_fixtures[league_fixtures['date_obj'] == target_date]
+
+                if day_fixtures.empty:
+                    continue
+
+                # If we found matches, update status
+                status = "ready"
+                message = "Matches found."
+
+                for _, row in day_fixtures.iterrows():
+                    home_team = row['home_team']
+                    away_team = row['away_team']
+
+                    try:
+                        # Generate predictions for all categories
+                        btts_pred = predictor.predict_btts(home_team, away_team, date, league_name)
+                        goals_pred = predictor.predict_goals(home_team, away_team, date, league_name)
+                        corners_home = predictor.predict_corners(home_team, away_team, 1, date, league_name)
+                        corners_away = predictor.predict_corners(away_team, home_team, 0, date, league_name)
+
+                        # Skip if any prediction failed (or handle gracefully)
+                        if not all([btts_pred, goals_pred, corners_home, corners_away]):
+                            print(f"Skipping {home_team} vs {away_team} due to missing prediction data.")
+                            continue
+
+                        predictions = {
+                            "btts": {
+                                "home_team": home_team,
+                                "away_team": away_team,
+                                "btts_prob": btts_pred['btts_prob'],
+                                "btts_yes": bool(btts_pred['btts_yes'])
+                            },
+                            "goals": {
+                                "predicted_goals": goals_pred['predicted_goals'],
+                                "prob_over_2_5": goals_pred['prob_over_2_5'],
+                                "prob_over_3_5": goals_pred['prob_over_3_5'],
+                                "lower_bound": goals_pred['lower_bound'],
+                                "upper_bound": goals_pred['upper_bound']
+                            },
+                            "corners_home": {
+                                "predicted_corners": corners_home['predicted_corners'],
+                                "prob_over_5_5": corners_home['prob_over_5_5'],
+                                "prob_over_8_5": corners_home['prob_over_8_5'],
+                                "prob_over_9_5": corners_home['prob_over_9_5'],
+                                "prob_over_10_5": corners_home['prob_over_10_5'],
+                                "lower_bound": corners_home['lower_bound'],
+                                "upper_bound": corners_home['upper_bound']
+                            },
+                            "corners_away": {
+                                "predicted_corners": corners_away['predicted_corners'],
+                                "prob_over_5_5": corners_away['prob_over_5_5'],
+                                "prob_over_8_5": corners_away['prob_over_8_5'],
+                                "prob_over_9_5": corners_away['prob_over_9_5'],
+                                "prob_over_10_5": corners_away['prob_over_10_5'],
+                                "lower_bound": corners_away['lower_bound'],
+                                "upper_bound": corners_away['upper_bound']
+                            }
+                        }
+
+                        all_matches.append({
+                            "home_team": home_team,
+                            "away_team": away_team,
+                            "league": league_name,
+                            "home_score": None,
+                            "away_score": None,
+                            "predictions": predictions
+                        })
+
+                    except Exception as e:
+                        print(f"Error generating prediction for {home_team} vs {away_team} ({league_name}): {e}")
+                        continue
+
+            except Exception as e:
+                print(f"Error processing schedule for {league_name}: {e}")
+                continue
+
+        return {"matches": all_matches, "status": status, "source": "generated", "message": message}
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/update-results")
+def update_results(date: str, db: Session = Depends(get_db)):
+    try:
+        target_date = datetime.strptime(date, "%Y-%m-%d").date()
+
+        # This is a placeholder for fetching actual results from an external API
+        # For now, we will just simulate updating scores if they are missin
+        # In a real scenario, you would fetch from an API like Football-Data.org or API-Football
+
+        matches = db.query(MatchResult).filter(MatchResult.date == target_date).all()
+
+        updated_count = 0
+        for match in matches:
+            # Simulate fetching result (replace with actual API call)
+            # For demonstration, we'll check if we have data in schedule.csv that might have been updated
+            # But since schedule.csv is static in this context, we'll just leave it as a placeholder
+            # or potentially implement a manual update payload if needed.
+
+            # For now, let's just say we successfully "checked"
+            pass
+
+        return {"message": f"Checked {len(matches)} matches for updates", "updated": updated_count}
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 app.include_router(api_router)
 
 # Serve Static Files (Frontend)

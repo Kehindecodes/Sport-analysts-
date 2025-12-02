@@ -16,13 +16,16 @@ def load_data():
     if os.path.exists(shooting_path):
         shooting = pd.read_csv(shooting_path, low_memory=False)
         # Clean Shooting
-        # Unnamed: 2 -> team, Standard.4 -> SoT
-        if 'Standard.4' in shooting.columns:
-            shooting = shooting.rename(columns={'Unnamed: 2': 'team', 'Standard.4': 'SoT'})
+        # Unnamed: 2 -> team, Standard.2 -> SoT
+        if 'Standard.2' in shooting.columns:
+            shooting = shooting.rename(columns={'Unnamed: 2': 'team', 'Standard.2': 'SoT'})
         # Filter garbage rows
         if 'team' in shooting.columns:
             shooting = shooting[shooting['team'] != 'team']
             shooting = shooting.dropna(subset=['team'])
+            # Deduplicate
+            if 'date' in shooting.columns:
+                shooting = shooting.drop_duplicates(subset=['date', 'team'])
     else:
         shooting = pd.DataFrame()
 
@@ -39,6 +42,9 @@ def load_data():
         if 'team' in passing_types.columns:
             passing_types = passing_types[passing_types['team'] != 'team']
             passing_types = passing_types.dropna(subset=['team'])
+            # Deduplicate
+            if 'date' in passing_types.columns:
+                passing_types = passing_types.drop_duplicates(subset=['date', 'team'])
     else:
         passing_types = pd.DataFrame()
 
@@ -49,16 +55,19 @@ def load_data():
         if 'Possession' in poss.columns:
             poss = poss.rename(columns={'Unnamed: 2': 'team', 'Possession': 'Poss'})
         elif 'Unnamed: 2' in poss.columns:
-             poss = poss.rename(columns={'Unnamed: 2': 'team'})
-             # Find Poss column?
-             # Usually Poss is the first column under Possession group?
-             # If headers are messed up, maybe it's Unnamed: X?
-             pass
+            poss = poss.rename(columns={'Unnamed: 2': 'team'})
+            # Find Poss column?
+            # Usually Poss is the first column under Possession group?
+            # If headers are messed up, maybe it's Unnamed: X?
+            pass
 
         # Filter garbage rows
         if 'team' in poss.columns:
             poss = poss[poss['team'] != 'team']
             poss = poss.dropna(subset=['team'])
+            # Deduplicate
+            if 'date' in poss.columns:
+                poss = poss.drop_duplicates(subset=['date', 'team'])
     else:
         poss = pd.DataFrame()
 
@@ -70,9 +79,6 @@ def preprocess_corners():
 
     if shooting.empty or passing_types.empty:
         print("Warning: Shooting or Passing Types data missing. Cannot proceed with full feature engineering.")
-        # We might proceed with partial data if available, but for now let's return
-        # Actually, let's try to run with what we have or wait.
-        # But for dev, we might not have data yet.
         return
 
     # Clean Schedule
@@ -81,10 +87,8 @@ def preprocess_corners():
     schedule = schedule.dropna(subset=['date'])
 
     # Parse Score
-    # Score is like "1–1" or "2-0"
     if 'home_score' not in schedule.columns or 'away_score' not in schedule.columns:
         schedule[['home_score', 'away_score']] = schedule['score'].str.split('–', expand=True)
-        # Handle cases with regular hyphen if en-dash not found
         mask = schedule['home_score'].isna() | (schedule['home_score'] == schedule['score'])
         if mask.any():
              schedule.loc[mask, ['home_score', 'away_score']] = schedule.loc[mask, 'score'].str.split('-', expand=True)
@@ -96,24 +100,14 @@ def preprocess_corners():
     schedule = schedule.sort_values('date')
 
     # Prepare Team-Match Level Data
-    # We need to merge stats into team-matches
-
-    # 1. Standardize Team Names (Optional, but soccerdata usually consistent)
-
-    # 2. Merge Stats
-    # We need to merge shooting (SoT) and passing_types (CK, Crs) onto schedule teams
-    # soccerdata stats usually have 'team', 'date', 'opponent' or similar.
-    # Let's assume 'team' and 'date' are keys.
 
     # Helper to merge
     def merge_stats(base_df, stats_df, suffix):
         if stats_df.empty: return base_df
-        # Ensure date is datetime
         if 'date' in stats_df.columns:
             stats_df['date'] = pd.to_datetime(stats_df['date'])
 
         # Merge
-        # We merge on team and date
         merged = base_df.merge(stats_df, on=['date', 'team'], how='left', suffixes=('', suffix))
         return merged
 
@@ -125,31 +119,29 @@ def preprocess_corners():
 
     away_df = schedule[cols].copy()
     away_df = away_df.rename(columns={'home_team': 'opponent', 'away_team': 'team', 'home_score': 'goals_against', 'away_score': 'goals_for', 'home_xg': 'xg_against', 'away_xg': 'xg_for'})
-    # Fix columns order
     away_df = away_df[['date', 'team', 'opponent', 'goals_for', 'goals_against', 'xg_for', 'xg_against', 'league']]
     away_df['is_home'] = 0
 
-    team_matches = pd.concat([home_df, away_df]).sort_values(['team', 'date'])
+    team_matches = pd.concat([home_df, away_df]).sort_values(['team', 'date']).reset_index(drop=True)
 
     # Merge Shooting (SoT)
-    # shooting cols: 'SoT'
     if 'SoT' in shooting.columns:
         team_matches = merge_stats(team_matches, shooting[['date', 'team', 'SoT']], '_shoot')
     else:
-        team_matches['SoT'] = 0 # Default
+        team_matches['SoT'] = 0
 
     # Merge Passing Types (CK, Crs)
-    # passing_types cols: 'CK', 'Crs'
-    # Note: 'Crs' might be in passing or passing_types. Check both or assume passing_types.
-    # soccerdata passing_types has 'CK'. 'Crs' is usually in 'passing'.
-    # But user said "passing_types (contains Crs)". Let's check.
-    # If not, we use passing.
-
     pt_cols = ['date', 'team']
     if 'CK' in passing_types.columns: pt_cols.append('CK')
     if 'Crs' in passing_types.columns: pt_cols.append('Crs')
 
     team_matches = merge_stats(team_matches, passing_types[pt_cols], '_pt')
+
+    # Debug Merge
+    print(f"Total rows: {len(team_matches)}")
+    print(f"Rows with valid Corners (CK): {team_matches['CK'].notna().sum() if 'CK' in team_matches.columns else 0}")
+    print(f"Rows with valid Crosses (Crs): {team_matches['Crs'].notna().sum() if 'Crs' in team_matches.columns else 0}")
+
 
     # Merge Possession (Poss)
     if 'Poss' in poss.columns:
@@ -163,6 +155,9 @@ def preprocess_corners():
     # Rename for clarity
     team_matches = team_matches.rename(columns={'CK': 'corners', 'SoT': 'shots_on_target', 'Crs': 'crosses', 'Poss': 'possession'})
 
+    print(f"Team Matches Shape after merges: {team_matches.shape}")
+    print(f"Memory usage: {team_matches.memory_usage(deep=True).sum() / 1024**2:.2f} MB")
+
     # Convert to numeric
     cols_to_numeric = ['corners', 'shots_on_target', 'crosses', 'possession', 'goals_for']
     for col in cols_to_numeric:
@@ -171,28 +166,25 @@ def preprocess_corners():
 
     # Feature Engineering
     # Rolling Stats (Last 5)
+    print("Starting rolling stats calculation...")
 
-    def get_rolling_stats(group):
-        shifted = group.shift(1)
+    # Sort to ensure correct rolling
+    team_matches = team_matches.sort_values(['team', 'date'])
 
-        # Corners Won (Last 5)
-        group['team_corners_last5'] = shifted['corners'].rolling(window=5, min_periods=1).mean()
+    rolling_cols = {
+        'team_corners_last5': 'corners',
+        'team_shots_on_target_last5': 'shots_on_target',
+        'team_crosses_last5': 'crosses',
+        'team_possession_last5': 'possession',
+        'team_goals_last5': 'goals_for'
+    }
 
-        # Shots on Target (Last 5)
-        group['team_shots_on_target_last5'] = shifted['shots_on_target'].rolling(window=5, min_periods=1).mean()
-
-        # Crosses (Last 5)
-        group['team_crosses_last5'] = shifted['crosses'].rolling(window=5, min_periods=1).mean()
-
-        # Possession (Last 5)
-        group['team_possession_last5'] = shifted['possession'].rolling(window=5, min_periods=1).mean()
-
-        # Goals Scored (Last 5) - Implied total goals proxy?
-        group['team_goals_last5'] = shifted['goals_for'].rolling(window=5, min_periods=1).mean()
-
-        return group
-
-    team_matches = team_matches.groupby('team', group_keys=False).apply(get_rolling_stats)
+    for new_col, target_col in rolling_cols.items():
+        print(f"Calculating {new_col}...")
+        team_matches[new_col] = team_matches.groupby('team')[target_col].transform(
+            lambda x: x.shift(1).rolling(window=5, min_periods=1).mean()
+        )
+        print(f"Done {new_col}.")
 
     # Opponent Stats (Corners Conceded)
     # We need to know how many corners the opponent conceded in their last matches.
@@ -264,12 +256,15 @@ def preprocess_corners():
     team_matches = team_matches.merge(opp_stats, on=['date', 'opponent'], how='left')
 
     # Now calculate rolling corners conceded
-    def get_rolling_conceded(group):
-        shifted = group.shift(1)
-        group['team_corners_conceded_last5'] = shifted['corners_conceded'].rolling(window=5, min_periods=1).mean()
-        return group
+    # Now calculate rolling corners conceded
+    # Sort again to ensure order
+    team_matches = team_matches.sort_values(['team', 'date'])
 
-    team_matches = team_matches.groupby('team', group_keys=False).apply(get_rolling_conceded)
+    print("Calculating team_corners_conceded_last5...")
+    team_matches['team_corners_conceded_last5'] = team_matches.groupby('team')['corners_conceded'].transform(
+        lambda x: x.shift(1).rolling(window=5, min_periods=1).mean()
+    )
+    print("Done team_corners_conceded_last5.")
 
     # Now re-merge features
     # Update home_feats/away_feats with new column
@@ -305,6 +300,9 @@ def preprocess_corners():
         'team_corners_conceded_last5': 'away_corners_conceded_last5',
         'corners': 'away_corners_actual'
     })
+
+    print(f"Final DF Shape after merges: {final_df.shape}")
+    print(f"Memory usage: {final_df.memory_usage(deep=True).sum() / 1024**2:.2f} MB")
 
     # Derived Features for Model
     # We want to predict "team_corners".
@@ -344,6 +342,8 @@ def preprocess_corners():
     away_rows['team_crosses'] = away_rows['away_crosses_last5']
 
     training_data = pd.concat([home_rows, away_rows])
+    print(f"Training Data Shape after stacking: {training_data.shape}")
+    print(f"Memory usage: {training_data.memory_usage(deep=True).sum() / 1024**2:.2f} MB")
 
     # Referee Avg Corners
     # Calculate global avg or per-referee avg

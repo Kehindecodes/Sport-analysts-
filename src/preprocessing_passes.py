@@ -83,7 +83,7 @@ def preprocess_passes_data():
     print("Loading data for pass prediction...")
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-    player_stats_path = os.path.join(base_dir, "data", "raw", "player_summary_stats.csv")
+    player_stats_path = os.path.join(base_dir, "data", "raw", "player_summary_stats_new.csv")
     team_poss_path = os.path.join(base_dir, "data", "raw", "team_possession_stats.csv")
     team_pass_path = os.path.join(base_dir, "data", "raw", "team_passing_stats.csv")
 

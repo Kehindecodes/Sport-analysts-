@@ -674,24 +674,6 @@ class ShotPredictor:
             else:
                 raise FileNotFoundError(f"Corners model not found at {model_path}")
 
-        # Get features
-        # We need to construct the feature vector expected by the model
-        # Features: ['opp_corners_conceded', 'team_shots_on_target', 'implied_total_goals', 'goal_supremacy', 'team_possession', 'team_crosses', 'referee_avg_corners', 'is_home', 'league_avg_corners']
-
-        # We need to fetch stats for team and opponent from our data
-        # This requires looking up the latest stats (last 5 games) for the given team and opponent
-        # We can reuse get_team_stats logic or similar.
-
-        # For simplicity, let's assume we have a helper to get these stats.
-        # But wait, get_team_stats returns general stats. We need specific corners stats (corners conceded, crosses).
-        # We might need to load the training data or a stats lookup table to get the latest values.
-        # Or we can calculate them on the fly if we have the full history loaded.
-
-        # Let's load the latest stats from the processed training data for simplicity/speed
-        # or better, from the raw data.
-        # But the processed data has the "last 5" features pre-calculated!
-        # So we can look up the MOST RECENT row for the team and opponent in `training_data_corners.csv`.
-
         data_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "processed", "training_data_corners.csv")
         if not os.path.exists(data_path):
              raise FileNotFoundError("Training data for corners not found.")
@@ -711,7 +693,7 @@ class ShotPredictor:
              mean = 5.0
              return {
                 'predicted_corners': float(mean),
-                'prob_over_5_5': 0.5, # Default 50%
+                'prob_over_5_5': 0.5,
                 'prob_over_8_5': 0.2,
                 'prob_over_9_5': 0.1,
                 'prob_over_10_5': 0.05,
@@ -719,35 +701,15 @@ class ShotPredictor:
                 'upper_bound': 8
              }
 
-        # Construct Features
-        # 'opp_corners_conceded' -> We want to know how many corners the Opponent (e.g. Liverpool) usually concedes.
-        # We look at Liverpool's latest match stats.
-        # If Liverpool was Home in their last match, their conceded form is 'home_corners_conceded_last5'.
-        # If Liverpool was Away, it is 'away_corners_conceded_last5'.
-
         if opp_stats['is_home'] == 1:
             opp_corners_conceded = opp_stats['home_corners_conceded_last5']
         else:
             opp_corners_conceded = opp_stats['away_corners_conceded_last5']
 
-        # team_shots_on_target
-        # Similarly, we want the Team's (e.g. Arsenal) offensive form.
-        # If Arsenal was Home, 'home_sot_last5'. If Away, 'away_sot_last5'.
-        # But wait, 'team_shots_on_target' is already mapped in the stacked dataframe?
-        # Yes, 'team_shots_on_target' column in training_data IS the mapped value for that match.
-        # BUT that value represents the form *entering* that match.
-        # So taking 'team_shots_on_target' from the latest row gives us the form entering the *last* match.
-        # That is the best proxy we have for "current form".
-        # So we can just use team_stats['team_shots_on_target'].
-
         team_shots_on_target = team_stats['team_shots_on_target']
         team_possession = team_stats['team_possession']
         team_crosses = team_stats['team_crosses']
 
-        # implied_total_goals & goal_supremacy
-        # We use the defaults 1.5 as before because we don't have easy access to 'team_goals_last5' raw components
-        # (unless we extract them similarly from home/away cols).
-        # Let's try to extract them for better accuracy.
 
         if team_stats['is_home'] == 1:
             team_goals_last5 = team_stats['home_goals_last5']

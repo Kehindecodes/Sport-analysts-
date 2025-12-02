@@ -1,0 +1,424 @@
+.match-card {
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.match-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+}
+
+.match-header {
+  background-color: #f8f9fa;
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.league-name {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  font-weight: 600;
+}
+
+.match-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.team {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.team-name {
+  font-weight: 600;
+  font-size: 1em;
+  color: #333;
+  margin-top: 8px;
+  line-height: 1.2;
+}
+
+.score-display {
+  flex: 0 0 80px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.score {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #222;
+  background: #f0f0f0;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.vs {
+  color: #aaa;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-container {
+  background-color: #fff;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8f9fa;
+}
+
+.modal-teams {
+  font-weight: 700;
+  font-size: 1.1em;
+  color: #333;
+}
+
+.modal-vs {
+  margin: 0 8px;
+  color: #888;
+  font-weight: 400;
+  font-size: 0.9em;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  color: #888;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.modal-tabs {
+  display: flex;
+  padding: 10px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+  gap: 10px;
+}
+
+.modal-tabs button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  background: #f1f3f5;
+  border-radius: 8px;
+  color: #666;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-tabs button.active {
+  background-color: #007bff;
+  color: white;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.stat-card {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.stat-title {
+  font-size: 0.9em;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.stat-main-value {
+  font-size: 2.5em;
+  font-weight: 800;
+  color: #333;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.stat-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9em;
+}
+
+.stat-badge.yes {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.stat-badge.no {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Updated MatchCard Styles */
+.prediction-summary {
+  border-top: 1px solid #eaeaea;
+  padding: 15px;
+  background-color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-label {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #888;
+}
+
+.summary-value {
+  font-weight: 700;
+  font-size: 1em;
+}
+
+.yes-text { color: #28a745; }
+.no-text { color: #dc3545; }
+
+.view-details-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.view-details-btn:hover {
+  background-color: #0056b3;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.stat-row span {
+  color: #555;
+  font-weight: 500;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.yes {
+  color: #28a745;
+  font-weight: 700;
+  background: rgba(40, 167, 69, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.no {
+  color: #dc3545;
+  font-weight: 700;
+  background: rgba(220, 53, 69, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.stat-group {
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #888;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-divider {
+  height: 1px;
+  background-color: #eee;
+  margin: 10px 0;
+}
+
+.stat-value {
+  font-weight: 700;
+  color: #333;
+}
+
+.stat-sub-text {
+  font-size: 0.85em;
+  color: #888;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.team-stat-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.team-stat-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.team-stat-range {
+  font-size: 0.8em;
+  color: #999;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .match-card {
+    height: 100%; /* Ensure equal height in grid */
+  }
+
+  .team-name {
+    font-size: 1.1em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .match-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    height: auto;
+  }
+
+  .match-header {
+    width: 120px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: none;
+    border-right: 1px solid #eaeaea;
+    padding: 15px;
+    background-color: #fcfcfc;
+  }
+
+  .league-name {
+    font-size: 0.8em;
+    text-align: center;
+  }
+
+  .match-body {
+    flex: 2;
+    padding: 15px 30px;
+    border-right: 1px solid #eaeaea;
+  }
+
+  .team {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .team.home {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .team.away {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .team-name {
+    margin-top: 0;
+    font-size: 1.1em;
+  }
+
+  .prediction-summary {
+    flex: 1.5;
+    border-top: none;
+    padding: 10px 20px;
+    background-color: #fff;
+    min-width: 300px;
+    justify-content: flex-end;
+    gap: 20px;
+  }
+}

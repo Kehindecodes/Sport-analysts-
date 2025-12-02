@@ -14,7 +14,8 @@ def merge_data():
         ("player_summary_stats.csv", "player_summary_stats_2526.csv"),
         ("team_possession_stats.csv", "team_possession_stats_2526.csv"),
         ("team_passing_stats.csv", "team_passing_stats_2526.csv"),
-        ("team_shooting_stats.csv", "team_shooting_stats_2526.csv")
+        ("team_shooting_stats.csv", "team_shooting_stats_2526.csv"),
+        ("team_passing_types_stats.csv", "team_passing_types_stats_2526.csv")
     ]
 
     for main_file, new_file in files_to_merge:

@@ -133,3 +133,40 @@ export const predictCorners = async (
   );
   return response.data;
 };
+
+export interface MatchPredictions {
+  btts: BTTSPredictionResponse;
+  goals: GoalsPredictionResponse;
+  corners_home: CornersPredictionResponse;
+  corners_away: CornersPredictionResponse;
+}
+
+export interface Match {
+  home_team: string;
+  away_team: string;
+  league: string;
+  home_score: number | null;
+  away_score: number | null;
+  predictions: MatchPredictions;
+}
+
+export interface MatchesResponse {
+  matches: Match[];
+  source: string;
+  status?: string;
+  message?: string;
+}
+
+export const getMatches = async (date: string): Promise<MatchesResponse> => {
+  const response = await axios.get<MatchesResponse>(`${API_URL}/matches`, {
+    params: { date },
+  });
+  return response.data;
+};
+
+export const updateResults = async (date: string): Promise<any> => {
+  const response = await axios.post(`${API_URL}/update-results`, null, {
+    params: { date },
+  });
+  return response.data;
+};

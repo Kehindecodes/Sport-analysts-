@@ -36,12 +36,12 @@ def fetch_missing_leagues():
     output_dir = os.path.join(base_dir, "data", "raw", "missing_data")
     os.makedirs(output_dir, exist_ok=True)
 
-    leagues = ["ESP-La Liga", "GER-Bundesliga", "FRA-Ligue 1"]
+    leagues = ["ESP-La Liga", "GER-Bundesliga", "FRA-Ligue 1", "ITA-Serie A"]
     season = "2526"
 
     logging.info(f"Fetching data for {leagues} - Season {season}")
 
-    fbref = soccerdata.FBref(leagues=leagues, seasons=[season])
+    fbref = soccerdata.FBref(leagues=leagues, seasons=[season], no_cache=True)
 
     # 1. Schedule
     if not os.path.exists(os.path.join(output_dir, "schedule_2526.csv")):
