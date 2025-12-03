@@ -455,6 +455,11 @@ def preprocess_match_outcome_data():
 
     # Select only necessary columns to merge
     away_cols_needed = ['date', 'team', 'Streak', 'Streak_Venue'] + new_cols
+    # Verify all columns exist
+    missing_cols = [c for c in away_cols_needed if c not in away_stats_source.columns]
+    if missing_cols:
+        print(f"Warning: Missing columns for away stats: {missing_cols}")
+        away_cols_needed = [c for c in away_cols_needed if c in away_stats_source.columns]
     away_stats_subset = away_stats_source[away_cols_needed].copy()
 
     # Rename for merge

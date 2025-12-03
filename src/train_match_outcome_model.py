@@ -1,9 +1,7 @@
 import pandas as pd
-import numpy as np
 import xgboost as xgb
 from sklearn.ensemble import RandomForestClassifier, VotingClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import accuracy_score, classification_report
 import joblib
@@ -42,10 +40,24 @@ def train_match_outcome_model():
     # We use the rolling stats + H2H + Team Codes + Streak + Venue Stats
     feature_cols = [col for col in df.columns if 'Avg' in col or 'H2H' in col or 'Code' in col or 'Streak' in col or 'Venue' in col]
 
+    if not feature_cols:
+        raise ValueError("No features found matching the selection criteria")
+
+    if 'Target' not in df.columns:
+        raise ValueError("Target column not found in data")
+
     print(f"Features: {feature_cols}")
 
     X = df[feature_cols]
     y = df['Target']
+
+    # Check for missing values
+    if X.isnull().any().any():
+        print(f"Warning: Missing values detected in features. Rows with NaN: {X.isnull().any(axis=1).sum()}")
+        X = X.fillna(X.mean())  # or drop: X = X.dropna()
+
+    if y.isnull().any():
+        raise ValueError(f"Target contains {y.isnull().sum()} missing values")
 
     # Split Data (Time-based split: Train on past, Test on future)
     # Let's use last 20% for testing
