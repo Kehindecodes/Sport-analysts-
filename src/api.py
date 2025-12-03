@@ -1,14 +1,14 @@
 import asyncio
-from fastapi import FastAPI, HTTPException, APIRouter, Depends, BackgroundTasks
+from fastapi import FastAPI, HTTPException, APIRouter, Depends, BackgroundTasks, Request
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 import sys
 import os
 # Add current directory to sys.path to allow imports if running directly
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from inference import ShotPredictor
+from inference import ShotPredictor, MatchOutcomePredictor
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 import pandas as pd
@@ -285,6 +285,31 @@ def predict_goals(request: PredictionRequest):
 
 
 Base.metadata.create_all(bind=engine)
+
+# Initialize Match Outcome Predictor
+match_outcome_predictor = MatchOutcomePredictor()
+
+@api_router.post("/predict_match_outcome")
+async def predict_match_outcome(request: Request):
+    try:
+        data = await request.json()
+        home_team = data.get("home_team")
+        away_team = data.get("away_team")
+        date = data.get("date")
+
+        if not home_team or not away_team:
+            return JSONResponse(content={"error": "Missing home_team or away_team"}, status_code=400)
+
+        prediction = match_outcome_predictor.predict_match(home_team, away_team, date)
+
+        if "error" in prediction:
+             return JSONResponse(content=prediction, status_code=500)
+
+        return JSONResponse(content=prediction)
+    except Exception as e:
+        print(f"Error predicting match outcome: {e}")
+        return JSONResponse(content={"error": str(e)}, status_code=500)
+
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # League Directory Mapping
@@ -335,13 +360,19 @@ def get_matches(date: str):
                         goals_pred = predictor.predict_goals(home_team, away_team, date, league_name)
                         corners_home = predictor.predict_corners(home_team, away_team, 1, date, league_name)
                         corners_away = predictor.predict_corners(away_team, home_team, 0, date, league_name)
+                        match_outcome_pred = match_outcome_predictor.predict_match(home_team, away_team, date)
 
                         # Skip if any prediction failed (or handle gracefully)
-                        if not all([btts_pred, goals_pred, corners_home, corners_away]):
+                        if not all([btts_pred, goals_pred, corners_home, corners_away, match_outcome_pred]):
                             print(f"Skipping {home_team} vs {away_team} due to missing prediction data.")
                             continue
 
                         predictions = {
+                            "match_outcome": {
+                                "home_win": match_outcome_pred['home_win'],
+                                "draw": match_outcome_pred['draw'],
+                                "away_win": match_outcome_pred['away_win']
+                            },
                             "btts": {
                                 "home_team": home_team,
                                 "away_team": away_team,

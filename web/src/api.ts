@@ -134,7 +134,14 @@ export const predictCorners = async (
   return response.data;
 };
 
+export interface MatchOutcomePredictionResponse {
+  home_win: number;
+  draw: number;
+  away_win: number;
+}
+
 export interface MatchPredictions {
+  match_outcome: MatchOutcomePredictionResponse;
   btts: BTTSPredictionResponse;
   goals: GoalsPredictionResponse;
   corners_home: CornersPredictionResponse;
