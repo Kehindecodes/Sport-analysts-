@@ -36,8 +36,27 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Initialize predictor
-predictor = ShotPredictor()
+# Lazy loading: Don't initialize predictors at startup
+# They will be loaded on first use to reduce memory footprint
+_predictor = None
+_match_outcome_predictor = None
+
+def get_predictor():
+    """Lazy load ShotPredictor on first use"""
+    global _predictor
+    if _predictor is None:
+        print("Lazy loading ShotPredictor...")
+        _predictor = ShotPredictor()
+    return _predictor
+
+def get_match_outcome_predictor():
+    """Lazy load MatchOutcomePredictor on first use"""
+    global _match_outcome_predictor
+    if _match_outcome_predictor is None:
+        print("Lazy loading MatchOutcomePredictor...")
+        _match_outcome_predictor = MatchOutcomePredictor()
+    return _match_outcome_predictor
+
 # Create API Router
 api_router = APIRouter(prefix="/api")
 
@@ -107,7 +126,7 @@ def predict_shots(request: PredictionRequest):
         team = unquote_plus(request.team).replace('+', ' ')
         opponent = unquote_plus(request.opponent).replace('+', ' ')
 
-        prediction = predictor.predict(
+        prediction = get_predictor().predict(
             player_name=player,
             team_name=team,
             opponent_name=opponent,
@@ -142,7 +161,7 @@ def predict_passes(request: PredictionRequest):
         team = unquote_plus(request.team)
         opponent = unquote_plus(request.opponent)
 
-        prediction = predictor.predict_passes(
+        prediction = get_predictor().predict_passes(
             player_name=player,
             team_name=team,
             opponent_name=opponent,
@@ -170,7 +189,7 @@ def predict_passes(request: PredictionRequest):
 @api_router.get("/teams")
 def get_teams(league: str = None):
     try:
-        teams = predictor.get_teams(season="2526", league=league)
+        teams = get_predictor().get_teams(season="2526", league=league)
         return {"teams": teams}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -179,7 +198,7 @@ def get_teams(league: str = None):
 def get_player_team(player: str):
     try:
         player_decoded = unquote_plus(player)
-        team = predictor.get_player_team(player_decoded)
+        team = get_predictor().get_player_team(player_decoded)
         if team:
             return {"team": team}
         else:
@@ -203,7 +222,7 @@ def predict_btts(request: PredictionRequest):
             home_team = opponent
             away_team = team
 
-        prediction = predictor.predict_btts(
+        prediction = get_predictor().predict_btts(
             home_team=home_team,
             away_team=away_team,
             date_str=request.date,
@@ -229,7 +248,7 @@ async def predict_corners(request: PredictionRequest):
         team = unquote_plus(request.team)
         opponent = unquote_plus(request.opponent)
 
-        prediction = predictor.predict_corners(
+        prediction = get_predictor().predict_corners(
             team=team,
             opponent=opponent,
             is_home=request.is_home,
@@ -262,7 +281,7 @@ def predict_goals(request: PredictionRequest):
             home_team = opponent
             away_team = team
 
-        prediction = predictor.predict_goals(
+        prediction = get_predictor().predict_goals(
             home_team=home_team,
             away_team=away_team,
             date_str=request.date,
@@ -286,8 +305,8 @@ def predict_goals(request: PredictionRequest):
 
 Base.metadata.create_all(bind=engine)
 
-# Initialize Match Outcome Predictor
-match_outcome_predictor = MatchOutcomePredictor()
+# Match outcome predictor is now lazy loaded via get_match_outcome_predictor()
+
 
 @api_router.post("/predict_match_outcome")
 async def predict_match_outcome(request: Request):
@@ -300,7 +319,7 @@ async def predict_match_outcome(request: Request):
         if not home_team or not away_team:
             return JSONResponse(content={"error": "Missing home_team or away_team"}, status_code=400)
 
-        prediction = match_outcome_predictor.predict_match(home_team, away_team, date)
+        prediction = get_match_outcome_predictor().predict_match(home_team, away_team, date)
 
         if "error" in prediction:
              return JSONResponse(content=prediction, status_code=500)
@@ -356,6 +375,8 @@ def get_matches(date: str):
 
                     try:
                         # Generate predictions for all categories
+                        predictor = get_predictor()
+                        match_outcome_predictor = get_match_outcome_predictor()
                         btts_pred = predictor.predict_btts(home_team, away_team, date, league_name)
                         goals_pred = predictor.predict_goals(home_team, away_team, date, league_name)
                         corners_home = predictor.predict_corners(home_team, away_team, 1, date, league_name)

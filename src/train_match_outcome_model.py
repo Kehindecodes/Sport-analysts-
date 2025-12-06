@@ -100,8 +100,8 @@ def train_match_outcome_model():
     models_dir = os.path.join(base_dir, "models")
     os.makedirs(models_dir, exist_ok=True)
 
-    joblib.dump(ensemble_model, os.path.join(models_dir, "match_outcome_model.pkl"))
-    joblib.dump(le_team, os.path.join(models_dir, "team_label_encoder.pkl"))
+    joblib.dump(ensemble_model, os.path.join(models_dir, "match_outcome_model.pkl"), compress=3)
+    joblib.dump(le_team, os.path.join(models_dir, "team_label_encoder.pkl"), compress=3)
 
     print("Model and encoders saved.")
 
