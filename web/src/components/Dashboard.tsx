@@ -3,6 +3,7 @@ import { getMatches } from '../api';
 import type { Match } from '../api';
 import MatchCard from './MatchCard';
 import DatePicker from './DatePicker';
+import PlayerPredictions from './PlayerPredictions';
 import './Dashboard.css';
 
 const Dashboard: React.FC = () => {
@@ -11,7 +12,7 @@ const Dashboard: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [status, setStatus] = useState<string>('');
   const [message, setMessage] = useState<string>('');
-  const [activeTab, setActiveTab] = useState<'upcoming' | 'history'>('upcoming');
+  const [activeTab, setActiveTab] = useState<'upcoming' | 'history' | 'player'>('upcoming');
 
   useEffect(() => {
     fetchMatches();
@@ -37,17 +38,18 @@ const Dashboard: React.FC = () => {
     setDate(newDate);
   };
 
-  const handleTabChange = (tab: 'upcoming' | 'history') => {
+  const handleTabChange = (tab: 'upcoming' | 'history' | 'player') => {
     setActiveTab(tab);
     // Reset date based on tab? Or keep current logic.
     // For now, let's default to today for upcoming, and yesterday for history if switching
     if (tab === 'upcoming') {
         setDate(new Date().toISOString().split('T')[0]);
-    } else {
+    } else if (tab === 'history') {
         const yesterday = new Date();
         yesterday.setDate(yesterday.getDate() - 1);
         setDate(yesterday.toISOString().split('T')[0]);
     }
+    // For player tab, we don't need to change date
   };
 
   const [selectedLeague, setSelectedLeague] = useState<string>('All');
@@ -88,9 +90,19 @@ const Dashboard: React.FC = () => {
         >
             History / Results
         </button>
+        <button
+            className={activeTab === 'player' ? 'active' : ''}
+            onClick={() => handleTabChange('player')}
+        >
+            Player Predictions
+        </button>
       </div>
 
-      <div className="controls">
+      {activeTab === 'player' ? (
+        <PlayerPredictions />
+      ) : (
+        <>
+          <div className="controls">
         <DatePicker
             selectedDate={date}
             onChange={handleDateChange}
@@ -153,6 +165,8 @@ const Dashboard: React.FC = () => {
                 ))
             )}
         </div>
+      )}
+        </>
       )}
     </div>
   );
