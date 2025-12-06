@@ -33,6 +33,9 @@ def main():
     # 5. Train Corners Model
     run_script("train_corners_model.py")
 
+    # 6. Train Match Outcome Model
+    run_script("train_match_outcome_model.py")
+
     print("==================================================")
     print("All models retrained successfully!")
     print("==================================================")
