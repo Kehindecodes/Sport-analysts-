@@ -22,6 +22,64 @@ header p {
   color: #7f8c8d;
 }
 
+/* Sport Selector */
+.sport-selector {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.sport-selector button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid #c41e3a;
+  background: transparent;
+  color: #c41e3a;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sport-selector button:hover {
+  background: rgba(196, 30, 58, 0.1);
+  transform: translateY(-2px);
+}
+
+.sport-selector button.active {
+  background: #c41e3a;
+  color: white;
+}
+
+/* Coming Soon Section */
+.coming-soon {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, rgba(196, 30, 58, 0.05) 0%, rgba(196, 30, 58, 0.15) 100%);
+  border-radius: 16px;
+  margin: 2rem auto;
+  max-width: 600px;
+}
+
+.coming-soon h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #1a1a1a;
+}
+
+.coming-soon p {
+  font-size: 1.125rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.coming-soon p.info {
+  font-size: 0.95rem;
+  color: #c41e3a;
+  font-weight: 600;
+}
+
 .prediction-form {
   display: flex;
   flex-direction: column;
@@ -171,7 +229,7 @@ button:disabled {
   border: 1px solid #bdc3c7;
   padding: 0.8rem 1.5rem;
   font-weight: bold;
-  flex: 1 1 auto; /* Allow buttons to grow and shrink */
+  flex: 1 1 auto;
 }
 
 .type-selector button.active {

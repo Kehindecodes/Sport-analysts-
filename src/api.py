@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 import pandas as pd
 import json
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from database import engine, Base, get_db
 from models import MatchResult
 
@@ -40,6 +40,7 @@ app.add_middleware(
 # They will be loaded on first use to reduce memory footprint
 _predictor = None
 _match_outcome_predictor = None
+_nba_predictor = None
 
 def get_predictor():
     """Lazy load ShotPredictor on first use"""
@@ -56,6 +57,33 @@ def get_match_outcome_predictor():
         print("Lazy loading MatchOutcomePredictor...")
         _match_outcome_predictor = MatchOutcomePredictor()
     return _match_outcome_predictor
+
+def get_nba_predictor():
+    """Lazy load NBA predictor on first use"""
+    global _nba_predictor
+    if _nba_predictor is None:
+        print("Lazy loading NBA predictor...")
+        import xgboost as xgb
+        import joblib
+        model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "nba_spread_model.json")
+        scaler_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "nba_scaler.pkl")
+        stats_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "latest_nba_stats.json")
+
+        model = xgb.XGBRegressor()
+        # Suppress XGBoost warning about pickled models if needed, but best is to just load
+        model.load_model(model_path)
+        scaler = joblib.load(scaler_path)
+
+        # Load stats
+        latest_stats = {}
+        if os.path.exists(stats_path):
+            with open(stats_path, 'r') as f:
+                latest_stats = json.load(f)
+        else:
+            print("Warning: latest_nba_stats.json not found. Predictions will require manual input.")
+
+        _nba_predictor = {"model": model, "scaler": scaler, "stats": latest_stats}
+    return _nba_predictor
 
 # Create API Router
 api_router = APIRouter(prefix="/api")
@@ -109,6 +137,31 @@ class CornersPredictionResponse(BaseModel):
     prob_over_10_5: float
     lower_bound: int
     upper_bound: int
+
+class NBAMatchRequest(BaseModel):
+    home_team: str
+    away_team: str
+    date: str
+    home_pace: float = 0
+    away_pace: float = 0
+    home_off_rtg: float = 0
+    away_off_rtg: float = 0
+    home_def_rtg: float = 0
+    away_def_rtg: float = 0
+    home_tov: float = 0
+    away_tov: float = 0
+    home_reb: float = 0
+    away_reb: float = 0
+    home_rest: int = 3
+    away_rest: int = 3
+
+class NBASpreadPredictionResponse(BaseModel):
+    home_team: str
+    away_team: str
+    predicted_margin: float
+    vegas_spread: float = None
+    edge: float = None
+    recommendation: str = None
 
 from urllib.parse import unquote_plus
 
@@ -472,6 +525,357 @@ def update_results(date: str, db: Session = Depends(get_db)):
 
         return {"message": f"Checked {len(matches)} matches for updates", "updated": updated_count}
 
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+# NBA Endpoints
+@api_router.post("/nba/predict", response_model=NBASpreadPredictionResponse)
+def predict_nba_spread(request: NBAMatchRequest):
+    """Predict NBA point spread"""
+    try:
+        predictor = get_nba_predictor()
+
+        # Calculate differentials
+        pace_diff = request.home_pace - request.away_pace
+        off_rtg_diff = request.home_off_rtg - request.away_off_rtg
+        def_rtg_diff = request.home_def_rtg - request.away_def_rtg
+        turnover_diff = request.home_tov - request.away_tov
+        rebound_diff = request.home_reb - request.away_reb
+        rest_diff = request.home_rest - request.away_rest
+        home_bias = 1
+        net_rtg_diff = off_rtg_diff - def_rtg_diff
+
+        # Create feature vector
+        features = [[pace_diff, off_rtg_diff, def_rtg_diff, turnover_diff,
+                    rebound_diff, rest_diff, home_bias, net_rtg_diff]]
+
+        # Scale and predict
+        features_scaled = predictor["scaler"].transform(features)
+        predicted_margin = float(predictor["model"].predict(features_scaled)[0])
+
+        # Calculate edge if vegas spread provided (for future use)
+        edge = None
+        recommendation = None
+
+        return NBASpreadPredictionResponse(
+            home_team=request.home_team,
+            away_team=request.away_team,
+            predicted_margin=predicted_margin,
+            vegas_spread=None,
+            edge=edge,
+            recommendation=recommendation
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+def predict_handicap_outcome(predicted_margin, vegas_spread):
+    """
+    Determines purely which side is statistically likely to win the handicap.
+    Ignores odds/value.
+
+    predicted_margin: Positive = Home Win by X. Negative = Away Win by X.
+    vegas_spread: Negative = Home Favored (e.g., -5.5). Positive = Away Favored.
+    """
+    if vegas_spread is None:
+        return None
+
+    # 1. Normalize the spread to a target margin
+    # If Vegas says -5.5, the 'Hurdle' is +5.5 for Home to clear.
+    hurdle = abs(vegas_spread)
+
+    # 2. Logic for HOME FAVORITE (Spread is Negative, e.g., -6.5)
+    if vegas_spread < 0:
+        if predicted_margin > hurdle:
+            return f"👉 PREDICTION: Home Team {vegas_spread} (Likely to Cover)"
+        else:
+            return f"👉 PREDICTION: Away Team +{hurdle} (Home wins, but not by enough)"
+
+    # 3. Logic for AWAY FAVORITE (Spread is Positive, e.g., +4.5 means Home gets points)
+    # Note: Usually spreads are listed relative to home.
+    # If spread is +4.5, Home is Underdog. Away is favored by -4.5.
+    elif vegas_spread > 0:
+        # If model thinks Home loses by LESS than 4.5 (e.g. -2) or wins (+), Home covers.
+        if predicted_margin > -hurdle:
+            return f"👉 PREDICTION: Home Team +{hurdle} (Likely to Cover)"
+        else:
+            return f"👉 PREDICTION: Away Team -{hurdle} (Likely to Win Big)"
+
+    return "No clear prediction (Push likely)"
+
+
+# -------------------------------------------------------------------
+# ODDS API INTEGRATION
+# -------------------------------------------------------------------
+
+_odds_cache = {
+    "data": None,
+    "last_fetched": None
+}
+
+def fetch_nba_odds():
+    """
+    Fetches NBA odds from The Odds API.
+    Caches results to respect the 500 requests/month limit.
+    Strategy: Cache for 90 minutes (~16 req/day * 30 days = ~480 reqs).
+    """
+    global _odds_cache
+
+    API_KEY = "f5a68831242bdbd0ff8455c73ca7cf06"
+    SPORT = "basketball_nba"
+    REGIONS = "us" # us | uk | eu | au
+    MARKETS = "spreads" # h2h | spreads | totals
+    ODDS_FORMAT = "decimal"
+    DATE_FORMAT = "iso"
+
+    # Check Cache
+    now = datetime.now()
+    if _odds_cache["data"] and _odds_cache["last_fetched"]:
+        elapsed = (now - _odds_cache["last_fetched"]).total_seconds()
+        if elapsed < 5400: # 90 minutes
+            print(f"Using cached odds (fetched {int(elapsed/60)}m ago).")
+            return _odds_cache["data"]
+
+    print("Fetching fresh odds from The Odds API...")
+    url = f"https://api.the-odds-api.com/v4/sports/{SPORT}/odds"
+    params = {
+        "api_key": API_KEY,
+        "regions": REGIONS,
+        "markets": MARKETS,
+        "oddsFormat": ODDS_FORMAT,
+        "dateFormat": DATE_FORMAT,
+    }
+
+    try:
+        import requests
+        response = requests.get(url, params=params)
+        response.raise_for_status()
+        data = response.json()
+
+        # Process Data into a Lookup Map: { "HomeTeam vs AwayTeam": spread }
+        # or better: { "HomeTeam": spread } (Assuming spread is always relative to home?)
+        # Actually, Odds API returns 'outcomes' with 'name' and 'point'.
+        # point is the spread. e.g. "Celtics" point: -5.5.
+
+        odds_map = {}
+
+        for game in data:
+            # We need to map Odd API Names to our Teams.
+            # Ideally we match by names.
+            # Create a simplified map: { "Celtics": -5.5, "Lakers": +5.5 }
+
+            # Find the best bookmaker (e.g. DraftKings, FanDuel, or just the first)
+            # Let's take 'draftkings' or fallback to the first one
+
+            bookmakers = game.get('bookmakers', [])
+            selected_book = None
+            for b in bookmakers:
+                if b['key'] == 'draftkings':
+                    selected_book = b
+                    break
+            if not selected_book and bookmakers:
+                selected_book = bookmakers[0]
+
+            if selected_book:
+                for market in selected_book.get('markets', []):
+                    if market['key'] == 'spreads':
+                        for outcome in market['outcomes']:
+                            team_name = outcome['name']
+                            spread = outcome['point']
+                            # Store in map
+                            odds_map[team_name] = spread
+
+        # Update Cache
+        _odds_cache["data"] = odds_map
+        _odds_cache["last_fetched"] = now
+        print(f"Cached {len(odds_map)} odds lines.")
+        return odds_map
+
+    except Exception as e:
+        print(f"Error fetching odds: {e}")
+        # Return cached data if available even if expired, else empty
+        return _odds_cache["data"] or {}
+
+@api_router.get("/nba/matches")
+def get_nba_matches(date: str):
+    """Get NBA matches for a specific date (GMT+1)"""
+    try:
+        from nba_api.stats.endpoints import scoreboardv2
+        from nba_api.stats.static import teams
+
+        target_date = datetime.strptime(date, "%Y-%m-%d").date()
+
+        # GMT+1 Strategy:
+        # A user selecting "Monday" (GMT+1) might be looking for:
+        # - Sunday Night US games (e.g. 7pm ET Sun = 1am Mon GMT+1)
+        # - Monday Afternoon US games (e.g. 1pm ET Mon = 7pm Mon GMT+1)
+        # They do NOT want:
+        # - Sunday Afternoon US games (e.g. 1pm ET Sun = 7pm Sun GMT+1 -> Sunday)
+        # - Monday Night US games (e.g. 7pm ET Mon = 1am Tue GMT+1 -> Tuesday)
+        #
+        # So we fetch:
+        # 1. Target Date (US)
+        # 2. Previous Date (US)
+
+        dates_to_fetch = [
+            target_date - timedelta(days=1),
+            target_date
+        ]
+
+        all_games = []
+
+
+        # Load Predictor Once
+        predictor = get_nba_predictor()
+        stats = predictor.get("stats", {})
+
+        # Fetch Odds (Cached)
+        odds_map = fetch_nba_odds()
+
+        # Static Team Map
+        nba_teams = teams.get_teams()
+        id_to_full_name = {t['id']: t['full_name'] for t in nba_teams}
+        id_to_abbr = {t['id']: t['abbreviation'] for t in nba_teams}
+
+        print(f"Fetching NBA schedule around {date} for GMT+1 adjustment...")
+
+        for d in dates_to_fetch:
+            d_str = d.strftime('%Y-%m-%d')
+            try:
+                board = scoreboardv2.ScoreboardV2(game_date=d_str)
+                games = board.game_header.get_data_frame()
+                if not games.empty:
+                    # attach the source US date for reference
+                    games['SOURCE_DATE'] = d
+                    all_games.append(games)
+            except Exception as e:
+                print(f"Error fetching {d_str}: {e}")
+
+        if not all_games:
+             return {
+                "matches": [],
+                "status": "no_matches",
+                "message": f"No NBA games found around {date}."
+            }
+
+        combined_games = pd.concat(all_games, ignore_index=True)
+
+        matches = []
+
+        for _, row in combined_games.iterrows():
+            game_status_text = row.get('GAME_STATUS_TEXT', '')
+            source_date = row['SOURCE_DATE']
+
+            game_gmt_plus_1 = None
+
+            is_match = False
+
+            try:
+                # Cleaning "7:00 pm ET"
+                clean_time = str(game_status_text).replace(' ET', '').replace(' est', '').replace(' pt', '').strip()
+                # Parse 12-hour time
+                if 'pm' in clean_time.lower() or 'am' in clean_time.lower():
+                     t_dt = datetime.strptime(clean_time, "%I:%M %p").time()
+                     # Combine with source date
+                     full_et = datetime.combine(source_date, t_dt)
+
+                     # Add 6 hours for ET -> GMT+1
+                     full_gmt_plus_1 = full_et + timedelta(hours=6)
+
+                     if full_gmt_plus_1.date() == target_date:
+                         is_match = True
+                         game_gmt_plus_1 = full_gmt_plus_1
+                else:
+                    # Logic for "Final" games if needed, for now skip if time not parseable for strict date filtering
+                    pass
+
+            except Exception as e:
+                # print(f"Time parse error: {e}")
+                pass
+
+            if is_match and game_gmt_plus_1:
+                home_id = row['HOME_TEAM_ID']
+                away_id = row['VISITOR_TEAM_ID']
+
+                home_name = id_to_full_name.get(home_id, f"ID_{home_id}")
+                away_name = id_to_full_name.get(away_id, f"ID_{away_id}")
+
+                home_abbr = id_to_abbr.get(home_id, '')
+                away_abbr = id_to_abbr.get(away_id, '')
+
+                # Predict
+                prediction_data = None
+
+                if home_abbr in stats and away_abbr in stats:
+                     h_stats = stats[home_abbr]
+                     a_stats = stats[away_abbr]
+
+                     pace_diff = h_stats['AVG_PACE'] - a_stats['AVG_PACE']
+                     off_rtg_diff = h_stats['AVG_OFF_RTG'] - a_stats['AVG_OFF_RTG']
+                     def_rtg_diff = h_stats['AVG_DEF_RTG'] - a_stats['AVG_DEF_RTG']
+                     turnover_diff = h_stats['AVG_TOV'] - a_stats['AVG_TOV']
+                     rebound_diff = h_stats['AVG_REB'] - a_stats['AVG_REB']
+
+                     h_last = datetime.strptime(h_stats.get('LAST_GAME_DATE', '2000-01-01'), '%Y-%m-%d').date()
+                     a_last = datetime.strptime(a_stats.get('LAST_GAME_DATE', '2000-01-01'), '%Y-%m-%d').date()
+
+                     h_rest = (target_date - h_last).days
+                     a_rest = (target_date - a_last).days
+                     h_rest = min(h_rest, 7)
+                     a_rest = min(a_rest, 7)
+                     rest_diff = h_rest - a_rest
+
+                     features = [[pace_diff, off_rtg_diff, def_rtg_diff, turnover_diff,
+                                rebound_diff, rest_diff, 1, off_rtg_diff - def_rtg_diff]]
+
+                     features_scaled = predictor["scaler"].transform(features)
+                     pred_margin = float(predictor["model"].predict(features_scaled)[0])
+
+                     # ODDS & RECOMMENDATION
+                     vegas_spread = None
+                     recommendation = None
+
+                     # Look up Home Team spread
+                     # Odds API names match nba_api full_names usually?
+                     # Try exact match first
+                     if home_name in odds_map:
+                         vegas_spread = odds_map[home_name]
+                     elif home_name.replace("LA ", "Los Angeles ") in odds_map: # Handle common edge case
+                         vegas_spread = odds_map[home_name.replace("LA ", "Los Angeles ")]
+
+                     if vegas_spread is not None:
+                         recommendation = predict_handicap_outcome(pred_margin, vegas_spread)
+
+                     prediction_data = {
+                         "predicted_margin": pred_margin,
+                         "vegas_spread": vegas_spread,
+                         "recommendation": recommendation,
+                         "home_stats": h_stats,
+                         "away_stats": a_stats,
+                         "differentials": {
+                             "pace": pace_diff,
+                             "off_rtg": off_rtg_diff,
+                             "def_rtg": def_rtg_diff
+                         }
+                     }
+
+                matches.append({
+                    "home_team": home_name,
+                    "away_team": away_name,
+                    "date": date,
+                    "time": game_gmt_plus_1.strftime("%H:%M GMT+1"), # Display time
+                    "prediction": prediction_data,
+                    "sort_time": game_gmt_plus_1.timestamp()
+                })
+
+        # Sort by time
+        matches.sort(key=lambda x: x.get('sort_time', 0))
+
+        return {
+            "matches": matches,
+            "status": "ready",
+            "message": f"Found {len(matches)} games for {date} (GMT+1)."
+        }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

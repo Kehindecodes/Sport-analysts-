@@ -177,3 +177,70 @@ export const updateResults = async (date: string): Promise<any> => {
   });
   return response.data;
 };
+
+// NBA API Types and Functions
+export interface NBAMatchRequest {
+  home_team: string;
+  away_team: string;
+  date: string;
+  home_pace?: number;
+  away_pace?: number;
+  home_off_rtg?: number;
+  away_off_rtg?: number;
+  home_def_rtg?: number;
+  away_def_rtg?: number;
+  home_tov?: number;
+  away_tov?: number;
+  home_reb?: number;
+  away_reb?: number;
+  home_rest?: number;
+  away_rest?: number;
+}
+
+export interface NBASpreadPrediction {
+  home_team: string;
+  away_team: string;
+  predicted_margin: number;
+  home_stats: any;
+  away_stats: any;
+  differentials: any;
+  vegas_spread?: number;
+  edge?: number;
+  recommendation?: string;
+}
+
+export interface NBAMatch {
+  home_team: string;
+  away_team: string;
+  date: string;
+  time?: string;
+  prediction?: NBASpreadPrediction;
+}
+
+export interface NBAMatchesResponse {
+  matches: NBAMatch[];
+  status: string;
+  message?: string;
+}
+
+export const predictNBASpread = async (
+  data: NBAMatchRequest
+): Promise<NBASpreadPrediction> => {
+  const response = await axios.post<NBASpreadPrediction>(
+    `${API_URL}/nba/predict`,
+    data
+  );
+  return response.data;
+};
+
+export const getNBAMatches = async (
+  date: string
+): Promise<NBAMatchesResponse> => {
+  const response = await axios.get<NBAMatchesResponse>(
+    `${API_URL}/nba/matches`,
+    {
+      params: { date },
+    }
+  );
+  return response.data;
+};
