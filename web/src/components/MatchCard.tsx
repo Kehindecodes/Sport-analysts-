@@ -8,6 +8,12 @@ interface MatchCardProps {
 
 const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ match, onClose }) => {
     const [activeTab, setActiveTab] = useState<'winner' | 'btts' | 'goals' | 'corners'>('winner');
+    const [manualOdds, setManualOdds] = useState<string>('');
+    const [manualEdge, setManualEdge] = useState<{edge: number, isValue: boolean} | null>(null);
+    const [cornerLine, setCornerLine] = useState<string>('9.5'); // Default line
+    const [bttsSelection, setBttsSelection] = useState<'yes' | 'no'>('yes');
+    const [goalsSelection, setGoalsSelection] = useState<'over' | 'under'>('over');
+    const [cornersSelection, setCornersSelection] = useState<'over' | 'under'>('over');
 
     const calculatePoissonProbability = (k: number, lambda: number): number => {
         let sum = 0;
@@ -19,6 +25,29 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
         }
         return 1 - (sum * expLambda);
     };
+
+    const calculateEdge = (prob: number, oddsStr: string) => {
+        const odds = parseFloat(oddsStr);
+        if (isNaN(odds) || odds <= 1) {
+            setManualEdge(null);
+            return;
+        }
+        const impliedProb = 1 / odds;
+        const edge = prob - impliedProb;
+        setManualEdge({
+            edge: parseFloat((edge * 100).toFixed(1)),
+            isValue: edge > 0
+        });
+    };
+
+
+
+    // Reset manual odds when changing tabs
+    React.useEffect(() => {
+        setManualOdds('');
+        setManualEdge(null);
+    }, [activeTab]);
+
 
     const renderContent = () => {
         switch (activeTab) {
@@ -38,6 +67,25 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                                 Confidence: {(maxProb * 100).toFixed(0)}%
                             </div>
                         </div>
+
+                         {/* VALUE BET SECTION */}
+                         {outcome.value_bets && outcome.value_bets.length > 0 && (
+                            <div className="value-bet-section">
+                                <div className="value-bet-header">🔥 Value Bet Found!</div>
+                                {outcome.value_bets.map((vb, idx) => (
+                                    <div key={idx} className="value-bet-card">
+                                        <div className="vb-market">{vb.market}</div>
+                                        <div className="vb-selection">{vb.selection}</div>
+                                        <div className="vb-details">
+                                            <span>Odds: <strong>{vb.odds}</strong></span>
+                                            <span>Edge: <strong>{vb.edge}%</strong></span>
+                                        </div>
+                                         <div className="vb-prob">Model Prob: {vb.model_prob}% using Fair Odds {(100/vb.model_prob).toFixed(2)}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+
                         <div className="stat-list">
                             <div className="stat-row">
                                 <span>{match.home_team} Win</span>
@@ -64,6 +112,60 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                                 {match.predictions.btts.btts_yes ? 'YES' : 'NO'}
                             </div>
                         </div>
+
+                        {/* MANUAL ODDS CALCULATOR */}
+                        <div className="manual-calc-section">
+                            <div className="manual-calc-title">Check Value (Enter Odds)</div>
+
+                            {/* Yes/No Toggle */}
+                            <div className="calc-controls" style={{ marginBottom: '8px' }}>
+                                <label className="calc-toggle-label">
+                                    <input
+                                        type="radio"
+                                        name="btts_toggle"
+                                        value="yes"
+                                        checked={bttsSelection === 'yes'}
+                                        onChange={() => {
+                                            setBttsSelection('yes');
+                                            if(manualOdds) calculateEdge(match.predictions.btts.btts_prob, manualOdds);
+                                        }}
+                                    /> YES
+                                </label>
+                                <label className="calc-toggle-label">
+                                    <input
+                                        type="radio"
+                                        name="btts_toggle"
+                                        value="no"
+                                        checked={bttsSelection === 'no'}
+                                        onChange={() => {
+                                            setBttsSelection('no');
+                                            // Prob of NO is 1 - YES
+                                            if(manualOdds) calculateEdge(1 - match.predictions.btts.btts_prob, manualOdds);
+                                        }}
+                                    /> NO
+                                </label>
+                            </div>
+
+                            <input
+                                type="number"
+                                placeholder="e.g. 1.90"
+                                value={manualOdds}
+                                onChange={(e) => {
+                                    setManualOdds(e.target.value);
+                                    const prob = bttsSelection === 'yes'
+                                        ? match.predictions.btts.btts_prob
+                                        : (1 - match.predictions.btts.btts_prob);
+                                    calculateEdge(prob, e.target.value);
+                                }}
+                                className="odds-input"
+                            />
+                            {manualEdge && (
+                                <div className={`edge-result ${manualEdge.isValue ? 'positive' : 'negative'}`}>
+                                    Edge ({bttsSelection.toUpperCase()}): {manualEdge.edge > 0 ? '+' : ''}{manualEdge.edge}%
+                                    {manualEdge.isValue ? ' (VALUE BET)' : ' (NO VALUE)'}
+                                </div>
+                            )}
+                        </div>
                     </div>
                 );
             case 'goals':
@@ -76,6 +178,62 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                                 80% Likely Range: {match.predictions.goals.lower_bound} - {match.predictions.goals.upper_bound}
                             </div>
                         </div>
+
+
+                        {/* MANUAL ODDS CALCULATOR FOR OVER/UNDER 2.5 */}
+                        <div className="manual-calc-section">
+                            <div className="manual-calc-title">Check Value (Over/Under 2.5)</div>
+
+                            {/* Over/Under Toggle */}
+                            <div className="calc-controls" style={{ marginBottom: '8px' }}>
+                                <label className="calc-toggle-label">
+                                    <input
+                                        type="radio"
+                                        name="goals_toggle"
+                                        value="over"
+                                        checked={goalsSelection === 'over'}
+                                        onChange={() => {
+                                            setGoalsSelection('over');
+                                            if(manualOdds) calculateEdge(match.predictions.goals.prob_over_2_5, manualOdds);
+                                        }}
+                                    /> OVER
+                                </label>
+                                <label className="calc-toggle-label">
+                                    <input
+                                        type="radio"
+                                        name="goals_toggle"
+                                        value="under"
+                                        checked={goalsSelection === 'under'}
+                                        onChange={() => {
+                                            setGoalsSelection('under');
+                                            // Prob Under = 1 - Prob Over
+                                            if(manualOdds) calculateEdge(1 - match.predictions.goals.prob_over_2_5, manualOdds);
+                                        }}
+                                    /> UNDER
+                                </label>
+                            </div>
+
+                            <input
+                                type="number"
+                                placeholder="Odd"
+                                value={manualOdds}
+                                onChange={(e) => {
+                                    setManualOdds(e.target.value);
+                                    const prob = goalsSelection === 'over'
+                                        ? match.predictions.goals.prob_over_2_5
+                                        : (1 - match.predictions.goals.prob_over_2_5);
+                                    calculateEdge(prob, e.target.value);
+                                }}
+                                className="odds-input"
+                            />
+                            {manualEdge && (
+                                <div className={`edge-result ${manualEdge.isValue ? 'positive' : 'negative'}`}>
+                                    Edge ({goalsSelection.toUpperCase()}): {manualEdge.edge > 0 ? '+' : ''}{manualEdge.edge}%
+                                    {manualEdge.isValue ? ' (VALUE)' : ' (NO VALUE)'}
+                                </div>
+                            )}
+                        </div>
+
                         <div className="stat-list">
                             <div className="stat-row">
                                 <span>Over 2.5 Goals</span>
@@ -95,9 +253,88 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
 
                 return (
                     <div className="modal-content-panel">
-                         <div className="stat-card">
+                        <div className="stat-card">
                             <div className="stat-title">Predicted Corners</div>
                             <div className="stat-main-value">{totalCorners.toFixed(1)}</div>
+                        </div>
+
+                         {/* MANUAL ODDS CALCULATOR */}
+                         <div className="manual-calc-section">
+                            <div className="manual-calc-title">Check Value</div>
+
+                             {/* Over/Under Toggle */}
+                            <div className="calc-controls" style={{ marginBottom: '8px' }}>
+                                <label className="calc-toggle-label">
+                                    <input
+                                        type="radio"
+                                        name="corners_toggle"
+                                        value="over"
+                                        checked={cornersSelection === 'over'}
+                                        onChange={() => {
+                                            setCornersSelection('over');
+                                            // Recalc
+                                            const k = parseInt(cornerLine.split('.')[0]);
+                                            let probOver = calculatePoissonProbability(k, totalCorners);
+                                            if(manualOdds) calculateEdge(probOver, manualOdds);
+                                        }}
+                                    /> OVER
+                                </label>
+                                <label className="calc-toggle-label">
+                                    <input
+                                        type="radio"
+                                        name="corners_toggle"
+                                        value="under"
+                                        checked={cornersSelection === 'under'}
+                                        onChange={() => {
+                                            setCornersSelection('under');
+                                            const k = parseInt(cornerLine.split('.')[0]);
+                                            let probOver = calculatePoissonProbability(k, totalCorners);
+                                            // Prob Under = 1 - Prob Over
+                                            if(manualOdds) calculateEdge(1 - probOver, manualOdds);
+                                        }}
+                                    /> UNDER
+                                </label>
+                            </div>
+
+                            <div className="calc-controls">
+                                <select
+                                    value={cornerLine}
+                                    onChange={(e) => {
+                                        setCornerLine(e.target.value);
+                                        if(manualOdds) {
+                                             const k = parseInt(e.target.value.split('.')[0]);
+                                             let probOver = calculatePoissonProbability(k, totalCorners);
+                                             let finalProb = cornersSelection === 'over' ? probOver : (1 - probOver);
+                                             calculateEdge(finalProb, manualOdds);
+                                        }
+                                    }}
+                                    className="line-select"
+                                >
+                                    <option value="8.5">8.5</option>
+                                    <option value="9.5">9.5</option>
+                                    <option value="10.5">10.5</option>
+                                    <option value="11.5">11.5</option>
+                                </select>
+                                <input
+                                    type="number"
+                                    placeholder="Odds"
+                                    value={manualOdds}
+                                    onChange={(e) => {
+                                        setManualOdds(e.target.value);
+                                        const k = parseInt(cornerLine.split('.')[0]);
+                                        let probOver = calculatePoissonProbability(k, totalCorners);
+                                        let finalProb = cornersSelection === 'over' ? probOver : (1 - probOver);
+                                        calculateEdge(finalProb, e.target.value);
+                                    }}
+                                    className="odds-input"
+                                />
+                            </div>
+                             {manualEdge && (
+                                <div className={`edge-result ${manualEdge.isValue ? 'positive' : 'negative'}`}>
+                                    Edge ({cornersSelection.toUpperCase()} {cornerLine}): {manualEdge.edge > 0 ? '+' : ''}{manualEdge.edge}%
+                                    {manualEdge.isValue ? ' (VALUE)' : ' (NO VALUE)'}
+                                </div>
+                            )}
                         </div>
 
                         <div className="stat-group">

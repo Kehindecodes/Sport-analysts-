@@ -418,6 +418,22 @@ def get_matches(date: str):
                 if day_fixtures.empty:
                     continue
 
+                # Fetch Odds for this league
+                # Map directory name to Odds API key
+                league_key_map = {
+                    "ENG_Premier_League": "soccer_epl",
+                    "ESP_La_Liga": "soccer_spain_la_liga",
+                    "FRA_Ligue_1": "soccer_france_ligue_one",
+                    "GER_Bundesliga": "soccer_germany_bundesliga",
+                    "ITA_Serie_A": "soccer_italy_serie_a",
+                    "ENG_Championship": "soccer_efl_champ"
+                }
+
+                odds_data = {}
+                api_league_key = league_key_map.get(dir_name)
+                if api_league_key:
+                    odds_data = fetch_football_odds(api_league_key)
+
                 # If we found matches, update status
                 status = "ready"
                 message = "Matches found."
@@ -428,24 +444,113 @@ def get_matches(date: str):
 
                     try:
                         # Generate predictions for all categories
+                        # print(f"Predicting for {home_team} vs {away_team}...")
                         predictor = get_predictor()
                         match_outcome_predictor = get_match_outcome_predictor()
+
                         btts_pred = predictor.predict_btts(home_team, away_team, date, league_name)
+                        # print(f"  BTTS: {btts_pred}")
+
                         goals_pred = predictor.predict_goals(home_team, away_team, date, league_name)
+                        # print(f"  Goals: {goals_pred}")
+
                         corners_home = predictor.predict_corners(home_team, away_team, 1, date, league_name)
                         corners_away = predictor.predict_corners(away_team, home_team, 0, date, league_name)
+
                         match_outcome_pred = match_outcome_predictor.predict_match(home_team, away_team, date)
+                        # print(f"  MatchOutcome: {match_outcome_pred}")
 
                         # Skip if any prediction failed (or handle gracefully)
                         if not all([btts_pred, goals_pred, corners_home, corners_away, match_outcome_pred]):
-                            print(f"Skipping {home_team} vs {away_team} due to missing prediction data.")
+                            # print(f"Skipping {home_team} vs {away_team} due to missing prediction data.")
                             continue
+
+                        # --- VALUE BET CALCULATION ---
+                        value_bets = []
+                        match_odds = odds_data.get(home_team) # simplistic lookup
+
+                        # Fuzzy lookup if exact match fails
+                        if not match_odds:
+                            import difflib
+                            matches = difflib.get_close_matches(home_team, odds_data.keys(), n=1, cutoff=0.6)
+                            if matches:
+                                # print(f"Fuzzy matched {home_team} -> {matches[0]}")
+                                match_odds = odds_data[matches[0]]
+
+                        if match_odds:
+                            # print(f"Odds found for {home_team}: {match_odds}")
+                            # 1. Match Winner Value
+                            # Home
+                            home_prob = match_outcome_pred['home_win']
+                            home_odd = match_odds.get('home_win')
+                            if home_odd:
+                                implied_prob = 1 / home_odd
+                                edge = home_prob - implied_prob
+                                # print(f"  {home_team} Win: Model={home_prob:.2f}, Odd={home_odd}, Implied={implied_prob:.2f}, Edge={edge:.2f}")
+                                if edge > 0.05: # 5% edge threshold
+                                    value_bets.append({
+                                        "market": "Match Winner",
+                                        "selection": home_team,
+                                        "odds": home_odd,
+                                        "edge": round(edge * 100, 1),
+                                        "model_prob": round(home_prob * 100, 1)
+                                    })
+
+                            # Away
+                            away_prob = match_outcome_pred['away_win']
+                            away_odd = match_odds.get('away_win')
+                            if away_odd:
+                                implied_prob = 1 / away_odd
+                                edge = away_prob - implied_prob
+                                # print(f"  {away_team} Win: Model={away_prob:.2f}, Odd={away_odd}, Implied={implied_prob:.2f}, Edge={edge:.2f}")
+                                if edge > 0.05:
+                                    value_bets.append({
+                                        "market": "Match Winner",
+                                        "selection": away_team,
+                                        "odds": away_odd,
+                                        "edge": round(edge * 100, 1),
+                                        "model_prob": round(away_prob * 100, 1)
+                                    })
+
+                            # Draw
+                            draw_prob = match_outcome_pred['draw']
+                            draw_odd = match_odds.get('draw')
+                            if draw_odd:
+                                implied_prob = 1 / draw_odd
+                                edge = draw_prob - implied_prob
+                                if edge > 0.05:
+                                     value_bets.append({
+                                        "market": "Match Winner",
+                                        "selection": "Draw",
+                                        "odds": draw_odd,
+                                        "edge": round(edge * 100, 1),
+                                        "model_prob": round(draw_prob * 100, 1)
+                                    })
+
+                            # 2. Goals (Over 2.5) Value
+                            # Model prob for Over 2.5
+                            if goals_pred:
+                                prob_over_25 = goals_pred.get('prob_over_2_5', 0)
+                                over_odd = match_odds.get('over_2_5')
+                                if over_odd:
+                                    implied_prob = 1 / over_odd
+                                    edge = prob_over_25 - implied_prob
+                                    if edge > 0.05:
+                                         value_bets.append({
+                                            "market": "Goals",
+                                            "selection": "Over 2.5 Goals",
+                                            "odds": over_odd,
+                                            "edge": round(edge * 100, 1),
+                                            "model_prob": round(prob_over_25 * 100, 1)
+                                        })
 
                         predictions = {
                             "match_outcome": {
                                 "home_win": match_outcome_pred['home_win'],
                                 "draw": match_outcome_pred['draw'],
-                                "away_win": match_outcome_pred['away_win']
+                                "away_win": match_outcome_pred['away_win'],
+                                "odds": match_odds, # Pass raw odds to frontend too
+                                "value_bets": value_bets
                             },
                             "btts": {
                                 "home_team": home_team,
@@ -695,6 +800,109 @@ def fetch_nba_odds():
         print(f"Error fetching odds: {e}")
         # Return cached data if available even if expired, else empty
         return _odds_cache["data"] or {}
+
+
+_football_odds_cache = {
+    "data": None,
+    "last_fetched": None,
+    "league": None
+}
+
+def fetch_football_odds(league_key="soccer_epl"):
+    """
+    Fetches Football odds (H2H and Totals).
+    Caches results for 90 mins.
+    """
+    global _football_odds_cache
+
+    API_KEY = "f5a68831242bdbd0ff8455c73ca7cf06"
+    SPORT = league_key # e.g. 'soccer_epl'
+    REGIONS = "uk"
+    MARKETS = "h2h,totals" # Match Winner & Over/Under
+    ODDS_FORMAT = "decimal"
+
+    now = datetime.now()
+    # Check Cache (League specific)
+    if (_football_odds_cache["data"] and
+        _football_odds_cache["last_fetched"] and
+        _football_odds_cache["league"] == league_key):
+
+        elapsed = (now - _football_odds_cache["last_fetched"]).total_seconds()
+        if elapsed < 5400: # 90 mins
+            print(f"Using cached football odds for {league_key}.")
+            return _football_odds_cache["data"]
+
+    print(f"Fetching fresh football odds for {league_key}...")
+    url = f"https://api.the-odds-api.com/v4/sports/{SPORT}/odds"
+    params = {
+        "api_key": API_KEY,
+        "regions": REGIONS,
+        "markets": MARKETS,
+        "oddsFormat": ODDS_FORMAT,
+    }
+
+    try:
+        import requests
+        response = requests.get(url, params=params)
+        print(f"Odds API Response: {response.status_code}")
+        response.raise_for_status()
+        data = response.json()
+        print(f"Odds API Data Items: {len(data)}")
+
+        odds_map = {}
+
+        for game in data:
+            # Map by Home Team Name
+            home_team = game.get('home_team')
+
+            # Find best bookmaker (e.g. Unibet, William Hill, Betfair)
+            # We take the first one available in UK region
+            bookmakers = game.get('bookmakers', [])
+            if not bookmakers:
+                continue
+
+            bookie = bookmakers[0] # Take first available
+
+            game_odds = {}
+
+            for market in bookie.get('markets', []):
+                # H2H (Match Outcome)
+                if market['key'] == 'h2h':
+                    for outcome in market['outcomes']:
+                        name = outcome['name']
+                        price = outcome['price']
+                        if name == home_team:
+                            game_odds['home_win'] = price
+                        elif name == 'Draw':
+                            game_odds['draw'] = price
+                        else:
+                            game_odds['away_win'] = price
+
+                # Totals (Over/Under) -> Usually 2.5 is the main line
+                elif market['key'] == 'totals':
+                    for outcome in market['outcomes']:
+                        # We specifically want Over 2.5
+                        if outcome.get('point') == 2.5:
+                            if outcome['name'] == 'Over':
+                                game_odds['over_2_5'] = outcome['price']
+                            elif outcome['name'] == 'Under':
+                                game_odds['under_2_5'] = outcome['price']
+
+            if game_odds:
+                odds_map[home_team] = game_odds
+
+        # Update Cache
+        print(f"Mapped Odds Keys: {list(odds_map.keys())[:5]}")
+        _football_odds_cache["data"] = odds_map
+        _football_odds_cache["last_fetched"] = now
+        _football_odds_cache["league"] = league_key
+        return odds_map
+
+    except Exception as e:
+        print(f"Error fetching football odds: {e}")
+        import traceback
+        traceback.print_exc()
+        return _football_odds_cache["data"] or {}
 
 @api_router.get("/nba/matches")
 def get_nba_matches(date: str):

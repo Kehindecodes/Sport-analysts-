@@ -138,6 +138,14 @@ export interface MatchOutcomePredictionResponse {
   home_win: number;
   draw: number;
   away_win: number;
+  odds?: Record<string, number>;
+  value_bets?: Array<{
+    market: string;
+    selection: string;
+    odds: number;
+    edge: number;
+    model_prob: number;
+  }>;
 }
 
 export interface MatchPredictions {
