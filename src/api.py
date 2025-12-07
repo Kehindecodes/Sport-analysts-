@@ -802,11 +802,7 @@ def fetch_nba_odds():
         return _odds_cache["data"] or {}
 
 
-_football_odds_cache = {
-    "data": None,
-    "last_fetched": None,
-    "league": None
-}
+_football_odds_cache = {}
 
 def fetch_football_odds(league_key="soccer_epl"):
     """
@@ -822,15 +818,22 @@ def fetch_football_odds(league_key="soccer_epl"):
     ODDS_FORMAT = "decimal"
 
     now = datetime.now()
-    # Check Cache (League specific)
-    if (_football_odds_cache["data"] and
-        _football_odds_cache["last_fetched"] and
-        _football_odds_cache["league"] == league_key):
 
-        elapsed = (now - _football_odds_cache["last_fetched"]).total_seconds()
+    # Initialize cache for this league if not present
+    if league_key not in _football_odds_cache:
+        _football_odds_cache[league_key] = {
+            "data": None,
+            "last_fetched": None
+        }
+
+    league_cache = _football_odds_cache[league_key]
+
+    # Check Cache (League specific)
+    if (league_cache["data"] and league_cache["last_fetched"]):
+        elapsed = (now - league_cache["last_fetched"]).total_seconds()
         if elapsed < 5400: # 90 mins
             print(f"Using cached football odds for {league_key}.")
-            return _football_odds_cache["data"]
+            return league_cache["data"]
 
     print(f"Fetching fresh football odds for {league_key}...")
     url = f"https://api.the-odds-api.com/v4/sports/{SPORT}/odds"
@@ -893,16 +896,18 @@ def fetch_football_odds(league_key="soccer_epl"):
 
         # Update Cache
         print(f"Mapped Odds Keys: {list(odds_map.keys())[:5]}")
-        _football_odds_cache["data"] = odds_map
-        _football_odds_cache["last_fetched"] = now
-        _football_odds_cache["league"] = league_key
+        _football_odds_cache[league_key]["data"] = odds_map
+        _football_odds_cache[league_key]["last_fetched"] = now
         return odds_map
 
     except Exception as e:
         print(f"Error fetching football odds: {e}")
         import traceback
         traceback.print_exc()
-        return _football_odds_cache["data"] or {}
+        # Return cached data if available, else empty dict
+        if league_key in _football_odds_cache:
+             return _football_odds_cache[league_key]["data"] or {}
+        return {}
 
 @api_router.get("/nba/matches")
 def get_nba_matches(date: str):
