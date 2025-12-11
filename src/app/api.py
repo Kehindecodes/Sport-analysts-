@@ -8,14 +8,14 @@ import os
 # Add current directory to sys.path to allow imports if running directly
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from inference import ShotPredictor, MatchOutcomePredictor
+from .inference import ShotPredictor, MatchOutcomePredictor
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 import pandas as pd
 import json
 from datetime import datetime, date, timedelta
-from database import engine, Base, get_db
-from models import MatchResult
+from .database import engine, Base, get_db
+from .models import MatchResult
 
 # Global Status for Predictions
 

@@ -2,8 +2,7 @@ import os
 import pandas as pd
 from datetime import date
 import soccerdata
-from fetch_all_data_robust import fetch_data_for_league
-from merge_data import merge_data
+from .fetch_all_data_robust import fetch_data_for_league
 
 def update_daily_data():
     print("Starting daily data update...")
@@ -33,7 +32,7 @@ def update_daily_data():
                         active_leagues.append(league)
 
                         # Save schedule
-                        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+                        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
                         league_safe_name = league.replace(" ", "_").replace("-", "_")
                         raw_data_dir = os.path.join(base_dir, "data", "raw", league_safe_name)
                         os.makedirs(raw_data_dir, exist_ok=True)
@@ -55,14 +54,8 @@ def update_daily_data():
         except Exception as e:
             print(f"Error fetching data for {league}: {e}")
 
-    # 3. Merge Data
-    print("Merging data...")
-    try:
-        merge_data()
-    except Exception as e:
-        print(f"Error merging data: {e}")
-
     print("Data update complete.")
 
 if __name__ == "__main__":
     update_daily_data()
+

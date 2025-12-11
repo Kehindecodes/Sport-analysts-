@@ -82,14 +82,54 @@ def extract_game_id(url):
 def preprocess_passes_data():
     print("Loading data for pass prediction...")
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    raw_dir = os.path.join(base_dir, "data", "raw")
 
-    player_stats_path = os.path.join(base_dir, "data", "raw", "player_summary_stats_new.csv")
-    team_poss_path = os.path.join(base_dir, "data", "raw", "team_possession_stats.csv")
-    team_pass_path = os.path.join(base_dir, "data", "raw", "team_passing_stats.csv")
+    def aggregate_csvs(pattern, name, keep_cols=None):
+        import glob
+        files = glob.glob(os.path.join(raw_dir, "**", pattern), recursive=True)
+        print(f"Found {len(files)} files for {name}:")
+        dfs = []
+        for f in files:
+            # print(f"  - Loading {f}...") # fast
+            df = load_flattened_data(f)
+            if df is not None and not df.empty:
+                # Filter columns early if specified
+                if keep_cols:
+                    # Keep cols that exist in df
+                    valid_cols = [c for c in keep_cols if c in df.columns]
+                    # Also keep essential metadata cols for joining if not in keep_cols
+                    essentials = ['league', 'season', 'game', 'team', 'player', 'date', 'opponent', 'venue', 'game_id']
+                    valid_cols = list(set(valid_cols + [c for c in essentials if c in df.columns]))
+                    df = df[valid_cols]
 
-    player_df = load_flattened_data(player_stats_path)
-    team_poss_df = load_flattened_data(team_poss_path)
-    team_pass_df = load_flattened_data(team_pass_path)
+                dfs.append(df)
+
+        if not dfs:
+            print(f"No data found for {name}.")
+            return None
+
+        combined = pd.concat(dfs, ignore_index=True)
+
+        # Deduplicate
+        before = len(combined)
+        # combined = combined.drop_duplicates() # Expensive?
+        # Subset dedup might be faster?
+        subset_cols = ['team', 'player', 'date'] if 'player' in combined.columns else ['team', 'date']
+        subset_cols = [c for c in subset_cols if c in combined.columns]
+        combined = combined.drop_duplicates(subset=subset_cols)
+
+        print(f"  - Aggregated {name}: {len(combined)} rows (dropped {before - len(combined)} duplicates)")
+        return combined
+
+    # Define minimal columns needed
+    player_cols = ['min', 'Passes_Att', 'Performance_Tkl', 'Performance_Int', 'Performance_Blocks', 'pos', 'venue']
+    poss_cols = ['Poss']
+    pass_cols = ['Short_Att', 'Long_Att', 'Total_Att', 'Short.1_Att', 'Long.1_Att', 'Total.1_Att', 'Medium_Att', 'Medium.1_Att']
+
+    # Load data
+    player_df = aggregate_csvs("player_summary_stats*.csv", "Player Stats", player_cols)
+    team_poss_df = aggregate_csvs("team_possession_stats.csv", "Team Possession", poss_cols)
+    team_pass_df = aggregate_csvs("team_passing_stats.csv", "Team Passing", pass_cols)
 
     if player_df is None or team_poss_df is None:
         print("Failed to load basic data.")
@@ -102,7 +142,6 @@ def preprocess_passes_data():
     print(f"Player Stats Shape: {player_df.shape}")
     print(f"Team Poss Stats Shape: {team_poss_df.shape}")
     print(f"Team Pass Stats Shape: {team_pass_df.shape}")
-    print(f"Team Pass Stats Columns: {team_pass_df.columns.tolist()}")
 
     # --- Data Cleaning ---
 
@@ -110,10 +149,10 @@ def preprocess_passes_data():
     if 'match_report' in team_poss_df.columns:
         team_poss_df['game_id'] = team_poss_df['match_report'].apply(extract_game_id)
 
-    # Filter headers
-    player_df = player_df[player_df['player'] != 'player']
-    team_poss_df = team_poss_df[team_poss_df['team'] != 'team']
-    team_pass_df = team_pass_df[team_pass_df['team'] != 'team']
+    # Filter headers (already effectively done by type conversion usually, but good to keep)
+    if 'player' in player_df.columns: player_df = player_df[player_df['player'] != 'player']
+    if 'team' in team_poss_df.columns: team_poss_df = team_poss_df[team_poss_df['team'] != 'team']
+    if 'team' in team_pass_df.columns: team_pass_df = team_pass_df[team_pass_df['team'] != 'team']
 
     # Dates
     if 'date' not in player_df.columns:
@@ -165,7 +204,13 @@ def preprocess_passes_data():
         'Medium.1_Att': 'Medium_Att',
         'Total.1_Att': 'Total_Att'
     }
-    team_pass_df = team_pass_df.rename(columns=rename_map)
+
+    for src, dst in rename_map.items():
+        if src in team_pass_df.columns:
+            if dst in team_pass_df.columns:
+                print(f"Warning: {dst} already exists, replacing with {src}...")
+                team_pass_df = team_pass_df.drop(columns=[dst])
+            team_pass_df = team_pass_df.rename(columns={src: dst})
 
     # Team Passing Cols: Short_Att, Long_Att
     # Check columns in team_pass_df
@@ -175,6 +220,12 @@ def preprocess_passes_data():
     cols_team_pass = ['Short_Att', 'Long_Att', 'Total_Att']
     for col in cols_team_pass:
         if col in team_pass_df.columns:
+            # Ensure it's not a duplicate column (DataFrame)
+            if isinstance(team_pass_df[col], pd.DataFrame):
+                 print(f"Error: {col} is duplicated in columns: {team_pass_df.columns.tolist()}")
+                 # Use the first one
+                 team_pass_df = team_pass_df.loc[:, ~team_pass_df.columns.duplicated()]
+
             team_pass_df[col] = pd.to_numeric(team_pass_df[col], errors='coerce').fillna(0)
 
     # --- Feature Engineering ---
@@ -307,7 +358,16 @@ def preprocess_passes_data():
     final_df['team_short_long_ratio'] = final_df['team_short_long_ratio'].fillna(1.0) # Equal split default
     final_df['opp_ppda_last5'] = final_df['opp_ppda_last5'].fillna(10.0) # Average PPDA default
 
-    final_df = final_df.dropna(subset=['avg_passes_last5_per90'])
+    print(f"Shape before dropna: {final_df.shape}")
+    print("NAs count:")
+    print(final_df.isna().sum())
+    print("League distribution:")
+    print(final_df['league'].value_counts(dropna=False))
+
+    # final_df = final_df.dropna(subset=['avg_passes_last5_per90'])
+    # Don't drop yet, let's see what we have
+    final_df = final_df[final_df['avg_passes_last5_per90'].notna()]
+    print(f"Shape after filter: {final_df.shape}")
 
     # Select only the required features
     final_df = final_df[features]
