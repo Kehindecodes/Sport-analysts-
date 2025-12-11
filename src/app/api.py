@@ -5,10 +5,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 import sys
 import os
-# Add current directory to sys.path to allow imports if running directly
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-from .inference import ShotPredictor, MatchOutcomePredictor
+from .inference import ShotPredictor, MatchOutcomePredictor, NBAPredictor
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 import pandas as pd
@@ -17,7 +14,9 @@ from datetime import datetime, date, timedelta
 from .database import engine, Base, get_db
 from .models import MatchResult
 
-# Global Status for Predictions
+# Add current directory to sys.path to allow imports if running directly
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 
 
 PREDICTION_STATUS = {
@@ -63,26 +62,7 @@ def get_nba_predictor():
     global _nba_predictor
     if _nba_predictor is None:
         print("Lazy loading NBA predictor...")
-        import xgboost as xgb
-        import joblib
-        model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "nba_spread_model.json")
-        scaler_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "nba_scaler.pkl")
-        stats_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "latest_nba_stats.json")
-
-        model = xgb.XGBRegressor()
-        # Suppress XGBoost warning about pickled models if needed, but best is to just load
-        model.load_model(model_path)
-        scaler = joblib.load(scaler_path)
-
-        # Load stats
-        latest_stats = {}
-        if os.path.exists(stats_path):
-            with open(stats_path, 'r') as f:
-                latest_stats = json.load(f)
-        else:
-            print("Warning: latest_nba_stats.json not found. Predictions will require manual input.")
-
-        _nba_predictor = {"model": model, "scaler": scaler, "stats": latest_stats}
+        _nba_predictor = NBAPredictor()
     return _nba_predictor
 
 # Create API Router
@@ -640,23 +620,26 @@ def predict_nba_spread(request: NBAMatchRequest):
     try:
         predictor = get_nba_predictor()
 
-        # Calculate differentials
-        pace_diff = request.home_pace - request.away_pace
-        off_rtg_diff = request.home_off_rtg - request.away_off_rtg
-        def_rtg_diff = request.home_def_rtg - request.away_def_rtg
-        turnover_diff = request.home_tov - request.away_tov
-        rebound_diff = request.home_reb - request.away_reb
-        rest_diff = request.home_rest - request.away_rest
-        home_bias = 1
-        net_rtg_diff = off_rtg_diff - def_rtg_diff
+        # Calculate spread
+        predicted_margin = predictor.predict_spread(
+            home_team=request.home_team,
+            away_team=request.away_team,
+            home_pace=request.home_pace,
+            away_pace=request.away_pace,
+            home_off_rtg=request.home_off_rtg,
+            away_off_rtg=request.away_off_rtg,
+            home_def_rtg=request.home_def_rtg,
+            away_def_rtg=request.away_def_rtg,
+            home_tov=request.home_tov,
+            away_tov=request.away_tov,
+            home_reb=request.home_reb,
+            away_reb=request.away_reb,
+            home_rest=request.home_rest,
+            away_rest=request.away_rest
+        )
 
-        # Create feature vector
-        features = [[pace_diff, off_rtg_diff, def_rtg_diff, turnover_diff,
-                    rebound_diff, rest_diff, home_bias, net_rtg_diff]]
-
-        # Scale and predict
-        features_scaled = predictor["scaler"].transform(features)
-        predicted_margin = float(predictor["model"].predict(features_scaled)[0])
+        if predicted_margin is None:
+             raise HTTPException(status_code=500, detail="Failed to generate prediction (resources missing)")
 
         # Calculate edge if vegas spread provided (for future use)
         edge = None

@@ -1084,3 +1084,78 @@ if __name__ == "__main__":
     pred = predictor.predict(p, t, o, d, is_home)
     if pred is not None:
         print(f"Prediction for {p} ({t}) vs {o} on {d}: {pred:.2f} shots")
+
+
+class NBAPredictor:
+    def __init__(self):
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        self.model_path = os.path.join(base_dir, "models", "nba_spread_model.json")
+        self.scaler_path = os.path.join(base_dir, "models", "nba_scaler.pkl")
+        self.stats_path = os.path.join(base_dir, "data", "latest_nba_stats.json")
+
+        self.model = None
+        self.scaler = None
+        self.stats = None
+
+        self.load_resources()
+
+    def load_resources(self):
+        print(f"Loading NBA model from {self.model_path}...")
+        try:
+            import xgboost as xgb
+            self.model = xgb.XGBRegressor()
+            self.model.load_model(self.model_path)
+        except Exception as e:
+            print(f"Error loading NBA model: {e}")
+            self.model = None
+
+        print(f"Loading NBA scaler from {self.scaler_path}...")
+        try:
+            self.scaler = joblib.load(self.scaler_path)
+        except Exception as e:
+            print(f"Error loading NBA scaler: {e}")
+            self.scaler = None
+
+        print(f"Loading NBA stats from {self.stats_path}...")
+        try:
+            import json
+            if os.path.exists(self.stats_path):
+                with open(self.stats_path, 'r') as f:
+                    self.stats = json.load(f)
+            else:
+                 print("Warning: latest_nba_stats.json not found.")
+                 self.stats = {}
+        except Exception as e:
+            print(f"Error loading NBA stats: {e}")
+            self.stats = {}
+
+    def predict_spread(self, home_team, away_team,
+                       home_pace, away_pace,
+                       home_off_rtg, away_off_rtg,
+                       home_def_rtg, away_def_rtg,
+                       home_tov, away_tov,
+                       home_reb, away_reb,
+                       home_rest=3, away_rest=3):
+
+        if self.model is None or self.scaler is None:
+            return None
+
+        # Calculate differentials
+        pace_diff = home_pace - away_pace
+        off_rtg_diff = home_off_rtg - away_off_rtg
+        def_rtg_diff = home_def_rtg - away_def_rtg
+        turnover_diff = home_tov - away_tov
+        rebound_diff = home_reb - away_reb
+        rest_diff = home_rest - away_rest
+        home_bias = 1
+        net_rtg_diff = off_rtg_diff - def_rtg_diff
+
+        # Create feature vector
+        features = [[pace_diff, off_rtg_diff, def_rtg_diff, turnover_diff,
+                     rebound_diff, rest_diff, home_bias, net_rtg_diff]]
+
+        # Scale and predict
+        features_scaled = self.scaler.transform(features)
+        predicted_margin = float(self.model.predict(features_scaled)[0])
+
+        return predicted_margin
