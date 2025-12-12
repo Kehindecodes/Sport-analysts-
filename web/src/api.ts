@@ -215,6 +215,16 @@ export interface NBASpreadPrediction {
   vegas_spread?: number;
   edge?: number;
   recommendation?: string;
+  projected_total?: number;
+  total_recommendation?: string;
+  vegas_totals_line?: number;
+  totals_edge?: number;
+  totals_details?: {
+    pace_proj?: number;
+    eff_proj?: number;
+    fatigue?: number;
+    recent_combined?: number;
+  };
 }
 
 export interface NBAMatch {

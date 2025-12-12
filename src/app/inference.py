@@ -5,6 +5,7 @@ from datetime import datetime
 import os
 import difflib
 from scipy.stats import poisson
+import json
 
 TEAM_ALIASES = {
     # Full Name -> Opponent Column Name
@@ -1159,3 +1160,120 @@ class NBAPredictor:
         predicted_margin = float(self.model.predict(features_scaled)[0])
 
         return predicted_margin
+
+class NBATotalsPredictor:
+    def __init__(self):
+        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        self.ridge_path = os.path.join(base_dir, "models", "nba_totals_ridge.pkl")
+        self.xgb_path = os.path.join(base_dir, "models", "nba_totals_xgb.json")
+        self.scaler_path = os.path.join(base_dir, "models", "nba_totals_scaler.pkl")
+        self.stats_path = os.path.join(base_dir, "data", "processed", "nba", "latest_nba_stats.json")
+
+        self.ridge = None
+        self.xgb = None
+        self.scaler = None
+        self.stats = {}
+
+        self.load_resources()
+
+    def load_resources(self):
+        print(f"Loading NBA Totals models...")
+        try:
+            self.ridge = joblib.load(self.ridge_path)
+            self.scaler = joblib.load(self.scaler_path)
+
+            import xgboost as xgb
+            self.xgb = xgb.XGBRegressor()
+            self.xgb.load_model(self.xgb_path)
+
+            if os.path.exists(self.stats_path):
+                with open(self.stats_path, 'r') as f:
+                    self.stats = json.load(f)
+        except Exception as e:
+            print(f"Error loading NBA Totals resources: {e}")
+
+    def predict_total(self, home_team, away_team, vegas_line=None):
+        if not self.ridge or not self.xgb or not self.scaler:
+            return None
+
+        # Get stats
+        h_stats = self.stats.get(home_team)
+        a_stats = self.stats.get(away_team)
+
+        if not h_stats or not a_stats:
+            print(f"Missing stats for {home_team} or {away_team}")
+            return None
+
+        # Engineer Features
+        # 1. Pace_Proj
+        pace_proj = (h_stats.get('AVG_PACE', 99) + a_stats.get('AVG_PACE', 99)) / 2
+
+        # 2. Off_Eff_Proj
+        off_eff_proj = h_stats.get('AVG_OFF_RTG', 114) + a_stats.get('AVG_OFF_RTG', 114)
+
+        # 3. Fatigue (Assume 0 for now as we don't track live rest in stats json yet)
+        # TODO: Update latest_nba_stats.json to include 'LAST_GAME_DATE' for calc
+        # We do have LAST_GAME_DATE in json now!
+        # Parse dates
+        from datetime import datetime
+        today = datetime.now().date()
+
+        def get_rest(last_date_str):
+            if not last_date_str: return 0 # Assume tired if unknown? Or rested?
+            try:
+                last_date = datetime.strptime(last_date_str, '%Y-%m-%d').date()
+                return (today - last_date).days
+            except:
+                return 0
+
+        h_rest = get_rest(h_stats.get('LAST_GAME_DATE'))
+        a_rest = get_rest(a_stats.get('LAST_GAME_DATE'))
+
+        def calc_fatigue(rest):
+            if rest == 0: return 2
+            if rest == 1: return 1
+            return 0
+
+        fatigue_index = calc_fatigue(h_rest) + calc_fatigue(a_rest)
+
+        # 4. Recent Form (Average of last 5 games points)
+        # Our JSON has 'AVG_OFF_RTG' over last 10 window.
+        # We don't explicit store "AVG_PTS" in json yet.
+        # We can approximate Recent PTS using AVG_OFF_RTG * AVG_PACE / 100?
+        # Yes, that's chemically consistent.
+
+        h_recent_pts = h_stats.get('AVG_OFF_RTG', 114) * h_stats.get('AVG_PACE', 99) / 100
+        a_recent_pts = a_stats.get('AVG_OFF_RTG', 114) * a_stats.get('AVG_PACE', 99) / 100
+        recent_combined = h_recent_pts + a_recent_pts
+
+        # Create input
+        features = [[pace_proj, off_eff_proj, fatigue_index, recent_combined]]
+        features_scaled = self.scaler.transform(features)
+
+        # Predict
+        p_ridge = self.ridge.predict(features_scaled)[0]
+        p_xgb = self.xgb.predict(features_scaled)[0]
+        proj_total = (p_ridge + p_xgb) / 2
+
+        result = {
+            "projected_total": float(proj_total),
+            "details": {
+                "pace_proj": pace_proj,
+                "eff_proj": off_eff_proj,
+                "fatigue": fatigue_index,
+                "recent_combined": recent_combined
+            }
+        }
+
+        if vegas_line:
+            diff = proj_total - vegas_line
+            result["vegas_line"] = vegas_line
+            result["diff"] = diff
+            if diff > 3.0:
+                result["recommendation"] = "BET OVER"
+            elif diff < -3.0:
+                result["recommendation"] = "BET UNDER"
+            else:
+                result["recommendation"] = "NO BET"
+
+        return result

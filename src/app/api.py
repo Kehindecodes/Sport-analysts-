@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 import sys
 import os
-from .inference import ShotPredictor, MatchOutcomePredictor, NBAPredictor
+from .inference import ShotPredictor, MatchOutcomePredictor, NBAPredictor, NBATotalsPredictor
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 import pandas as pd
@@ -40,6 +40,7 @@ app.add_middleware(
 _predictor = None
 _match_outcome_predictor = None
 _nba_predictor = None
+_nba_totals_predictor = None
 
 def get_predictor():
     """Lazy load ShotPredictor on first use"""
@@ -64,6 +65,14 @@ def get_nba_predictor():
         print("Lazy loading NBA predictor...")
         _nba_predictor = NBAPredictor()
     return _nba_predictor
+
+def get_nba_totals_predictor():
+    """Lazy load NBA Totals predictor on first use"""
+    global _nba_totals_predictor
+    if _nba_totals_predictor is None:
+        print("Lazy loading NBA Totals predictor...")
+        _nba_totals_predictor = NBATotalsPredictor()
+    return _nba_totals_predictor
 
 # Create API Router
 api_router = APIRouter(prefix="/api")
@@ -142,6 +151,9 @@ class NBASpreadPredictionResponse(BaseModel):
     vegas_spread: float = None
     edge: float = None
     recommendation: str = None
+    projected_total: float = None
+    total_recommendation: str = None
+    totals_details: dict = None  # {pace_proj, eff_proj, fatigue, recent_combined}
 
 from urllib.parse import unquote_plus
 
@@ -638,6 +650,17 @@ def predict_nba_spread(request: NBAMatchRequest):
             away_rest=request.away_rest
         )
 
+        # Calculate Totals
+        totals_predictor = get_nba_totals_predictor()
+        total_result = totals_predictor.predict_total(request.home_team, request.away_team)
+
+        projected_total = None
+        total_rec = None
+
+        if total_result:
+            projected_total = total_result.get("projected_total")
+            total_rec = total_result.get("recommendation")
+
         if predicted_margin is None:
              raise HTTPException(status_code=500, detail="Failed to generate prediction (resources missing)")
 
@@ -651,7 +674,9 @@ def predict_nba_spread(request: NBAMatchRequest):
             predicted_margin=predicted_margin,
             vegas_spread=None,
             edge=edge,
-            recommendation=recommendation
+            recommendation=recommendation,
+            projected_total=projected_total,
+            total_recommendation=total_rec
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -703,16 +728,17 @@ _odds_cache = {
 
 def fetch_nba_odds():
     """
-    Fetches NBA odds from The Odds API.
+    Fetches NBA odds from The Odds API (spreads AND totals).
     Caches results to respect the 500 requests/month limit.
     Strategy: Cache for 90 minutes (~16 req/day * 30 days = ~480 reqs).
+    Returns: { 'spreads': {'TeamName': spread, ...}, 'totals': {'TeamName': total_line, ...} }
     """
     global _odds_cache
 
     API_KEY = "f5a68831242bdbd0ff8455c73ca7cf06"
     SPORT = "basketball_nba"
     REGIONS = "us" # us | uk | eu | au
-    MARKETS = "spreads" # h2h | spreads | totals
+    MARKETS = "spreads,totals"  # Fetch BOTH spreads and totals
     ODDS_FORMAT = "decimal"
     DATE_FORMAT = "iso"
 
@@ -724,7 +750,7 @@ def fetch_nba_odds():
             print(f"Using cached odds (fetched {int(elapsed/60)}m ago).")
             return _odds_cache["data"]
 
-    print("Fetching fresh odds from The Odds API...")
+    print("Fetching fresh odds from The Odds API (spreads + totals)...")
     url = f"https://api.the-odds-api.com/v4/sports/{SPORT}/odds"
     params = {
         "api_key": API_KEY,
@@ -740,20 +766,11 @@ def fetch_nba_odds():
         response.raise_for_status()
         data = response.json()
 
-        # Process Data into a Lookup Map: { "HomeTeam vs AwayTeam": spread }
-        # or better: { "HomeTeam": spread } (Assuming spread is always relative to home?)
-        # Actually, Odds API returns 'outcomes' with 'name' and 'point'.
-        # point is the spread. e.g. "Celtics" point: -5.5.
-
-        odds_map = {}
+        spreads_map = {}
+        totals_map = {}
 
         for game in data:
-            # We need to map Odd API Names to our Teams.
-            # Ideally we match by names.
-            # Create a simplified map: { "Celtics": -5.5, "Lakers": +5.5 }
-
-            # Find the best bookmaker (e.g. DraftKings, FanDuel, or just the first)
-            # Let's take 'draftkings' or fallback to the first one
+            home_team = game.get('home_team')
 
             bookmakers = game.get('bookmakers', [])
             selected_book = None
@@ -766,23 +783,38 @@ def fetch_nba_odds():
 
             if selected_book:
                 for market in selected_book.get('markets', []):
+                    # SPREADS
                     if market['key'] == 'spreads':
                         for outcome in market['outcomes']:
                             team_name = outcome['name']
                             spread = outcome['point']
-                            # Store in map
-                            odds_map[team_name] = spread
+                            spreads_map[team_name] = spread
+
+                    # TOTALS
+                    if market['key'] == 'totals':
+                        for outcome in market['outcomes']:
+                            if outcome['name'] == 'Over':
+                                total_line = outcome['point']
+                                # Store by home team for easy lookup
+                                if home_team:
+                                    totals_map[home_team] = total_line
+
+        # Combined result
+        result = {
+            "spreads": spreads_map,
+            "totals": totals_map
+        }
 
         # Update Cache
-        _odds_cache["data"] = odds_map
+        _odds_cache["data"] = result
         _odds_cache["last_fetched"] = now
-        print(f"Cached {len(odds_map)} odds lines.")
-        return odds_map
+        print(f"Cached {len(spreads_map)} spreads, {len(totals_map)} totals.")
+        return result
 
     except Exception as e:
         print(f"Error fetching odds: {e}")
-        # Return cached data if available even if expired, else empty
-        return _odds_cache["data"] or {}
+        # Return cached data if available even if expired, else empty structure
+        return _odds_cache["data"] or {"spreads": {}, "totals": {}}
 
 
 _football_odds_cache = {}
@@ -923,10 +955,12 @@ def get_nba_matches(date: str):
 
         # Load Predictor Once
         predictor = get_nba_predictor()
-        stats = predictor.get("stats", {})
+        stats = predictor.stats or {}
 
-        # Fetch Odds (Cached)
-        odds_map = fetch_nba_odds()
+        # Fetch Odds (Cached) - Now returns {'spreads': {...}, 'totals': {...}}
+        odds_data = fetch_nba_odds()
+        spreads_map = odds_data.get("spreads", {})
+        totals_map = odds_data.get("totals", {})
 
         # Static Team Map
         nba_teams = teams.get_teams()
@@ -1006,54 +1040,118 @@ def get_nba_matches(date: str):
                      h_stats = stats[home_abbr]
                      a_stats = stats[away_abbr]
 
-                     pace_diff = h_stats['AVG_PACE'] - a_stats['AVG_PACE']
-                     off_rtg_diff = h_stats['AVG_OFF_RTG'] - a_stats['AVG_OFF_RTG']
-                     def_rtg_diff = h_stats['AVG_DEF_RTG'] - a_stats['AVG_DEF_RTG']
-                     turnover_diff = h_stats['AVG_TOV'] - a_stats['AVG_TOV']
-                     rebound_diff = h_stats['AVG_REB'] - a_stats['AVG_REB']
+                     # 1. Spread Prediction
+                     # Use the method on the instance, don't re-implement manually
+                     try:
+                         pred_margin = predictor.predict_spread(
+                             home_team=home_name,
+                             away_team=away_name,
+                             home_pace=h_stats['AVG_PACE'],
+                             away_pace=a_stats['AVG_PACE'],
+                             home_off_rtg=h_stats['AVG_OFF_RTG'],
+                             away_off_rtg=a_stats['AVG_OFF_RTG'],
+                             home_def_rtg=h_stats['AVG_DEF_RTG'],
+                             away_def_rtg=a_stats['AVG_DEF_RTG'],
+                             home_tov=h_stats['AVG_TOV'],
+                             away_tov=a_stats['AVG_TOV'],
+                             home_reb=h_stats['AVG_REB'],
+                             away_reb=a_stats['AVG_REB'],
+                             home_rest=0, # access from stats if available or default
+                             away_rest=0
+                         )
 
-                     h_last = datetime.strptime(h_stats.get('LAST_GAME_DATE', '2000-01-01'), '%Y-%m-%d').date()
-                     a_last = datetime.strptime(a_stats.get('LAST_GAME_DATE', '2000-01-01'), '%Y-%m-%d').date()
+                         # Check if we have rest data in stats, manually calculate if possible
+                         # (Logic was present in previous code, let's restore it briefly or pass it)
+                         # The new predict_spread takes explicit rest args.
+                         # Let's do the rest calculation first to pass it.
 
-                     h_rest = (target_date - h_last).days
-                     a_rest = (target_date - a_last).days
-                     h_rest = min(h_rest, 7)
-                     a_rest = min(a_rest, 7)
-                     rest_diff = h_rest - a_rest
+                         h_last_str = h_stats.get('LAST_GAME_DATE')
+                         a_last_str = a_stats.get('LAST_GAME_DATE')
+                         # ... (Rest calculation logic)
+                         def calc_rest(last_str, current_dt):
+                             if not last_str: return 3
+                             try:
+                                 l_d = datetime.strptime(last_str, '%Y-%m-%d').date()
+                                 return (current_dt - l_d).days
+                             except:
+                                 return 3
 
-                     features = [[pace_diff, off_rtg_diff, def_rtg_diff, turnover_diff,
-                                rebound_diff, rest_diff, 1, off_rtg_diff - def_rtg_diff]]
+                         h_rest_days = calc_rest(h_last_str, target_date)
+                         a_rest_days = calc_rest(a_last_str, target_date)
 
-                     features_scaled = predictor["scaler"].transform(features)
-                     pred_margin = float(predictor["model"].predict(features_scaled)[0])
+                         # Re-call with correct rest
+                         pred_margin = predictor.predict_spread(
+                             home_team=home_name,
+                             away_team=away_name,
+                             home_pace=h_stats['AVG_PACE'],
+                             away_pace=a_stats['AVG_PACE'],
+                             home_off_rtg=h_stats['AVG_OFF_RTG'],
+                             away_off_rtg=a_stats['AVG_OFF_RTG'],
+                             home_def_rtg=h_stats['AVG_DEF_RTG'],
+                             away_def_rtg=a_stats['AVG_DEF_RTG'],
+                             home_tov=h_stats['AVG_TOV'],
+                             away_tov=a_stats['AVG_TOV'],
+                             home_reb=h_stats['AVG_REB'],
+                             away_reb=a_stats['AVG_REB'],
+                             home_rest=h_rest_days,
+                             away_rest=a_rest_days
+                         )
 
-                     # ODDS & RECOMMENDATION
-                     vegas_spread = None
-                     recommendation = None
+                         # ODDS & RECOMMENDATION (Spread)
+                         vegas_spread = None
+                         recommendation = None
 
-                     # Look up Home Team spread
-                     # Odds API names match nba_api full_names usually?
-                     # Try exact match first
-                     if home_name in odds_map:
-                         vegas_spread = odds_map[home_name]
-                     elif home_name.replace("LA ", "Los Angeles ") in odds_map: # Handle common edge case
-                         vegas_spread = odds_map[home_name.replace("LA ", "Los Angeles ")]
+                         # Look up Home Team spread from spreads_map
+                         if home_name in spreads_map:
+                             vegas_spread = spreads_map[home_name]
+                         elif home_name.replace("LA ", "Los Angeles ") in spreads_map:
+                             vegas_spread = spreads_map[home_name.replace("LA ", "Los Angeles ")]
 
-                     if vegas_spread is not None:
-                         recommendation = predict_handicap_outcome(pred_margin, vegas_spread)
+                         if vegas_spread is not None:
+                             recommendation = predict_handicap_outcome(pred_margin, vegas_spread)
 
-                     prediction_data = {
-                         "predicted_margin": pred_margin,
-                         "vegas_spread": vegas_spread,
-                         "recommendation": recommendation,
-                         "home_stats": h_stats,
-                         "away_stats": a_stats,
-                         "differentials": {
-                             "pace": pace_diff,
-                             "off_rtg": off_rtg_diff,
-                             "def_rtg": def_rtg_diff
+                         # 2. Totals Prediction
+                         # Look up Vegas totals line (stored by home team full name)
+                         vegas_totals_line = None
+                         if home_name in totals_map:
+                             vegas_totals_line = totals_map[home_name]
+                         elif home_name.replace("LA ", "Los Angeles ") in totals_map:
+                             vegas_totals_line = totals_map[home_name.replace("LA ", "Los Angeles ")]
+
+                         totals_predictor = get_nba_totals_predictor()
+                         total_res = totals_predictor.predict_total(home_abbr, away_abbr, vegas_line=vegas_totals_line)
+
+                         proj_total = None
+                         total_rec = None
+                         totals_details = None
+                         vegas_totals_line_val = None
+                         totals_edge = None
+                         if total_res:
+                             proj_total = total_res.get("projected_total")
+                             total_rec = total_res.get("recommendation")
+                             totals_details = total_res.get("details")
+                             vegas_totals_line_val = total_res.get("vegas_line")
+                             totals_edge = total_res.get("diff")
+
+                         prediction_data = {
+                             "predicted_margin": pred_margin,
+                             "vegas_spread": vegas_spread,
+                             "recommendation": recommendation,
+                             "projected_total": proj_total,
+                             "total_recommendation": total_rec,
+                             "vegas_totals_line": vegas_totals_line_val,
+                             "totals_edge": totals_edge,
+                             "totals_details": totals_details,
+                             "home_stats": h_stats,
+                             "away_stats": a_stats,
+                             "differentials": {
+                                 "pace": h_stats['AVG_PACE'] - a_stats['AVG_PACE'],
+                                 "off_rtg": h_stats['AVG_OFF_RTG'] - a_stats['AVG_OFF_RTG'],
+                                 "def_rtg": h_stats['AVG_DEF_RTG'] - a_stats['AVG_DEF_RTG']
+                             }
                          }
-                     }
+                     except Exception as e:
+                         print(f"Prediction error for {home_name}: {e}")
 
                 matches.append({
                     "home_team": home_name,
