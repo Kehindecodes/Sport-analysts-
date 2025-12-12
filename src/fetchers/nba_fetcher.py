@@ -33,6 +33,10 @@ def fetch_nba_data():
 
     full_df = pd.concat(all_games, ignore_index=True)
 
+def raw_to_game_df(full_df):
+    """
+    Takes raw NBA API dataframe and returns game_df with Home/Away columns and basic stats.
+    """
     # Preprocessing
     # Convert date
     full_df['GAME_DATE'] = pd.to_datetime(full_df['GAME_DATE'])
@@ -44,14 +48,7 @@ def fetch_nba_data():
     full_df['POSS'] = full_df.apply(calculate_possessions, axis=1)
     full_df['OFF_RTG'] = 100 * (full_df['PTS'] / full_df['POSS'])
 
-    # We need to pair Home and Away rows to get the Game Context
-    # GAME_ID is unique per game, but appears twice (once for Home, once for Away)
-    # MATCHUP column contains "vs." for Home and "@" for Away usually
-
     # Split into Home and Away
-    # "vs." usually implies Home team in NBA API conventions for the team in the row
-    # e.g. BOS vs. LAL -> BOS is Home. BOS @ LAL -> BOS is Away.
-
     full_df['IS_HOME'] = full_df['MATCHUP'].str.contains('vs.')
 
     home_df = full_df[full_df['IS_HOME']].copy()
@@ -73,22 +70,14 @@ def fetch_nba_data():
     away_df = away_df.rename(columns=away_rename)
 
     # Merge on GAME_ID
-    # Also keep Date and Season
     cols_to_keep_home = ['GAME_ID', 'GAME_DATE', 'SEASON_ID'] + list(home_rename.values())
     cols_to_keep_away = ['GAME_ID'] + list(away_rename.values())
 
     game_df = pd.merge(home_df[cols_to_keep_home], away_df[cols_to_keep_away], on='GAME_ID')
 
-    # Calculate Features
-
-    # Def Rtg for Home is Off Rtg for Away (approx) and vice versa?
-    # Actually Def Rtg = 100 * (Opp PTS / POSS)
-    # POSS is usually roughly equal for both teams in a game (approx).
-    # Let's use game average possessions to be more accurate for Pace
+    # Calculate Game Features
     game_df['GAME_POSS'] = (game_df['HOME_POSS'] + game_df['AWAY_POSS']) / 2
-    # Pace = 48 * (Game Possessions / (Minutes/5)). Assuming 48 mins (no OT handling for simplicity or check MIN)
-    # We can assume standard 48 min pace for simplicity
-    game_df['PACE'] = game_df['GAME_POSS'] # Approx pace per 48 if we assume 48 mins.
+    game_df['PACE'] = game_df['GAME_POSS']
 
     # Calculate Ratings based on Game Possessions
     game_df['HOME_DEF_RTG'] = 100 * (game_df['AWAY_PTS'] / game_df['GAME_POSS'])
@@ -98,42 +87,36 @@ def fetch_nba_data():
     game_df['HOME_OFF_RTG'] = 100 * (game_df['HOME_PTS'] / game_df['GAME_POSS'])
     game_df['AWAY_OFF_RTG'] = 100 * (game_df['AWAY_PTS'] / game_df['GAME_POSS'])
 
-    # Differentials (Rolling averages would be better for prediction, but user script implies instant diffs or maybe pre-game averages)
-    # The user script uses 'Pace_Diff', 'Off_Rtg_Diff' as features *for that game*.
-    # BUT we can't use the stats FROM the game to predict the game outcome (leakage).
-    # We must use stats from *previous* games.
+    return game_df
 
-    # So we need to calculate rolling averages for each team entering the match.
-
-    # Let's reconstruct a team-level df for rolling calc
-    team_stats = []
-
-    # We need to process rolling stats chronologically
-    # Normalize the df back to team-centric for calculation
-    # We can use the original full_df but with calculated advanced metrics
-
-    # Re-calculate advanced metrics on full_df correctly with opponent info
-    # To do this efficiently, we can use the merged game_df to map opponent stats back
-
-    # Stack home and away back
-    # home_side representing the metrics from the perspective of the HOME team
+def game_df_to_team_stats(game_df):
+    """
+    Stacks game_df into team-level rows for rolling calculations.
+    """
+    # Stack for team-level analysis
     home_side = game_df[['GAME_DATE', 'HOME_TEAM', 'HOME_OFF_RTG', 'HOME_DEF_RTG', 'PACE', 'HOME_TOV', 'HOME_REB']].copy()
     home_side['IS_HOME_SIDE'] = 1
     home_side['IS_HOME_TEAM'] = 1
     home_side.columns = ['GAME_DATE', 'TEAM', 'OFF_RTG', 'DEF_RTG', 'PACE', 'TOV', 'REB', 'IS_HOME_SIDE', 'IS_HOME_TEAM']
 
-    # away_side representing the metrics from the perspective of the AWAY team
     away_side = game_df[['GAME_DATE', 'AWAY_TEAM', 'AWAY_OFF_RTG', 'AWAY_DEF_RTG', 'PACE', 'AWAY_TOV', 'AWAY_REB']].copy()
-    away_side['IS_HOME_SIDE'] = 0 # They are away
+    away_side['IS_HOME_SIDE'] = 0
     away_side['IS_HOME_TEAM'] = 0
     away_side.columns = ['GAME_DATE', 'TEAM', 'OFF_RTG', 'DEF_RTG', 'PACE', 'TOV', 'REB', 'IS_HOME_SIDE', 'IS_HOME_TEAM']
 
-    combined_stats = pd.concat([home_side, away_side]).sort_values(['TEAM', 'GAME_DATE'])
+    combined_stats = pd.concat([home_side, away_side])
 
-    # Calculate Rolling Averages (e.g., last 10 games)
-    # Shift 1 to ensure we use pre-game stats
-    window = 10
+    # Sort by TEAM and GAME_DATE
+    combined_stats = combined_stats.sort_values(['TEAM', 'GAME_DATE'])
 
+    return combined_stats
+
+def calculate_rolling_stats(combined_stats, window=10):
+    """
+    Calculates rolling averages for team stats.
+    Shift(1) is used to ensure we predict using only PRE-GAME knowledge.
+    """
+    # Calculate Rolling Averages
     combined_stats['AVG_OFF_RTG'] = combined_stats.groupby('TEAM')['OFF_RTG'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
     combined_stats['AVG_DEF_RTG'] = combined_stats.groupby('TEAM')['DEF_RTG'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
     combined_stats['AVG_PACE'] = combined_stats.groupby('TEAM')['PACE'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
@@ -143,13 +126,15 @@ def fetch_nba_data():
     # Rest Days
     combined_stats['PREV_GAME_DATE'] = combined_stats.groupby('TEAM')['GAME_DATE'].shift(1)
     combined_stats['REST_DAYS'] = (combined_stats['GAME_DATE'] - combined_stats['PREV_GAME_DATE']).dt.days
-    combined_stats['REST_DAYS'] = combined_stats['REST_DAYS'].fillna(3) # Default to 3 days if no prev game
-    combined_stats.loc[combined_stats['REST_DAYS'] > 7, 'REST_DAYS'] = 7 # Cap at 7
+    combined_stats['REST_DAYS'] = combined_stats['REST_DAYS'].fillna(3)
+    combined_stats.loc[combined_stats['REST_DAYS'] > 7, 'REST_DAYS'] = 7
 
-    # Now merge back to game_df to create differentials
-    # We need to keys: GAME_DATE and TEAM.
-    # But game_df has HOME_TEAM and AWAY_TEAM.
+    return combined_stats
 
+def create_model_data(game_df, combined_stats):
+    """
+    Merges rolling stats back to game data and calculates differentials.
+    """
     # Prepare Home Stats for Merge
     h_stats = combined_stats[combined_stats['IS_HOME_TEAM'] == 1].rename(columns={
         'TEAM': 'HOME_TEAM',
@@ -173,7 +158,6 @@ def fetch_nba_data():
     })
 
     # Merge into final dataset
-    # We join on (GAME_DATE, HOME_TEAM) and (GAME_DATE, AWAY_TEAM)
     final_df = pd.merge(game_df, h_stats[['GAME_DATE', 'HOME_TEAM', 'HOME_AVG_OFF_RTG', 'HOME_AVG_DEF_RTG', 'HOME_AVG_PACE', 'HOME_AVG_TOV', 'HOME_AVG_REB', 'HOME_REST']],
                         on=['GAME_DATE', 'HOME_TEAM'])
 
@@ -182,13 +166,6 @@ def fetch_nba_data():
 
     # Calculate Diffs
     final_df['Pace_Diff'] = final_df['HOME_AVG_PACE'] - final_df['AWAY_AVG_PACE']
-    # Note: For Off/Def Rtg Diff, we typically match Home Off vs Away Def
-    # But user script uses "Off_Rtg_Diff" (Home Off - Away Off?) or (Home Off - Home Def?)
-    # User script: "Net_Rtg_Diff' derived from Off and Def (interaction feature)... data['Off_Rtg_Diff'] - data['Def_Rtg_Diff']"
-    # This implies input features are relative diffs between teams.
-    # Let's assume Off_Rtg_Diff = Home_Off - Away_Off
-    # And Def_Rtg_Diff = Home_Def - Away_Def
-
     final_df['Off_Rtg_Diff'] = final_df['HOME_AVG_OFF_RTG'] - final_df['AWAY_AVG_OFF_RTG']
     final_df['Def_Rtg_Diff'] = final_df['HOME_AVG_DEF_RTG'] - final_df['AWAY_AVG_DEF_RTG']
     final_df['Turnover_Diff'] = final_df['HOME_AVG_TOV'] - final_df['AWAY_AVG_TOV']
@@ -199,14 +176,43 @@ def fetch_nba_data():
     # Target
     final_df['Home_Margin'] = final_df['HOME_PTS'] - final_df['AWAY_PTS']
 
-    # Drop rows with NaN (first few games of season/history)
+    # Drop rows with NaN
     final_df = final_df.dropna()
+
+    return final_df
+
+def fetch_nba_data():
+    print(f"Fetching data for seasons: {SEASONS}")
+    all_games = []
+
+    for season in SEASONS:
+        print(f"Fetching {season}...")
+        try:
+            # Fetch regular season games
+            log = leaguegamelog.LeagueGameLog(season=season, player_or_team_abbreviation='T', timeout=60)
+            df = log.get_data_frames()[0]
+            df['SEASON_ID'] = season
+            all_games.append(df)
+            time.sleep(1) # Be nice to the API
+        except Exception as e:
+            print(f"Error fetching {season}: {e}")
+
+    if not all_games:
+        raise ValueError("No data fetched")
+
+    full_df = pd.concat(all_games, ignore_index=True)
+
+    # Process Data using modular functions
+    game_df = raw_to_game_df(full_df)
+    combined_stats = game_df_to_team_stats(game_df)
+    combined_stats = calculate_rolling_stats(combined_stats)
+    final_df = create_model_data(game_df, combined_stats)
 
     print(f"Processed {len(final_df)} games.")
 
     # Save
-    final_df.to_csv('data/nba_data.csv', index=False)
-    print("Saved to data/nba_data.csv")
+    final_df.to_csv('data/processed/nba/nba_data.csv', index=False)
+    print("Saved to data/processed/nba/nba_data.csv")
 
     # Extract Latest Stats for each team
     # We want the most recent rolling stats (AVG_OFF_RTG, etc.) before the next game.
@@ -250,9 +256,9 @@ def fetch_nba_data():
         }
 
     import json
-    with open('data/latest_nba_stats.json', 'w') as f:
+    with open('data/processed/nba/latest_nba_stats.json', 'w') as f:
         json.dump(latest_stats, f, indent=4)
-    print("Saved latest team stats to data/latest_nba_stats.json")
+    print("Saved latest team stats to data/processed/nba/latest_nba_stats.json")
 
 if __name__ == "__main__":
     fetch_nba_data()

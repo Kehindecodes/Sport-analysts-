@@ -1088,10 +1088,10 @@ if __name__ == "__main__":
 
 class NBAPredictor:
     def __init__(self):
-        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         self.model_path = os.path.join(base_dir, "models", "nba_spread_model.json")
         self.scaler_path = os.path.join(base_dir, "models", "nba_scaler.pkl")
-        self.stats_path = os.path.join(base_dir, "data", "latest_nba_stats.json")
+        self.stats_path = os.path.join(base_dir, "data", "processed", "nba", "latest_nba_stats.json")
 
         self.model = None
         self.scaler = None
