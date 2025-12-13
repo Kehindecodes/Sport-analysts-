@@ -1,6 +1,5 @@
-,,,,date,round,day,venue,result,GF,GA,opponent,Att,Pass Types,Pass Types,Pass Types,Pass Types,Pass Types,Pass Types,Pass Types,Pass Types,Corner Kicks,Corner Kicks,Corner Kicks,Outcomes,Outcomes,Outcomes,time,match_report
+league,season,team,game,date,round,day,venue,result,GF,GA,opponent,Att,Pass Types,Pass Types,Pass Types,Pass Types,Pass Types,Pass Types,Pass Types,Pass Types,Corner Kicks,Corner Kicks,Corner Kicks,Outcomes,Outcomes,Outcomes,time,match_report
 ,,,,,,,,,,,,,Live,Dead,FK,TB,Sw,Crs,TI,CK,In,Out,Str,Cmp,Off,Blocks,,
-league,season,team,game,,,,,,,,,,,,,,,,,,,,,,,,,
 ITA-Serie A,2122,Atalanta,2021-08-21 Torino-Atalanta,2021-08-21,Matchweek 1,Sat,Away,W,2,1,Torino,456,399,57,17,0,1,4,28,1,0,1,0,329,0,12,20:45:00,/en/matches/0465e44e/Torino-Atalanta-August-21-2021-Serie-A
 ITA-Serie A,2122,Atalanta,2021-08-28 Atalanta-Bologna,2021-08-28,Matchweek 2,Sat,Home,D,0,0,Bologna,591,550,39,12,0,9,20,19,5,4,1,0,469,2,10,18:30:00,/en/matches/b8799a66/Atalanta-Bologna-August-28-2021-Serie-A
 ITA-Serie A,2122,Atalanta,2021-09-11 Atalanta-Fiorentina,2021-09-11,Matchweek 3,Sat,Home,L,1,2,Fiorentina,551,493,56,19,3,7,29,22,10,6,2,0,460,2,4,20:45:00,/en/matches/7559e08b/Atalanta-Fiorentina-September-11-2021-Serie-A
@@ -3056,7 +3055,7 @@ ITA-Serie A,2526,Atalanta,2025-11-01 Udinese-Atalanta,2025-11-01,Matchweek 10,Sa
 ITA-Serie A,2526,Atalanta,2025-11-09 Atalanta-Sassuolo,2025-11-09,Matchweek 11,Sun,Home,L,0,3,Sassuolo,707,653,52,9,0,4,23,25,4,2,1,0,614,2,9,12:30:00,/en/matches/54b07109/Atalanta-Sassuolo-November-9-2025-Serie-A
 ITA-Serie A,2526,Atalanta,2025-11-22 Napoli-Atalanta,2025-11-22,Matchweek 12,Sat,Away,L,1,3,Napoli,572,529,42,14,0,4,18,18,3,2,1,0,476,1,10,20:45:00,/en/matches/665fced2/Napoli-Atalanta-November-22-2025-Serie-A
 ITA-Serie A,2526,Atalanta,2025-11-30 Atalanta-Fiorentina,2025-11-30,Matchweek 13,Sun,Home,W,2,0,Fiorentina,465,427,36,11,2,0,14,14,4,2,2,0,391,2,8,18:00:00,/en/matches/b14af55c/Atalanta-Fiorentina-November-30-2025-Serie-A
-ITA-Serie A,2526,Atalanta,2025-12-06 Hellas Verona-Atalanta,2025-12-06,Matchweek 14,Sat,Away,L,1,3,Hellas Verona,544,484,59,16,0,1,19,29,5,3,1,0,427,1,9,20:45:00,/en/matches/486a1a8a/Hellas-Verona-Atalanta-December-6-2025-Serie-A
+ITA-Serie A,2526,Atalanta,2025-12-06 Hellas Verona-Atalanta,2025-12-06,Matchweek 14,Sat,Away,L,1,3,Hellas Verona,545,485,59,16,0,1,20,29,5,3,1,0,428,1,11,20:45:00,/en/matches/486a1a8a/Hellas-Verona-Atalanta-December-6-2025-Serie-A
 ITA-Serie A,2526,Bologna,2025-08-23 Roma-Bologna,2025-08-23,Matchweek 1,Sat,Away,L,0,1,Roma,434,381,52,16,0,2,14,23,4,0,2,0,329,1,10,20:45:00,/en/matches/1d23e909/Roma-Bologna-August-23-2025-Serie-A
 ITA-Serie A,2526,Bologna,2025-08-30 Bologna-Como,2025-08-30,Matchweek 2,Sat,Home,W,1,0,Como,297,234,60,19,0,4,17,28,7,1,5,0,197,3,12,18:30:00,/en/matches/3915059e/Bologna-Como-August-30-2025-Serie-A
 ITA-Serie A,2526,Bologna,2025-09-14 Milan-Bologna,2025-09-14,Matchweek 3,Sun,Away,L,0,1,Milan,559,515,43,19,0,4,19,12,4,1,2,0,474,1,4,20:45:00,/en/matches/cc788bff/Milan-Bologna-September-14-2025-Serie-A
@@ -3070,6 +3069,7 @@ ITA-Serie A,2526,Bologna,2025-11-02 Parma-Bologna,2025-11-02,Matchweek 10,Sun,Aw
 ITA-Serie A,2526,Bologna,2025-11-09 Bologna-Napoli,2025-11-09,Matchweek 11,Sun,Home,W,2,0,Napoli,401,366,35,15,0,2,15,13,5,1,2,0,311,0,5,15:00:00,/en/matches/a127befd/Bologna-Napoli-November-9-2025-Serie-A
 ITA-Serie A,2526,Bologna,2025-11-22 Udinese-Bologna,2025-11-22,Matchweek 12,Sat,Away,W,3,0,Udinese,383,335,45,19,1,5,11,16,2,0,1,0,279,3,8,15:00:00,/en/matches/d5f11afb/Udinese-Bologna-November-22-2025-Serie-A
 ITA-Serie A,2526,Bologna,2025-12-01 Bologna-Cremonese,2025-12-01,Matchweek 13,Mon,Home,L,1,3,Cremonese,545,486,55,14,1,7,44,22,13,4,7,0,422,4,13,20:45:00,/en/matches/d9f75c93/Bologna-Cremonese-December-1-2025-Serie-A
+ITA-Serie A,2526,Bologna,2025-12-07 Lazio-Bologna,2025-12-07,Matchweek 14,Sun,Away,D,1,1,Lazio,490,453,36,14,0,7,11,11,3,0,2,0,404,1,7,18:00:00,/en/matches/8e938dfe/Lazio-Bologna-December-7-2025-Serie-A
 ITA-Serie A,2526,Cagliari,2025-08-24 Cagliari-Fiorentina,2025-08-24,Matchweek 1,Sun,Home,D,1,1,Fiorentina,393,345,47,17,0,4,13,18,3,0,3,0,317,1,6,18:30:00,/en/matches/87bdf9a2/Cagliari-Fiorentina-August-24-2025-Serie-A
 ITA-Serie A,2526,Cagliari,2025-08-30 Napoli-Cagliari,2025-08-30,Matchweek 2,Sat,Away,L,0,1,Napoli,327,290,36,18,0,2,6,5,0,0,0,0,264,1,2,20:45:00,/en/matches/3b406c14/Napoli-Cagliari-August-30-2025-Serie-A
 ITA-Serie A,2526,Cagliari,2025-09-13 Cagliari-Parma,2025-09-13,Matchweek 3,Sat,Home,W,2,0,Parma,439,382,54,18,0,2,13,21,4,1,3,0,344,3,13,15:00:00,/en/matches/5fc86d3a/Cagliari-Parma-September-13-2025-Serie-A
@@ -3083,6 +3083,7 @@ ITA-Serie A,2526,Cagliari,2025-11-03 Lazio-Cagliari,2025-11-03,Matchweek 10,Mon,
 ITA-Serie A,2526,Cagliari,2025-11-08 Como-Cagliari,2025-11-08,Matchweek 11,Sat,Away,D,0,0,Como,246,193,51,21,0,0,1,20,0,0,0,0,162,2,4,15:00:00,/en/matches/78d4af3f/Como-Cagliari-November-8-2025-Serie-A
 ITA-Serie A,2526,Cagliari,2025-11-22 Cagliari-Genoa,2025-11-22,Matchweek 12,Sat,Home,D,3,3,Genoa,396,336,60,21,0,2,24,22,6,0,4,0,289,0,9,15:00:00,/en/matches/3f5f7b00/Cagliari-Genoa-November-22-2025-Serie-A
 ITA-Serie A,2526,Cagliari,2025-11-29 Juventus-Cagliari,2025-11-29,Matchweek 13,Sat,Away,L,1,2,Juventus,484,439,45,17,0,1,14,10,6,2,2,0,408,0,9,18:00:00,/en/matches/daa085f7/Juventus-Cagliari-November-29-2025-Serie-A
+ITA-Serie A,2526,Cagliari,2025-12-07 Cagliari-Roma,2025-12-07,Matchweek 14,Sun,Home,W,1,0,Roma,402,355,43,14,2,2,14,18,4,3,0,0,307,4,5,15:00:00,/en/matches/5209fca8/Cagliari-Roma-December-7-2025-Serie-A
 ITA-Serie A,2526,Como,2025-08-24 Como-Lazio,2025-08-24,Matchweek 1,Sun,Home,W,2,0,Lazio,577,528,49,12,4,3,15,24,6,3,1,0,512,0,9,18:30:00,/en/matches/7d1f5f92/Como-Lazio-August-24-2025-Serie-A
 ITA-Serie A,2526,Como,2025-08-30 Bologna-Como,2025-08-30,Matchweek 2,Sat,Away,L,0,1,Bologna,499,451,48,16,3,2,11,21,4,0,3,0,409,0,10,18:30:00,/en/matches/3915059e/Bologna-Como-August-30-2025-Serie-A
 ITA-Serie A,2526,Como,2025-09-15 Como-Genoa,2025-09-15,Matchweek 3,Mon,Home,D,1,1,Genoa,494,441,53,17,0,5,7,32,0,0,0,0,412,0,11,20:45:00,/en/matches/a483a5a9/Como-Genoa-September-15-2025-Serie-A
@@ -3110,6 +3111,7 @@ ITA-Serie A,2526,Cremonese,2025-11-01 Cremonese-Juventus,2025-11-01,Matchweek 10
 ITA-Serie A,2526,Cremonese,2025-11-07 Pisa-Cremonese,2025-11-07,Matchweek 11,Fri,Away,L,0,1,Pisa,552,503,48,13,2,4,26,19,5,4,1,0,446,1,6,20:45:00,/en/matches/8b8c12ba/Pisa-Cremonese-November-7-2025-Serie-A
 ITA-Serie A,2526,Cremonese,2025-11-23 Cremonese-Roma,2025-11-23,Matchweek 12,Sun,Home,L,1,3,Roma,476,418,55,18,2,1,15,22,3,2,1,0,368,3,4,15:00:00,/en/matches/3b3c9609/Cremonese-Roma-November-23-2025-Serie-A
 ITA-Serie A,2526,Cremonese,2025-12-01 Bologna-Cremonese,2025-12-01,Matchweek 13,Mon,Away,W,3,1,Bologna,299,236,60,17,4,1,19,22,8,3,5,0,174,3,8,20:45:00,/en/matches/d9f75c93/Bologna-Cremonese-December-1-2025-Serie-A
+ITA-Serie A,2526,Cremonese,2025-12-07 Cremonese-Lecce,2025-12-07,Matchweek 14,Sun,Home,W,2,0,Lecce,382,330,52,11,1,2,18,24,5,3,2,0,271,0,10,12:30:00,/en/matches/7b3d302a/Cremonese-Lecce-December-7-2025-Serie-A
 ITA-Serie A,2526,Fiorentina,2025-08-24 Cagliari-Fiorentina,2025-08-24,Matchweek 1,Sun,Away,D,1,1,Cagliari,473,419,50,19,1,3,9,15,2,2,0,0,387,4,1,18:30:00,/en/matches/87bdf9a2/Cagliari-Fiorentina-August-24-2025-Serie-A
 ITA-Serie A,2526,Fiorentina,2025-08-31 Torino-Fiorentina,2025-08-31,Matchweek 2,Sun,Away,D,0,0,Torino,397,352,44,23,2,1,11,13,3,1,2,0,324,1,2,18:30:00,/en/matches/783774f4/Torino-Fiorentina-August-31-2025-Serie-A
 ITA-Serie A,2526,Fiorentina,2025-09-13 Fiorentina-Napoli,2025-09-13,Matchweek 3,Sat,Home,L,1,3,Napoli,496,451,45,13,2,3,23,14,8,5,1,0,393,0,10,20:45:00,/en/matches/4ce66016/Fiorentina-Napoli-September-13-2025-Serie-A
@@ -3123,7 +3125,7 @@ ITA-Serie A,2526,Fiorentina,2025-11-02 Fiorentina-Lecce,2025-11-02,Matchweek 10,
 ITA-Serie A,2526,Fiorentina,2025-11-09 Genoa-Fiorentina,2025-11-09,Matchweek 11,Sun,Away,D,2,2,Genoa,451,403,48,19,1,1,17,14,7,6,0,0,359,0,4,15:00:00,/en/matches/287df745/Genoa-Fiorentina-November-9-2025-Serie-A
 ITA-Serie A,2526,Fiorentina,2025-11-22 Fiorentina-Juventus,2025-11-22,Matchweek 12,Sat,Home,D,1,1,Juventus,381,337,44,17,0,0,22,12,7,6,0,0,309,0,0,18:00:00,/en/matches/13b835d6/Fiorentina-Juventus-November-22-2025-Serie-A
 ITA-Serie A,2526,Fiorentina,2025-11-30 Atalanta-Fiorentina,2025-11-30,Matchweek 13,Sun,Away,L,0,2,Atalanta,504,451,52,16,4,2,15,20,5,3,1,0,414,1,8,18:00:00,/en/matches/b14af55c/Atalanta-Fiorentina-November-30-2025-Serie-A
-ITA-Serie A,2526,Fiorentina,2025-12-06 Sassuolo-Fiorentina,2025-12-06,Matchweek 14,Sat,Away,L,1,3,Sassuolo,536,494,38,14,1,0,20,13,1,1,0,0,436,4,5,15:00:00,/en/matches/b126a8b1/Sassuolo-Fiorentina-December-6-2025-Serie-A
+ITA-Serie A,2526,Fiorentina,2025-12-06 Sassuolo-Fiorentina,2025-12-06,Matchweek 14,Sat,Away,L,1,3,Sassuolo,541,500,37,13,1,0,23,13,1,1,0,0,441,4,7,15:00:00,/en/matches/b126a8b1/Sassuolo-Fiorentina-December-6-2025-Serie-A
 ITA-Serie A,2526,Genoa,2025-08-23 Genoa-Lecce,2025-08-23,Matchweek 1,Sat,Home,D,0,0,Lecce,468,423,45,14,1,2,10,19,3,3,0,0,349,0,7,18:30:00,/en/matches/87b7c76e/Genoa-Lecce-August-23-2025-Serie-A
 ITA-Serie A,2526,Genoa,2025-08-31 Genoa-Juventus,2025-08-31,Matchweek 2,Sun,Home,L,0,1,Juventus,391,339,52,17,0,1,17,23,3,2,1,0,283,0,10,18:30:00,/en/matches/c32d8523/Genoa-Juventus-August-31-2025-Serie-A
 ITA-Serie A,2526,Genoa,2025-09-15 Como-Genoa,2025-09-15,Matchweek 3,Mon,Away,D,1,1,Como,438,388,50,13,2,4,18,22,8,5,2,0,343,0,10,20:45:00,/en/matches/a483a5a9/Como-Genoa-September-15-2025-Serie-A
@@ -3137,6 +3139,7 @@ ITA-Serie A,2526,Genoa,2025-11-03 Sassuolo-Genoa,2025-11-03,Matchweek 10,Mon,Awa
 ITA-Serie A,2526,Genoa,2025-11-09 Genoa-Fiorentina,2025-11-09,Matchweek 11,Sun,Home,D,2,2,Fiorentina,332,283,49,14,0,1,22,24,3,1,1,0,244,0,8,15:00:00,/en/matches/287df745/Genoa-Fiorentina-November-9-2025-Serie-A
 ITA-Serie A,2526,Genoa,2025-11-22 Cagliari-Genoa,2025-11-22,Matchweek 12,Sat,Away,D,3,3,Cagliari,399,347,48,20,1,5,12,18,2,1,1,0,324,4,7,15:00:00,/en/matches/3f5f7b00/Cagliari-Genoa-November-22-2025-Serie-A
 ITA-Serie A,2526,Genoa,2025-11-29 Genoa-Hellas Verona,2025-11-29,Matchweek 13,Sat,Home,W,2,1,Hellas Verona,500,446,50,24,1,0,19,16,2,0,2,0,390,4,8,15:00:00,/en/matches/81cc9094/Genoa-Hellas-Verona-November-29-2025-Serie-A
+ITA-Serie A,2526,Genoa,2025-12-08 Udinese-Genoa,2025-12-08,Matchweek 14,Mon,Away,W,2,1,Udinese,344,288,53,17,1,1,9,19,2,2,0,0,257,3,4,18:00:00,/en/matches/cbafce68/Udinese-Genoa-December-8-2025-Serie-A
 ITA-Serie A,2526,Hellas Verona,2025-08-25 Udinese-Hellas Verona,2025-08-25,Matchweek 1,Mon,Away,D,1,1,Udinese,321,276,43,11,1,1,8,20,1,0,1,0,231,2,6,18:30:00,/en/matches/daabb1e7/Udinese-Hellas-Verona-August-25-2025-Serie-A
 ITA-Serie A,2526,Hellas Verona,2025-08-31 Lazio-Hellas Verona,2025-08-31,Matchweek 2,Sun,Away,L,0,4,Lazio,324,288,35,9,3,5,7,12,1,0,1,0,253,1,5,20:45:00,/en/matches/69e1ae6c/Lazio-Hellas-Verona-August-31-2025-Serie-A
 ITA-Serie A,2526,Hellas Verona,2025-09-15 Hellas Verona-Cremonese,2025-09-15,Matchweek 3,Mon,Home,D,0,0,Cremonese,460,421,35,4,6,1,24,15,10,5,5,0,354,4,9,18:30:00,/en/matches/af69bfa1/Hellas-Verona-Cremonese-September-15-2025-Serie-A
@@ -3150,7 +3153,7 @@ ITA-Serie A,2526,Hellas Verona,2025-11-02 Hellas Verona-Inter,2025-11-02,Matchwe
 ITA-Serie A,2526,Hellas Verona,2025-11-08 Lecce-Hellas Verona,2025-11-08,Matchweek 11,Sat,Away,D,0,0,Lecce,307,264,41,12,1,1,12,18,2,1,1,0,197,2,5,15:00:00,/en/matches/39665a43/Lecce-Hellas-Verona-November-8-2025-Serie-A
 ITA-Serie A,2526,Hellas Verona,2025-11-23 Hellas Verona-Parma,2025-11-23,Matchweek 12,Sun,Home,L,1,2,Parma,523,476,42,6,0,0,21,22,4,4,0,0,407,5,8,12:30:00,/en/matches/52e9d094/Hellas-Verona-Parma-November-23-2025-Serie-A
 ITA-Serie A,2526,Hellas Verona,2025-11-29 Genoa-Hellas Verona,2025-11-29,Matchweek 13,Sat,Away,L,1,2,Genoa,341,293,43,12,0,4,14,19,3,1,1,0,228,5,5,15:00:00,/en/matches/81cc9094/Genoa-Hellas-Verona-November-29-2025-Serie-A
-ITA-Serie A,2526,Hellas Verona,2025-12-06 Hellas Verona-Atalanta,2025-12-06,Matchweek 14,Sat,Home,W,3,1,Atalanta,307,270,34,8,1,0,15,14,5,2,2,0,203,3,6,20:45:00,/en/matches/486a1a8a/Hellas-Verona-Atalanta-December-6-2025-Serie-A
+ITA-Serie A,2526,Hellas Verona,2025-12-06 Hellas Verona-Atalanta,2025-12-06,Matchweek 14,Sat,Home,W,3,1,Atalanta,311,274,34,8,2,0,15,14,5,2,2,0,205,3,6,20:45:00,/en/matches/486a1a8a/Hellas-Verona-Atalanta-December-6-2025-Serie-A
 ITA-Serie A,2526,Inter,2025-08-25 Inter-Torino,2025-08-25,Matchweek 1,Mon,Home,W,5,0,Torino,612,578,30,6,1,5,14,12,6,3,3,0,551,4,7,20:45:00,/en/matches/e31fc71f/Internazionale-Torino-August-25-2025-Serie-A
 ITA-Serie A,2526,Inter,2025-08-31 Inter-Udinese,2025-08-31,Matchweek 2,Sun,Home,L,1,2,Udinese,567,511,54,5,1,5,37,25,13,2,9,0,459,2,15,20:45:00,/en/matches/b75698d3/Internazionale-Udinese-August-31-2025-Serie-A
 ITA-Serie A,2526,Inter,2025-09-13 Juventus-Inter,2025-09-13,Matchweek 3,Sat,Away,L,3,4,Juventus,557,504,52,14,0,1,32,21,9,4,5,0,479,1,3,18:00:00,/en/matches/078df490/Derby-dItalia-Juventus-Internazionale-September-13-2025-Serie-A
@@ -3164,7 +3167,7 @@ ITA-Serie A,2526,Inter,2025-11-02 Hellas Verona-Inter,2025-11-02,Matchweek 10,Su
 ITA-Serie A,2526,Inter,2025-11-09 Inter-Lazio,2025-11-09,Matchweek 11,Sun,Home,W,2,0,Lazio,608,570,36,10,1,8,21,19,3,2,1,0,518,2,12,20:45:00,/en/matches/fe4ac3bc/Internazionale-Lazio-November-9-2025-Serie-A
 ITA-Serie A,2526,Inter,2025-11-23 Inter-Milan,2025-11-23,Matchweek 12,Sun,Home,L,0,1,Milan,683,634,47,11,0,2,32,21,9,6,1,0,597,2,15,20:45:00,/en/matches/feebb815/Derby-della-Madonnina-Internazionale-Milan-November-23-2025-Serie-A
 ITA-Serie A,2526,Inter,2025-11-30 Pisa-Inter,2025-11-30,Matchweek 13,Sun,Away,W,2,0,Pisa,552,501,49,14,1,4,21,20,6,2,3,0,457,2,10,15:00:00,/en/matches/5b99cf03/Pisa-Internazionale-November-30-2025-Serie-A
-ITA-Serie A,2526,Inter,2025-12-06 Inter-Como,2025-12-06,Matchweek 14,Sat,Home,W,4,0,Como,391,343,45,13,2,2,16,13,7,1,6,0,314,3,13,18:00:00,/en/matches/aa9864d3/Internazionale-Como-December-6-2025-Serie-A
+ITA-Serie A,2526,Inter,2025-12-06 Inter-Como,2025-12-06,Matchweek 14,Sat,Home,W,4,0,Como,392,342,47,14,2,2,15,13,7,1,6,0,316,3,12,18:00:00,/en/matches/aa9864d3/Internazionale-Como-December-6-2025-Serie-A
 ITA-Serie A,2526,Juventus,2025-08-24 Juventus-Parma,2025-08-24,Matchweek 1,Sun,Home,W,2,0,Parma,549,511,38,12,2,3,18,15,6,3,1,0,483,0,4,20:45:00,/en/matches/c81450f5/Juventus-Parma-August-24-2025-Serie-A
 ITA-Serie A,2526,Juventus,2025-08-31 Genoa-Juventus,2025-08-31,Matchweek 2,Sun,Away,W,1,0,Genoa,499,440,57,13,0,3,14,31,4,1,1,0,391,2,14,18:30:00,/en/matches/c32d8523/Genoa-Juventus-August-31-2025-Serie-A
 ITA-Serie A,2526,Juventus,2025-09-13 Juventus-Inter,2025-09-13,Matchweek 3,Sat,Home,W,4,3,Inter,388,345,42,11,3,1,10,14,5,1,4,0,317,1,5,18:00:00,/en/matches/078df490/Derby-dItalia-Juventus-Internazionale-September-13-2025-Serie-A
@@ -3178,6 +3181,7 @@ ITA-Serie A,2526,Juventus,2025-11-01 Cremonese-Juventus,2025-11-01,Matchweek 10,
 ITA-Serie A,2526,Juventus,2025-11-08 Juventus-Torino,2025-11-08,Matchweek 11,Sat,Home,D,0,0,Torino,823,784,38,6,0,2,25,22,6,2,1,0,721,1,6,18:00:00,/en/matches/0d208329/Juventus-Torino-November-8-2025-Serie-A
 ITA-Serie A,2526,Juventus,2025-11-22 Fiorentina-Juventus,2025-11-22,Matchweek 12,Sat,Away,D,1,1,Fiorentina,545,513,32,10,0,4,22,12,3,1,2,0,463,0,6,18:00:00,/en/matches/13b835d6/Fiorentina-Juventus-November-22-2025-Serie-A
 ITA-Serie A,2526,Juventus,2025-11-29 Juventus-Cagliari,2025-11-29,Matchweek 13,Sat,Home,W,2,1,Cagliari,640,603,36,16,1,1,12,14,1,0,0,0,580,1,7,18:00:00,/en/matches/daa085f7/Juventus-Cagliari-November-29-2025-Serie-A
+ITA-Serie A,2526,Juventus,2025-12-07 Napoli-Juventus,2025-12-07,Matchweek 14,Sun,Away,L,1,2,Napoli,543,511,28,7,1,0,8,12,0,0,0,0,460,4,9,20:45:00,/en/matches/e5906c49/Napoli-Juventus-December-7-2025-Serie-A
 ITA-Serie A,2526,Lazio,2025-08-24 Como-Lazio,2025-08-24,Matchweek 1,Sun,Away,L,0,2,Como,346,290,55,15,1,3,6,26,0,0,0,0,288,1,9,18:30:00,/en/matches/7d1f5f92/Como-Lazio-August-24-2025-Serie-A
 ITA-Serie A,2526,Lazio,2025-08-31 Lazio-Hellas Verona,2025-08-31,Matchweek 2,Sun,Home,W,4,0,Hellas Verona,745,696,48,19,5,4,20,17,8,6,1,0,668,1,8,20:45:00,/en/matches/69e1ae6c/Lazio-Hellas-Verona-August-31-2025-Serie-A
 ITA-Serie A,2526,Lazio,2025-09-14 Sassuolo-Lazio,2025-09-14,Matchweek 3,Sun,Away,L,0,1,Sassuolo,637,591,45,15,1,1,24,18,7,2,5,0,539,1,14,18:00:00,/en/matches/0eaeb316/Sassuolo-Lazio-September-14-2025-Serie-A
@@ -3191,6 +3195,7 @@ ITA-Serie A,2526,Lazio,2025-11-03 Lazio-Cagliari,2025-11-03,Matchweek 10,Mon,Hom
 ITA-Serie A,2526,Lazio,2025-11-09 Inter-Lazio,2025-11-09,Matchweek 11,Sun,Away,L,0,2,Inter,509,463,46,28,1,10,6,5,1,1,0,0,433,0,8,20:45:00,/en/matches/fe4ac3bc/Internazionale-Lazio-November-9-2025-Serie-A
 ITA-Serie A,2526,Lazio,2025-11-23 Lazio-Lecce,2025-11-23,Matchweek 12,Sun,Home,W,2,0,Lecce,757,708,49,15,3,2,20,23,8,3,4,0,669,0,13,18:00:00,/en/matches/00b49fb9/Lazio-Lecce-November-23-2025-Serie-A
 ITA-Serie A,2526,Lazio,2025-11-29 Milan-Lazio,2025-11-29,Matchweek 13,Sat,Away,L,0,1,Milan,603,563,38,11,0,4,16,14,4,2,2,0,517,2,7,20:45:00,/en/matches/b5584701/Milan-Lazio-November-29-2025-Serie-A
+ITA-Serie A,2526,Lazio,2025-12-07 Lazio-Bologna,2025-12-07,Matchweek 14,Sun,Home,D,1,1,Bologna,453,393,59,18,0,1,17,23,7,4,2,0,356,1,7,18:00:00,/en/matches/8e938dfe/Lazio-Bologna-December-7-2025-Serie-A
 ITA-Serie A,2526,Lecce,2025-08-23 Genoa-Lecce,2025-08-23,Matchweek 1,Sat,Away,D,0,0,Genoa,346,286,58,16,2,1,21,28,7,4,2,0,232,2,6,18:30:00,/en/matches/87b7c76e/Genoa-Lecce-August-23-2025-Serie-A
 ITA-Serie A,2526,Lecce,2025-08-29 Lecce-Milan,2025-08-29,Matchweek 2,Fri,Home,L,0,2,Milan,424,382,41,12,0,1,19,13,4,0,2,0,351,1,3,20:45:00,/en/matches/52bcfb92/Lecce-Milan-August-29-2025-Serie-A
 ITA-Serie A,2526,Lecce,2025-09-14 Atalanta-Lecce,2025-09-14,Matchweek 3,Sun,Away,L,1,4,Atalanta,390,337,52,15,0,1,12,18,2,0,0,0,304,1,3,15:00:00,/en/matches/503f0f68/Atalanta-Lecce-September-14-2025-Serie-A
@@ -3204,6 +3209,8 @@ ITA-Serie A,2526,Lecce,2025-11-02 Fiorentina-Lecce,2025-11-02,Matchweek 10,Sun,A
 ITA-Serie A,2526,Lecce,2025-11-08 Lecce-Hellas Verona,2025-11-08,Matchweek 11,Sat,Home,D,0,0,Hellas Verona,457,378,77,20,0,3,29,40,7,1,5,0,318,2,10,15:00:00,/en/matches/39665a43/Lecce-Hellas-Verona-November-8-2025-Serie-A
 ITA-Serie A,2526,Lecce,2025-11-23 Lazio-Lecce,2025-11-23,Matchweek 12,Sun,Away,L,0,2,Lazio,379,334,43,6,0,2,12,21,2,0,2,0,289,2,5,18:00:00,/en/matches/00b49fb9/Lazio-Lecce-November-23-2025-Serie-A
 ITA-Serie A,2526,Lecce,2025-11-30 Lecce-Torino,2025-11-30,Matchweek 13,Sun,Home,W,2,1,Torino,371,317,53,22,0,3,12,13,6,1,3,0,270,1,7,12:30:00,/en/matches/a711b721/Lecce-Torino-November-30-2025-Serie-A
+ITA-Serie A,2526,Lecce,2025-12-07 Cremonese-Lecce,2025-12-07,Matchweek 14,Sun,Away,L,0,2,Cremonese,401,348,53,14,0,1,24,24,5,2,3,0,287,0,7,12:30:00,/en/matches/7b3d302a/Cremonese-Lecce-December-7-2025-Serie-A
+ITA-Serie A,2526,Lecce,2025-12-12 Lecce-Pisa,2025-12-12,Matchweek 15,Fri,Home,W,1,0,Pisa,421,368,52,9,0,2,22,21,12,3,5,0,325,1,2,20:45:00,/en/matches/60dd47e4/Lecce-Pisa-December-12-2025-Serie-A
 ITA-Serie A,2526,Milan,2025-08-23 Milan-Cremonese,2025-08-23,Matchweek 1,Sat,Home,L,1,2,Cremonese,665,607,57,15,1,2,22,28,9,6,3,0,592,1,11,20:45:00,/en/matches/f12e0a33/Milan-Cremonese-August-23-2025-Serie-A
 ITA-Serie A,2526,Milan,2025-08-29 Lecce-Milan,2025-08-29,Matchweek 2,Fri,Away,W,2,0,Lecce,523,481,38,11,4,5,16,17,5,1,3,0,443,4,6,20:45:00,/en/matches/52bcfb92/Lecce-Milan-August-29-2025-Serie-A
 ITA-Serie A,2526,Milan,2025-09-14 Milan-Bologna,2025-09-14,Matchweek 3,Sun,Home,W,1,0,Bologna,372,325,45,16,5,1,14,18,7,5,2,0,302,2,2,20:45:00,/en/matches/cc788bff/Milan-Bologna-September-14-2025-Serie-A
@@ -3217,6 +3224,7 @@ ITA-Serie A,2526,Milan,2025-11-02 Milan-Roma,2025-11-02,Matchweek 10,Sun,Home,W,
 ITA-Serie A,2526,Milan,2025-11-08 Parma-Milan,2025-11-08,Matchweek 11,Sat,Away,D,2,2,Parma,594,552,39,15,4,1,16,15,3,0,3,0,509,3,8,20:45:00,/en/matches/50c9822c/Parma-Milan-November-8-2025-Serie-A
 ITA-Serie A,2526,Milan,2025-11-23 Inter-Milan,2025-11-23,Matchweek 12,Sun,Away,W,1,0,Inter,389,354,32,9,0,1,10,11,1,0,0,0,314,3,6,20:45:00,/en/matches/feebb815/Derby-della-Madonnina-Internazionale-Milan-November-23-2025-Serie-A
 ITA-Serie A,2526,Milan,2025-11-29 Milan-Lazio,2025-11-29,Matchweek 13,Sat,Home,W,1,0,Lazio,532,490,41,13,0,4,13,22,1,1,0,0,464,1,4,20:45:00,/en/matches/b5584701/Milan-Lazio-November-29-2025-Serie-A
+ITA-Serie A,2526,Milan,2025-12-08 Torino-Milan,2025-12-08,Matchweek 14,Mon,Away,W,3,2,Torino,602,551,48,16,2,4,23,22,4,2,1,0,521,3,7,20:45:00,/en/matches/19a6d3a8/Torino-Milan-December-8-2025-Serie-A
 ITA-Serie A,2526,Napoli,2025-08-23 Sassuolo-Napoli,2025-08-23,Matchweek 1,Sat,Away,W,2,0,Sassuolo,637,594,43,15,6,2,10,18,2,2,0,0,566,0,7,18:30:00,/en/matches/07e76b58/Sassuolo-Napoli-August-23-2025-Serie-A
 ITA-Serie A,2526,Napoli,2025-08-30 Napoli-Cagliari,2025-08-30,Matchweek 2,Sat,Home,W,1,0,Cagliari,686,625,58,12,3,2,42,23,13,10,1,0,587,3,8,20:45:00,/en/matches/3b406c14/Napoli-Cagliari-August-30-2025-Serie-A
 ITA-Serie A,2526,Napoli,2025-09-13 Fiorentina-Napoli,2025-09-13,Matchweek 3,Sat,Away,W,3,1,Fiorentina,446,404,42,13,2,0,12,11,5,4,1,0,360,0,7,20:45:00,/en/matches/4ce66016/Fiorentina-Napoli-September-13-2025-Serie-A
@@ -3230,6 +3238,7 @@ ITA-Serie A,2526,Napoli,2025-11-01 Napoli-Como,2025-11-01,Matchweek 10,Sat,Home,
 ITA-Serie A,2526,Napoli,2025-11-09 Bologna-Napoli,2025-11-09,Matchweek 11,Sun,Away,L,0,2,Bologna,589,541,48,13,1,1,13,21,4,4,0,0,491,0,12,15:00:00,/en/matches/a127befd/Bologna-Napoli-November-9-2025-Serie-A
 ITA-Serie A,2526,Napoli,2025-11-22 Napoli-Atalanta,2025-11-22,Matchweek 12,Sat,Home,W,3,1,Atalanta,465,413,49,11,0,0,9,16,5,3,0,0,369,3,14,20:45:00,/en/matches/665fced2/Napoli-Atalanta-November-22-2025-Serie-A
 ITA-Serie A,2526,Napoli,2025-11-30 Roma-Napoli,2025-11-30,Matchweek 13,Sun,Away,W,1,0,Roma,467,419,44,13,2,2,8,20,2,1,0,0,364,4,14,20:45:00,/en/matches/1e841830/Derby-del-Sole-Roma-Napoli-November-30-2025-Serie-A
+ITA-Serie A,2526,Napoli,2025-12-07 Napoli-Juventus,2025-12-07,Matchweek 14,Sun,Home,W,2,1,Juventus,538,487,50,18,0,0,22,16,9,4,0,0,434,1,7,20:45:00,/en/matches/e5906c49/Napoli-Juventus-December-7-2025-Serie-A
 ITA-Serie A,2526,Parma,2025-08-24 Juventus-Parma,2025-08-24,Matchweek 1,Sun,Away,L,0,2,Juventus,313,263,50,9,0,0,17,17,6,5,1,0,222,0,6,20:45:00,/en/matches/c81450f5/Juventus-Parma-August-24-2025-Serie-A
 ITA-Serie A,2526,Parma,2025-08-30 Parma-Atalanta,2025-08-30,Matchweek 2,Sat,Home,D,1,1,Atalanta,390,345,44,19,0,1,23,17,1,0,1,0,288,1,8,18:30:00,/en/matches/f480af1b/Parma-Atalanta-August-30-2025-Serie-A
 ITA-Serie A,2526,Parma,2025-09-13 Cagliari-Parma,2025-09-13,Matchweek 3,Sat,Away,L,0,2,Cagliari,418,370,48,17,0,1,20,19,5,5,0,0,325,0,4,15:00:00,/en/matches/5fc86d3a/Cagliari-Parma-September-13-2025-Serie-A
@@ -3243,6 +3252,7 @@ ITA-Serie A,2526,Parma,2025-11-02 Parma-Bologna,2025-11-02,Matchweek 10,Sun,Home
 ITA-Serie A,2526,Parma,2025-11-08 Parma-Milan,2025-11-08,Matchweek 11,Sat,Home,D,2,2,Milan,459,414,43,13,0,3,23,17,4,1,3,0,376,2,5,20:45:00,/en/matches/50c9822c/Parma-Milan-November-8-2025-Serie-A
 ITA-Serie A,2526,Parma,2025-11-23 Hellas Verona-Parma,2025-11-23,Matchweek 12,Sun,Away,W,2,1,Hellas Verona,363,309,53,27,2,0,12,14,4,3,1,0,256,1,12,12:30:00,/en/matches/52e9d094/Hellas-Verona-Parma-November-23-2025-Serie-A
 ITA-Serie A,2526,Parma,2025-11-29 Parma-Udinese,2025-11-29,Matchweek 13,Sat,Home,L,0,2,Udinese,394,341,51,19,0,1,25,19,5,4,1,0,269,2,12,15:00:00,/en/matches/ed9302ea/Parma-Udinese-November-29-2025-Serie-A
+ITA-Serie A,2526,Parma,2025-12-08 Pisa-Parma,2025-12-08,Matchweek 14,Mon,Away,W,1,0,Pisa,334,287,46,14,1,3,11,23,0,0,0,0,237,1,7,15:00:00,/en/matches/ffebf6ec/Pisa-Parma-December-8-2025-Serie-A
 ITA-Serie A,2526,Pisa,2025-08-24 Atalanta-Pisa,2025-08-24,Matchweek 1,Sun,Away,D,1,1,Atalanta,321,279,40,8,2,1,15,13,4,2,2,0,234,2,8,20:45:00,/en/matches/3f9d236d/Atalanta-Pisa-August-24-2025-Serie-A
 ITA-Serie A,2526,Pisa,2025-08-30 Pisa-Roma,2025-08-30,Matchweek 2,Sat,Home,L,0,1,Roma,299,255,42,11,1,0,11,19,1,1,0,0,197,2,7,20:45:00,/en/matches/320ed988/Pisa-Roma-August-30-2025-Serie-A
 ITA-Serie A,2526,Pisa,2025-09-14 Pisa-Udinese,2025-09-14,Matchweek 3,Sun,Home,L,0,1,Udinese,434,387,46,16,1,2,29,16,8,3,4,0,341,1,10,15:00:00,/en/matches/1446d418/Pisa-Udinese-September-14-2025-Serie-A
@@ -3256,6 +3266,8 @@ ITA-Serie A,2526,Pisa,2025-11-02 Torino-Pisa,2025-11-02,Matchweek 10,Sun,Away,D,
 ITA-Serie A,2526,Pisa,2025-11-07 Pisa-Cremonese,2025-11-07,Matchweek 11,Fri,Home,W,1,0,Cremonese,343,292,49,18,0,3,23,16,4,3,1,0,248,2,8,20:45:00,/en/matches/8b8c12ba/Pisa-Cremonese-November-7-2025-Serie-A
 ITA-Serie A,2526,Pisa,2025-11-24 Sassuolo-Pisa,2025-11-24,Matchweek 12,Mon,Away,D,2,2,Sassuolo,333,289,42,10,1,0,14,10,2,0,2,0,249,2,8,20:45:00,/en/matches/38051b0b/Sassuolo-Pisa-November-24-2025-Serie-A
 ITA-Serie A,2526,Pisa,2025-11-30 Pisa-Inter,2025-11-30,Matchweek 13,Sun,Home,L,0,2,Inter,370,320,47,17,1,5,20,14,4,2,1,0,278,3,4,15:00:00,/en/matches/5b99cf03/Pisa-Internazionale-November-30-2025-Serie-A
+ITA-Serie A,2526,Pisa,2025-12-08 Pisa-Parma,2025-12-08,Matchweek 14,Mon,Home,L,0,1,Parma,496,447,49,8,1,4,49,25,6,4,2,0,383,0,6,15:00:00,/en/matches/ffebf6ec/Pisa-Parma-December-8-2025-Serie-A
+ITA-Serie A,2526,Pisa,2025-12-12 Lecce-Pisa,2025-12-12,Matchweek 15,Fri,Away,L,0,1,Lecce,400,344,53,18,0,0,9,20,1,0,1,0,304,3,3,20:45:00,/en/matches/60dd47e4/Lecce-Pisa-December-12-2025-Serie-A
 ITA-Serie A,2526,Roma,2025-08-23 Roma-Bologna,2025-08-23,Matchweek 1,Sat,Home,W,1,0,Bologna,444,402,41,15,2,4,8,16,2,0,0,0,358,1,5,20:45:00,/en/matches/1d23e909/Roma-Bologna-August-23-2025-Serie-A
 ITA-Serie A,2526,Roma,2025-08-30 Pisa-Roma,2025-08-30,Matchweek 2,Sat,Away,W,1,0,Pisa,640,584,55,15,0,7,27,26,7,2,5,0,522,1,13,20:45:00,/en/matches/320ed988/Pisa-Roma-August-30-2025-Serie-A
 ITA-Serie A,2526,Roma,2025-09-14 Roma-Torino,2025-09-14,Matchweek 3,Sun,Home,L,0,1,Torino,647,596,50,19,0,2,31,19,7,4,3,0,561,1,6,12:30:00,/en/matches/c55daa56/Roma-Torino-September-14-2025-Serie-A
@@ -3269,6 +3281,7 @@ ITA-Serie A,2526,Roma,2025-11-02 Milan-Roma,2025-11-02,Matchweek 10,Sun,Away,L,0
 ITA-Serie A,2526,Roma,2025-11-09 Roma-Udinese,2025-11-09,Matchweek 11,Sun,Home,W,2,0,Udinese,535,492,41,13,0,7,16,20,3,2,1,0,440,2,5,18:00:00,/en/matches/4c0b25fe/Roma-Udinese-November-9-2025-Serie-A
 ITA-Serie A,2526,Roma,2025-11-23 Cremonese-Roma,2025-11-23,Matchweek 12,Sun,Away,W,3,1,Cremonese,472,425,45,15,6,3,14,19,5,4,1,0,371,2,6,15:00:00,/en/matches/3b3c9609/Cremonese-Roma-November-23-2025-Serie-A
 ITA-Serie A,2526,Roma,2025-11-30 Roma-Napoli,2025-11-30,Matchweek 13,Sun,Home,L,0,1,Napoli,588,539,49,17,1,3,14,24,4,3,1,0,478,0,7,20:45:00,/en/matches/1e841830/Derby-del-Sole-Roma-Napoli-November-30-2025-Serie-A
+ITA-Serie A,2526,Roma,2025-12-07 Cagliari-Roma,2025-12-07,Matchweek 14,Sun,Away,L,0,1,Cagliari,462,402,60,22,1,2,11,28,1,1,0,0,361,0,3,15:00:00,/en/matches/5209fca8/Cagliari-Roma-December-7-2025-Serie-A
 ITA-Serie A,2526,Sassuolo,2025-08-23 Sassuolo-Napoli,2025-08-23,Matchweek 1,Sat,Home,L,0,2,Napoli,386,351,35,16,0,2,4,10,1,1,0,0,322,0,4,18:30:00,/en/matches/07e76b58/Sassuolo-Napoli-August-23-2025-Serie-A
 ITA-Serie A,2526,Sassuolo,2025-08-29 Cremonese-Sassuolo,2025-08-29,Matchweek 2,Fri,Away,L,2,3,Cremonese,541,504,35,10,1,4,14,14,4,4,0,0,450,2,8,18:30:00,/en/matches/a1a06adb/Cremonese-Sassuolo-August-29-2025-Serie-A
 ITA-Serie A,2526,Sassuolo,2025-09-14 Sassuolo-Lazio,2025-09-14,Matchweek 3,Sun,Home,W,1,0,Lazio,447,406,41,13,1,7,10,18,3,1,2,0,375,0,9,18:00:00,/en/matches/0eaeb316/Sassuolo-Lazio-September-14-2025-Serie-A
@@ -3282,7 +3295,7 @@ ITA-Serie A,2526,Sassuolo,2025-11-03 Sassuolo-Genoa,2025-11-03,Matchweek 10,Mon,
 ITA-Serie A,2526,Sassuolo,2025-11-09 Atalanta-Sassuolo,2025-11-09,Matchweek 11,Sun,Away,W,3,0,Atalanta,349,301,46,10,1,0,4,20,1,0,0,0,266,2,11,12:30:00,/en/matches/54b07109/Atalanta-Sassuolo-November-9-2025-Serie-A
 ITA-Serie A,2526,Sassuolo,2025-11-24 Sassuolo-Pisa,2025-11-24,Matchweek 12,Mon,Home,D,2,2,Pisa,558,515,42,11,1,3,25,19,5,4,0,0,471,1,11,20:45:00,/en/matches/38051b0b/Sassuolo-Pisa-November-24-2025-Serie-A
 ITA-Serie A,2526,Sassuolo,2025-11-28 Como-Sassuolo,2025-11-28,Matchweek 13,Fri,Away,L,0,2,Como,394,358,33,13,2,1,15,10,4,0,1,0,323,3,10,20:45:00,/en/matches/d845e989/Como-Sassuolo-November-28-2025-Serie-A
-ITA-Serie A,2526,Sassuolo,2025-12-06 Sassuolo-Fiorentina,2025-12-06,Matchweek 14,Sat,Home,W,3,1,Fiorentina,370,320,49,17,2,1,19,17,7,1,4,0,287,1,10,15:00:00,/en/matches/b126a8b1/Sassuolo-Fiorentina-December-6-2025-Serie-A
+ITA-Serie A,2526,Sassuolo,2025-12-06 Sassuolo-Fiorentina,2025-12-06,Matchweek 14,Sat,Home,W,3,1,Fiorentina,369,319,49,17,1,1,19,17,7,1,4,0,286,1,10,15:00:00,/en/matches/b126a8b1/Sassuolo-Fiorentina-December-6-2025-Serie-A
 ITA-Serie A,2526,Torino,2025-08-25 Inter-Torino,2025-08-25,Matchweek 1,Mon,Away,L,0,5,Inter,411,363,47,17,0,3,16,12,5,4,1,0,347,1,6,20:45:00,/en/matches/e31fc71f/Internazionale-Torino-August-25-2025-Serie-A
 ITA-Serie A,2526,Torino,2025-08-31 Torino-Fiorentina,2025-08-31,Matchweek 2,Sun,Home,D,0,0,Fiorentina,336,280,54,14,2,0,18,18,7,3,4,0,251,2,5,18:30:00,/en/matches/783774f4/Torino-Fiorentina-August-31-2025-Serie-A
 ITA-Serie A,2526,Torino,2025-09-14 Roma-Torino,2025-09-14,Matchweek 3,Sun,Away,W,1,0,Roma,253,208,41,11,0,0,7,14,4,1,0,0,175,4,4,12:30:00,/en/matches/c55daa56/Roma-Torino-September-14-2025-Serie-A
@@ -3296,6 +3309,7 @@ ITA-Serie A,2526,Torino,2025-11-02 Torino-Pisa,2025-11-02,Matchweek 10,Sun,Home,
 ITA-Serie A,2526,Torino,2025-11-08 Juventus-Torino,2025-11-08,Matchweek 11,Sat,Away,D,0,0,Juventus,318,280,36,10,3,2,11,11,2,0,2,0,238,2,2,18:00:00,/en/matches/0d208329/Juventus-Torino-November-8-2025-Serie-A
 ITA-Serie A,2526,Torino,2025-11-24 Torino-Como,2025-11-24,Matchweek 12,Mon,Home,L,1,5,Como,334,289,42,8,2,0,21,17,3,2,1,0,254,3,5,18:30:00,/en/matches/2feb34d6/Torino-Como-November-24-2025-Serie-A
 ITA-Serie A,2526,Torino,2025-11-30 Lecce-Torino,2025-11-30,Matchweek 13,Sun,Away,L,1,2,Lecce,411,357,52,16,0,1,29,18,6,1,4,0,299,2,8,12:30:00,/en/matches/a711b721/Lecce-Torino-November-30-2025-Serie-A
+ITA-Serie A,2526,Torino,2025-12-08 Torino-Milan,2025-12-08,Matchweek 14,Mon,Home,L,2,3,Milan,332,300,31,8,0,1,10,9,2,1,0,0,254,1,5,20:45:00,/en/matches/19a6d3a8/Torino-Milan-December-8-2025-Serie-A
 ITA-Serie A,2526,Udinese,2025-08-25 Udinese-Hellas Verona,2025-08-25,Matchweek 1,Mon,Home,D,1,1,Hellas Verona,526,478,46,16,1,2,21,19,5,2,2,0,440,2,8,18:30:00,/en/matches/daabb1e7/Udinese-Hellas-Verona-August-25-2025-Serie-A
 ITA-Serie A,2526,Udinese,2025-08-31 Inter-Udinese,2025-08-31,Matchweek 2,Sun,Away,W,2,1,Inter,279,226,53,17,0,0,12,21,2,1,0,0,197,0,8,20:45:00,/en/matches/b75698d3/Internazionale-Udinese-August-31-2025-Serie-A
 ITA-Serie A,2526,Udinese,2025-09-14 Pisa-Udinese,2025-09-14,Matchweek 3,Sun,Away,W,1,0,Pisa,416,361,54,14,0,0,17,20,6,5,0,0,322,1,10,15:00:00,/en/matches/1446d418/Pisa-Udinese-September-14-2025-Serie-A
@@ -3309,3 +3323,4 @@ ITA-Serie A,2526,Udinese,2025-11-01 Udinese-Atalanta,2025-11-01,Matchweek 10,Sat
 ITA-Serie A,2526,Udinese,2025-11-09 Roma-Udinese,2025-11-09,Matchweek 11,Sun,Away,L,0,2,Roma,397,350,47,15,0,1,8,20,4,1,1,0,309,0,10,18:00:00,/en/matches/4c0b25fe/Roma-Udinese-November-9-2025-Serie-A
 ITA-Serie A,2526,Udinese,2025-11-22 Udinese-Bologna,2025-11-22,Matchweek 12,Sat,Home,L,0,3,Bologna,352,290,60,18,0,2,24,23,7,2,5,0,245,2,6,15:00:00,/en/matches/d5f11afb/Udinese-Bologna-November-22-2025-Serie-A
 ITA-Serie A,2526,Udinese,2025-11-29 Parma-Udinese,2025-11-29,Matchweek 13,Sat,Away,W,2,0,Parma,388,342,45,7,2,2,14,22,9,9,0,0,290,1,6,15:00:00,/en/matches/ed9302ea/Parma-Udinese-November-29-2025-Serie-A
+ITA-Serie A,2526,Udinese,2025-12-08 Udinese-Genoa,2025-12-08,Matchweek 14,Mon,Home,L,1,2,Genoa,472,421,48,15,0,2,24,21,6,6,0,0,369,3,12,18:00:00,/en/matches/cbafce68/Udinese-Genoa-December-8-2025-Serie-A
