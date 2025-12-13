@@ -449,9 +449,6 @@ def get_matches(date: str):
                         corners_home = predictor.predict_corners(home_team, away_team, 1, date, league_name)
                         corners_away = predictor.predict_corners(away_team, home_team, 0, date, league_name)
 
-                        # Asian Handicap prediction (use 0 line as default, can be updated with real odds line)
-                        asian_handicap_pred = predictor.predict_asian_handicap(home_team, away_team, date, 0, league_name)
-
                         match_outcome_pred = match_outcome_predictor.predict_match(home_team, away_team, date)
                         # print(f"  MatchOutcome: {match_outcome_pred}")
 
@@ -460,7 +457,7 @@ def get_matches(date: str):
                             # print(f"Skipping {home_team} vs {away_team} due to missing prediction data.")
                             continue
 
-                        # --- VALUE BET CALCULATION ---
+                        # --- GET ODDS DATA (needed for Asian Handicap line) ---
                         value_bets = []
                         match_odds = odds_data.get(home_team) # simplistic lookup
 
@@ -471,6 +468,10 @@ def get_matches(date: str):
                             if matches:
                                 # print(f"Fuzzy matched {home_team} -> {matches[0]}")
                                 match_odds = odds_data[matches[0]]
+
+                        # Asian Handicap prediction - use real handicap line from odds if available
+                        handicap_line = match_odds.get('handicap_line', 0) if match_odds else 0
+                        asian_handicap_pred = predictor.predict_asian_handicap(home_team, away_team, date, handicap_line, league_name)
 
                         if match_odds:
                             # print(f"Odds found for {home_team}: {match_odds}")
@@ -838,8 +839,8 @@ def fetch_football_odds(league_key="soccer_epl"):
 
     API_KEY = "f5a68831242bdbd0ff8455c73ca7cf06"
     SPORT = league_key # e.g. 'soccer_epl'
-    REGIONS = "uk"
-    MARKETS = "h2h,totals" # Match Winner & Over/Under
+    REGIONS = "uk,us,eu" # Need multiple regions for spreads data availability
+    MARKETS = "h2h,totals,spreads" # Match Winner, Over/Under, and Asian Handicap
     ODDS_FORMAT = "decimal"
 
     now = datetime.now()
@@ -916,8 +917,43 @@ def fetch_football_odds(league_key="soccer_epl"):
                             elif outcome['name'] == 'Under':
                                 game_odds['under_2_5'] = outcome['price']
 
+                # Spreads (Asian Handicap)
+                elif market['key'] == 'spreads':
+                    for outcome in market['outcomes']:
+                        point = outcome.get('point', 0)
+                        name = outcome['name']
+                        price = outcome['price']
+                        # Home team spread
+                        if name == home_team:
+                            game_odds['handicap_line'] = point  # e.g. -1.5 (home favorite)
+                            game_odds['handicap_home_odds'] = price
+                        else:
+                            game_odds['handicap_away_odds'] = price
+
             if game_odds:
+                # Store under multiple name variations for better matching
                 odds_map[home_team] = game_odds
+
+                # Also store under abbreviated/alternative names
+                abbrev_map = {
+                    'Nottingham Forest': "Nott'ham Forest",
+                    'West Ham United': 'West Ham',
+                    'Newcastle United': 'Newcastle Utd',
+                    'Manchester United': 'Manchester Utd',
+                    'Brighton and Hove Albion': 'Brighton',
+                    'Wolverhampton Wanderers': 'Wolves',
+                    'Tottenham Hotspur': 'Tottenham',
+                    'Athletic Club': 'Athletic',
+                    'Paris Saint-Germain': 'Paris S-G',
+                    'Paris Saint Germain': 'Paris S-G',
+                    'Borussia Dortmund': 'Dortmund',
+                    'Borussia Monchengladbach': "M'gladbach",
+                    'Bayer Leverkusen': 'Leverkusen',
+                    'RB Leipzig': 'RB Leipzig',
+                    'Eintracht Frankfurt': 'Eint Frankfurt',
+                }
+                if home_team in abbrev_map:
+                    odds_map[abbrev_map[home_team]] = game_odds
 
         # Update Cache
         print(f"Mapped Odds Keys: {list(odds_map.keys())[:5]}")
