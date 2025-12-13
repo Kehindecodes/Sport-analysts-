@@ -3,14 +3,47 @@ import numpy as np
 import os
 
 def load_data():
+    """Load schedule and possession data from all league directories."""
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     raw_data_dir = os.path.join(base_dir, "data", "raw")
 
-    schedule_path = os.path.join(raw_data_dir, "schedule.csv")
-    poss_path = os.path.join(raw_data_dir, "team_possession_stats.csv")
+    all_schedules = []
+    all_poss = []
 
-    schedule = pd.read_csv(schedule_path)
-    poss = pd.read_csv(poss_path)
+    league_dirs = [d for d in os.listdir(raw_data_dir) if os.path.isdir(os.path.join(raw_data_dir, d))]
+    print(f"Found league directories: {league_dirs}")
+
+    for league in league_dirs:
+        league_path = os.path.join(raw_data_dir, league)
+        schedule_path = os.path.join(league_path, "schedule.csv")
+        poss_path = os.path.join(league_path, "team_possession_stats.csv")
+
+        if os.path.exists(schedule_path):
+            try:
+                df = pd.read_csv(schedule_path, on_bad_lines='skip')
+                df['league'] = league
+                all_schedules.append(df)
+                print(f"Loaded schedule for {league}: {len(df)} rows")
+            except Exception as e:
+                print(f"Error loading schedule for {league}: {e}")
+
+        if os.path.exists(poss_path):
+            try:
+                df = pd.read_csv(poss_path, low_memory=False)
+                df['league'] = league
+                all_poss.append(df)
+                print(f"Loaded possession for {league}: {len(df)} rows")
+            except Exception as e:
+                print(f"Error loading possession for {league}: {e}")
+
+    if not all_schedules:
+        raise FileNotFoundError("No schedule data found in any league directory.")
+
+    schedule = pd.concat(all_schedules, ignore_index=True)
+    poss = pd.concat(all_poss, ignore_index=True) if all_poss else pd.DataFrame()
+
+    print(f"Total schedule rows: {len(schedule)}")
+    print(f"Total possession rows: {len(poss)}")
 
     return schedule, poss
 
@@ -105,11 +138,18 @@ def preprocess_btts():
         # Goals For (Last 5)
         group['goals_last5_avg'] = shifted['goals_for'].rolling(window=5, min_periods=1).mean()
 
+        # Goals Against (Last 5) - NEW
+        group['goals_against_last5_avg'] = shifted['goals_against'].rolling(window=5, min_periods=1).mean()
+
         # BTTS Rate (Last 10)
         group['btts_last10_pct'] = shifted['btts'].rolling(window=10, min_periods=1).mean()
 
         # Clean Sheet Rate (Last 5)
         group['clean_sheet_last5_pct'] = shifted['clean_sheet'].rolling(window=5, min_periods=1).mean()
+
+        # Fail to Score Rate (Last 5) - NEW
+        group['fail_to_score'] = (shifted['goals_for'] == 0).astype(int)
+        group['fts_last5_pct'] = group['fail_to_score'].rolling(window=5, min_periods=1).mean()
 
         return group
 
@@ -173,13 +213,21 @@ def preprocess_btts():
     # We want one row per match (Home vs Away).
     # We can use the original 'schedule' and merge features.
 
-    # Prepare Home Features
-    home_feats = team_matches[team_matches['is_home'] == 1][['date', 'team', 'xg_last5_avg', 'btts_last10_pct', 'clean_sheet_last5_pct', 'h2h_btts_last5_rate', 'league']].copy()
-    home_feats.columns = ['date', 'home_team', 'home_xg_last5_avg', 'home_btts_last10_pct', 'home_clean_sheet_last5_pct', 'h2h_btts_last5_rate', 'league']
+    # Prepare Home Features (expanded with new metrics)
+    home_cols = ['date', 'team', 'xg_last5_avg', 'xga_last5_avg', 'btts_last10_pct',
+                 'clean_sheet_last5_pct', 'fts_last5_pct', 'goals_against_last5_avg', 'league']
+    home_feats = team_matches[team_matches['is_home'] == 1][home_cols].copy()
+    home_feats.columns = ['date', 'home_team', 'home_xg_last5_avg', 'home_xga_last5_avg',
+                          'home_btts_last10_pct', 'home_clean_sheet_last5_pct',
+                          'home_fts_last5_pct', 'home_goals_against_last5', 'league']
 
-    # Prepare Away Features
-    away_feats = team_matches[team_matches['is_home'] == 0][['date', 'team', 'xga_last5_avg', 'goals_last5_avg', 'btts_last5_away_pct']].copy()
-    away_feats.columns = ['date', 'away_team', 'away_xga_last5_avg', 'away_goals_last5_avg', 'away_btts_last5_away_pct']
+    # Prepare Away Features (expanded with new metrics)
+    away_cols = ['date', 'team', 'xg_last5_avg', 'xga_last5_avg', 'goals_last5_avg',
+                 'btts_last5_away_pct', 'fts_last5_pct', 'goals_against_last5_avg']
+    away_feats = team_matches[team_matches['is_home'] == 0][away_cols].copy()
+    away_feats.columns = ['date', 'away_team', 'away_xg_last5_avg', 'away_xga_last5_avg',
+                          'away_goals_last5_avg', 'away_btts_last5_away_pct',
+                          'away_fts_last5_pct', 'away_goals_against_last5']
 
     # Merge into Schedule
     # We need to preserve league. schedule has it, home_feats has it.

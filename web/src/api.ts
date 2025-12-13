@@ -148,12 +148,21 @@ export interface MatchOutcomePredictionResponse {
   }>;
 }
 
+export interface AsianHandicapPredictionResponse {
+  predicted_margin: number;
+  handicap_line: number;
+  edge: number;
+  recommendation: string;
+  confidence: number;
+}
+
 export interface MatchPredictions {
   match_outcome: MatchOutcomePredictionResponse;
   btts: BTTSPredictionResponse;
   goals: GoalsPredictionResponse;
   corners_home: CornersPredictionResponse;
   corners_away: CornersPredictionResponse;
+  asian_handicap?: AsianHandicapPredictionResponse;
 }
 
 export interface Match {

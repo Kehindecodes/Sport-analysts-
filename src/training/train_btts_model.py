@@ -17,17 +17,29 @@ def train_btts_model():
 
     df = pd.read_csv(data_path)
 
-    # Features
+    # Features - IMPROVED VERSION with reverse metrics and fail-to-score
     features = [
-        'home_xg_last5_avg',
-        'away_xga_last5_avg',
-        'home_btts_last10_pct',
-        'h2h_btts_last5_rate',
-        'away_goals_last5_avg',
-        'home_clean_sheet_last5_pct',
+        # Core features
         'is_home',
+        'home_xg_last5_avg',          # Home Attack Strength
+        'away_xga_last5_avg',         # Away Defense Weakness (how much they concede)
+        'home_btts_last10_pct',       # Historical Trend
+        'away_btts_last5_away_pct',   # Specific Context
         'home_possession_diff_last5',
-        'away_btts_last5_away_pct',
+
+        # NEW: Reverse Metrics (balancing the pitch)
+        'home_xga_last5_avg',         # Home Defense Weakness
+        'away_xg_last5_avg',          # Away Attack Strength
+
+        # NEW: Fail to Score metrics
+        'home_fts_last5_pct',         # How often Home blanks
+        'away_fts_last5_pct',         # How often Away blanks
+
+        # NEW: Combined scoring/conceding trends
+        'home_goals_against_last5',   # Home conceding
+        'away_goals_against_last5',   # Away conceding
+
+        # League context
         'league'
     ]
 

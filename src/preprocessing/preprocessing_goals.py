@@ -3,11 +3,30 @@ import numpy as np
 import os
 
 def load_data():
+    """Load schedule data from all league directories."""
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     raw_data_dir = os.path.join(base_dir, "data", "raw")
 
-    schedule_path = os.path.join(raw_data_dir, "schedule.csv")
-    schedule = pd.read_csv(schedule_path)
+    all_schedules = []
+    league_dirs = [d for d in os.listdir(raw_data_dir) if os.path.isdir(os.path.join(raw_data_dir, d))]
+    print(f"Found league directories: {league_dirs}")
+
+    for league in league_dirs:
+        schedule_path = os.path.join(raw_data_dir, league, "schedule.csv")
+        if os.path.exists(schedule_path):
+            try:
+                df = pd.read_csv(schedule_path, on_bad_lines='skip')
+                df['league'] = league
+                all_schedules.append(df)
+                print(f"Loaded schedule for {league}: {len(df)} rows")
+            except Exception as e:
+                print(f"Error loading schedule for {league}: {e}")
+
+    if not all_schedules:
+        raise FileNotFoundError("No schedule data found in any league directory.")
+
+    schedule = pd.concat(all_schedules, ignore_index=True)
+    print(f"Total schedule rows: {len(schedule)}")
     return schedule
 
 def parse_score(score_str):
@@ -96,6 +115,9 @@ def add_rolling_features_pro(df, window_xg=6, window_goals=5):
         res['opp_goals_last'] = shifted['opp_goals'].rolling(window=window_goals, min_periods=1).mean()
         res['clean_sheets_last5'] = (shifted['opp_goals'] == 0).astype(int).rolling(window=5, min_periods=1).sum()
 
+        # NEW: Goals volatility (standard deviation of goals scored)
+        res['team_goals_std'] = shifted['team_goals'].rolling(window=window_goals, min_periods=2).std().fillna(0)
+
         return res
 
     rolling_stats = team_history.groupby('team', group_keys=False).apply(get_rolling)
@@ -126,18 +148,20 @@ def add_rolling_features_pro(df, window_xg=6, window_goals=5):
     away_stats = team_history[team_history['is_home'] == 0].set_index('match_id')
 
     # Merge into df
-    df = df.join(home_stats[['team_xg_last', 'opp_xg_last', 'team_goals_last', 'clean_sheets_last5']].rename(columns={
+    df = df.join(home_stats[['team_xg_last', 'opp_xg_last', 'team_goals_last', 'clean_sheets_last5', 'team_goals_std']].rename(columns={
         'team_xg_last': 'home_xg_last',
         'opp_xg_last': 'home_xga_last',
         'team_goals_last': 'home_goals_last',
-        'clean_sheets_last5': 'home_clean_sheets_last5'
+        'clean_sheets_last5': 'home_clean_sheets_last5',
+        'team_goals_std': 'home_goals_std'
     }))
 
-    df = df.join(away_stats[['team_xg_last', 'opp_xg_last', 'team_goals_last', 'clean_sheets_last5']].rename(columns={
+    df = df.join(away_stats[['team_xg_last', 'opp_xg_last', 'team_goals_last', 'clean_sheets_last5', 'team_goals_std']].rename(columns={
         'team_xg_last': 'away_xg_last',
         'opp_xg_last': 'away_xga_last',
         'team_goals_last': 'away_goals_last',
-        'clean_sheets_last5': 'away_clean_sheets_last5'
+        'clean_sheets_last5': 'away_clean_sheets_last5',
+        'team_goals_std': 'away_goals_std'
     }))
 
     # Fill NA
@@ -204,6 +228,13 @@ def preprocess_goals():
 
     df['total_goals_h2h_last5'] = df.groupby('h2h_key', group_keys=False).apply(get_h2h_stats)
     df['total_goals_h2h_last5'] = df['total_goals_h2h_last5'].fillna(df['total_goals'].mean())
+
+    # NEW: Match Volatility (sum of both teams' goal std)
+    df['match_volatility'] = df['home_goals_std'].fillna(0) + df['away_goals_std'].fillna(0)
+
+    # NEW: Efficiency (goals / xG) - how well teams convert chances
+    df['home_efficiency'] = df['home_goals_last'] / df['home_xg_last'].clip(lower=0.1)
+    df['away_efficiency'] = df['away_goals_last'] / df['away_xg_last'].clip(lower=0.1)
 
     # Is Home (always 1 for this dataset structure)
     df['is_home'] = 1

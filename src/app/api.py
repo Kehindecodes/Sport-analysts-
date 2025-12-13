@@ -449,6 +449,9 @@ def get_matches(date: str):
                         corners_home = predictor.predict_corners(home_team, away_team, 1, date, league_name)
                         corners_away = predictor.predict_corners(away_team, home_team, 0, date, league_name)
 
+                        # Asian Handicap prediction (use 0 line as default, can be updated with real odds line)
+                        asian_handicap_pred = predictor.predict_asian_handicap(home_team, away_team, date, 0, league_name)
+
                         match_outcome_pred = match_outcome_predictor.predict_match(home_team, away_team, date)
                         # print(f"  MatchOutcome: {match_outcome_pred}")
 
@@ -547,7 +550,7 @@ def get_matches(date: str):
                             "btts": {
                                 "home_team": home_team,
                                 "away_team": away_team,
-                                "btts_prob": btts_pred['btts_prob'],
+                                "btts_prob": float(btts_pred['btts_prob']),
                                 "btts_yes": bool(btts_pred['btts_yes'])
                             },
                             "goals": {
@@ -574,6 +577,13 @@ def get_matches(date: str):
                                 "prob_over_10_5": corners_away['prob_over_10_5'],
                                 "lower_bound": corners_away['lower_bound'],
                                 "upper_bound": corners_away['upper_bound']
+                            },
+                            "asian_handicap": {
+                                "predicted_margin": asian_handicap_pred['predicted_margin'] if asian_handicap_pred else 0,
+                                "handicap_line": asian_handicap_pred['handicap_line'] if asian_handicap_pred else 0,
+                                "edge": asian_handicap_pred['edge'] if asian_handicap_pred else 0,
+                                "recommendation": asian_handicap_pred['recommendation'] if asian_handicap_pred else "N/A",
+                                "confidence": asian_handicap_pred['confidence'] if asian_handicap_pred else 0
                             }
                         }
 

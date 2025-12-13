@@ -3,73 +3,90 @@ import numpy as np
 import os
 
 def load_data():
+    """Load schedule, shooting, passing_types, and possession from all league directories."""
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     raw_data_dir = os.path.join(base_dir, "data", "raw")
 
-    schedule_path = os.path.join(raw_data_dir, "schedule.csv")
-    shooting_path = os.path.join(raw_data_dir, "team_shooting_stats.csv")
-    passing_types_path = os.path.join(raw_data_dir, "team_passing_types_stats.csv")
-    poss_path = os.path.join(raw_data_dir, "team_possession_stats.csv")
+    all_schedules = []
+    all_shooting = []
+    all_passing_types = []
+    all_poss = []
 
-    schedule = pd.read_csv(schedule_path)
+    league_dirs = [d for d in os.listdir(raw_data_dir) if os.path.isdir(os.path.join(raw_data_dir, d))]
+    print(f"Found league directories: {league_dirs}")
 
-    if os.path.exists(shooting_path):
-        shooting = pd.read_csv(shooting_path, low_memory=False)
-        # Clean Shooting
-        # Unnamed: 2 -> team, Standard.2 -> SoT
-        if 'Standard.2' in shooting.columns:
-            shooting = shooting.rename(columns={'Unnamed: 2': 'team', 'Standard.2': 'SoT'})
-        # Filter garbage rows
-        if 'team' in shooting.columns:
-            shooting = shooting[shooting['team'] != 'team']
-            shooting = shooting.dropna(subset=['team'])
-            # Deduplicate
-            if 'date' in shooting.columns:
-                shooting = shooting.drop_duplicates(subset=['date', 'team'])
-    else:
-        shooting = pd.DataFrame()
+    for league in league_dirs:
+        league_path = os.path.join(raw_data_dir, league)
 
-    if os.path.exists(passing_types_path):
-        passing_types = pd.read_csv(passing_types_path, low_memory=False)
-        # Clean Passing Types
-        rename_map = {'Unnamed: 2': 'team'}
-        if 'Pass Types.5' in passing_types.columns: rename_map['Pass Types.5'] = 'Crs'
-        if 'Pass Types.7' in passing_types.columns: rename_map['Pass Types.7'] = 'CK'
+        # Load schedule
+        schedule_path = os.path.join(league_path, "schedule.csv")
+        if os.path.exists(schedule_path):
+            try:
+                df = pd.read_csv(schedule_path, on_bad_lines='skip')
+                df['league'] = league
+                all_schedules.append(df)
+                print(f"Loaded schedule for {league}: {len(df)} rows")
+            except Exception as e:
+                print(f"Error loading schedule for {league}: {e}")
 
-        passing_types = passing_types.rename(columns=rename_map)
+        # Load shooting stats
+        shooting_path = os.path.join(league_path, "team_shooting_stats.csv")
+        if os.path.exists(shooting_path):
+            try:
+                df = pd.read_csv(shooting_path, low_memory=False)
+                df['league'] = league
+                # Find and rename key columns
+                if 'SoT' not in df.columns:
+                    for col in df.columns:
+                        if 'SoT' in str(col) or 'Standard.2' in str(col):
+                            df = df.rename(columns={col: 'SoT'})
+                            break
+                all_shooting.append(df)
+                print(f"Loaded shooting for {league}: {len(df)} rows")
+            except Exception as e:
+                print(f"Error loading shooting for {league}: {e}")
 
-        # Filter garbage rows
-        if 'team' in passing_types.columns:
-            passing_types = passing_types[passing_types['team'] != 'team']
-            passing_types = passing_types.dropna(subset=['team'])
-            # Deduplicate
-            if 'date' in passing_types.columns:
-                passing_types = passing_types.drop_duplicates(subset=['date', 'team'])
-    else:
-        passing_types = pd.DataFrame()
+        # Load passing types stats
+        passing_types_path = os.path.join(league_path, "team_passing_types_stats.csv")
+        if os.path.exists(passing_types_path):
+            try:
+                df = pd.read_csv(passing_types_path, low_memory=False)
+                df['league'] = league
 
-    if os.path.exists(poss_path):
-        poss = pd.read_csv(poss_path, low_memory=False)
-        # Clean Possession
-        # Unnamed: 2 -> team, Possession -> Poss
-        if 'Possession' in poss.columns:
-            poss = poss.rename(columns={'Unnamed: 2': 'team', 'Possession': 'Poss'})
-        elif 'Unnamed: 2' in poss.columns:
-            poss = poss.rename(columns={'Unnamed: 2': 'team'})
-            # Find Poss column?
-            # Usually Poss is the first column under Possession group?
-            # If headers are messed up, maybe it's Unnamed: X?
-            pass
+                # Sum ALL Corner Kicks columns (right/left/straight foot)
+                ck_cols = [c for c in df.columns if 'Corner Kicks' in str(c)]
+                if ck_cols:
+                    for col in ck_cols:
+                        df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0)
+                    df['CK'] = df[ck_cols].sum(axis=1)
+                    print(f"  Summed {len(ck_cols)} Corner Kicks columns, avg: {df['CK'].mean():.2f}")
 
-        # Filter garbage rows
-        if 'team' in poss.columns:
-            poss = poss[poss['team'] != 'team']
-            poss = poss.dropna(subset=['team'])
-            # Deduplicate
-            if 'date' in poss.columns:
-                poss = poss.drop_duplicates(subset=['date', 'team'])
-    else:
-        poss = pd.DataFrame()
+                # Rename Crosses column
+                if 'Pass Types.5' in df.columns:
+                    df = df.rename(columns={'Pass Types.5': 'Crs'})
+
+                all_passing_types.append(df)
+                print(f"Loaded passing_types for {league}: {len(df)} rows")
+            except Exception as e:
+                print(f"Error loading passing_types for {league}: {e}")
+
+        # Load possession stats
+        poss_path = os.path.join(league_path, "team_possession_stats.csv")
+        if os.path.exists(poss_path):
+            try:
+                df = pd.read_csv(poss_path, low_memory=False)
+                df['league'] = league
+                all_poss.append(df)
+                print(f"Loaded possession for {league}: {len(df)} rows")
+            except Exception as e:
+                print(f"Error loading possession for {league}: {e}")
+
+    schedule = pd.concat(all_schedules, ignore_index=True) if all_schedules else pd.DataFrame()
+    shooting = pd.concat(all_shooting, ignore_index=True) if all_shooting else pd.DataFrame()
+    passing_types = pd.concat(all_passing_types, ignore_index=True) if all_passing_types else pd.DataFrame()
+    poss = pd.concat(all_poss, ignore_index=True) if all_poss else pd.DataFrame()
+
+    print(f"Total: schedule={len(schedule)}, shooting={len(shooting)}, passing_types={len(passing_types)}, poss={len(poss)}")
 
     return schedule, shooting, passing_types, poss
 

@@ -102,6 +102,21 @@ class ShotPredictor:
             self.goals_model = None
             self.goals_data = None
 
+        # Load Asian Handicap model
+        asian_handicap_model_path = os.path.join(base_dir, "models", "asian_handicap_model.pkl")
+        asian_handicap_data_path = os.path.join(base_dir, "data", "processed", "training_data_asian_handicap.csv")
+
+        print(f"Loading Asian Handicap model from {asian_handicap_model_path}...")
+        try:
+            self.asian_handicap_model = joblib.load(asian_handicap_model_path)
+            self.asian_handicap_data = pd.read_csv(asian_handicap_data_path)
+            self.asian_handicap_data['date'] = pd.to_datetime(self.asian_handicap_data['date'])
+            print("Asian Handicap model loaded successfully.")
+        except FileNotFoundError as e:
+            print(f"Error loading Asian Handicap resources: {e}")
+            self.asian_handicap_model = None
+            self.asian_handicap_data = None
+
     def _find_best_match(self, name, candidates, cutoff=0.6):
         """Finds the best fuzzy match for a name in a list of candidates."""
         # 1. Check aliases
@@ -502,8 +517,6 @@ class ShotPredictor:
 
         if home_history.empty or away_history.empty:
             print("Not enough history for BTTS prediction.")
-            # We could return defaults, but better to warn
-            # Let's try to return defaults if at least one match exists?
             pass
 
         # Calculate Features
@@ -512,54 +525,62 @@ class ShotPredictor:
         avg_xga = 1.35
         avg_btts = 0.52
         avg_goals = 1.4
-        avg_cs = 0.25
+        avg_fts = 0.25  # Fail to score ~25%
 
-        # 'home_xg_last5_avg'
+        # Core features
         home_xg_last5 = home_history.head(5)['xg_for'].mean() if not home_history.empty else avg_xg
-
-        # 'away_xga_last5_avg'
         away_xga_last5 = away_history.head(5)['xg_against'].mean() if not away_history.empty else avg_xga
-
-        # 'home_btts_last10_pct'
         home_btts_last10 = home_history.head(10)['btts'].mean() if not home_history.empty else avg_btts
 
-        # 'h2h_btts_last5_rate'
-        # Filter home_history for opponent == away_team
-        h2h = home_history[home_history['opponent'] == away_team]
-        h2h_btts_last5 = h2h.head(5)['btts'].mean() if not h2h.empty else avg_btts
-
-        # 'away_goals_last5_avg'
-        away_goals_last5 = away_history.head(5)['goals_for'].mean() if not away_history.empty else avg_goals
-
-        # 'home_clean_sheet_last5_pct'
-        home_cs_last5 = home_history.head(5)['clean_sheet'].mean() if not home_history.empty else avg_cs
-
-        # 'is_home'
-        is_home = 1
-
-        # 'home_possession_diff_last5'
-        # We need possession data. If we don't have it loaded, use 0.
-        # For now, let's use 0 as placeholder or load it if we can.
-        # The user requested it, but loading the huge poss file might be slow.
-        # Let's assume 0 for now to unblock.
-        home_poss_diff_last5 = 0
-
-        # 'away_btts_last5_away_pct'
-        # Filter away_history for is_home == 0
+        # Away BTTS in away games
         away_away_history = away_history[away_history['is_home'] == 0]
         away_btts_last5_away = away_away_history.head(5)['btts'].mean() if not away_away_history.empty else avg_btts
 
+        # Possession diff (placeholder - would need possession data)
+        home_poss_diff_last5 = 0
+
+        # NEW: Reverse Metrics
+        home_xga_last5 = home_history.head(5)['xg_against'].mean() if not home_history.empty else avg_xga
+        away_xg_last5 = away_history.head(5)['xg_for'].mean() if not away_history.empty else avg_xg
+
+        # NEW: Fail to Score rates
+        if not home_history.empty:
+            home_fts = (home_history.head(5)['goals_for'] == 0).mean()
+        else:
+            home_fts = avg_fts
+
+        if not away_history.empty:
+            away_fts = (away_history.head(5)['goals_for'] == 0).mean()
+        else:
+            away_fts = avg_fts
+
+        # NEW: Goals Against (conceding trends)
+        home_goals_against = home_history.head(5)['goals_against'].mean() if not home_history.empty else avg_goals
+        away_goals_against = away_history.head(5)['goals_against'].mean() if not away_history.empty else avg_goals
+
         features = {
+            # Core features
+            'is_home': 1,
             'home_xg_last5_avg': home_xg_last5,
             'away_xga_last5_avg': away_xga_last5,
             'home_btts_last10_pct': home_btts_last10,
-            'h2h_btts_last5_rate': h2h_btts_last5,
-            'away_goals_last5_avg': away_goals_last5,
-            'home_clean_sheet_last5_pct': home_cs_last5,
-            'is_home': is_home,
-            'home_possession_diff_last5': home_poss_diff_last5,
             'away_btts_last5_away_pct': away_btts_last5_away,
-            'league': league if league else 'ENG-Premier League' # Default
+            'home_possession_diff_last5': home_poss_diff_last5,
+
+            # Reverse Metrics
+            'home_xga_last5_avg': home_xga_last5,
+            'away_xg_last5_avg': away_xg_last5,
+
+            # Fail to Score metrics
+            'home_fts_last5_pct': home_fts,
+            'away_fts_last5_pct': away_fts,
+
+            # Goals Against
+            'home_goals_against_last5': home_goals_against,
+            'away_goals_against_last5': away_goals_against,
+
+            # League
+            'league': league if league else 'ENG-Premier League'
         }
 
         return pd.DataFrame([features])
@@ -605,10 +626,14 @@ class ShotPredictor:
         def get_avg(df, col, window):
             return df[col].head(window).mean() if not df.empty else 1.5
 
+        def get_std(df, col, window):
+            return df[col].head(window).std() if len(df) >= 2 else 0.0
+
         # Home Stats
         h_xg_last = get_avg(home_history, 'xg_for', 6)
         h_xga_last = get_avg(home_history, 'xg_against', 6)
         h_goals_last = get_avg(home_history, 'goals_for', 5)
+        h_goals_std = get_std(home_history, 'goals_for', 5)
 
         # Clean sheets: opp_goals == 0
         h_cs_last5 = home_history.head(5)[home_history.head(5)['goals_against'] == 0].shape[0]
@@ -617,24 +642,18 @@ class ShotPredictor:
         a_xg_last = get_avg(away_history, 'xg_for', 6)
         a_xga_last = get_avg(away_history, 'xg_against', 6)
         a_goals_last = get_avg(away_history, 'goals_for', 5)
+        a_goals_std = get_std(away_history, 'goals_for', 5)
         a_cs_last5 = away_history.head(5)[away_history.head(5)['goals_against'] == 0].shape[0]
 
         # H2H Total Goals
-        # Filter matches between these two
-        # We can search in self.goals_data if available, or just use history
-        # Using history is safer as it's already filtered by date
-        # Find matches in home_history where opponent is away_team
         h2h = home_history[home_history['opponent'] == away_team]
 
         if not h2h.empty:
-            # Calculate total goals for these matches
-            # goals_for + goals_against
             h2h_goals = h2h.head(5).apply(lambda x: x['goals_for'] + x['goals_against'], axis=1).mean()
         else:
             h2h_goals = 2.5 # Default fallback
 
         # Referee
-        # Use global average from goals_data if available
         if self.goals_data is not None:
              ref_avg = self.goals_data['total_goals'].mean()
         else:
@@ -644,6 +663,14 @@ class ShotPredictor:
         combined_xg = h_xg_last + a_xg_last
         combined_xga = h_xga_last + a_xga_last
         combined_cs = h_cs_last5 + a_cs_last5
+
+        # NEW: Match Volatility
+        match_volatility = (h_goals_std if not np.isnan(h_goals_std) else 0) + \
+                           (a_goals_std if not np.isnan(a_goals_std) else 0)
+
+        # NEW: Efficiency (goals / xG) - capped to avoid division issues
+        h_efficiency = h_goals_last / max(h_xg_last, 0.1)
+        a_efficiency = a_goals_last / max(a_xg_last, 0.1)
 
         features = {
             'home_xg_last': h_xg_last,
@@ -658,7 +685,11 @@ class ShotPredictor:
             'combined_clean_sheets_last5': combined_cs,
             'combined_xg': combined_xg,
             'combined_xga': combined_xga,
-            'league': league if league else 'ENG-Premier League' # Default
+            # NEW Features
+            'match_volatility': match_volatility,
+            'home_efficiency': h_efficiency,
+            'away_efficiency': a_efficiency,
+            'league': league if league else 'ENG-Premier League'
         }
 
         return pd.DataFrame([features])
@@ -776,7 +807,7 @@ class ShotPredictor:
         if features is None:
             return None
 
-        # Prepare DataFrame
+        # Prepare DataFrame - must match training feature order
         feature_order = [
             'home_xg_last', 'away_xg_last',
             'home_xga_last', 'away_xga_last',
@@ -786,6 +817,9 @@ class ShotPredictor:
             'referee_avg_goals',
             'combined_clean_sheets_last5',
             'combined_xg', 'combined_xga',
+            'match_volatility',
+            'home_efficiency',
+            'away_efficiency',
             'league'
         ]
 
@@ -813,6 +847,156 @@ class ShotPredictor:
             'prob_over_3_5': float(prob_over_3_5),
             'lower_bound': int(low),
             'upper_bound': int(high)
+        }
+
+    def get_asian_handicap_features(self, home_team, away_team, date_str, league=None):
+        """Calculate features for Asian Handicap prediction."""
+        if self.schedule is None:
+            return None
+
+        target_date = pd.to_datetime(date_str)
+
+        # Get History
+        home_history = self._get_team_history(home_team, target_date)
+        away_history = self._get_team_history(away_team, target_date)
+
+        if home_history.empty or away_history.empty:
+            print("Not enough history for Asian Handicap prediction.")
+            return None
+
+        # Calculate features - matching training data structure
+        def get_avg(df, col, window):
+            return df[col].head(window).mean() if not df.empty else 0
+
+        def get_std(df, col, window):
+            return df[col].head(window).std() if len(df) >= 2 else 0
+
+        # Home Stats
+        home_xg_last6 = get_avg(home_history, 'xg_for', 6)
+        home_xga_last6 = get_avg(home_history, 'xg_against', 6)
+        home_goals_last5 = get_avg(home_history, 'goals_for', 5)
+        home_ga_last5 = get_avg(home_history, 'goals_against', 5)
+        home_goals_std = get_std(home_history, 'goals_for', 5)
+
+        # Calculate goal diff trend for home
+        home_history['goal_diff'] = home_history['goals_for'] - home_history['goals_against']
+        home_goal_diff_last5 = get_avg(home_history, 'goal_diff', 5)
+        home_xg_diff_last6 = home_xg_last6 - home_xga_last6
+        home_form_last3 = get_avg(home_history.head(3), 'goal_diff', 3)
+
+        # Away Stats
+        away_xg_last6 = get_avg(away_history, 'xg_for', 6)
+        away_xga_last6 = get_avg(away_history, 'xg_against', 6)
+        away_goals_last5 = get_avg(away_history, 'goals_for', 5)
+        away_ga_last5 = get_avg(away_history, 'goals_against', 5)
+        away_goals_std = get_std(away_history, 'goals_for', 5)
+
+        # Calculate goal diff trend for away
+        away_history['goal_diff'] = away_history['goals_for'] - away_history['goals_against']
+        away_goal_diff_last5 = get_avg(away_history, 'goal_diff', 5)
+        away_xg_diff_last6 = away_xg_last6 - away_xga_last6
+        away_form_last3 = get_avg(away_history.head(3), 'goal_diff', 3)
+
+        # Difference Features
+        xg_diff_rolling = home_xg_diff_last6 - away_xg_diff_last6
+        goals_diff_rolling = home_goal_diff_last5 - away_goal_diff_last5
+        form_diff = home_form_last3 - away_form_last3
+        attack_diff = home_goals_last5 - away_ga_last5
+        defense_diff = away_goals_last5 - home_ga_last5
+        volatility_combined = (home_goals_std if not np.isnan(home_goals_std) else 0) + \
+                              (away_goals_std if not np.isnan(away_goals_std) else 0)
+
+        features = {
+            'xg_diff_rolling': xg_diff_rolling,
+            'form_diff': form_diff,
+            'goals_diff_rolling': goals_diff_rolling,
+            'attack_diff': attack_diff,
+            'defense_diff': defense_diff,
+            'volatility_combined': volatility_combined,
+            'home_xg_last6': home_xg_last6,
+            'away_xg_last6': away_xg_last6,
+            'home_goals_last5': home_goals_last5,
+            'away_goals_last5': away_goals_last5,
+            'is_home': 1,
+            'league': league if league else 'ENG_Premier_League'
+        }
+
+        return pd.DataFrame([features])
+
+    def predict_asian_handicap(self, home_team, away_team, date_str, handicap_line=0, league=None):
+        """
+        Predict the Asian Handicap outcome.
+
+        Args:
+            home_team: Home team name
+            away_team: Away team name
+            date_str: Match date
+            handicap_line: The bookmaker's handicap line (e.g., -1.5 for home, +1.5 for away)
+            league: League name
+
+        Returns:
+            dict with predicted margin, edge, and recommendation
+        """
+        if self.asian_handicap_model is None:
+            return None
+
+        # Fuzzy match teams
+        if self.schedule is not None:
+            unique_teams = pd.concat([self.schedule['home_team'], self.schedule['away_team']]).unique().astype(str)
+            matched_home = self._find_best_match(home_team, unique_teams)
+            if matched_home: home_team = matched_home
+            matched_away = self._find_best_match(away_team, unique_teams)
+            if matched_away: away_team = matched_away
+
+        features = self.get_asian_handicap_features(home_team, away_team, date_str, league)
+        if features is None:
+            return None
+
+        # Predict margin
+        predicted_margin = self.asian_handicap_model.predict(features)[0]
+
+        # Calculate edge vs handicap line
+        # Handicap line is from home perspective (negative = home favorite)
+        # e.g., -1.5 means home must win by 2+
+        # Predicted margin > abs(handicap_line) means home covers
+
+        edge = predicted_margin - abs(handicap_line) if handicap_line < 0 else \
+               predicted_margin + handicap_line  # For positive handicap (underdog)
+
+        # Recommendation logic
+        # If line is -1.5 (home favorite), and we predict +2.0, edge = +0.5 -> Bet Home
+        # If line is +1.5 (away/underdog), and we predict +0.5, edge = +2.0 -> Bet Home
+
+        threshold = 0.25  # Minimum edge to recommend bet
+
+        if handicap_line < 0:  # Home favorite
+            if predicted_margin > (abs(handicap_line) + threshold):
+                recommendation = "HOME (Cover)"
+                confidence = min((predicted_margin - abs(handicap_line)) / 2, 1.0)
+            elif predicted_margin < (abs(handicap_line) - threshold):
+                recommendation = "AWAY (+Spread)"
+                confidence = min((abs(handicap_line) - predicted_margin) / 2, 1.0)
+            else:
+                recommendation = "NO BET"
+                confidence = 0.0
+        else:  # Away favorite or level
+            adjusted_margin = predicted_margin + handicap_line
+            if adjusted_margin > threshold:
+                recommendation = "HOME (Cover)"
+                confidence = min(adjusted_margin / 2, 1.0)
+            elif adjusted_margin < -threshold:
+                recommendation = "AWAY (+Spread)"
+                confidence = min(-adjusted_margin / 2, 1.0)
+            else:
+                recommendation = "NO BET"
+                confidence = 0.0
+
+        return {
+            'predicted_margin': float(predicted_margin),
+            'handicap_line': float(handicap_line),
+            'edge': float(edge),
+            'recommendation': recommendation,
+            'confidence': float(confidence)
         }
 
 class MatchOutcomePredictor:

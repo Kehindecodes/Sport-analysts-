@@ -1,0 +1,13 @@
+avg_passes_last5_per90,expected_mins,team_possession_last5,team_short_long_ratio,opp_ppda_last5,opp_def_line_height,home_game,is_playmaker,pos,league,Passes_Att,date,player,team,opponent,season
+165.0,87.0,59.0,4.1515871976766325,46.78416666666667,0,0,0,WB,ESP_La_Liga,26.0,2025-09-12,Adrià Pedrosa,Elche,Sevilla,2526
+20.0,7.0,37.333333333333336,2.318621219344245,31.78095238095238,0,1,0,AM,ENG_Premier_League,9.0,2025-09-13,Christantus Uche,Crystal Palace,Sunderland,2526
+76.0,61.0,45.0,2.229117759289165,32.49777777777778,0,0,0,CB,ESP_La_Liga,19.0,2025-09-24,David López,Mallorca,Real Sociedad,2526
+27.108433734939762,21.0,53.0,3.024790236460717,16.91764705882353,0,0,0,LW,ENG_Premier_League,9.0,2025-08-31,Eberechi Eze,Arsenal,Liverpool,2526
+720.0,20.0,58.666666666666664,2.5363329209098695,41.45142857142857,0,0,0,"AM,LW",ENG_Premier_League,10.0,2025-09-13,Harvey Elliott,Aston Villa,Everton,2526
+10.0,61.0,30.333333333333332,1.4831417624521073,0.0,0,1,0,FW,ESP_La_Liga,6.0,2025-09-14,Karl Etta Eyong,Levante,Betis,2526
+42.0,90.0,50.0,1.0,10.0,0,0,0,"CM,CB",ENG_Premier_League,33.0,2025-09-13,Ladislav Krejčí,Wolverhampton Wanderers,,2526
+32.72727272727273,16.0,59.0,3.8659946668540606,93.30000000000001,0,1,0,FW,ENG_Premier_League,1.0,2025-10-04,Marc Guiu,Chelsea,Liverpool,2526
+78.0,75.0,59.333333333333336,2.741017847400826,2.15625,0,1,0,LM,ESP_La_Liga,22.0,2025-09-13,Nicolás González,Atlético Madrid,Villarreal,2526
+32.72727272727273,25.0,39.0,2.4076923076923076,45.14594594594595,0,1,0,"DM,CM",ESP_La_Liga,6.0,2025-08-31,Urko González,Espanyol,Osasuna,2526
+27.39130434782609,56.0,50.6,2.712009819850758,120.45,0,0,0,CM,ESP_La_Liga,19.0,2025-10-19,Yangel Herrera,Real Sociedad,Celta Vigo,2526
+65.0,20.0,35.5,2.150345622119816,9.768627450980393,0,0,0,AM,ENG_Premier_League,14.0,2025-08-31,Yeremi Pino,Crystal Palace,Aston Villa,2526

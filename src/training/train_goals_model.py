@@ -22,17 +22,31 @@ def train_goals_model():
 
     df = pd.read_csv(data_path)
 
-    # Features
+    # Features - IMPROVED with volatility and efficiency
     features = [
+        # Core xG features
         'home_xg_last', 'away_xg_last',
         'home_xga_last', 'away_xga_last',
+
+        # Goals features
         'home_goals_last', 'away_goals_last',
         'total_goals_h2h_last5',
+
+        # Context
         'is_home',
         'referee_avg_goals',
         'combined_clean_sheets_last5',
         'combined_xg', 'combined_xga',
-        'league' # Added league
+
+        # NEW: Volatility (how unpredictable are the teams)
+        'match_volatility',
+
+        # NEW: Efficiency (goals / xG ratio - over/underperformance)
+        'home_efficiency',
+        'away_efficiency',
+
+        # League context
+        'league'
     ]
 
     target = 'total_goals'

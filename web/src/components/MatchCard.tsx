@@ -7,7 +7,7 @@ interface MatchCardProps {
 }
 
 const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ match, onClose }) => {
-    const [activeTab, setActiveTab] = useState<'winner' | 'btts' | 'goals' | 'corners'>('winner');
+    const [activeTab, setActiveTab] = useState<'winner' | 'btts' | 'goals' | 'corners' | 'handicap'>('winner');
     const [manualOdds, setManualOdds] = useState<string>('');
     const [manualEdge, setManualEdge] = useState<{edge: number, isValue: boolean} | null>(null);
     const [cornerLine, setCornerLine] = useState<string>('9.5'); // Default line
@@ -374,6 +374,66 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                         </div>
                     </div>
                 );
+            case 'handicap':
+                const handicap = match.predictions.asian_handicap;
+                if (!handicap) {
+                    return (
+                        <div className="modal-content-panel">
+                            <div className="stat-card">
+                                <div className="stat-title">Asian Handicap</div>
+                                <div className="stat-main-value">N/A</div>
+                            </div>
+                        </div>
+                    );
+                }
+
+                const marginColor = handicap.predicted_margin > 0 ? '#00c853' :
+                                   handicap.predicted_margin < 0 ? '#ff5252' : '#888';
+                const recColor = handicap.recommendation.includes('HOME') ? '#00c853' :
+                                handicap.recommendation.includes('AWAY') ? '#ff5252' : '#888';
+
+                return (
+                    <div className="modal-content-panel">
+                        <div className="stat-card">
+                            <div className="stat-title">Predicted Margin (Home - Away)</div>
+                            <div className="stat-main-value" style={{ color: marginColor }}>
+                                {handicap.predicted_margin > 0 ? '+' : ''}{handicap.predicted_margin.toFixed(2)}
+                            </div>
+                            <div className="stat-sub-text">
+                                Home team expected to {handicap.predicted_margin > 0 ? 'win by ' + Math.abs(handicap.predicted_margin).toFixed(1) : handicap.predicted_margin < 0 ? 'lose by ' + Math.abs(handicap.predicted_margin).toFixed(1) : 'draw'}
+                            </div>
+                        </div>
+
+                        <div className="stat-card" style={{ marginTop: '16px' }}>
+                            <div className="stat-title">Recommendation (Line: {handicap.handicap_line})</div>
+                            <div className="stat-main-value" style={{ color: recColor, fontSize: '1.2rem' }}>
+                                {handicap.recommendation === 'NO BET' ? '⛔ NO BET' :
+                                 handicap.recommendation.includes('HOME') ? '✅ ' + match.home_team + ' (Cover)' :
+                                 '✅ ' + match.away_team + ' (+Spread)'}
+                            </div>
+                            {handicap.confidence > 0 && (
+                                <div className="stat-sub-text">
+                                    Confidence: {(handicap.confidence * 100).toFixed(0)}%
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="stat-list" style={{ marginTop: '16px' }}>
+                            <div className="stat-row">
+                                <span>Predicted Margin</span>
+                                <span className="stat-value" style={{ color: marginColor }}>
+                                    {handicap.predicted_margin > 0 ? '+' : ''}{handicap.predicted_margin.toFixed(2)} goals
+                                </span>
+                            </div>
+                            <div className="stat-row">
+                                <span>Edge vs Line</span>
+                                <span className="stat-value" style={{ color: handicap.edge > 0 ? '#00c853' : '#ff5252' }}>
+                                    {handicap.edge > 0 ? '+' : ''}{handicap.edge.toFixed(2)}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                );
             default:
                 return null;
         }
@@ -395,6 +455,7 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                     <button className={activeTab === 'btts' ? 'active' : ''} onClick={() => setActiveTab('btts')}>BTTS</button>
                     <button className={activeTab === 'goals' ? 'active' : ''} onClick={() => setActiveTab('goals')}>Goals</button>
                     <button className={activeTab === 'corners' ? 'active' : ''} onClick={() => setActiveTab('corners')}>Corners</button>
+                    <button className={activeTab === 'handicap' ? 'active' : ''} onClick={() => setActiveTab('handicap')}>Handicap</button>
                 </div>
                 <div className="modal-body">
                     {renderContent()}
