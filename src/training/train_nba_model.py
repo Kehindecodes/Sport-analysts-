@@ -20,25 +20,25 @@ except FileNotFoundError:
 # -------------------------------------------------
 # 2. PREPROCESSING & SPLIT
 # -------------------------------------------------
-# Features from the user's request/script
-# We calculated these exact columns in fetcher
-features_cols = ['Pace_Diff', 'Off_Rtg_Diff', 'Def_Rtg_Diff', 'Turnover_Diff', 'Rebound_Diff', 'Rest_Diff', 'Home_Bias']
+# USER'S REFINED 10-FEATURE SET FOR SPREAD MODEL
+# Note: ATS_Streak_Diff requires historical Vegas data - using Win_Streak_Diff as proxy
 
 # Create 'Net_Rtg_Diff' derived from Off and Def (interaction feature)
-# Note: Off_Rtg_Diff in our data is (Home Off - Away Off)
-# Def_Rtg_Diff is (Home Def - Away Def).
-# Net Rtg Diff = (Home Off - Home Def) - (Away Off - Away Def)?
-# Or just (Home Net) - (Away Net).
-# Home Net = Home Off - Home Def.
-# Away Net = Away Off - Away Def.
-# Diff = (Home Off - Home Def) - (Away Off - Away Def) = (Home Off - Away Off) - (Home Def - Away Def)
-#      = Off_Rtg_Diff - Def_Rtg_Diff.
-# This matches the user's script formula: data['Net_Rtg_Diff'] = data['Off_Rtg_Diff'] - data['Def_Rtg_Diff']
-
 df['Net_Rtg_Diff'] = df['Off_Rtg_Diff'] - df['Def_Rtg_Diff']
 
-# Add Net_Rtg_Diff to features
-training_features = features_cols + ['Net_Rtg_Diff']
+# REFINED SPREAD FEATURES (ordered by expected importance)
+training_features = [
+    'Net_Rtg_Diff',          # ~25-30% - Best single measure of team strength (pace-adjusted)
+    'EFG_Diff',              # ~15-20% - Shooting efficiency is #1 factor in basketball wins
+    'ATS_Streak_Diff',       # ~10% - Synthetic ATS (Performance vs Expectation)
+    'Rest_Diff',             # ~8% - Fatigue is biggest "hidden" factor in NBA spreads
+    'Turnover_Diff',         # ~8% - Ball security. High turnovers kill spread covers.
+    'OREB_Diff',             # ~6% - Second-chance points. Critical for close spreads.
+    'FT_Rate_Diff',          # ~6% - Free throws stop the clock and add efficient points
+    'Off_RTG_STD_Combined',  # ~5% - Volatility tells model team is unpredictable
+    'B2B_Combined',          # ~5% - Extreme fatigue flag (3rd game in 4 nights)
+    'Pace_Diff',             # ~4% - Fast vs slow clash. Helps predict game flow.
+]
 
 # Filter out any NaNs just in case
 df_clean = df.dropna(subset=training_features + ['Home_Margin'])
@@ -46,7 +46,8 @@ df_clean = df.dropna(subset=training_features + ['Home_Margin'])
 X = df_clean[training_features]
 y = df_clean['Home_Margin']
 
-print(f"Training on {len(X)} samples.")
+print(f"Training on {len(X)} samples with {len(training_features)} features.")
+print(f"Features: {training_features}")
 
 # Scaling
 scaler = StandardScaler()
@@ -55,7 +56,19 @@ X_scaled = scaler.fit_transform(X)
 # Save scaler for inference later
 joblib.dump(scaler, 'models/nba_scaler.pkl')
 
-X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42)
+# Use time-series split (not random) for proper validation
+# Sort by date first
+df_clean = df_clean.sort_values('GAME_DATE')
+X = df_clean[training_features]
+y = df_clean['Home_Margin']
+X_scaled = scaler.fit_transform(X)
+
+# 80/20 split ordered by time
+split_idx = int(len(X_scaled) * 0.8)
+X_train, X_test = X_scaled[:split_idx], X_scaled[split_idx:]
+y_train, y_test = y.iloc[:split_idx], y.iloc[split_idx:]
+
+print(f"Training set: {len(X_train)}, Test set: {len(X_test)}")
 
 # -------------------------------------------------
 # 3. MODEL TRAINING (Optimized Params)

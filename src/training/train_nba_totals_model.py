@@ -3,16 +3,11 @@ import pandas as pd
 import numpy as np
 import xgboost as xgb
 from sklearn.linear_model import Ridge
-from sklearn.model_selection import train_test_split
+from sklearn.ensemble import VotingRegressor
 from sklearn.metrics import mean_absolute_error
 from sklearn.preprocessing import StandardScaler
 import joblib
-import sys
 import os
-
-# Add src to path to import from fetchers
-sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from fetchers.nba_fetcher import game_df_to_team_stats
 
 DATA_PATH = 'data/processed/nba/nba_data.csv'
 MODEL_DIR = 'models/'
@@ -26,76 +21,39 @@ def train_totals_model():
     df = pd.read_csv(DATA_PATH)
     df['GAME_DATE'] = pd.to_datetime(df['GAME_DATE'])
 
+    # Sort by date for proper time-series split
+    df = df.sort_values('GAME_DATE')
+
     # -------------------------------------------------
-    # 1. FEATURE ENGINEERING
+    # 1. FEATURE SELECTION - USER'S REFINED 8-FEATURE SET
     # -------------------------------------------------
-    print("Engineering features...")
+    print("Selecting features...")
 
-    # Needs: Pace_Proj, Off_Eff_Proj, Fatigue_Index, Recent_Combined_Score
+    # REFINED TOTALS FEATURES (ordered by expected importance)
+    feature_cols = [
+        # --- THE DRIVERS (Scoring & Speed) ---
+        'Combined_PTS',        # ~25-28% - Current Form (#1 Predictor, absorbs Off_Eff_Proj)
+        'Pace_Proj',           # ~14-15% - Game Speed (#2 Predictor for possessions)
 
-    # A. Recent Form (Rolling 5 Game Points)
-    # We need to reconstruct team-level stats to calculate rolling average of raw POINTS
-    # The existing dataset has rolling stats for ratings, but maybe not raw PTS?
-    # It has AVG_OFF_RTG. Let's calculate Rolling PTS specifically as requested.
+        # --- THE BARRIERS (Defense & Chaos) ---
+        'Combined_Def_RTG',    # ~12% - Defense Strength ("Under" engine)
+        'Combined_TOV',        # ~7% - Volatility/Fast Breaks
 
-    # Re-stack to team level
-    # We need columns: GAME_DATE, TEAM, PTS (HOME_PTS or AWAY_PTS)
-    home_pts = df[['GAME_ID', 'GAME_DATE', 'HOME_TEAM', 'HOME_PTS']].rename(columns={'HOME_TEAM': 'TEAM', 'HOME_PTS': 'PTS'})
-    away_pts = df[['GAME_ID', 'GAME_DATE', 'AWAY_TEAM', 'AWAY_PTS']].rename(columns={'AWAY_TEAM': 'TEAM', 'AWAY_PTS': 'PTS'})
+        # --- THE PHYSICS (Clock) ---
+        'Combined_FT_Rate',    # ~9% - Free Throws stop clock, add points
 
-    team_stack = pd.concat([home_pts, away_pts]).sort_values(['TEAM', 'GAME_DATE'])
-
-    # Calculate Rolling 5 PTS (shifted)
-    team_stack['Recent_PTS'] = team_stack.groupby('TEAM')['PTS'].transform(
-        lambda x: x.shift(1).rolling(window=5, min_periods=1).mean()
-    )
-
-    # Merge back
-    df = df.merge(team_stack[['GAME_ID', 'TEAM', 'Recent_PTS']],
-                  left_on=['GAME_ID', 'HOME_TEAM'], right_on=['GAME_ID', 'TEAM'],
-                  suffixes=('', '_Home'))
-    df = df.rename(columns={'Recent_PTS': 'Home_Recent_PTS'})
-    df = df.drop(columns=['TEAM']) # Drop extra join col
-
-    df = df.merge(team_stack[['GAME_ID', 'TEAM', 'Recent_PTS']],
-                  left_on=['GAME_ID', 'AWAY_TEAM'], right_on=['GAME_ID', 'TEAM'],
-                  suffixes=('', '_Away'))
-    df = df.rename(columns={'Recent_PTS': 'Away_Recent_PTS'})
-    df = df.drop(columns=['TEAM'])
-
-    # 1. Pace_Proj (Avg of Season Avgs)
-    df['Pace_Proj'] = (df['HOME_AVG_PACE'] + df['AWAY_AVG_PACE']) / 2
-
-    # 2. Off_Eff_Proj (Sum of Season Avgs)
-    # Note: Using OFF_RTG. Off Rtg ~ Points per 100 poss.
-    df['Off_Eff_Proj'] = df['HOME_AVG_OFF_RTG'] + df['AWAY_AVG_OFF_RTG']
-
-    # 3. Fatigue_Index
-    # Map Rest Days: 0 -> 2 (High), 1 -> 1 (Med), 2+ -> 0 (Low)
-    def calculate_fatigue(rest_days):
-        if pd.isna(rest_days): return 0
-        if rest_days == 0: return 2
-        if rest_days == 1: return 1
-        return 0
-
-    df['Home_Fatigue'] = df['HOME_REST'].apply(calculate_fatigue)
-    df['Away_Fatigue'] = df['AWAY_REST'].apply(calculate_fatigue)
-    df['Fatigue_Index'] = df['Home_Fatigue'] + df['Away_Fatigue']
-
-    # 4. Recent_Combined_Score (Feature 10)
-    df['Recent_Combined_Score'] = df['Home_Recent_PTS'] + df['Away_Recent_PTS']
-
-    # Target
-    df['Total_Points'] = df['HOME_PTS'] + df['AWAY_PTS']
-
-    # Filter columns
-    feature_cols = ['Pace_Proj', 'Off_Eff_Proj', 'Fatigue_Index', 'Recent_Combined_Score']
+        # --- THE CONTEXT (Risk & Fatigue) ---
+        'Combined_Rest_Days',  # ~15-16% - Fatigue (absorbs B2B importance)
+        'Pace_STD_Combined',   # ~9% - Predictability/Risk
+        'Pace_Clash',          # ~8% - Fast vs Slow team friction
+    ]
     target_col = 'Total_Points'
 
-    # Drop NaNs (first few games of season / rolling window)
+    # Filter NaNs
     train_df = df.dropna(subset=feature_cols + [target_col])
 
     print(f"Training set: {len(train_df)} games")
+    print(f"Features ({len(feature_cols)}): {feature_cols}")
 
     X = train_df[feature_cols]
     y = train_df[target_col]
@@ -105,18 +63,21 @@ def train_totals_model():
     X_scaled = scaler.fit_transform(X)
     joblib.dump(scaler, os.path.join(MODEL_DIR, 'nba_totals_scaler.pkl'))
 
-    X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42, shuffle=False) # Time series split better? Random for now as per script.
+    # Time-series split (80/20)
+    split_idx = int(len(X_scaled) * 0.8)
+    X_train, X_test = X_scaled[:split_idx], X_scaled[split_idx:]
+    y_train, y_test = y.iloc[:split_idx], y.iloc[split_idx:]
+
+    print(f"Training set: {len(X_train)}, Test set: {len(X_test)}")
 
     # -------------------------------------------------
-    # 2. MODEL TRAINING
+    # 2. MODEL TRAINING - VotingRegressor Ensemble
     # -------------------------------------------------
-    print("Training Ridge Model...")
-    ridge = Ridge(alpha=1.0)
-    ridge.fit(X_train, y_train)
-    joblib.dump(ridge, os.path.join(MODEL_DIR, 'nba_totals_ridge.pkl'))
+    print("Training VotingRegressor Ensemble (Ridge + XGBoost)...")
 
-    print("Training XGBoost Model...")
-    xgb_model = xgb.XGBRegressor(
+    # Define the Experts
+    model_ridge = Ridge(alpha=10.0)  # The Mathematician
+    model_xgb = xgb.XGBRegressor(    # The Pattern Spotter
         n_estimators=150,
         max_depth=4,
         learning_rate=0.05,
@@ -124,24 +85,49 @@ def train_totals_model():
         random_state=42,
         n_jobs=-1
     )
-    xgb_model.fit(X_train, y_train)
-    xgb_model.save_model(os.path.join(MODEL_DIR, 'nba_totals_xgb.json'))
+
+    # Create the Committee (Voting) - 50/50 weights
+    ensemble = VotingRegressor(
+        estimators=[('ridge', model_ridge), ('xgb', model_xgb)],
+        weights=[0.5, 0.5]
+    )
+
+    # Train the ensemble
+    ensemble.fit(X_train, y_train)
+
+    # Save the ensemble model
+    joblib.dump(ensemble, os.path.join(MODEL_DIR, 'nba_totals_ensemble.pkl'))
+
+    # Access fitted estimators from ensemble for saving individually
+    fitted_ridge = ensemble.estimators_[0]
+    fitted_xgb = ensemble.estimators_[1]
+
+    joblib.dump(fitted_ridge, os.path.join(MODEL_DIR, 'nba_totals_ridge.pkl'))
+    fitted_xgb.save_model(os.path.join(MODEL_DIR, 'nba_totals_xgb.json'))
 
     # -------------------------------------------------
     # 3. EVALUATION
     # -------------------------------------------------
-    pred_ridge = ridge.predict(X_test)
-    pred_xgb = xgb_model.predict(X_test)
-    final_pred = (pred_ridge + pred_xgb) / 2
+    final_pred = ensemble.predict(X_test)
 
-    mae = mean_absolute_error(y_test, final_pred)
-    print(f"\nModel Evaluation (MAE): {mae:.2f} points")
+    # Also get individual predictions for comparison
+    pred_ridge = fitted_ridge.predict(X_test)
+    pred_xgb = fitted_xgb.predict(X_test)
+
+    mae_ridge = mean_absolute_error(y_test, pred_ridge)
+    mae_xgb = mean_absolute_error(y_test, pred_xgb)
+    mae_ensemble = mean_absolute_error(y_test, final_pred)
+
+    print(f"\n--- Model Evaluation (MAE) ---")
+    print(f"Ridge:    {mae_ridge:.2f} points")
+    print(f"XGBoost:  {mae_xgb:.2f} points")
+    print(f"Ensemble: {mae_ensemble:.2f} points")
 
     # Feature Importance
     print("\n--- XGBoost Feature Importance ---")
     importances = pd.DataFrame({
         'Feature': feature_cols,
-        'Importance': xgb_model.feature_importances_
+        'Importance': fitted_xgb.feature_importances_
     }).sort_values(by='Importance', ascending=False)
     print(importances)
 
@@ -150,12 +136,10 @@ def train_totals_model():
     last_games = train_df.tail(5)
     X_last = scaler.transform(last_games[feature_cols])
 
-    p_ridge = ridge.predict(X_last)
-    p_xgb = xgb_model.predict(X_last)
-    preds = (p_ridge + p_xgb) / 2
+    preds = ensemble.predict(X_last)
 
     for i, (idx, row) in enumerate(last_games.iterrows()):
-        print(f"Match: {row['HOME_TEAM']} vs {row['AWAY_TEAM']} | Actual: {row['Total_Points']} | Pred: {preds[i]:.1f} | Error: {abs(row['Total_Points']-preds[i]):.1f}")
+        print(f"Match: {row['HOME_TEAM']} vs {row['AWAY_TEAM']} | Actual: {row['Total_Points']:.0f} | Pred: {preds[i]:.1f} | Error: {abs(row['Total_Points']-preds[i]):.1f}")
 
 if __name__ == "__main__":
     train_totals_model()
