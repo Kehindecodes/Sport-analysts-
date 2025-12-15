@@ -643,22 +643,10 @@ def predict_nba_spread(request: NBAMatchRequest):
     try:
         predictor = get_nba_predictor()
 
-        # Calculate spread
+        # Calculate spread (now uses team names only, looks up stats internally)
         predicted_margin = predictor.predict_spread(
             home_team=request.home_team,
-            away_team=request.away_team,
-            home_pace=request.home_pace,
-            away_pace=request.away_pace,
-            home_off_rtg=request.home_off_rtg,
-            away_off_rtg=request.away_off_rtg,
-            home_def_rtg=request.home_def_rtg,
-            away_def_rtg=request.away_def_rtg,
-            home_tov=request.home_tov,
-            away_tov=request.away_tov,
-            home_reb=request.home_reb,
-            away_reb=request.away_reb,
-            home_rest=request.home_rest,
-            away_rest=request.away_rest
+            away_team=request.away_team
         )
 
         # Calculate Totals
@@ -711,17 +699,27 @@ def predict_handicap_outcome(predicted_margin, vegas_spread):
     # 2. Logic for HOME FAVORITE (Spread is Negative, e.g., -6.5)
     if vegas_spread < 0:
         if predicted_margin > hurdle:
+            # Model says home covers easily
             return f"👉 PREDICTION: Home Team {vegas_spread} (Likely to Cover)"
         else:
-            return f"👉 PREDICTION: Away Team +{hurdle} (Home wins, but not by enough)"
+            # Model says home doesn't cover the spread
+            # KEY FIX: Check if model predicts AWAY WIN outright
+            if predicted_margin < 0:
+                return f"� UPSET ALERT: Away Team +{hurdle} (Model predicts AWAY WIN by {abs(predicted_margin):.1f})"
+            else:
+                return f"�👉 PREDICTION: Away Team +{hurdle} (Home wins by {predicted_margin:.1f}, doesn't cover)"
 
     # 3. Logic for AWAY FAVORITE (Spread is Positive, e.g., +4.5 means Home gets points)
     # Note: Usually spreads are listed relative to home.
     # If spread is +4.5, Home is Underdog. Away is favored by -4.5.
     elif vegas_spread > 0:
-        # If model thinks Home loses by LESS than 4.5 (e.g. -2) or wins (+), Home covers.
+        # If model thinks Home loses by LESS than hurdle or wins (+), Home covers.
         if predicted_margin > -hurdle:
-            return f"👉 PREDICTION: Home Team +{hurdle} (Likely to Cover)"
+            # KEY FIX: Check if model predicts HOME WIN outright
+            if predicted_margin > 0:
+                return f"🔥 UPSET ALERT: Home Team +{hurdle} (Model predicts HOME WIN by {predicted_margin:.1f})"
+            else:
+                return f"👉 PREDICTION: Home Team +{hurdle} (Loses by {abs(predicted_margin):.1f}, covers spread)"
         else:
             return f"👉 PREDICTION: Away Team -{hurdle} (Likely to Win Big)"
 
@@ -746,7 +744,7 @@ def fetch_nba_odds():
     """
     global _odds_cache
 
-    API_KEY = "f5a68831242bdbd0ff8455c73ca7cf06"
+    API_KEY = "6bda176877330c9749ea832064c132bd"
     SPORT = "basketball_nba"
     REGIONS = "us" # us | uk | eu | au
     MARKETS = "spreads,totals"  # Fetch BOTH spreads and totals
@@ -837,7 +835,7 @@ def fetch_football_odds(league_key="soccer_epl"):
     """
     global _football_odds_cache
 
-    API_KEY = "f5a68831242bdbd0ff8455c73ca7cf06"
+    API_KEY = "6bda176877330c9749ea832064c132bd"
     SPORT = league_key # e.g. 'soccer_epl'
     REGIONS = "uk,us,eu" # Need multiple regions for spreads data availability
     MARKETS = "h2h,totals,spreads" # Match Winner, Over/Under, and Asian Handicap
@@ -1086,61 +1084,11 @@ def get_nba_matches(date: str):
                      h_stats = stats[home_abbr]
                      a_stats = stats[away_abbr]
 
-                     # 1. Spread Prediction
-                     # Use the method on the instance, don't re-implement manually
+                     # 1. Spread Prediction (now uses simplified signature with team abbreviations)
                      try:
                          pred_margin = predictor.predict_spread(
-                             home_team=home_name,
-                             away_team=away_name,
-                             home_pace=h_stats['AVG_PACE'],
-                             away_pace=a_stats['AVG_PACE'],
-                             home_off_rtg=h_stats['AVG_OFF_RTG'],
-                             away_off_rtg=a_stats['AVG_OFF_RTG'],
-                             home_def_rtg=h_stats['AVG_DEF_RTG'],
-                             away_def_rtg=a_stats['AVG_DEF_RTG'],
-                             home_tov=h_stats['AVG_TOV'],
-                             away_tov=a_stats['AVG_TOV'],
-                             home_reb=h_stats['AVG_REB'],
-                             away_reb=a_stats['AVG_REB'],
-                             home_rest=0, # access from stats if available or default
-                             away_rest=0
-                         )
-
-                         # Check if we have rest data in stats, manually calculate if possible
-                         # (Logic was present in previous code, let's restore it briefly or pass it)
-                         # The new predict_spread takes explicit rest args.
-                         # Let's do the rest calculation first to pass it.
-
-                         h_last_str = h_stats.get('LAST_GAME_DATE')
-                         a_last_str = a_stats.get('LAST_GAME_DATE')
-                         # ... (Rest calculation logic)
-                         def calc_rest(last_str, current_dt):
-                             if not last_str: return 3
-                             try:
-                                 l_d = datetime.strptime(last_str, '%Y-%m-%d').date()
-                                 return (current_dt - l_d).days
-                             except:
-                                 return 3
-
-                         h_rest_days = calc_rest(h_last_str, target_date)
-                         a_rest_days = calc_rest(a_last_str, target_date)
-
-                         # Re-call with correct rest
-                         pred_margin = predictor.predict_spread(
-                             home_team=home_name,
-                             away_team=away_name,
-                             home_pace=h_stats['AVG_PACE'],
-                             away_pace=a_stats['AVG_PACE'],
-                             home_off_rtg=h_stats['AVG_OFF_RTG'],
-                             away_off_rtg=a_stats['AVG_OFF_RTG'],
-                             home_def_rtg=h_stats['AVG_DEF_RTG'],
-                             away_def_rtg=a_stats['AVG_DEF_RTG'],
-                             home_tov=h_stats['AVG_TOV'],
-                             away_tov=a_stats['AVG_TOV'],
-                             home_reb=h_stats['AVG_REB'],
-                             away_reb=a_stats['AVG_REB'],
-                             home_rest=h_rest_days,
-                             away_rest=a_rest_days
+                             home_team=home_abbr,
+                             away_team=away_abbr
                          )
 
                          # ODDS & RECOMMENDATION (Spread)

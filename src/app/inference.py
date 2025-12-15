@@ -1272,6 +1272,11 @@ if __name__ == "__main__":
 
 
 class NBAPredictor:
+    """
+    NBA Spread predictor using XGBoost with 10 features.
+    Features: Net_Rtg_Diff, EFG_Diff, ATS_Streak_Diff, Rest_Diff, Turnover_Diff,
+              OREB_Diff, FT_Rate_Diff, Off_RTG_STD_Combined, B2B_Combined, Pace_Diff
+    """
     def __init__(self):
         base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         self.model_path = os.path.join(base_dir, "models", "nba_spread_model.json")
@@ -1280,12 +1285,12 @@ class NBAPredictor:
 
         self.model = None
         self.scaler = None
-        self.stats = None
+        self.stats = {}
 
         self.load_resources()
 
     def load_resources(self):
-        print(f"Loading NBA model from {self.model_path}...")
+        print(f"Loading NBA spread model from {self.model_path}...")
         try:
             import xgboost as xgb
             self.model = xgb.XGBRegressor()
@@ -1314,36 +1319,94 @@ class NBAPredictor:
             print(f"Error loading NBA stats: {e}")
             self.stats = {}
 
-    def predict_spread(self, home_team, away_team,
-                       home_pace, away_pace,
-                       home_off_rtg, away_off_rtg,
-                       home_def_rtg, away_def_rtg,
-                       home_tov, away_tov,
-                       home_reb, away_reb,
-                       home_rest=3, away_rest=3):
-
+    def predict_spread(self, home_team, away_team):
+        """
+        Predict spread using 10 features from latest_nba_stats.json
+        """
         if self.model is None or self.scaler is None:
             return None
 
-        # Calculate differentials
-        pace_diff = home_pace - away_pace
-        off_rtg_diff = home_off_rtg - away_off_rtg
-        def_rtg_diff = home_def_rtg - away_def_rtg
-        turnover_diff = home_tov - away_tov
-        rebound_diff = home_reb - away_reb
-        rest_diff = home_rest - away_rest
-        home_bias = 1
-        net_rtg_diff = off_rtg_diff - def_rtg_diff
+        # Get team stats
+        h_stats = self.stats.get(home_team)
+        a_stats = self.stats.get(away_team)
 
-        # Create feature vector
-        features = [[pace_diff, off_rtg_diff, def_rtg_diff, turnover_diff,
-                     rebound_diff, rest_diff, home_bias, net_rtg_diff]]
+        if not h_stats or not a_stats:
+            print(f"Missing stats for {home_team} or {away_team}")
+            return None
+
+        # =========================================================
+        # ENGINEER 10 FEATURES (matching train_nba_model.py order)
+        # =========================================================
+
+        # 1. Net_Rtg_Diff = Off_Rtg_Diff - Def_Rtg_Diff
+        home_net_rtg = h_stats.get('AVG_OFF_RTG', 114) - h_stats.get('AVG_DEF_RTG', 114)
+        away_net_rtg = a_stats.get('AVG_OFF_RTG', 114) - a_stats.get('AVG_DEF_RTG', 114)
+        net_rtg_diff = home_net_rtg - away_net_rtg
+
+        # 2. EFG_Diff - Effective field goal %
+        efg_diff = h_stats.get('AVG_EFG', 0.52) - a_stats.get('AVG_EFG', 0.52)
+
+        # 3. ATS_Streak_Diff - Synthetic ATS (use default if not in stats)
+        ats_streak_diff = h_stats.get('ATS_STREAK', 2.5) - a_stats.get('ATS_STREAK', 2.5)
+
+        # 4. Rest_Diff
+        from datetime import datetime
+        today = datetime.now().date()
+
+        def get_rest(last_date_str):
+            if not last_date_str: return 3
+            try:
+                last_date = datetime.strptime(last_date_str, '%Y-%m-%d').date()
+                return min((today - last_date).days, 7)
+            except:
+                return 3
+
+        h_rest = get_rest(h_stats.get('LAST_GAME_DATE'))
+        a_rest = get_rest(a_stats.get('LAST_GAME_DATE'))
+        rest_diff = h_rest - a_rest
+
+        # 5. Turnover_Diff
+        turnover_diff = h_stats.get('AVG_TOV', 14) - a_stats.get('AVG_TOV', 14)
+
+        # 6. OREB_Diff
+        oreb_diff = h_stats.get('AVG_OREB', 10) - a_stats.get('AVG_OREB', 10)
+
+        # 7. FT_Rate_Diff (FTA/FGA ratio difference)
+        h_ft_rate = h_stats.get('AVG_FTA', 20) / max(h_stats.get('AVG_FGA', 85), 1)
+        a_ft_rate = a_stats.get('AVG_FTA', 20) / max(a_stats.get('AVG_FGA', 85), 1)
+        ft_rate_diff = h_ft_rate - a_ft_rate
+
+        # 8. Off_RTG_STD_Combined (volatility)
+        off_rtg_std_combined = h_stats.get('OFF_RTG_STD', 8) + a_stats.get('OFF_RTG_STD', 8)
+
+        # 9. B2B_Combined (back-to-back flags)
+        h_is_b2b = 1 if h_rest <= 1 else 0
+        a_is_b2b = 1 if a_rest <= 1 else 0
+        b2b_combined = h_is_b2b + a_is_b2b
+
+        # 10. Pace_Diff
+        pace_diff = h_stats.get('AVG_PACE', 99) - a_stats.get('AVG_PACE', 99)
+
+        # Create feature vector (ORDER MUST MATCH TRAINING)
+        features = [[
+            net_rtg_diff,        # 1
+            efg_diff,            # 2
+            ats_streak_diff,     # 3
+            rest_diff,           # 4
+            turnover_diff,       # 5
+            oreb_diff,           # 6
+            ft_rate_diff,        # 7
+            off_rtg_std_combined,# 8
+            b2b_combined,        # 9
+            pace_diff            # 10
+        ]]
 
         # Scale and predict
         features_scaled = self.scaler.transform(features)
         predicted_margin = float(self.model.predict(features_scaled)[0])
 
         return predicted_margin
+
 
 class NBATotalsPredictor:
     """

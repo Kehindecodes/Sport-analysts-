@@ -428,11 +428,20 @@ def fetch_nba_data():
         window_size = 10
         last_window = team_games.tail(window_size)
 
+        # Core stats
         avg_off_rtg = last_window['OFF_RTG'].mean()
         avg_def_rtg = last_window['DEF_RTG'].mean()
         avg_pace = last_window['PACE'].mean()
         avg_tov = last_window['TOV'].mean()
         avg_reb = last_window['REB'].mean()
+
+        # NEW: Additional stats for 10-feature spread model
+        avg_efg = last_window['EFG'].mean() if 'EFG' in last_window.columns else 0.52
+        avg_oreb = last_window['OREB'].mean() if 'OREB' in last_window.columns else 10
+        avg_fta = last_window['FTA'].mean() if 'FTA' in last_window.columns else 20
+        avg_fga = last_window['FGA'].mean() if 'FGA' in last_window.columns else 85
+        off_rtg_std = last_window['OFF_RTG'].std() if len(last_window) > 1 else 8
+        pace_std = last_window['PACE'].std() if len(last_window) > 1 else 4
 
         last_game_date = team_games.iloc[-1]['GAME_DATE']
 
@@ -442,7 +451,15 @@ def fetch_nba_data():
             'AVG_PACE': avg_pace,
             'AVG_TOV': avg_tov,
             'AVG_REB': avg_reb,
-            'LAST_GAME_DATE': str(last_game_date.date())
+            'LAST_GAME_DATE': str(last_game_date.date()),
+            # NEW fields for spread model
+            'AVG_EFG': avg_efg,
+            'AVG_OREB': avg_oreb,
+            'AVG_FTA': avg_fta,
+            'AVG_FGA': avg_fga,
+            'OFF_RTG_STD': off_rtg_std,
+            'PACE_STD': pace_std,
+            'ATS_STREAK': 2.5  # Default neutral, would need historical data to calculate
         }
 
     import json
