@@ -1003,138 +1003,126 @@ class MatchOutcomePredictor:
     def __init__(self):
         base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         self.model_path = os.path.join(base_dir, "models", "match_outcome_model.pkl")
-        self.encoder_path = os.path.join(base_dir, "models", "team_label_encoder.pkl")
         self.data_path = os.path.join(base_dir, "data", "processed", "training_data_match_outcome.csv")
+        self.elo_path = os.path.join(base_dir, "data", "processed", "current_elo_ratings.csv")
 
         self.model = None
-        self.team_encoder = None
         self.df = None
+        self.elo_ratings = {}
 
         self.load_model()
 
     def load_model(self):
-        if os.path.exists(self.model_path) and os.path.exists(self.encoder_path):
+        if os.path.exists(self.model_path):
             self.model = joblib.load(self.model_path)
-            self.team_encoder = joblib.load(self.encoder_path)
+            print("Match outcome model loaded.")
         else:
-            print("Match outcome model or encoder not found.")
+            print(f"Match outcome model not found at {self.model_path}")
 
         if os.path.exists(self.data_path):
             self.df = pd.read_csv(self.data_path)
             self.df['date'] = pd.to_datetime(self.df['date'])
 
+        # Load Elo Ratings
+        if os.path.exists(self.elo_path):
+            try:
+                elo_df = pd.read_csv(self.elo_path)
+                # Create dict: Team -> Elo
+                self.elo_ratings = dict(zip(elo_df['Team'], elo_df['Elo']))
+                print(f"Loaded {len(self.elo_ratings)} Elo ratings.")
+            except Exception as e:
+                print(f"Error loading Elo ratings: {e}")
+
     def get_recent_stats(self, team, date, is_home):
-        """Calculates rolling stats for a team up to a given date."""
+        """Calculates rolling stats and Form/Rest for a team."""
         if self.df is None:
             return None
 
-        # Filter for team and matches BEFORE the date
+        # Filter for team matches BEFORE the target date
         team_matches = self.df[
             ((self.df['home_team'] == team) | (self.df['away_team'] == team)) &
-            (self.df['date'] < date)
+            (self.df['date'] < date) &
+            (self.df['date'] >= date - pd.Timedelta(days=365)) # Look back 1 year max for relevance
         ].sort_values('date')
 
         last_match = team_matches.iloc[-1] if not team_matches.empty else None
 
+        # Defaults
+        stats = {
+            'Avg_Sh_L5': 10.0, 'Avg_SoT_L5': 3.5, 'Avg_GF_L5': 1.2, 'Avg_GA_L5': 1.2,
+            'Avg_xG_L5': 1.2, 'Avg_xGA_L5': 1.2, 'Avg_Poss_L5': 50.0,
+            'Streak': 0, 'Rest_Days': 7,
+            'Points_L5_Sum': 5, # Default 1 PPG
+            'Wins_L5': 1, 'Draws_L5': 2, 'Losses_L5': 2
+        }
+
         if last_match is None:
-            return {
-                'Avg_Sh_L5': 10.0, 'Avg_SoT_L5': 4.0, 'Avg_GF_L5': 1.5, 'Avg_GA_L5': 1.5,
-                'Avg_xG_L5': 1.3, 'Avg_Poss_L5': 50.0, 'Streak': 0,
-                'Avg_Sh_Venue_L5': 10.0, 'Avg_SoT_Venue_L5': 4.0, 'Avg_GF_Venue_L5': 1.5, 'Avg_GA_Venue_L5': 1.5,
-                'Avg_xG_Venue_L5': 1.3, 'Avg_Poss_Venue_L5': 50.0, 'Streak_Venue': 0
-            }
+            return stats
 
-        # We need to extract the "Avg" features.
-        # In the dataset, they are prefixed with Home_ or Away_ depending on where the team played.
-        stats = {}
-        is_home_last = last_match['home_team'] == team
-        prefix = 'Home_' if is_home_last else 'Away_'
+        # Calculate Rest Days
+        last_date = pd.to_datetime(last_match['date'])
+        rest_days = (date - last_date).days
+        stats['Rest_Days'] = min(rest_days, 21) # Cap at 21
 
-        for metric in ['Sh', 'SoT', 'GF', 'GA', 'xG', 'Poss']:
-            # Overall L5
-            col = f'{prefix}Avg_{metric}_L5'
-            stats[f'Avg_{metric}_L5'] = last_match.get(col, 0.0)
+        # Calculate Form (Points L5) from actual results in dataframe
+        # We need the last 5 matches actually played
+        last_5 = team_matches.tail(5)
+        wins = 0
+        draws = 0
+        points = 0
 
-            # Venue-specific L5
-            # If we want the venue stats *entering* the next match, we need to look at the last match's venue stats.
-            # BUT, the venue stats in the dataset are specific to THAT match's venue.
-            # If the last match was Home, 'Home_Avg_..._Venue_L5' represents the Home Form entering that match.
-            # If the last match was Away, 'Away_Avg_..._Venue_L5' represents the Away Form entering that match.
+        for _, row in last_5.iterrows():
+            target = row['Target']
+            # Target: 0=HomeWin, 1=Draw, 2=AwayWin
+            if row['home_team'] == team:
+                if target == 0: wins += 1; points += 3
+                elif target == 1: draws += 1; points += 1
+            else: # Away team
+                if target == 2: wins += 1; points += 3
+                elif target == 1: draws += 1; points += 1
 
-            # We need the stats relevant for the UPCOMING match.
-            # If prediction is for Home, we need Home Form.
-            # If prediction is for Away, we need Away Form.
+        stats['Wins_L5'] = wins
+        stats['Draws_L5'] = draws
+        stats['Points_L5_Sum'] = points # Sum of points in last 5 games
 
-            # This is tricky because 'last_match' might be Home, but we are predicting for Away.
-            # So we can't just take the last match's venue stats if the venue is different.
-            pass
+        # Avg Stats L5
+        # The dataset contains pre-calculated 'Home_Avg_...' features which are rolling averages entering that match.
+        # We want the stats entering the NEXT match.
+        # Ideally we'd recalculate using the data from the last match.
+        # Simplification: Use the pre-calculated stats from the last match,
+        # effectively using a 1-game lag for the averages, but it's the best we have without raw stats.
 
-        # To get the most recent VENUE-SPECIFIC stats, we need to find the last match played AT THAT VENUE.
-        venue_matches = team_matches[team_matches['home_team' if is_home else 'away_team'] == team]
-        last_venue_match = venue_matches.iloc[-1] if not venue_matches.empty else None
+        is_last_home = last_match['home_team'] == team
+        prefix = 'Home_' if is_last_home else 'Away_'
+        opp_prefix = 'Away_' if is_last_home else 'Home_' # For xGA proxy
 
-        # Determine prefix for the last venue match
-        # If is_home=True, we look for last Home match. Its stats are 'Home_Avg_..._Venue_L5'.
-        # If is_home=False, we look for last Away match. Its stats are 'Away_Avg_..._Venue_L5'.
+        # Mapping: Feature Name -> Column in DF
+        # xGA proxy: We use Opponent's xG as our xGA? Or do we have Avg_GA directly?
+        # The dataset has 'Avg_GA_L5'.
 
-        venue_prefix = 'Home_' if is_home else 'Away_'
+        stats['Avg_Sh_L5'] = last_match.get(f'{prefix}Avg_Sh_L5', 10.0)
+        stats['Avg_SoT_L5'] = last_match.get(f'{prefix}Avg_SoT_L5', 3.5)
+        stats['Avg_GF_L5'] = last_match.get(f'{prefix}Avg_GF_L5', 1.2)
+        stats['Avg_GA_L5'] = last_match.get(f'{prefix}Avg_GA_L5', 1.2)
+        stats['Avg_xG_L5'] = last_match.get(f'{prefix}Avg_xG_L5', 1.2)
+        stats['Avg_Poss_L5'] = last_match.get(f'{prefix}Avg_Poss_L5', 50.0)
 
-        for metric in ['Sh', 'SoT', 'GF', 'GA', 'xG', 'Poss']:
-            if last_venue_match is not None:
-                col = f'{venue_prefix}Avg_{metric}_Venue_L5'
-                # We also need to update this stat with the result of last_venue_match?
-                # No, the rolling average in the dataset is "entering" the match.
-                # So for the NEXT match, we ideally want the rolling average including the last match.
-                # But our dataset features are "entering" stats.
-                # Simplification: Use the stats from the last match at that venue.
-                # Ideally we should re-calculate, but fetching is easier.
-                # Actually, if we use the "entering" stats of the last match, we are missing the data FROM the last match.
-                # This is a lag.
-                # However, re-calculating rolling averages on the fly is complex without full history.
-                # Let's stick to fetching "entering" stats of the last venue match for now,
-                # OR better: use the "entering" stats of the last venue match AND update it?
-                # That's complicated.
-                # Let's just use the values from the last venue match. It's a slight lag (1 game) but consistent with "recent form".
-                stats[f'Avg_{metric}_Venue_L5'] = last_venue_match.get(col, 0.0)
-            else:
-                stats[f'Avg_{metric}_Venue_L5'] = 0.0
-
-        # Calculate Streak (Overall)
-        streak_col = f'{prefix}Streak'
-        entering_streak = last_match.get(streak_col, 0)
-        target = last_match['Target']
-
-        if target == 1: current_streak = 0
-        elif (is_home_last and target == 2) or (not is_home_last and target == 0):
-            current_streak = entering_streak + 1 if entering_streak > 0 else 1
+        # xGA (Expected Goals Against) - often not present as direct column, use GA as proxy if missing
+        # If 'Avg_xGA_L5' exists, use it. Otherwise use Avg_GA
+        if f'{prefix}Avg_xGA_L5' in last_match:
+             stats['Avg_xGA_L5'] = last_match[f'{prefix}Avg_xGA_L5']
         else:
-            current_streak = entering_streak - 1 if entering_streak < 0 else -1
-        stats['Streak'] = current_streak
+             stats['Avg_xGA_L5'] = stats['Avg_GA_L5'] # Fallback
 
-        # Calculate Streak (Venue)
-        if last_venue_match is not None:
-            venue_streak_col = f'{venue_prefix}Streak_Venue'
-            entering_venue_streak = last_venue_match.get(venue_streak_col, 0)
-            venue_target = last_venue_match['Target']
-            is_home_venue = is_home # By definition
-
-            if venue_target == 1: current_venue_streak = 0
-            elif (is_home_venue and venue_target == 2) or (not is_home_venue and venue_target == 0):
-                current_venue_streak = entering_venue_streak + 1 if entering_venue_streak > 0 else 1
-            else:
-                current_venue_streak = entering_venue_streak - 1 if entering_venue_streak < 0 else -1
-            stats['Streak_Venue'] = current_venue_streak
-        else:
-            stats['Streak_Venue'] = 0
+        # Streak
+        stats['Streak'] = last_match.get(f'{prefix}Streak', 0)
 
         return stats
 
     def get_h2h_stats(self, home_team, away_team):
-        # Similar simplification: look up last H2H features
         if self.df is None:
             return {'H2H_Home_Wins_L5': 0, 'H2H_Away_Wins_L5': 0, 'H2H_Draws_L5': 0}
 
-        # Find last match between these two
         mask = (
             ((self.df['home_team'] == home_team) & (self.df['away_team'] == away_team)) |
             ((self.df['home_team'] == away_team) & (self.df['away_team'] == home_team))
@@ -1146,115 +1134,111 @@ class MatchOutcomePredictor:
 
         last_match = h2h_matches.iloc[-1]
 
-        if last_match['home_team'] == home_team:
-            return {
-                'H2H_Home_Wins_L5': last_match.get('H2H_Home_Wins_L5', 0),
-                'H2H_Away_Wins_L5': last_match.get('H2H_Away_Wins_L5', 0),
-                'H2H_Draws_L5': last_match.get('H2H_Draws_L5', 0)
-            }
-        else:
-            # Swapped
-            return {
-                'H2H_Home_Wins_L5': last_match.get('H2H_Away_Wins_L5', 0),
-                'H2H_Away_Wins_L5': last_match.get('H2H_Home_Wins_L5', 0),
-                'H2H_Draws_L5': last_match.get('H2H_Draws_L5', 0)
-            }
+        # Return columns directly if they exist
+        if 'H2H_Home_Wins_L5' in last_match:
+             # Check perspective
+            if last_match['home_team'] == home_team:
+                return {
+                    'H2H_Home_Wins_L5': last_match['H2H_Home_Wins_L5'],
+                    'H2H_Away_Wins_L5': last_match['H2H_Away_Wins_L5'],
+                    'H2H_Draws_L5': last_match['H2H_Draws_L5']
+                }
+            else:
+                return {
+                    'H2H_Home_Wins_L5': last_match['H2H_Away_Wins_L5'],
+                    'H2H_Away_Wins_L5': last_match['H2H_Home_Wins_L5'],
+                    'H2H_Draws_L5': last_match['H2H_Draws_L5']
+                }
+        return {'H2H_Home_Wins_L5': 0, 'H2H_Away_Wins_L5': 0, 'H2H_Draws_L5': 0}
 
     def predict_match(self, home_team, away_team, date_str=None):
         if self.model is None:
-            return {"error": "Model not loaded"}
+            return {"error": "Model not loaded", "home_win": 0.33, "draw": 0.33, "away_win": 0.33}
 
         if date_str is None:
             date = pd.Timestamp.now()
         else:
             date = pd.to_datetime(date_str)
 
-        # Get Stats
-        home_stats = self.get_recent_stats(home_team, date, is_home=True)
-        away_stats = self.get_recent_stats(away_team, date, is_home=False)
-        h2h_stats = self.get_h2h_stats(home_team, away_team)
+        # 1. Get Base Stats
+        h_stats = self.get_recent_stats(home_team, date, is_home=True)
+        a_stats = self.get_recent_stats(away_team, date, is_home=False)
+        h2h = self.get_h2h_stats(home_team, away_team)
 
-        # Prepare Input Vector
-        input_data = {
-            'Home_Avg_Sh_L5': home_stats['Avg_Sh_L5'],
-            'Home_Avg_SoT_L5': home_stats['Avg_SoT_L5'],
-            'Home_Avg_GF_L5': home_stats['Avg_GF_L5'],
-            'Home_Avg_GA_L5': home_stats['Avg_GA_L5'],
-            'Home_Avg_xG_L5': home_stats['Avg_xG_L5'],
-            'Home_Avg_Poss_L5': home_stats['Avg_Poss_L5'],
+        # 2. Calculate New Features (11-Feature Set)
 
-            'Away_Avg_Sh_L5': away_stats['Avg_Sh_L5'],
-            'Away_Avg_SoT_L5': away_stats['Avg_SoT_L5'],
-            'Away_Avg_GF_L5': away_stats['Avg_GF_L5'],
-            'Away_Avg_GA_L5': away_stats['Avg_GA_L5'],
-            'Away_Avg_xG_L5': away_stats['Avg_xG_L5'],
-            'Away_Avg_Poss_L5': away_stats['Avg_Poss_L5'],
+        # Elo
+        h_elo = self.elo_ratings.get(home_team, 1500)
+        a_elo = self.elo_ratings.get(away_team, 1500)
+        elo_diff = h_elo - a_elo
 
-            'H2H_Home_Wins_L5': h2h_stats['H2H_Home_Wins_L5'],
-            'H2H_Away_Wins_L5': h2h_stats['H2H_Away_Wins_L5'],
-            'H2H_Draws_L5': h2h_stats['H2H_Draws_L5'],
+        # Difference Metrics
+        xg_diff = h_stats['Avg_xG_L5'] - a_stats['Avg_xG_L5']
+        xga_diff = h_stats['Avg_xGA_L5'] - a_stats['Avg_xGA_L5']
+        sot_diff = h_stats['Avg_SoT_L5'] - a_stats['Avg_SoT_L5']
 
-            'Home_Streak': home_stats['Streak'],
-            'Away_Streak': away_stats['Streak'],
+        # Net Goals
+        h_net = h_stats['Avg_GF_L5'] - h_stats['Avg_GA_L5']
+        a_net = a_stats['Avg_GF_L5'] - a_stats['Avg_GA_L5']
+        net_goals_diff = h_net - a_net
 
-            'Home_Avg_Sh_Venue_L5': home_stats['Avg_Sh_Venue_L5'],
-            'Home_Avg_SoT_Venue_L5': home_stats['Avg_SoT_Venue_L5'],
-            'Home_Avg_GF_Venue_L5': home_stats['Avg_GF_Venue_L5'],
-            'Home_Avg_GA_Venue_L5': home_stats['Avg_GA_Venue_L5'],
-            'Home_Avg_xG_Venue_L5': home_stats['Avg_xG_Venue_L5'],
-            'Home_Avg_Poss_Venue_L5': home_stats['Avg_Poss_Venue_L5'],
-            'Home_Streak_Venue': home_stats['Streak_Venue'],
+        streak_diff = h_stats['Streak'] - a_stats['Streak']
 
-            'Away_Avg_Sh_Venue_L5': away_stats['Avg_Sh_Venue_L5'],
-            'Away_Avg_SoT_Venue_L5': away_stats['Avg_SoT_Venue_L5'],
-            'Away_Avg_GF_Venue_L5': away_stats['Avg_GF_Venue_L5'],
-            'Away_Avg_GA_Venue_L5': away_stats['Avg_GA_Venue_L5'],
-            'Away_Avg_xG_Venue_L5': away_stats['Avg_xG_Venue_L5'],
-            'Away_Avg_Poss_Venue_L5': away_stats['Avg_Poss_Venue_L5'],
-            'Away_Streak_Venue': away_stats['Streak_Venue']
+        # Rest Diff
+        rest_diff = h_stats['Rest_Days'] - a_stats['Rest_Days']
+
+        # Poss Diff
+        poss_diff = h_stats['Avg_Poss_L5'] - a_stats['Avg_Poss_L5']
+
+        # Conversion
+        h_conv = h_stats['Avg_GF_L5'] / max(h_stats['Avg_Sh_L5'], 1.0)
+        a_conv = a_stats['Avg_GF_L5'] / max(a_stats['Avg_Sh_L5'], 1.0)
+        conv_diff = h_conv - a_conv
+
+        # PPG Diff (Form)
+        h_ppg = h_stats['Points_L5_Sum'] / 5.0
+        a_ppg = a_stats['Points_L5_Sum'] / 5.0
+        ppg_diff = h_ppg - a_ppg
+
+        # H2H Ratios
+        total_h2h = h2h['H2H_Home_Wins_L5'] + h2h['H2H_Away_Wins_L5'] + h2h['H2H_Draws_L5'] + 0.01
+        h2h_dom = h2h['H2H_Home_Wins_L5'] / total_h2h
+        h2h_draw = h2h['H2H_Draws_L5'] / total_h2h
+
+        # 3. Construct Feature DataFrame (Order MUST match training)
+        features = {
+            'Elo_Diff': elo_diff,
+            'xG_Diff': xg_diff,
+            'xGA_Diff': xga_diff,
+            'SoT_Diff': sot_diff,
+            'Points_Per_Game_L5_Diff': ppg_diff,
+            'Net_Goals_Diff': net_goals_diff,
+            'Streak_Diff': streak_diff,
+            'Rest_Diff': rest_diff,
+            'Poss_Diff': poss_diff,
+            'Conversion_Diff': conv_diff,
+            'H2H_Home_Dominance': h2h_dom,
+            'H2H_Draw_Rate': h2h_draw
         }
 
-        # Encode Teams
+        X = pd.DataFrame([features])
+
+        # 4. Predict
         try:
-            input_data['HomeTeam_Code'] = self.team_encoder.transform([home_team])[0]
-        except:
-            input_data['HomeTeam_Code'] = -1 # Unknown
+            probs = self.model.predict_proba(X)[0]
+            # XGBoost classes: 0=Home, 1=Draw, 2=Away (Check training script class mapping!)
+            # Looking at training: Target is 0=Home, 1=Draw, 2=Away.
+            # But XGBoost `classes_` attribute will confirm.
+            # Usually sorted: [0, 1, 2] -> [Home, Draw, Away]
 
-        try:
-            input_data['AwayTeam_Code'] = self.team_encoder.transform([away_team])[0]
-        except:
-            input_data['AwayTeam_Code'] = -1
-
-        feature_order = [
-            'Home_Avg_Sh_L5', 'Home_Avg_Sh_Venue_L5',
-            'Home_Avg_SoT_L5', 'Home_Avg_SoT_Venue_L5',
-            'Home_Avg_GF_L5', 'Home_Avg_GF_Venue_L5',
-            'Home_Avg_GA_L5', 'Home_Avg_GA_Venue_L5',
-            'Home_Avg_xG_L5', 'Home_Avg_xG_Venue_L5',
-            'Home_Avg_Poss_L5', 'Home_Avg_Poss_Venue_L5',
-
-            'Away_Avg_Sh_L5', 'Away_Avg_Sh_Venue_L5',
-            'Away_Avg_SoT_L5', 'Away_Avg_SoT_Venue_L5',
-            'Away_Avg_GF_L5', 'Away_Avg_GF_Venue_L5',
-            'Away_Avg_GA_L5', 'Away_Avg_GA_Venue_L5',
-            'Away_Avg_xG_L5', 'Away_Avg_xG_Venue_L5',
-            'Away_Avg_Poss_L5', 'Away_Avg_Poss_Venue_L5',
-
-            'H2H_Home_Wins_L5', 'H2H_Away_Wins_L5', 'H2H_Draws_L5',
-            'Home_Streak', 'Away_Streak', 'Home_Streak_Venue', 'Away_Streak_Venue',
-            'HomeTeam_Code', 'AwayTeam_Code'
-        ]
-
-        X = pd.DataFrame([input_data])[feature_order]
-
-        # Predict
-        probs = self.model.predict_proba(X)[0]
-
-        return {
-            "home_win": float(probs[2]),
-            "draw": float(probs[1]),
-            "away_win": float(probs[0])
-        }
+            return {
+                "home_win": float(probs[0]),
+                "draw": float(probs[1]),
+                "away_win": float(probs[2])
+            }
+        except Exception as e:
+            print(f"Prediction error: {e}")
+            return {"home_win": 0.33, "draw": 0.33, "away_win": 0.33}
 
 if __name__ == "__main__":
     # Test

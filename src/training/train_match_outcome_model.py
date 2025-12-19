@@ -1,14 +1,22 @@
+"""
+Improved Match Outcome Model Training Script
+Uses refined 11-feature set with Elo as anchor
+"""
+
 import pandas as pd
+import numpy as np
 import xgboost as xgb
-from sklearn.ensemble import RandomForestClassifier, VotingClassifier
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import LabelEncoder
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.utils.class_weight import compute_sample_weight
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+from sklearn.model_selection import train_test_split, RandomizedSearchCV, StratifiedKFold
 import joblib
 import os
 
 def train_match_outcome_model():
-    print("Loading training data...")
+    print("=" * 60)
+    print("MATCH OUTCOME MODEL - REFINED 11-FEATURE SET")
+    print("=" * 60)
+
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     data_path = os.path.join(base_dir, "data", "processed", "training_data_match_outcome.csv")
 
@@ -16,94 +24,213 @@ def train_match_outcome_model():
         raise FileNotFoundError(f"Data file not found at {data_path}. Please run preprocessing first.")
 
     df = pd.read_csv(data_path)
-
-    # Sort by date to ensure time-based splitting if we wanted,
-    # but random split is often used in simple examples.
-    # For sports, time-series split is better.
     df['date'] = pd.to_datetime(df['date'])
     df = df.sort_values('date')
 
-    # Encode Teams
-    print("Encoding teams...")
-    le_home = LabelEncoder()
-    le_away = LabelEncoder()
+    print(f"\nTotal games: {len(df)}")
+    print("\nClass Distribution:")
+    print(df['Target'].value_counts().sort_index())
 
-    # Fit on all available teams to cover as much as possible
-    all_teams = pd.concat([df['home_team'], df['away_team']]).unique()
-    le_team = LabelEncoder()
-    le_team.fit(all_teams)
+    # =========================================================
+    # FEATURE ENGINEERING - User's Refined 11-Feature Set
+    # =========================================================
+    print("\nEngineering refined feature set...")
 
-    df['HomeTeam_Code'] = le_team.transform(df['home_team'])
-    df['AwayTeam_Code'] = le_team.transform(df['away_team'])
+    # --- 1. THE ANCHOR (Quality) ---
+    # Elo_Diff should already be in data from preprocessing
+    if 'Elo_Diff' not in df.columns:
+        print("WARNING: Elo_Diff not found. Run add_elo_to_training.py first!")
+        df['Elo_Diff'] = 0
 
-    # Define Features
-    # We use the rolling stats + H2H + Team Codes + Streak + Venue Stats
-    feature_cols = [col for col in df.columns if 'Avg' in col or 'H2H' in col or 'Code' in col or 'Streak' in col or 'Venue' in col]
+    # --- 2. UNDERLYING PERFORMANCE (The Engine) ---
+    df['xG_Diff'] = df['Home_Avg_xG_L5'] - df['Away_Avg_xG_L5']
 
-    if not feature_cols:
-        raise ValueError("No features found matching the selection criteria")
+    # xGA_Diff (proxy: use Goals Against as proxy for xGA)
+    df['xGA_Diff'] = df['Home_Avg_GA_L5'] - df['Away_Avg_GA_L5']
 
-    if 'Target' not in df.columns:
-        raise ValueError("Target column not found in data")
+    # Shots on Target difference
+    df['SoT_Diff'] = df['Home_Avg_SoT_L5'] - df['Away_Avg_SoT_L5']
 
-    print(f"Features: {feature_cols}")
+    # --- 3. ACTUAL RESULTS (The Scoreboard) ---
+    # Net goals difference: (GF-GA)_home - (GF-GA)_away
+    df['Home_Net_Goals'] = df['Home_Avg_GF_L5'] - df['Home_Avg_GA_L5']
+    df['Away_Net_Goals'] = df['Away_Avg_GF_L5'] - df['Away_Avg_GA_L5']
+    df['Net_Goals_Diff'] = df['Home_Net_Goals'] - df['Away_Net_Goals']
 
-    X = df[feature_cols]
+    # Streak difference
+    df['Streak_Diff'] = df['Home_Streak'] - df['Away_Streak']
+
+    # Points Per Game difference (From Preprocessing)
+    if 'Points_Per_Game_L5_Diff' not in df.columns:
+        print("WARNING: Points_Per_Game_L5_Diff not found (filling with 0)")
+        df['Points_Per_Game_L5_Diff'] = 0
+
+
+    # --- 4. CONTEXT & STYLE ---
+    # Rest days difference (TBD - using 0 as placeholder for now)
+    # TODO: Calculate from date difference between matches
+    df['Rest_Diff'] = 0
+
+    # Possession difference
+    df['Poss_Diff'] = df['Home_Avg_Poss_L5'] - df['Away_Avg_Poss_L5']
+
+    # Conversion difference (shooting efficiency)
+    df['Home_Conversion'] = df['Home_Avg_GF_L5'] / df['Home_Avg_Sh_L5'].replace(0, 1)
+    df['Away_Conversion'] = df['Away_Avg_GF_L5'] / df['Away_Avg_Sh_L5'].replace(0, 1)
+    df['Conversion_Diff'] = df['Home_Conversion'] - df['Away_Conversion']
+
+    # --- 5. HISTORY ---
+    # H2H ratios
+    total_h2h = df['H2H_Home_Wins_L5'] + df['H2H_Away_Wins_L5'] + df['H2H_Draws_L5'] + 0.01
+    df['H2H_Home_Dominance'] = df['H2H_Home_Wins_L5'] / total_h2h
+    df['H2H_Draw_Rate'] = df['H2H_Draws_L5'] / total_h2h
+
+    # =========================================================
+    # FEATURE SELECTION - Full 12 Features (Added PPG Form)
+    # =========================================================
+    feature_cols = [
+        # 1. Anchor (Quality)
+        'Elo_Diff',
+
+        # 2. Performance Engine
+        'xG_Diff',          # Attack quality (~15%)
+        'xGA_Diff',         # Defense solidity (~10%)
+        'SoT_Diff',         # Pressure/intensity (~8%)
+
+        # 3. Form & Results (Crucial Link)
+        'Points_Per_Game_L5_Diff', # Form Momentum (New!)
+        'Net_Goals_Diff',   # Killer instinct (~12%)
+        'Streak_Diff',      # Momentum (~5%)
+
+        # 4. Context
+        'Rest_Diff',        # Fatigue
+        'Poss_Diff',        # Style/tempo (~5%)
+        'Conversion_Diff',  # Finishing luck (~4%)
+
+        # 5. History
+        'H2H_Home_Dominance',  # (~6%)
+        'H2H_Draw_Rate',       # Helps predict draws
+    ]
+
+    print(f"\nFeatures ({len(feature_cols)}):")
+    for i, f in enumerate(feature_cols, 1):
+        print(f"  {i}. {f}")
+
+    # =========================================================
+    # PREPARE DATA
+    # =========================================================
+    X = df[feature_cols].copy()
     y = df['Target']
 
-    # Check for missing values
+    # Handle missing values
     if X.isnull().any().any():
-        print(f"Warning: Missing values detected in features. Rows with NaN: {X.isnull().any(axis=1).sum()}")
-        X = X.fillna(X.mean())  # or drop: X = X.dropna()
+        print(f"\nFilling {X.isnull().sum().sum()} missing values with 0")
+        X = X.fillna(0)
 
-    if y.isnull().any():
-        raise ValueError(f"Target contains {y.isnull().sum()} missing values")
+    # Time-based split (80/20)
+    split_idx = int(len(df) * 0.8)
+    X_train, X_test = X.iloc[:split_idx], X.iloc[split_idx:]
+    y_train, y_test = y.iloc[:split_idx], y.iloc[split_idx:]
 
-    # Split Data (Time-based split: Train on past, Test on future)
-    # Let's use last 20% for testing
-    split_index = int(len(df) * 0.8)
-    X_train, X_test = X.iloc[:split_index], X.iloc[split_index:]
-    y_train, y_test = y.iloc[:split_index], y.iloc[split_index:]
+    print(f"\nTrain: {len(X_train)}, Test: {len(X_test)}")
+    print(f"Train distribution: {y_train.value_counts().sort_index().to_dict()}")
+    print(f"Test distribution: {y_test.value_counts().sort_index().to_dict()}")
 
-    print(f"Training set size: {X_train.shape}")
-    print(f"Test set size: {X_test.shape}")
+    # =========================================================
+    # HYPERPARAMETER OPTIMIZATION
+    # =========================================================
+    print("\nRunning Hyperparameter Optimization (RandomizedSearch)...")
 
-    # Initialize Models
-    print("Initializing models...")
-    rf_model = RandomForestClassifier(n_estimators=100, random_state=42)
-    xgb_model = xgb.XGBClassifier(use_label_encoder=False, eval_metric='mlogloss', random_state=42)
-    lr_model = LogisticRegression(multi_class='multinomial', solver='lbfgs', max_iter=1000, random_state=42)
+    # Define weighting strategy
+    # "balanced" often helps, or we can let the search tune scale_pos_weight for binary,
+    # but for multi-class XGBoost, weights are passed via fit()
+    sample_weights_train = compute_sample_weight(class_weight='balanced', y=y_train)
 
-    # Ensemble
-    ensemble_model = VotingClassifier(
-        estimators=[
-            ('xgb', xgb_model),
-            ('rf', rf_model),
-            ('lr', lr_model)
-        ],
-        voting='soft'
+    # Parameter grid
+    param_dist = {
+        'n_estimators': [100, 200, 300, 400],
+        'max_depth': [3, 4, 5, 6],
+        'learning_rate': [0.01, 0.03, 0.05, 0.1],
+        'min_child_weight': [1, 3, 5, 7],
+        'subsample': [0.6, 0.7, 0.8, 0.9],
+        'colsample_bytree': [0.6, 0.7, 0.8, 0.9],
+        'gamma': [0, 0.1, 0.2, 0.3],
+        'reg_alpha': [0, 0.01, 0.1, 1],
+        'reg_lambda': [0.1, 1, 3, 5]
+    }
+
+    xgb_clf = xgb.XGBClassifier(
+        objective='multi:softprob',
+        num_class=3,
+        eval_metric='mlogloss',
+        seed=42,
+        n_jobs=-1
     )
 
-    # Train
-    print("Training ensemble model...")
-    ensemble_model.fit(X_train, y_train)
+    # Stratified K-Fold for better validation accuracy
+    cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
 
-    # Evaluate
-    print("Evaluating model...")
-    y_pred = ensemble_model.predict(X_test)
+    random_search = RandomizedSearchCV(
+        estimator=xgb_clf,
+        param_distributions=param_dist,
+        n_iter=20,  # 20 iterations to keep it reasonably fast
+        scoring='accuracy',
+        cv=cv,
+        verbose=1,
+        random_state=42,
+        n_jobs=-1
+    )
+
+    # Fit search (We can't easily pass sample_weights to CV split in standard sklearn API
+    # without fit_params for each split, but we can pass it globally if supported.
+    # XGBClassifier supports sample_weight in fit. RandomizedSearch passes kwargs to fit.)
+
+    random_search.fit(X_train, y_train, sample_weight=sample_weights_train)
+
+    print("\nBest Parameters found:")
+    print(random_search.best_params_)
+    print(f"Best CV Accuracy: {random_search.best_score_:.4f}")
+
+    # Use best model
+    model = random_search.best_estimator_
+
+    # =========================================================
+    # EVALUATION
+    # =========================================================
+    print("\n" + "=" * 60)
+    print("EVALUATION RESULTS")
+    print("=" * 60)
+
+    y_pred = model.predict(X_test)
     accuracy = accuracy_score(y_test, y_pred)
-    print(f"Accuracy: {accuracy:.4f}")
-    print("Classification Report:")
-    print(classification_report(y_test, y_pred))
 
-    # Save Model and Encoder
+    print(f"\n**Overall Accuracy: {accuracy:.4f}**")
+    print("\nClassification Report:")
+    print(classification_report(y_test, y_pred, target_names=['Home Win', 'Draw', 'Away Win']))
+
+    print("\nConfusion Matrix:")
+    print(confusion_matrix(y_test, y_pred))
+
+    # Feature importance
+    print("\nFeature Importances:")
+    importances = pd.DataFrame({
+        'Feature': feature_cols,
+        'Importance': model.feature_importances_
+    }).sort_values('Importance', ascending=False)
+
+    for _, row in importances.iterrows():
+        bar = '█' * int(row['Importance'] * 50)
+        print(f"  {row['Feature']:20s} {row['Importance']:.3f} {bar}")
+
+    # =========================================================
+    # SAVE MODEL
+    # =========================================================
     models_dir = os.path.join(base_dir, "models")
     os.makedirs(models_dir, exist_ok=True)
 
-    joblib.dump(ensemble_model, os.path.join(models_dir, "match_outcome_model.pkl"), compress=3)
-    joblib.dump(le_team, os.path.join(models_dir, "team_label_encoder.pkl"), compress=3)
+    joblib.dump(model, os.path.join(models_dir, "match_outcome_model.pkl"), compress=3)
+    print(f"\nModel saved to {models_dir}/match_outcome_model.pkl")
 
-    print("Model and encoders saved.")
 
 if __name__ == "__main__":
     train_match_outcome_model()
