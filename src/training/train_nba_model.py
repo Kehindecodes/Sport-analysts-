@@ -26,6 +26,20 @@ except FileNotFoundError:
 # Create 'Net_Rtg_Diff' derived from Off and Def (interaction feature)
 df['Net_Rtg_Diff'] = df['Off_Rtg_Diff'] - df['Def_Rtg_Diff']
 
+# NEW: Create 3P_Dependency feature (3PA / FGA) for both teams
+# This measures how reliant each team is on 3-point shooting
+if 'HOME_FG3A' in df.columns and 'HOME_FGA' in df.columns:
+    df['HOME_3P_DEP'] = df['HOME_FG3A'] / df['HOME_FGA'].clip(lower=1)
+    df['AWAY_3P_DEP'] = df['AWAY_FG3A'] / df['AWAY_FGA'].clip(lower=1)
+    df['3P_Dep_Diff'] = df['HOME_3P_DEP'] - df['AWAY_3P_DEP']
+    has_3p_dep = True
+    print("Added 3P_Dependency feature: 3P_Dep_Diff")
+else:
+    # Fall back - calculate from rolling averages if available
+    df['3P_Dep_Diff'] = 0  # Will be recalculated after data refetch
+    has_3p_dep = False
+    print("Warning: FG3A not available. 3P_Dependency set to 0. Re-fetch data to include.")
+
 # REFINED SPREAD FEATURES (ordered by expected importance)
 training_features = [
     'Net_Rtg_Diff',          # ~25-30% - Best single measure of team strength (pace-adjusted)
@@ -38,6 +52,7 @@ training_features = [
     'Off_RTG_STD_Combined',  # ~5% - Volatility tells model team is unpredictable
     'B2B_Combined',          # ~5% - Extreme fatigue flag (3rd game in 4 nights)
     'Pace_Diff',             # ~4% - Fast vs slow clash. Helps predict game flow.
+    '3P_Dep_Diff',           # NEW: 3-point dependency difference
 ]
 
 # Filter out any NaNs just in case

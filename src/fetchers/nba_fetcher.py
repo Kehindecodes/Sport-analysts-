@@ -60,14 +60,14 @@ def raw_to_game_df(full_df):
         'PTS': 'HOME_PTS', 'OFF_RTG': 'HOME_OFF_RTG', 'POSS': 'HOME_POSS',
         'TOV': 'HOME_TOV', 'OREB': 'HOME_OREB', 'DREB': 'HOME_DREB', 'REB': 'HOME_REB',
         'FTA': 'HOME_FTA', 'FGA': 'HOME_FGA',
-        'FGM': 'HOME_FGM', 'FG3M': 'HOME_FG3M'  # NEW: For eFG% calculation
+        'FGM': 'HOME_FGM', 'FG3M': 'HOME_FG3M', 'FG3A': 'HOME_FG3A'  # Added FG3A for 3P dependency
     }
     away_rename = {
         'TEAM_ID': 'AWAY_TEAM_ID', 'TEAM_ABBREVIATION': 'AWAY_TEAM',
         'PTS': 'AWAY_PTS', 'OFF_RTG': 'AWAY_OFF_RTG', 'POSS': 'AWAY_POSS',
         'TOV': 'AWAY_TOV', 'OREB': 'AWAY_OREB', 'DREB': 'AWAY_DREB', 'REB': 'AWAY_REB',
         'FTA': 'AWAY_FTA', 'FGA': 'AWAY_FGA',
-        'FGM': 'AWAY_FGM', 'FG3M': 'AWAY_FG3M'  # NEW: For eFG% calculation
+        'FGM': 'AWAY_FGM', 'FG3M': 'AWAY_FG3M', 'FG3A': 'AWAY_FG3A'  # Added FG3A for 3P dependency
     }
 
     home_df = home_df.rename(columns=home_rename)
