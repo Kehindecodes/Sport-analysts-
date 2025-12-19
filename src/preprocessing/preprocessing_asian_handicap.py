@@ -1,208 +1,275 @@
 """
-Preprocessing script for Asian Handicap prediction.
-Target: Goal Difference (Home Goals - Away Goals)
-Features: xG_Diff, Shot_Volume, Possession, Form metrics
+Asian Handicap Preprocessing - With Poisson Expected Margin
+Uses historical_schedules.csv (8K+ matches) with advanced features.
+Target: Goal Difference (Home - Away)
 """
 
 import pandas as pd
 import numpy as np
 import os
-from pathlib import Path
-
 
 def load_data():
-    """Load schedule and team stats from all league directories."""
-    base_dir = Path(__file__).parent.parent / "data" / "raw"
+    """Load schedule and Elo ratings."""
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    processed_dir = os.path.join(base_dir, "data", "processed")
 
-    all_schedules = []
-    all_shooting = []
-    all_possession = []
+    # Load historical schedules
+    historical_path = os.path.join(processed_dir, "historical_schedules.csv")
+    if os.path.exists(historical_path):
+        print(f"Loading from {historical_path}...")
+        schedule = pd.read_csv(historical_path)
+        if 'Home_Team' in schedule.columns:
+            schedule = schedule.rename(columns={'Home_Team': 'home_team', 'Away_Team': 'away_team'})
+        print(f"Loaded {len(schedule)} historical matches")
+    else:
+        raise FileNotFoundError(f"Historical schedules not found at {historical_path}")
 
-    league_dirs = [d for d in base_dir.iterdir() if d.is_dir()]
-    print(f"Found league directories: {[d.name for d in league_dirs]}")
+    # Load Elo ratings
+    elo_path = os.path.join(processed_dir, "current_elo_ratings.csv")
+    elo_df = pd.DataFrame()
+    if os.path.exists(elo_path):
+        elo_df = pd.read_csv(elo_path)
+        print(f"Loaded {len(elo_df)} Elo ratings")
 
-    for league_dir in league_dirs:
-        # Load schedule
-        schedule_path = league_dir / "schedule.csv"
-        if schedule_path.exists():
-            df = pd.read_csv(schedule_path)
-            df['league'] = league_dir.name
-            all_schedules.append(df)
-            print(f"Loaded schedule for {league_dir.name}: {len(df)} rows")
-
-        # Load shooting stats (for shots data)
-        shooting_path = league_dir / "team_shooting_stats.csv"
-        if shooting_path.exists():
-            shooting = pd.read_csv(shooting_path)
-            shooting['league'] = league_dir.name
-            all_shooting.append(shooting)
-            print(f"Loaded shooting for {league_dir.name}: {len(shooting)} rows")
-
-        # Load possession stats
-        poss_path = league_dir / "team_possession_stats.csv"
-        if poss_path.exists():
-            poss = pd.read_csv(poss_path)
-            poss['league'] = league_dir.name
-            all_possession.append(poss)
-
-    if not all_schedules:
-        raise FileNotFoundError("No schedule data found")
-
-    schedule = pd.concat(all_schedules, ignore_index=True)
-    shooting = pd.concat(all_shooting, ignore_index=True) if all_shooting else None
-    possession = pd.concat(all_possession, ignore_index=True) if all_possession else None
-
-    print(f"Total schedule rows: {len(schedule)}")
-
-    return schedule, shooting, possession
+    return schedule, elo_df
 
 
-def parse_score(score_str):
-    """Parse score string like '2-1' into (home_goals, away_goals)"""
-    if pd.isna(score_str):
-        return None, None
-    score_str = str(score_str).replace('–', '-').replace('—', '-')
-    try:
-        h, a = score_str.split('-')
-        return int(h.strip()), int(a.strip())
-    except:
-        return None, None
+def calculate_poisson_margin(df):
+    """
+    Calculate Poisson-based expected margin using attack/defense ratings.
+    Expected Margin = Exp_Home_Goals - Exp_Away_Goals
+    """
+    print("\nCalculating Poisson Expected Margin...")
+
+    df = df.copy()
+
+    # 1. Calculate League Averages per season
+    df['season_league'] = df['league'].astype(str) + '_' + df['season'].astype(str)
+
+    league_stats = df.groupby('season_league').agg({
+        'home_score': 'mean',
+        'away_score': 'mean'
+    }).rename(columns={'home_score': 'League_Avg_Home_Goals', 'away_score': 'League_Avg_Away_Goals'})
+
+    df = df.merge(league_stats, on='season_league', how='left')
+
+    # Fill with overall average if missing
+    df['League_Avg_Home_Goals'] = df['League_Avg_Home_Goals'].fillna(df['home_score'].mean())
+    df['League_Avg_Away_Goals'] = df['League_Avg_Away_Goals'].fillna(df['away_score'].mean())
+
+    # League average margin (home advantage baseline)
+    df['league_avg_margin'] = df['League_Avg_Home_Goals'] - df['League_Avg_Away_Goals']
+
+    # 2. Calculate Team Strengths (Season-to-Date Expanding Window)
+    df = df.sort_values('date')
+
+    # Home team's home form
+    home_stats = df.groupby(['season_league', 'home_team']).apply(
+        lambda x: x[['home_score', 'away_score']].expanding().mean().shift(1),
+        include_groups=False
+    ).reset_index(level=[0,1], drop=True)
+    df['Home_Avg_GF_Home'] = home_stats['home_score']
+    df['Home_Avg_GA_Home'] = home_stats['away_score']
+
+    # Away team's away form
+    away_stats = df.groupby(['season_league', 'away_team']).apply(
+        lambda x: x[['away_score', 'home_score']].expanding().mean().shift(1),
+        include_groups=False
+    ).reset_index(level=[0,1], drop=True)
+    df['Away_Avg_GF_Away'] = away_stats['away_score']
+    df['Away_Avg_GA_Away'] = away_stats['home_score']
+
+    # Fill NaNs with league average
+    df['Home_Avg_GF_Home'] = df['Home_Avg_GF_Home'].fillna(df['League_Avg_Home_Goals'])
+    df['Home_Avg_GA_Home'] = df['Home_Avg_GA_Home'].fillna(df['League_Avg_Away_Goals'])
+    df['Away_Avg_GF_Away'] = df['Away_Avg_GF_Away'].fillna(df['League_Avg_Away_Goals'])
+    df['Away_Avg_GA_Away'] = df['Away_Avg_GA_Away'].fillna(df['League_Avg_Home_Goals'])
+
+    # 3. Calculate Attack & Defense Ratings
+    df['Home_Att_Strength'] = np.where(
+        df['League_Avg_Home_Goals'] > 0,
+        df['Home_Avg_GF_Home'] / df['League_Avg_Home_Goals'],
+        1.0
+    )
+    df['Away_Def_Strength'] = np.where(
+        df['League_Avg_Home_Goals'] > 0,
+        df['Away_Avg_GA_Away'] / df['League_Avg_Home_Goals'],
+        1.0
+    )
+    df['Away_Att_Strength'] = np.where(
+        df['League_Avg_Away_Goals'] > 0,
+        df['Away_Avg_GF_Away'] / df['League_Avg_Away_Goals'],
+        1.0
+    )
+    df['Home_Def_Strength'] = np.where(
+        df['League_Avg_Away_Goals'] > 0,
+        df['Home_Avg_GA_Home'] / df['League_Avg_Away_Goals'],
+        1.0
+    )
+
+    # 4. Calculate Poisson Expected Goals
+    df['Exp_Home_Goals'] = df['League_Avg_Home_Goals'] * df['Home_Att_Strength'] * df['Away_Def_Strength']
+    df['Exp_Away_Goals'] = df['League_Avg_Away_Goals'] * df['Away_Att_Strength'] * df['Home_Def_Strength']
+
+    # Clip extreme values
+    df['Exp_Home_Goals'] = df['Exp_Home_Goals'].clip(0.3, 4.0)
+    df['Exp_Away_Goals'] = df['Exp_Away_Goals'].clip(0.3, 4.0)
+
+    # 5. POISSON EXPECTED MARGIN (Home - Away)
+    df['poisson_margin'] = df['Exp_Home_Goals'] - df['Exp_Away_Goals']
+
+    print(f"  Poisson Margin: mean={df['poisson_margin'].mean():.3f}, std={df['poisson_margin'].std():.3f}")
+
+    return df
 
 
 def preprocess_asian_handicap():
-    """Preprocess data for Asian Handicap prediction."""
+    schedule, elo_df = load_data()
 
-    schedule, shooting, possession = load_data()
-
-    # Filter completed matches
+    # Clean Schedule
     schedule = schedule[schedule['score'].notna()]
 
-    # Parse scores
-    schedule[['home_score', 'away_score']] = schedule['score'].apply(
-        lambda x: pd.Series(parse_score(x))
-    )
-    schedule = schedule[schedule['home_score'].notna()]
+    def parse_score(score_str):
+        if pd.isna(score_str): return None, None
+        score_str = str(score_str).replace('–', '-').replace('—', '-')
+        try:
+            h, a = score_str.split('-')
+            return int(h), int(a)
+        except:
+            return None, None
 
-    # Filter valid dates
-    schedule = schedule[schedule['date'].str.match(r'^\d{4}-\d{2}-\d{2}$', na=False)]
-    schedule['date'] = pd.to_datetime(schedule['date'])
+    schedule[['home_score', 'away_score']] = schedule['score'].apply(lambda x: pd.Series(parse_score(x)))
+    schedule = schedule[schedule['home_score'].notna()]
+    schedule['date'] = pd.to_datetime(schedule['date'], format='mixed', errors='coerce')
+    schedule = schedule[schedule['date'].notna()]
     schedule = schedule.sort_values('date')
 
-    # TARGET: Goal Difference (Home - Away)
+    # Target: Goal Difference (Home - Away)
     schedule['goal_difference'] = schedule['home_score'] - schedule['away_score']
 
-    # Create team-match level data
+    print(f"Total completed matches: {len(schedule)}")
+    print(f"Avg Goal Difference: {schedule['goal_difference'].mean():.2f}")
+
+    # === POISSON EXPECTED MARGIN ===
+    schedule = calculate_poisson_margin(schedule)
+
+    # === TEAM-LEVEL ROLLING STATS ===
     home_df = schedule[['date', 'home_team', 'away_team', 'home_score', 'away_score',
-                         'home_xg', 'away_xg', 'league']].copy()
+                        'home_xg', 'away_xg', 'goal_difference', 'league']].copy()
     home_df.columns = ['date', 'team', 'opponent', 'goals_for', 'goals_against',
-                       'xg_for', 'xg_against', 'league']
+                       'xg_for', 'xg_against', 'goal_diff', 'league']
     home_df['is_home'] = 1
 
     away_df = schedule[['date', 'away_team', 'home_team', 'away_score', 'home_score',
-                         'away_xg', 'home_xg', 'league']].copy()
+                        'away_xg', 'home_xg', 'goal_difference', 'league']].copy()
     away_df.columns = ['date', 'team', 'opponent', 'goals_for', 'goals_against',
-                       'xg_for', 'xg_against', 'league']
+                       'xg_for', 'xg_against', 'goal_diff', 'league']
+    away_df['goal_diff'] = -away_df['goal_diff']  # Flip for away team perspective
     away_df['is_home'] = 0
 
     team_matches = pd.concat([home_df, away_df]).sort_values(['team', 'date'])
 
-    # Calculate Rolling Stats
+    # Rolling Stats
     def get_rolling_stats(group):
-        # First calculate raw metrics that we need
-        group['goal_diff_raw'] = group['goals_for'] - group['goals_against']
-        group['xg_diff_raw'] = group['xg_for'] - group['xg_against']
-
-        # Now shift for rolling calculations (exclude current match)
         shifted = group.shift(1)
-
-        # xG metrics (Last 6)
-        group['xg_last6'] = shifted['xg_for'].rolling(window=6, min_periods=1).mean()
-        group['xga_last6'] = shifted['xg_against'].rolling(window=6, min_periods=1).mean()
-
-        # Goals metrics (Last 5)
-        group['goals_last5'] = shifted['goals_for'].rolling(window=5, min_periods=1).mean()
+        # xG stats
+        group['xg_last5'] = shifted['xg_for'].rolling(window=5, min_periods=1).mean()
+        group['xga_last5'] = shifted['xg_against'].rolling(window=5, min_periods=1).mean()
+        group['xg_diff_last5'] = group['xg_last5'] - group['xga_last5']
+        # Goals stats
+        group['goals_for_last5'] = shifted['goals_for'].rolling(window=5, min_periods=1).mean()
         group['goals_against_last5'] = shifted['goals_against'].rolling(window=5, min_periods=1).mean()
-
-        # Goal Difference Trend (using the raw calc from shifted data)
-        group['goal_diff_last5'] = shifted['goal_diff_raw'].rolling(window=5, min_periods=1).mean()
-
-        # xG Difference (Key feature for handicap)
-        group['xg_diff_last6'] = shifted['xg_diff_raw'].rolling(window=6, min_periods=1).mean()
-
-        # Volatility (std of goals scored)
-        group['goals_std'] = shifted['goals_for'].rolling(window=5, min_periods=2).std().fillna(0)
-
-        # Form: Weighted recent results - average goal diff in last 3
-        group['form_last3'] = shifted['goal_diff_raw'].rolling(window=3, min_periods=1).mean()
-
+        group['goal_diff_last5'] = shifted['goal_diff'].rolling(window=5, min_periods=1).mean()
+        # Volatility
+        group['goals_volatility'] = shifted['goal_diff'].rolling(window=5, min_periods=2).std()
+        # Form (points-like)
+        group['form_last3'] = shifted['goal_diff'].clip(-1, 1).rolling(window=3, min_periods=1).sum()
         return group
 
     team_matches = team_matches.groupby('team', group_keys=False).apply(get_rolling_stats)
 
-    # Prepare Home Features
-    home_cols = ['date', 'team', 'xg_last6', 'xga_last6', 'goals_last5',
-                 'goals_against_last5', 'goal_diff_last5', 'xg_diff_last6',
-                 'goals_std', 'form_last3', 'league']
-    home_feats = team_matches[team_matches['is_home'] == 1][home_cols].copy()
-    home_feats.columns = ['date', 'home_team', 'home_xg_last6', 'home_xga_last6',
-                          'home_goals_last5', 'home_ga_last5', 'home_goal_diff_last5',
-                          'home_xg_diff_last6', 'home_goals_std', 'home_form_last3', 'league']
+    # === ASSEMBLE FINAL FEATURES ===
+    home_feats = team_matches[team_matches['is_home'] == 1][[
+        'date', 'team', 'xg_last5', 'xga_last5', 'xg_diff_last5', 'goals_for_last5',
+        'goals_against_last5', 'goal_diff_last5', 'goals_volatility', 'form_last3', 'league'
+    ]].copy()
+    home_feats.columns = ['date', 'home_team', 'home_xg_L5', 'home_xga_L5', 'home_xg_diff_L5',
+                          'home_gf_L5', 'home_ga_L5', 'home_gd_L5', 'home_volatility',
+                          'home_form', 'league']
 
-    # Prepare Away Features
-    away_cols = ['date', 'team', 'xg_last6', 'xga_last6', 'goals_last5',
-                 'goals_against_last5', 'goal_diff_last5', 'xg_diff_last6',
-                 'goals_std', 'form_last3']
-    away_feats = team_matches[team_matches['is_home'] == 0][away_cols].copy()
-    away_feats.columns = ['date', 'away_team', 'away_xg_last6', 'away_xga_last6',
-                          'away_goals_last5', 'away_ga_last5', 'away_goal_diff_last5',
-                          'away_xg_diff_last6', 'away_goals_std', 'away_form_last3']
+    away_feats = team_matches[team_matches['is_home'] == 0][[
+        'date', 'team', 'xg_last5', 'xga_last5', 'xg_diff_last5', 'goals_for_last5',
+        'goals_against_last5', 'goal_diff_last5', 'goals_volatility', 'form_last3'
+    ]].copy()
+    away_feats.columns = ['date', 'away_team', 'away_xg_L5', 'away_xga_L5', 'away_xg_diff_L5',
+                          'away_gf_L5', 'away_ga_L5', 'away_gd_L5', 'away_volatility',
+                          'away_form']
 
-    # Merge into schedule
-    if 'league' in home_feats.columns and 'league' in schedule.columns:
-        home_feats = home_feats.drop(columns=['league'])
-
-    final_df = schedule.merge(home_feats, on=['date', 'home_team'], how='inner')
+    # Merge into schedule (which has Poisson features)
+    final_df = schedule.merge(home_feats.drop(columns=['league']), on=['date', 'home_team'], how='inner')
     final_df = final_df.merge(away_feats, on=['date', 'away_team'], how='inner')
 
-    # Create DIFFERENCE Features (Home - Away perspective)
-    final_df['xg_diff_rolling'] = final_df['home_xg_diff_last6'] - final_df['away_xg_diff_last6']
-    final_df['goals_diff_rolling'] = final_df['home_goal_diff_last5'] - final_df['away_goal_diff_last5']
-    final_df['form_diff'] = final_df['home_form_last3'] - final_df['away_form_last3']
-    final_df['attack_diff'] = final_df['home_goals_last5'] - final_df['away_ga_last5']  # Home attack vs Away defense
-    final_df['defense_diff'] = final_df['away_goals_last5'] - final_df['home_ga_last5']  # Away attack vs Home defense
-    final_df['volatility_combined'] = final_df['home_goals_std'] + final_df['away_goals_std']
+    # === CREATE FEATURES ===
 
-    # Home Advantage Feature
-    final_df['is_home'] = 1
+    # 1. Poisson Expected Margin (THE KEY FEATURE)
+    final_df['poisson_margin'] = final_df['poisson_margin'].fillna(0)
 
-    # Fill NA
+    # 2. League average margin (home advantage baseline)
+    final_df['league_avg_margin'] = final_df['league_avg_margin'].fillna(0.3)
+
+    # 3. xG Difference (home xG_diff - away xG_diff)
+    final_df['xg_diff_combined'] = final_df['home_xg_diff_L5'].fillna(0) - final_df['away_xg_diff_L5'].fillna(0)
+
+    # 4. Goal Diff combined
+    final_df['gd_combined'] = final_df['home_gd_L5'].fillna(0) - final_df['away_gd_L5'].fillna(0)
+
+    # 5. Form difference
+    final_df['form_diff'] = final_df['home_form'].fillna(0) - final_df['away_form'].fillna(0)
+
+    # 6. Attack difference (home attack vs away attack)
+    final_df['attack_diff'] = final_df['home_gf_L5'].fillna(0) - final_df['away_gf_L5'].fillna(0)
+
+    # 7. Defense difference (home defense vs away defense - inverted)
+    final_df['defense_diff'] = final_df['away_ga_L5'].fillna(0) - final_df['home_ga_L5'].fillna(0)
+
+    # 8. Combined volatility
+    final_df['combined_volatility'] = (final_df['home_volatility'].fillna(0) +
+                                       final_df['away_volatility'].fillna(0)) / 2
+
+    # 9. Elo features (CRITICAL for handicap)
+    if len(elo_df) > 0:
+        elo_dict = dict(zip(elo_df['Team'], elo_df['Elo']))
+        final_df['home_elo'] = final_df['home_team'].map(elo_dict).fillna(1500)
+        final_df['away_elo'] = final_df['away_team'].map(elo_dict).fillna(1500)
+        final_df['elo_diff'] = final_df['home_elo'] - final_df['away_elo']
+        # Convert Elo diff to expected margin (Elo diff / 400 ~ win prob, convert to margin)
+        final_df['elo_expected_margin'] = final_df['elo_diff'] / 400 * 1.5  # Approximate
+    else:
+        final_df['elo_diff'] = 0
+        final_df['elo_expected_margin'] = 0
+
+    # Fill NAs
     final_df = final_df.fillna(0)
 
-    # Standardize League Names
-    league_map = {
-        'FRA-Ligue 1': 'FRA_Ligue_1',
-        'ESP-La Liga': 'ESP_La_Liga',
-        'GER-Bundesliga': 'GER_Bundesliga',
-        'ENG-Premier League': 'ENG_Premier_League',
-        'ITA-Serie A': 'ITA_Serie_A'
-    }
-    final_df['league'] = final_df['league'].replace(league_map)
-
     # Drop duplicates
-    before_dedup = len(final_df)
-    final_df = final_df.drop_duplicates()
-    print(f"Dropped {before_dedup - len(final_df)} duplicate rows.")
+    final_df = final_df.drop_duplicates(subset=['date', 'home_team', 'away_team'], keep='last')
+
+    print(f"\nFinal training data: {len(final_df)} matches")
 
     # Save
-    base_dir = Path(__file__).parent.parent
-    output_path = base_dir / "data" / "processed" / "training_data_asian_handicap.csv"
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    output_path = os.path.join(base_dir, "data", "processed", "training_data_asian_handicap.csv")
     final_df.to_csv(output_path, index=False)
-    print(f"Saved Asian Handicap training data to {output_path}")
-    print(f"Total rows: {len(final_df)}")
-    print(f"Target (goal_difference) distribution:")
-    print(final_df['goal_difference'].describe())
-    print(f"\nColumns: {final_df.columns.tolist()}")
+    print(f"Saved to {output_path}")
 
+    # Print feature summary
+    print("\n=== FEATURE SUMMARY ===")
+    features = ['poisson_margin', 'elo_diff', 'elo_expected_margin', 'xg_diff_combined',
+                'gd_combined', 'form_diff', 'attack_diff', 'defense_diff',
+                'combined_volatility', 'league_avg_margin']
+    for f in features:
+        if f in final_df.columns:
+            print(f"  {f}: mean={final_df[f].mean():.3f}, std={final_df[f].std():.3f}")
 
 if __name__ == "__main__":
     preprocess_asian_handicap()
