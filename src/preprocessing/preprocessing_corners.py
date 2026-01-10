@@ -105,10 +105,10 @@ def preprocess_corners():
 
     # Parse Score
     if 'home_score' not in schedule.columns or 'away_score' not in schedule.columns:
-        schedule[['home_score', 'away_score']] = schedule['score'].str.split('–', expand=True)
+        schedule[['home_score', 'away_score']] = schedule['score'].astype(str).str.split('–', expand=True)
         mask = schedule['home_score'].isna() | (schedule['home_score'] == schedule['score'])
         if mask.any():
-             schedule.loc[mask, ['home_score', 'away_score']] = schedule.loc[mask, 'score'].str.split('-', expand=True)
+             schedule.loc[mask, ['home_score', 'away_score']] = schedule.loc[mask, 'score'].astype(str).str.split('-', expand=True)
 
         schedule['home_score'] = pd.to_numeric(schedule['home_score'], errors='coerce')
         schedule['away_score'] = pd.to_numeric(schedule['away_score'], errors='coerce')
@@ -122,7 +122,8 @@ def preprocess_corners():
     def merge_stats(base_df, stats_df, suffix):
         if stats_df.empty: return base_df
         if 'date' in stats_df.columns:
-            stats_df['date'] = pd.to_datetime(stats_df['date'])
+            stats_df['date'] = pd.to_datetime(stats_df['date'], errors='coerce')
+            stats_df = stats_df.dropna(subset=['date'])
 
         # Merge
         merged = base_df.merge(stats_df, on=['date', 'team'], how='left', suffixes=('', suffix))

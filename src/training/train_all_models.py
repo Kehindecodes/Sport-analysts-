@@ -36,6 +36,9 @@ def main():
     # 6. Train Match Outcome Model
     run_script("train_match_outcome_model.py")
 
+    # 7. Train Asian Handicap Model
+    run_script("train_asian_handicap_model.py")
+
     print("==================================================")
     print("All models retrained successfully!")
     print("==================================================")

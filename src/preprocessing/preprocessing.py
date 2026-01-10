@@ -120,15 +120,26 @@ def preprocess_data():
 
     # Determine project root
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    raw_dir = os.path.join(base_dir, "data", "raw")
 
-    player_stats_path = os.path.join(base_dir, "data", "raw", "player_summary_stats_new.csv")
-    team_stats_path = os.path.join(base_dir, "data", "raw", "team_possession_stats.csv")
+    def aggregate_csvs(pattern, name):
+        import glob
+        files = glob.glob(os.path.join(raw_dir, "**", pattern), recursive=True)
+        print(f"Found {len(files)} files for {name}: {files}")
+        dfs = []
+        for f in files:
+            df = load_flattened_data(f)
+            if df is not None and not df.empty:
+                dfs.append(df)
+        if not dfs:
+            return None
+        return pd.concat(dfs, ignore_index=True)
 
-    player_df = load_flattened_data(player_stats_path)
-    team_df = load_flattened_data(team_stats_path)
+    player_df = aggregate_csvs("player_summary_stats*.csv", "Player Stats")
+    team_df = aggregate_csvs("team_possession_stats.csv", "Team Possession")
 
     if player_df is None or team_df is None:
-        print("Failed to load data.")
+        print(f"Failed to load data. Player DF: {player_df is None}, Team DF: {team_df is None}")
         return
 
     print(f"Player Stats Shape: {player_df.shape}")

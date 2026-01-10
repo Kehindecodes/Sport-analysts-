@@ -172,7 +172,9 @@ def preprocess_passes_data():
         if 'date' in df.columns:
             print(f"Converting date for {name}...")
             try:
-                df['date'] = pd.to_datetime(df['date'])
+                df['date'] = pd.to_datetime(df['date'], errors='coerce', format='mixed')
+                # Drop rows with invalid dates
+                df = df.dropna(subset=['date'])
             except Exception as e:
                 print(f"Error converting date for {name}: {e}")
                 print(f"First few dates: {df['date'].head().tolist()}")
