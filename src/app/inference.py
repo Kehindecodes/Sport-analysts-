@@ -117,6 +117,17 @@ class ShotPredictor:
             self.asian_handicap_model = None
             self.asian_handicap_data = None
 
+        # Load ELO ratings
+        elo_path = os.path.join(base_dir, "data", "processed", "current_elo_ratings.csv")
+        self.elo_ratings = {}
+        try:
+            if os.path.exists(elo_path):
+                elo_df = pd.read_csv(elo_path)
+                self.elo_ratings = dict(zip(elo_df['Team'], elo_df['Elo']))
+                print(f"Loaded {len(self.elo_ratings)} Elo ratings for ShotPredictor.")
+        except Exception as e:
+            print(f"Error loading Elo ratings: {e}")
+
     def _find_best_match(self, name, candidates, cutoff=0.6):
         """Finds the best fuzzy match for a name in a list of candidates."""
         # 1. Check aliases
@@ -506,6 +517,12 @@ class ShotPredictor:
         return matches.apply(normalize, axis=1)
 
     def get_btts_features(self, home_team, away_team, date_str, league=None):
+        """
+        Generate features for BTTS prediction matching the new Poisson-based model.
+        Required features: hybrid_btts_prob, poisson_btts_prob, zero_zero_risk, combined_xga,
+        combined_xg, league_btts_avg, combined_sot, home_cs_rate_L5, elo_diff,
+        recent_btts_rate, elo_sum, away_goal_conversion, rest_days_combined
+        """
         if self.schedule is None:
             return None
 
@@ -517,70 +534,109 @@ class ShotPredictor:
 
         if home_history.empty or away_history.empty:
             print("Not enough history for BTTS prediction.")
-            pass
+            return None
 
-        # Calculate Features
-        # Defaults (League Averages approx)
-        avg_xg = 1.35
-        avg_xga = 1.35
-        avg_btts = 0.52
-        avg_goals = 1.4
-        avg_fts = 0.25  # Fail to score ~25%
+        # === CALCULATE POISSON EXPECTED GOALS ===
+        # League averages
+        league_avg_home_goals = 1.55
+        league_avg_away_goals = 1.20
 
-        # Core features
-        home_xg_last5 = home_history.head(5)['xg_for'].mean() if not home_history.empty else avg_xg
-        away_xga_last5 = away_history.head(5)['xg_against'].mean() if not away_history.empty else avg_xga
-        home_btts_last10 = home_history.head(10)['btts'].mean() if not home_history.empty else avg_btts
+        # Home team attack (goals scored at home)
+        home_home_history = home_history[home_history['is_home'] == 1]
+        home_avg_gf = home_home_history['goals_for'].mean() if len(home_home_history) > 0 else league_avg_home_goals
 
-        # Away BTTS in away games
+        # Away team defense (goals conceded away)
         away_away_history = away_history[away_history['is_home'] == 0]
-        away_btts_last5_away = away_away_history.head(5)['btts'].mean() if not away_away_history.empty else avg_btts
+        away_avg_ga = away_away_history['goals_against'].mean() if len(away_away_history) > 0 else league_avg_home_goals
 
-        # Possession diff (placeholder - would need possession data)
-        home_poss_diff_last5 = 0
+        # Away team attack (goals scored away)
+        away_avg_gf = away_away_history['goals_for'].mean() if len(away_away_history) > 0 else league_avg_away_goals
 
-        # NEW: Reverse Metrics
-        home_xga_last5 = home_history.head(5)['xg_against'].mean() if not home_history.empty else avg_xga
-        away_xg_last5 = away_history.head(5)['xg_for'].mean() if not away_history.empty else avg_xg
+        # Home team defense (goals conceded at home)
+        home_avg_ga = home_home_history['goals_against'].mean() if len(home_home_history) > 0 else league_avg_away_goals
 
-        # NEW: Fail to Score rates
-        if not home_history.empty:
-            home_fts = (home_history.head(5)['goals_for'] == 0).mean()
-        else:
-            home_fts = avg_fts
+        # Attack/Defense Strengths
+        home_att_str = home_avg_gf / league_avg_home_goals if league_avg_home_goals > 0 else 1.0
+        away_def_str = away_avg_ga / league_avg_home_goals if league_avg_home_goals > 0 else 1.0
+        away_att_str = away_avg_gf / league_avg_away_goals if league_avg_away_goals > 0 else 1.0
+        home_def_str = home_avg_ga / league_avg_away_goals if league_avg_away_goals > 0 else 1.0
 
-        if not away_history.empty:
-            away_fts = (away_history.head(5)['goals_for'] == 0).mean()
-        else:
-            away_fts = avg_fts
+        # Expected Goals (Poisson Lambda)
+        import numpy as np
+        exp_home_goals = max(0.3, min(4.0, league_avg_home_goals * home_att_str * away_def_str))
+        exp_away_goals = max(0.3, min(4.0, league_avg_away_goals * away_att_str * home_def_str))
 
-        # NEW: Goals Against (conceding trends)
-        home_goals_against = home_history.head(5)['goals_against'].mean() if not home_history.empty else avg_goals
-        away_goals_against = away_history.head(5)['goals_against'].mean() if not away_history.empty else avg_goals
+        # Poisson BTTS Probability = P(Home scores) * P(Away scores)
+        prob_home_scores = 1 - np.exp(-exp_home_goals)
+        prob_away_scores = 1 - np.exp(-exp_away_goals)
+        poisson_btts_prob = prob_home_scores * prob_away_scores
+
+        # Zero-Zero Risk = P(0-0)
+        zero_zero_risk = np.exp(-exp_home_goals) * np.exp(-exp_away_goals)
+
+        # Hybrid BTTS (pure Poisson since we don't have H2H in real-time)
+        hybrid_btts_prob = poisson_btts_prob
+
+        # === OTHER FEATURES ===
+        # Combined xG (L5)
+        home_xg_l5 = home_history.head(5)['xg_for'].mean() if 'xg_for' in home_history.columns else 1.35
+        away_xg_l5 = away_history.head(5)['xg_for'].mean() if 'xg_for' in away_history.columns else 1.20
+        combined_xg = home_xg_l5 + away_xg_l5
+
+        # Combined xGA (L5)
+        home_xga_l5 = home_history.head(5)['xg_against'].mean() if 'xg_against' in home_history.columns else 1.20
+        away_xga_l5 = away_history.head(5)['xg_against'].mean() if 'xg_against' in away_history.columns else 1.35
+        combined_xga = home_xga_l5 + away_xga_l5
+
+        # League BTTS average
+        league_btts_avgs = {
+            'ENG_Premier_League': 0.52,
+            'GER_Bundesliga': 0.56,
+            'ESP_La_Liga': 0.49,
+            'ITA_Serie_A': 0.50,
+            'FRA_Ligue_1': 0.48
+        }
+        league_btts_avg = league_btts_avgs.get(league, 0.50)
+
+        # Combined SOT (placeholder - estimate from xG)
+        combined_sot = combined_xg * 3.0  # Roughly 3 SOT per xG
+
+        # Home CS rate L5
+        home_cs_count = (home_history.head(5)['goals_against'] == 0).sum() if not home_history.empty else 0
+        home_cs_rate_L5 = home_cs_count / 5.0
+
+        # Elo features
+        home_elo = self.elo_ratings.get(home_team, 1500) if self.elo_ratings else 1500
+        away_elo = self.elo_ratings.get(away_team, 1500) if self.elo_ratings else 1500
+        elo_diff = home_elo - away_elo
+        elo_sum = home_elo + away_elo
+
+        # Recent BTTS rate (combined)
+        home_btts_rate = home_history.head(5)['btts'].mean() if 'btts' in home_history.columns else 0.5
+        away_btts_rate = away_history.head(5)['btts'].mean() if 'btts' in away_history.columns else 0.5
+        recent_btts_rate = (home_btts_rate + away_btts_rate) / 2
+
+        # Away goal conversion (goals / shots approximation)
+        away_goals_l5 = away_history.head(5)['goals_for'].mean() if not away_history.empty else 1.2
+        away_goal_conversion = away_goals_l5 / 12.0  # ~12 shots per game avg
+
+        # Rest days (placeholder)
+        rest_days_combined = 14  # Default 7 days each
 
         features = {
-            # Core features
-            'is_home': 1,
-            'home_xg_last5_avg': home_xg_last5,
-            'away_xga_last5_avg': away_xga_last5,
-            'home_btts_last10_pct': home_btts_last10,
-            'away_btts_last5_away_pct': away_btts_last5_away,
-            'home_possession_diff_last5': home_poss_diff_last5,
-
-            # Reverse Metrics
-            'home_xga_last5_avg': home_xga_last5,
-            'away_xg_last5_avg': away_xg_last5,
-
-            # Fail to Score metrics
-            'home_fts_last5_pct': home_fts,
-            'away_fts_last5_pct': away_fts,
-
-            # Goals Against
-            'home_goals_against_last5': home_goals_against,
-            'away_goals_against_last5': away_goals_against,
-
-            # League
-            'league': league if league else 'ENG-Premier League'
+            'hybrid_btts_prob': hybrid_btts_prob,
+            'poisson_btts_prob': poisson_btts_prob,
+            'zero_zero_risk': zero_zero_risk,
+            'combined_xga': combined_xga,
+            'combined_xg': combined_xg,
+            'league_btts_avg': league_btts_avg,
+            'combined_sot': combined_sot,
+            'home_cs_rate_L5': home_cs_rate_L5,
+            'elo_diff': elo_diff,
+            'recent_btts_rate': recent_btts_rate,
+            'elo_sum': elo_sum,
+            'away_goal_conversion': away_goal_conversion,
+            'rest_days_combined': rest_days_combined,
         }
 
         return pd.DataFrame([features])
@@ -614,82 +670,112 @@ class ShotPredictor:
         }
 
     def get_goals_features(self, home_team, away_team, date_str, league=None):
-        # 1. Get history for Home Team
+        """
+        Generate features for Goals prediction matching the new Poisson-based model.
+        Required features: poisson_total_goals, poisson_over25_prob, combined_xg, combined_xga,
+        combined_total_L5, combined_volatility, combined_cs_rate, league_avg_goals, elo_diff, elo_sum
+        """
+        import math
+
+        # Get history
         home_history = self._get_team_history(home_team, date_str)
-        # 2. Get history for Away Team
         away_history = self._get_team_history(away_team, date_str)
 
         if home_history.empty or away_history.empty:
             return None
 
-        # Calculate Rolling Features (Last 6 for xG, Last 5 for Goals/CS)
-        def get_avg(df, col, window):
-            return df[col].head(window).mean() if not df.empty else 1.5
+        # === CALCULATE POISSON EXPECTED GOALS ===
+        league_avg_home_goals = 1.55
+        league_avg_away_goals = 1.20
 
-        def get_std(df, col, window):
-            return df[col].head(window).std() if len(df) >= 2 else 0.0
+        # Home team stats
+        home_home_history = home_history[home_history['is_home'] == 1]
+        home_avg_gf = home_home_history['goals_for'].mean() if len(home_home_history) > 0 else league_avg_home_goals
+        home_avg_ga = home_home_history['goals_against'].mean() if len(home_home_history) > 0 else league_avg_away_goals
 
-        # Home Stats
-        h_xg_last = get_avg(home_history, 'xg_for', 6)
-        h_xga_last = get_avg(home_history, 'xg_against', 6)
-        h_goals_last = get_avg(home_history, 'goals_for', 5)
-        h_goals_std = get_std(home_history, 'goals_for', 5)
+        # Away team stats
+        away_away_history = away_history[away_history['is_home'] == 0]
+        away_avg_gf = away_away_history['goals_for'].mean() if len(away_away_history) > 0 else league_avg_away_goals
+        away_avg_ga = away_away_history['goals_against'].mean() if len(away_away_history) > 0 else league_avg_home_goals
 
-        # Clean sheets: opp_goals == 0
-        h_cs_last5 = home_history.head(5)[home_history.head(5)['goals_against'] == 0].shape[0]
+        # Strengths
+        home_att_str = home_avg_gf / league_avg_home_goals if league_avg_home_goals > 0 else 1.0
+        away_def_str = away_avg_ga / league_avg_home_goals if league_avg_home_goals > 0 else 1.0
+        away_att_str = away_avg_gf / league_avg_away_goals if league_avg_away_goals > 0 else 1.0
+        home_def_str = home_avg_ga / league_avg_away_goals if league_avg_away_goals > 0 else 1.0
 
-        # Away Stats
-        a_xg_last = get_avg(away_history, 'xg_for', 6)
-        a_xga_last = get_avg(away_history, 'xg_against', 6)
-        a_goals_last = get_avg(away_history, 'goals_for', 5)
-        a_goals_std = get_std(away_history, 'goals_for', 5)
-        a_cs_last5 = away_history.head(5)[away_history.head(5)['goals_against'] == 0].shape[0]
+        # Expected Goals
+        exp_home_goals = max(0.3, min(4.0, league_avg_home_goals * home_att_str * away_def_str))
+        exp_away_goals = max(0.3, min(4.0, league_avg_away_goals * away_att_str * home_def_str))
 
-        # H2H Total Goals
-        h2h = home_history[home_history['opponent'] == away_team]
+        # Poisson Total Goals
+        poisson_total_goals = exp_home_goals + exp_away_goals
 
-        if not h2h.empty:
-            h2h_goals = h2h.head(5).apply(lambda x: x['goals_for'] + x['goals_against'], axis=1).mean()
-        else:
-            h2h_goals = 2.5 # Default fallback
+        # Over 2.5 Probability (using Poisson)
+        def prob_over_25(exp_home, exp_away):
+            prob_under = 0
+            for h in range(3):
+                for a in range(3 - h):
+                    p_h = np.exp(-exp_home) * (exp_home ** h) / math.factorial(h)
+                    p_a = np.exp(-exp_away) * (exp_away ** a) / math.factorial(a)
+                    prob_under += p_h * p_a
+            return 1 - prob_under
 
-        # Referee
-        if self.goals_data is not None:
-             ref_avg = self.goals_data['total_goals'].mean()
-        else:
-             ref_avg = 2.5
+        poisson_over25_prob = prob_over_25(exp_home_goals, exp_away_goals)
 
-        # Combined
-        combined_xg = h_xg_last + a_xg_last
-        combined_xga = h_xga_last + a_xga_last
-        combined_cs = h_cs_last5 + a_cs_last5
+        # === OTHER FEATURES ===
+        # Combined xG (L5)
+        home_xg_l5 = home_history.head(5)['xg_for'].mean() if 'xg_for' in home_history.columns else 1.35
+        away_xg_l5 = away_history.head(5)['xg_for'].mean() if 'xg_for' in away_history.columns else 1.20
+        combined_xg = home_xg_l5 + away_xg_l5
 
-        # NEW: Match Volatility
-        match_volatility = (h_goals_std if not np.isnan(h_goals_std) else 0) + \
-                           (a_goals_std if not np.isnan(a_goals_std) else 0)
+        # Combined xGA (L5)
+        home_xga_l5 = home_history.head(5)['xg_against'].mean() if 'xg_against' in home_history.columns else 1.20
+        away_xga_l5 = away_history.head(5)['xg_against'].mean() if 'xg_against' in away_history.columns else 1.35
+        combined_xga = home_xga_l5 + away_xga_l5
 
-        # NEW: Efficiency (goals / xG) - capped to avoid division issues
-        h_efficiency = h_goals_last / max(h_xg_last, 0.1)
-        a_efficiency = a_goals_last / max(a_xg_last, 0.1)
+        # Combined total goals L5
+        home_total_l5 = home_history.head(5).apply(lambda x: x['goals_for'] + x['goals_against'], axis=1).mean() if not home_history.empty else 2.7
+        away_total_l5 = away_history.head(5).apply(lambda x: x['goals_for'] + x['goals_against'], axis=1).mean() if not away_history.empty else 2.7
+        combined_total_L5 = home_total_l5 + away_total_l5
+
+        # Volatility
+        home_vol = home_history.head(5)['goals_for'].std() if len(home_history) >= 2 else 0.0
+        away_vol = away_history.head(5)['goals_for'].std() if len(away_history) >= 2 else 0.0
+        combined_volatility = (home_vol + away_vol) / 2
+
+        # Clean sheet rate
+        home_cs_rate = (home_history.head(5)['goals_against'] == 0).mean() if not home_history.empty else 0.25
+        away_cs_rate = (away_history.head(5)['goals_against'] == 0).mean() if not away_history.empty else 0.25
+        combined_cs_rate = (home_cs_rate + away_cs_rate) / 2
+
+        # League average goals
+        league_avg_goals_dict = {
+            'ENG_Premier_League': 2.8,
+            'GER_Bundesliga': 3.2,
+            'ESP_La_Liga': 2.6,
+            'ITA_Serie_A': 2.7,
+            'FRA_Ligue_1': 2.6
+        }
+        league_avg_goals = league_avg_goals_dict.get(league, 2.7)
+
+        # Elo features
+        home_elo = self.elo_ratings.get(home_team, 1500) if self.elo_ratings else 1500
+        away_elo = self.elo_ratings.get(away_team, 1500) if self.elo_ratings else 1500
+        elo_diff = home_elo - away_elo
+        elo_sum = home_elo + away_elo
 
         features = {
-            'home_xg_last': h_xg_last,
-            'away_xg_last': a_xg_last,
-            'home_xga_last': h_xga_last,
-            'away_xga_last': a_xga_last,
-            'home_goals_last': h_goals_last,
-            'away_goals_last': a_goals_last,
-            'total_goals_h2h_last5': h2h_goals,
-            'is_home': 1,
-            'referee_avg_goals': ref_avg,
-            'combined_clean_sheets_last5': combined_cs,
+            'poisson_total_goals': poisson_total_goals,
+            'poisson_over25_prob': poisson_over25_prob,
             'combined_xg': combined_xg,
             'combined_xga': combined_xga,
-            # NEW Features
-            'match_volatility': match_volatility,
-            'home_efficiency': h_efficiency,
-            'away_efficiency': a_efficiency,
-            'league': league if league else 'ENG-Premier League'
+            'combined_total_L5': combined_total_L5,
+            'combined_volatility': combined_volatility,
+            'combined_cs_rate': combined_cs_rate,
+            'league_avg_goals': league_avg_goals,
+            'elo_diff': elo_diff,
+            'elo_sum': elo_sum,
         }
 
         return pd.DataFrame([features])
@@ -807,33 +893,26 @@ class ShotPredictor:
         if features is None:
             return None
 
-        # Prepare DataFrame - must match training feature order
-        feature_order = [
-            'home_xg_last', 'away_xg_last',
-            'home_xga_last', 'away_xga_last',
-            'home_goals_last', 'away_goals_last',
-            'total_goals_h2h_last5',
-            'is_home',
-            'referee_avg_goals',
-            'combined_clean_sheets_last5',
-            'combined_xg', 'combined_xga',
-            'match_volatility',
-            'home_efficiency',
-            'away_efficiency',
-            'league'
-        ]
+        # New model format: dict with 'model', 'preprocessor', 'features'
+        if isinstance(self.goals_model, dict):
+            model = self.goals_model['model']
+            preprocessor = self.goals_model['preprocessor']
+            feature_order = self.goals_model['features']
 
-        # Ensure columns exist (fill missing with 0 if any, though get_goals_features should provide all)
-        for col in feature_order:
-            if col not in features.columns:
-                features[col] = 0
+            # Ensure correct feature order
+            for col in feature_order:
+                if col not in features.columns:
+                    features[col] = 0
 
-        X = features[feature_order]
-
-        predicted_goals = self.goals_model.predict(X)[0]
+            X = features[feature_order]
+            X_scaled = preprocessor.transform(X)
+            predicted_goals = model.predict(X_scaled)[0]
+        else:
+            # Legacy model format
+            predicted_goals = self.goals_model.predict(features)[0]
 
         # Poisson Probabilities
-        mean = predicted_goals
+        mean = max(0.5, predicted_goals)  # Ensure positive
         prob_over_2_5 = 1 - poisson.cdf(2, mean)
         prob_over_3_5 = 1 - poisson.cdf(3, mean)
 
@@ -850,7 +929,11 @@ class ShotPredictor:
         }
 
     def get_asian_handicap_features(self, home_team, away_team, date_str, league=None):
-        """Calculate features for Asian Handicap prediction."""
+        """
+        Calculate features for Asian Handicap prediction matching new Poisson-based model.
+        Required features: poisson_margin, elo_expected_margin, xg_diff_combined, gd_combined,
+        form_diff, attack_diff, defense_diff, combined_volatility, league_avg_margin
+        """
         if self.schedule is None:
             return None
 
@@ -864,61 +947,102 @@ class ShotPredictor:
             print("Not enough history for Asian Handicap prediction.")
             return None
 
-        # Calculate features - matching training data structure
+        # === CALCULATE POISSON EXPECTED MARGIN ===
+        league_avg_home_goals = 1.55
+        league_avg_away_goals = 1.20
+
+        # Home team stats
+        home_home_history = home_history[home_history['is_home'] == 1]
+        home_avg_gf = home_home_history['goals_for'].mean() if len(home_home_history) > 0 else league_avg_home_goals
+        home_avg_ga = home_home_history['goals_against'].mean() if len(home_home_history) > 0 else league_avg_away_goals
+
+        # Away team stats
+        away_away_history = away_history[away_history['is_home'] == 0]
+        away_avg_gf = away_away_history['goals_for'].mean() if len(away_away_history) > 0 else league_avg_away_goals
+        away_avg_ga = away_away_history['goals_against'].mean() if len(away_away_history) > 0 else league_avg_home_goals
+
+        # Strengths
+        home_att_str = home_avg_gf / league_avg_home_goals if league_avg_home_goals > 0 else 1.0
+        away_def_str = away_avg_ga / league_avg_home_goals if league_avg_home_goals > 0 else 1.0
+        away_att_str = away_avg_gf / league_avg_away_goals if league_avg_away_goals > 0 else 1.0
+        home_def_str = home_avg_ga / league_avg_away_goals if league_avg_away_goals > 0 else 1.0
+
+        # Expected Goals
+        exp_home_goals = max(0.3, min(4.0, league_avg_home_goals * home_att_str * away_def_str))
+        exp_away_goals = max(0.3, min(4.0, league_avg_away_goals * away_att_str * home_def_str))
+
+        # Poisson Expected Margin
+        poisson_margin = exp_home_goals - exp_away_goals
+
+        # === ELO FEATURES ===
+        home_elo = self.elo_ratings.get(home_team, 1500) if self.elo_ratings else 1500
+        away_elo = self.elo_ratings.get(away_team, 1500) if self.elo_ratings else 1500
+        elo_diff = home_elo - away_elo
+        elo_expected_margin = elo_diff / 400 * 1.5  # Convert to margin
+
+        # === OTHER FEATURES ===
         def get_avg(df, col, window):
             return df[col].head(window).mean() if not df.empty else 0
 
-        def get_std(df, col, window):
-            return df[col].head(window).std() if len(df) >= 2 else 0
+        # xG difference
+        home_xg_l5 = home_history.head(5)['xg_for'].mean() if 'xg_for' in home_history.columns else 1.35
+        home_xga_l5 = home_history.head(5)['xg_against'].mean() if 'xg_against' in home_history.columns else 1.20
+        away_xg_l5 = away_history.head(5)['xg_for'].mean() if 'xg_for' in away_history.columns else 1.20
+        away_xga_l5 = away_history.head(5)['xg_against'].mean() if 'xg_against' in away_history.columns else 1.35
 
-        # Home Stats
-        home_xg_last6 = get_avg(home_history, 'xg_for', 6)
-        home_xga_last6 = get_avg(home_history, 'xg_against', 6)
-        home_goals_last5 = get_avg(home_history, 'goals_for', 5)
-        home_ga_last5 = get_avg(home_history, 'goals_against', 5)
-        home_goals_std = get_std(home_history, 'goals_for', 5)
+        home_xg_diff = home_xg_l5 - home_xga_l5
+        away_xg_diff = away_xg_l5 - away_xga_l5
+        xg_diff_combined = home_xg_diff - away_xg_diff
 
-        # Calculate goal diff trend for home
-        home_history['goal_diff'] = home_history['goals_for'] - home_history['goals_against']
-        home_goal_diff_last5 = get_avg(home_history, 'goal_diff', 5)
-        home_xg_diff_last6 = home_xg_last6 - home_xga_last6
-        home_form_last3 = get_avg(home_history.head(3), 'goal_diff', 3)
+        # Goal difference
+        home_history_copy = home_history.copy()
+        away_history_copy = away_history.copy()
+        home_history_copy['goal_diff'] = home_history_copy['goals_for'] - home_history_copy['goals_against']
+        away_history_copy['goal_diff'] = away_history_copy['goals_for'] - away_history_copy['goals_against']
 
-        # Away Stats
-        away_xg_last6 = get_avg(away_history, 'xg_for', 6)
-        away_xga_last6 = get_avg(away_history, 'xg_against', 6)
-        away_goals_last5 = get_avg(away_history, 'goals_for', 5)
-        away_ga_last5 = get_avg(away_history, 'goals_against', 5)
-        away_goals_std = get_std(away_history, 'goals_for', 5)
+        home_gd_l5 = home_history_copy.head(5)['goal_diff'].mean() if not home_history_copy.empty else 0
+        away_gd_l5 = away_history_copy.head(5)['goal_diff'].mean() if not away_history_copy.empty else 0
+        gd_combined = home_gd_l5 - away_gd_l5
 
-        # Calculate goal diff trend for away
-        away_history['goal_diff'] = away_history['goals_for'] - away_history['goals_against']
-        away_goal_diff_last5 = get_avg(away_history, 'goal_diff', 5)
-        away_xg_diff_last6 = away_xg_last6 - away_xga_last6
-        away_form_last3 = get_avg(away_history.head(3), 'goal_diff', 3)
+        # Form
+        home_form = home_history_copy.head(3)['goal_diff'].clip(-1, 1).sum() if len(home_history_copy) >= 3 else 0
+        away_form = away_history_copy.head(3)['goal_diff'].clip(-1, 1).sum() if len(away_history_copy) >= 3 else 0
+        form_diff = home_form - away_form
 
-        # Difference Features
-        xg_diff_rolling = home_xg_diff_last6 - away_xg_diff_last6
-        goals_diff_rolling = home_goal_diff_last5 - away_goal_diff_last5
-        form_diff = home_form_last3 - away_form_last3
-        attack_diff = home_goals_last5 - away_ga_last5
-        defense_diff = away_goals_last5 - home_ga_last5
-        volatility_combined = (home_goals_std if not np.isnan(home_goals_std) else 0) + \
-                              (away_goals_std if not np.isnan(away_goals_std) else 0)
+        # Attack/Defense diff
+        home_gf_l5 = get_avg(home_history, 'goals_for', 5)
+        home_ga_l5 = get_avg(home_history, 'goals_against', 5)
+        away_gf_l5 = get_avg(away_history, 'goals_for', 5)
+        away_ga_l5 = get_avg(away_history, 'goals_against', 5)
+
+        attack_diff = home_gf_l5 - away_gf_l5
+        defense_diff = away_ga_l5 - home_ga_l5  # Inverted
+
+        # Volatility
+        home_vol = home_history_copy.head(5)['goal_diff'].std() if len(home_history_copy) >= 2 else 0.0
+        away_vol = away_history_copy.head(5)['goal_diff'].std() if len(away_history_copy) >= 2 else 0.0
+        combined_volatility = (home_vol + away_vol) / 2
+
+        # League average margin
+        league_avg_margin_dict = {
+            'ENG_Premier_League': 0.35,
+            'GER_Bundesliga': 0.40,
+            'ESP_La_Liga': 0.25,
+            'ITA_Serie_A': 0.30,
+            'FRA_Ligue_1': 0.25
+        }
+        league_avg_margin = league_avg_margin_dict.get(league, 0.30)
 
         features = {
-            'xg_diff_rolling': xg_diff_rolling,
+            'poisson_margin': poisson_margin,
+            'elo_expected_margin': elo_expected_margin,
+            'xg_diff_combined': xg_diff_combined,
+            'gd_combined': gd_combined,
             'form_diff': form_diff,
-            'goals_diff_rolling': goals_diff_rolling,
             'attack_diff': attack_diff,
             'defense_diff': defense_diff,
-            'volatility_combined': volatility_combined,
-            'home_xg_last6': home_xg_last6,
-            'away_xg_last6': away_xg_last6,
-            'home_goals_last5': home_goals_last5,
-            'away_goals_last5': away_goals_last5,
-            'is_home': 1,
-            'league': league if league else 'ENG_Premier_League'
+            'combined_volatility': combined_volatility,
+            'league_avg_margin': league_avg_margin,
         }
 
         return pd.DataFrame([features])
@@ -952,8 +1076,23 @@ class ShotPredictor:
         if features is None:
             return None
 
-        # Predict margin
-        predicted_margin = self.asian_handicap_model.predict(features)[0]
+        # New model format: dict with 'model', 'preprocessor', 'features'
+        if isinstance(self.asian_handicap_model, dict):
+            model = self.asian_handicap_model['model']
+            preprocessor = self.asian_handicap_model['preprocessor']
+            feature_order = self.asian_handicap_model['features']
+
+            # Ensure correct feature order
+            for col in feature_order:
+                if col not in features.columns:
+                    features[col] = 0
+
+            X = features[feature_order]
+            X_scaled = preprocessor.transform(X)
+            predicted_margin = model.predict(X_scaled)[0]
+        else:
+            # Legacy model format
+            predicted_margin = self.asian_handicap_model.predict(features)[0]
 
         # Calculate edge vs handicap line
         # Handicap line is from home perspective (negative = home favorite)
@@ -1257,15 +1396,16 @@ if __name__ == "__main__":
 
 class NBAPredictor:
     """
-    NBA Spread predictor using XGBoost with 10 features.
+    NBA Spread predictor using XGBoost with 11 features.
     Features: Net_Rtg_Diff, EFG_Diff, ATS_Streak_Diff, Rest_Diff, Turnover_Diff,
-              OREB_Diff, FT_Rate_Diff, Off_RTG_STD_Combined, B2B_Combined, Pace_Diff
+              OREB_Diff, FT_Rate_Diff, Off_RTG_STD_Combined, B2B_Combined, Pace_Diff,
+              3P_Dep_Diff
     """
     def __init__(self):
         base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         self.model_path = os.path.join(base_dir, "models", "nba_spread_model.json")
         self.scaler_path = os.path.join(base_dir, "models", "nba_scaler.pkl")
-        self.stats_path = os.path.join(base_dir, "data", "processed", "nba", "latest_nba_stats.json")
+        self.stats_path = os.path.join(base_dir, "src", "data", "processed", "nba", "latest_nba_stats.json")
 
         self.model = None
         self.scaler = None
@@ -1371,7 +1511,12 @@ class NBAPredictor:
         # 10. Pace_Diff
         pace_diff = h_stats.get('AVG_PACE', 99) - a_stats.get('AVG_PACE', 99)
 
-        # Create feature vector (ORDER MUST MATCH TRAINING)
+        # 11. 3P_Dep_Diff (3-point dependency: FG3A/FGA ratio difference)
+        h_3p_dep = h_stats.get('AVG_FG3A', 35) / max(h_stats.get('AVG_FGA', 85), 1)
+        a_3p_dep = a_stats.get('AVG_FG3A', 35) / max(a_stats.get('AVG_FGA', 85), 1)
+        three_p_dep_diff = h_3p_dep - a_3p_dep
+
+        # Create feature vector (ORDER MUST MATCH TRAINING - 11 features)
         features = [[
             net_rtg_diff,        # 1
             efg_diff,            # 2
@@ -1382,7 +1527,8 @@ class NBAPredictor:
             ft_rate_diff,        # 7
             off_rtg_std_combined,# 8
             b2b_combined,        # 9
-            pace_diff            # 10
+            pace_diff,           # 10
+            three_p_dep_diff     # 11 - NEW
         ]]
 
         # Scale and predict
@@ -1402,7 +1548,7 @@ class NBATotalsPredictor:
         base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         self.ridge_path = os.path.join(base_dir, "models", "nba_totals_ridge.pkl")
         self.scaler_path = os.path.join(base_dir, "models", "nba_totals_scaler.pkl")
-        self.stats_path = os.path.join(base_dir, "data", "processed", "nba", "latest_nba_stats.json")
+        self.stats_path = os.path.join(base_dir, "src", "data", "processed", "nba", "latest_nba_stats.json")
 
         self.ridge = None
         self.scaler = None

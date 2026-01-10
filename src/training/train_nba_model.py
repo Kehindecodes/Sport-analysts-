@@ -11,10 +11,10 @@ import json
 # 1. LOAD DATA
 # -------------------------------------------------
 try:
-    df = pd.read_csv('data/processed/nba/nba_data.csv')
-    print(f"Loaded {len(df)} games from data/processed/nba/nba_data.csv")
+    df = pd.read_csv('src/data/processed/nba/nba_data.csv')
+    print(f"Loaded {len(df)} games from src/data/processed/nba/nba_data.csv")
 except FileNotFoundError:
-    print("Error: data/processed/nba/nba_data.csv not found. Please run src/nba_fetcher.py first.")
+    print("Error: src/data/processed/nba/nba_data.csv not found. Please run src/nba_fetcher.py first.")
     exit(1)
 
 # -------------------------------------------------

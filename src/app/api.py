@@ -24,6 +24,12 @@ PREDICTION_STATUS = {
     "message": ""
 }
 
+# Persistent cache file path (survives server restarts)
+CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "cache")
+os.makedirs(CACHE_DIR, exist_ok=True)
+FOOTBALL_ODDS_CACHE_FILE = os.path.join(CACHE_DIR, "football_odds_cache.json")
+NBA_ODDS_CACHE_FILE = os.path.join(CACHE_DIR, "nba_odds_cache.json")
+
 app = FastAPI(title="Football Shot Predictor API")
 
 # Enable CORS for frontend
@@ -735,16 +741,44 @@ _odds_cache = {
     "last_fetched": None
 }
 
+def _load_nba_odds_cache():
+    """Load NBA odds cache from disk on startup."""
+    global _odds_cache
+    if os.path.exists(NBA_ODDS_CACHE_FILE):
+        try:
+            with open(NBA_ODDS_CACHE_FILE, 'r') as f:
+                disk_cache = json.load(f)
+            if disk_cache.get("last_fetched"):
+                disk_cache["last_fetched"] = datetime.fromisoformat(disk_cache["last_fetched"])
+            _odds_cache = disk_cache
+            print(f"✓ Loaded NBA odds cache from disk")
+        except Exception as e:
+            print(f"Warning: Could not load NBA odds cache from disk: {e}")
+
+def _save_nba_odds_cache():
+    """Save NBA odds cache to disk."""
+    try:
+        serializable_cache = {
+            "data": _odds_cache.get("data"),
+            "last_fetched": _odds_cache["last_fetched"].isoformat() if _odds_cache.get("last_fetched") else None
+        }
+        with open(NBA_ODDS_CACHE_FILE, 'w') as f:
+            json.dump(serializable_cache, f)
+    except Exception as e:
+        print(f"Warning: Could not save NBA odds cache to disk: {e}")
+
+# Load NBA cache from disk on module import
+_load_nba_odds_cache()
+
 def fetch_nba_odds():
     """
     Fetches NBA odds from The Odds API (spreads AND totals).
     Caches results to respect the 500 requests/month limit.
-    Strategy: Cache for 90 minutes (~16 req/day * 30 days = ~480 reqs).
-    Returns: { 'spreads': {'TeamName': spread, ...}, 'totals': {'TeamName': total_line, ...} }
+    Persists to disk to survive server restarts.
     """
     global _odds_cache
 
-    API_KEY = "6bda176877330c9749ea832064c132bd"
+    API_KEY = "7c4d9f560e9f4d919f3a49c253dc2087"
     SPORT = "basketball_nba"
     REGIONS = "us" # us | uk | eu | au
     MARKETS = "spreads,totals"  # Fetch BOTH spreads and totals
@@ -755,8 +789,8 @@ def fetch_nba_odds():
     now = datetime.now()
     if _odds_cache["data"] and _odds_cache["last_fetched"]:
         elapsed = (now - _odds_cache["last_fetched"]).total_seconds()
-        if elapsed < 5400: # 90 minutes
-            print(f"Using cached odds (fetched {int(elapsed/60)}m ago).")
+        if elapsed < 86400: # 24 hours
+            print(f"Using cached NBA odds (fetched {int(elapsed/60)}m ago, from disk).")
             return _odds_cache["data"]
 
     print("Fetching fresh odds from The Odds API (spreads + totals)...")
@@ -817,6 +851,7 @@ def fetch_nba_odds():
         # Update Cache
         _odds_cache["data"] = result
         _odds_cache["last_fetched"] = now
+        _save_nba_odds_cache()  # Persist to disk
         print(f"Cached {len(spreads_map)} spreads, {len(totals_map)} totals.")
         return result
 
@@ -828,10 +863,45 @@ def fetch_nba_odds():
 
 _football_odds_cache = {}
 
+def _load_football_odds_cache():
+    """Load football odds cache from disk on startup."""
+    global _football_odds_cache
+    if os.path.exists(FOOTBALL_ODDS_CACHE_FILE):
+        try:
+            with open(FOOTBALL_ODDS_CACHE_FILE, 'r') as f:
+                disk_cache = json.load(f)
+            # Convert timestamp strings back to datetime
+            for league_key, cache_data in disk_cache.items():
+                if cache_data.get("last_fetched"):
+                    cache_data["last_fetched"] = datetime.fromisoformat(cache_data["last_fetched"])
+                _football_odds_cache[league_key] = cache_data
+            print(f"✓ Loaded football odds cache from disk ({len(_football_odds_cache)} leagues)")
+        except Exception as e:
+            print(f"Warning: Could not load odds cache from disk: {e}")
+            _football_odds_cache = {}
+
+def _save_football_odds_cache():
+    """Save football odds cache to disk."""
+    try:
+        # Convert datetime to ISO string for JSON serialization
+        serializable_cache = {}
+        for league_key, cache_data in _football_odds_cache.items():
+            serializable_cache[league_key] = {
+                "data": cache_data.get("data"),
+                "last_fetched": cache_data["last_fetched"].isoformat() if cache_data.get("last_fetched") else None
+            }
+        with open(FOOTBALL_ODDS_CACHE_FILE, 'w') as f:
+            json.dump(serializable_cache, f)
+    except Exception as e:
+        print(f"Warning: Could not save odds cache to disk: {e}")
+
+# Load cache from disk on module import
+_load_football_odds_cache()
+
 def fetch_football_odds(league_key="soccer_epl"):
     """
     Fetches Football odds (H2H and Totals).
-    Caches results for 90 mins.
+    Caches results for 90 mins. Persists to disk to survive server restarts.
     """
     global _football_odds_cache
 
@@ -855,8 +925,8 @@ def fetch_football_odds(league_key="soccer_epl"):
     # Check Cache (League specific)
     if (league_cache["data"] and league_cache["last_fetched"]):
         elapsed = (now - league_cache["last_fetched"]).total_seconds()
-        if elapsed < 5400: # 90 mins
-            print(f"Using cached football odds for {league_key}.")
+        if elapsed < 86400: # 24 hours
+            print(f"Using cached football odds for {league_key} (from disk).")
             return league_cache["data"]
 
     print(f"Fetching fresh football odds for {league_key}...")
@@ -888,45 +958,50 @@ def fetch_football_odds(league_key="soccer_epl"):
             if not bookmakers:
                 continue
 
-            bookie = bookmakers[0] # Take first available
-
             game_odds = {}
 
-            for market in bookie.get('markets', []):
-                # H2H (Match Outcome)
-                if market['key'] == 'h2h':
-                    for outcome in market['outcomes']:
-                        name = outcome['name']
-                        price = outcome['price']
-                        if name == home_team:
-                            game_odds['home_win'] = price
-                        elif name == 'Draw':
-                            game_odds['draw'] = price
-                        else:
-                            game_odds['away_win'] = price
+            # Iterate through ALL bookmakers to fill incompatible/missing markets
+            # e.g. Bookie A has H2H but no Spreads. Bookie B has Spreads.
+            for bookie in bookmakers:
+                # If we have all our key metrics, we can stop (optimization)
+                if 'home_win' in game_odds and 'over_2_5' in game_odds and 'handicap_line' in game_odds:
+                    break
 
-                # Totals (Over/Under) -> Usually 2.5 is the main line
-                elif market['key'] == 'totals':
-                    for outcome in market['outcomes']:
-                        # We specifically want Over 2.5
-                        if outcome.get('point') == 2.5:
-                            if outcome['name'] == 'Over':
-                                game_odds['over_2_5'] = outcome['price']
-                            elif outcome['name'] == 'Under':
-                                game_odds['under_2_5'] = outcome['price']
+                for market in bookie.get('markets', []):
+                    # H2H (Match Outcome)
+                    if market['key'] == 'h2h' and 'home_win' not in game_odds:
+                        for outcome in market['outcomes']:
+                            name = outcome['name']
+                            price = outcome['price']
+                            if name == home_team:
+                                game_odds['home_win'] = price
+                            elif name == 'Draw':
+                                game_odds['draw'] = price
+                            else:
+                                game_odds['away_win'] = price
 
-                # Spreads (Asian Handicap)
-                elif market['key'] == 'spreads':
-                    for outcome in market['outcomes']:
-                        point = outcome.get('point', 0)
-                        name = outcome['name']
-                        price = outcome['price']
-                        # Home team spread
-                        if name == home_team:
-                            game_odds['handicap_line'] = point  # e.g. -1.5 (home favorite)
-                            game_odds['handicap_home_odds'] = price
-                        else:
-                            game_odds['handicap_away_odds'] = price
+                    # Totals (Over/Under) -> Usually 2.5 is the main line
+                    elif market['key'] == 'totals' and 'over_2_5' not in game_odds:
+                        for outcome in market['outcomes']:
+                            # We specifically want Over 2.5
+                            if outcome.get('point') == 2.5:
+                                if outcome['name'] == 'Over':
+                                    game_odds['over_2_5'] = outcome['price']
+                                elif outcome['name'] == 'Under':
+                                    game_odds['under_2_5'] = outcome['price']
+
+                    # Spreads (Asian Handicap)
+                    elif market['key'] == 'spreads' and 'handicap_line' not in game_odds:
+                        for outcome in market['outcomes']:
+                            point = outcome.get('point', 0)
+                            name = outcome['name']
+                            price = outcome['price']
+                            # Home team spread
+                            if name == home_team:
+                                game_odds['handicap_line'] = point  # e.g. -1.5 (home favorite)
+                                game_odds['handicap_home_odds'] = price
+                            else:
+                                game_odds['handicap_away_odds'] = price
 
             if game_odds:
                 # Store under multiple name variations for better matching
@@ -957,6 +1032,7 @@ def fetch_football_odds(league_key="soccer_epl"):
         print(f"Mapped Odds Keys: {list(odds_map.keys())[:5]}")
         _football_odds_cache[league_key]["data"] = odds_map
         _football_odds_cache[league_key]["last_fetched"] = now
+        _save_football_odds_cache()  # Persist to disk
         return odds_map
 
     except Exception as e:

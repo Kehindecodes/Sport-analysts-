@@ -11,21 +11,24 @@ function App() {
   return (
     <div className="app-container">
       <header>
-        <h1>Sports Predictor</h1>
-        <p>Predict outcomes for upcoming matches</p>
+        <div className="hero-section">
+          <h1>Sports Predictor</h1>
+          <p className="hero-subtitle">Advanced AI-powered predictions for sports matches</p>
+          <p className="hero-description">Get data-driven insights and predictions for football and basketball games</p>
+        </div>
 
         <div className="sport-selector">
           <button
             className={selectedSport === 'football' ? 'active' : ''}
             onClick={() => setSelectedSport('football')}
           >
-            ⚽ Football
+            <span>⚽</span> Football
           </button>
           <button
             className={selectedSport === 'nba' ? 'active' : ''}
             onClick={() => setSelectedSport('nba')}
           >
-            🏀 NBA
+            <span>🏀</span> NBA
           </button>
         </div>
       </header>

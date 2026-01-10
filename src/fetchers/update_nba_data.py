@@ -15,8 +15,8 @@ from fetchers.nba_fetcher import (
 )
 from nba_api.stats.endpoints import leaguegamelog
 
-DATA_FILE = 'data/processed/nba/nba_data.csv'
-STATS_FILE = 'data/processed/nba/latest_nba_stats.json'
+DATA_FILE = 'src/data/processed/nba/nba_data.csv'
+STATS_FILE = 'src/data/processed/nba/latest_nba_stats.json'
 
 def update_nba_data():
     print("Checking for NBA data updates...")

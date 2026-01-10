@@ -125,7 +125,10 @@ const Dashboard: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="loading">Loading matches...</div>
+        <div className="loading">
+          <div className="spinner"></div>
+          Loading matches...
+        </div>
       ) : (
         <div className="matches-container">
             {/* Status Message */}

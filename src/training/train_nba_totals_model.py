@@ -9,7 +9,7 @@ from sklearn.preprocessing import StandardScaler
 import joblib
 import os
 
-DATA_PATH = 'data/processed/nba/nba_data.csv'
+DATA_PATH = 'src/data/processed/nba/nba_data.csv'
 MODEL_DIR = 'models/'
 
 def train_totals_model():
@@ -51,6 +51,9 @@ def train_totals_model():
 
     # Filter NaNs
     train_df = df.dropna(subset=feature_cols + [target_col])
+
+    # Filter out likely incomplete games (NBA totals are rarely under 140)
+    train_df = train_df[train_df[target_col] > 140]
 
     print(f"Training set: {len(train_df)} games")
     print(f"Features ({len(feature_cols)}): {feature_cols}")
