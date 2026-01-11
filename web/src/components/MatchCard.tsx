@@ -274,7 +274,7 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                                             setCornersSelection('over');
                                             // Recalc
                                             const k = parseInt(cornerLine.split('.')[0]);
-                                            let probOver = calculatePoissonProbability(k, totalCorners);
+                                            const probOver = calculatePoissonProbability(k, totalCorners);
                                             if(manualOdds) calculateEdge(probOver, manualOdds);
                                         }}
                                     /> OVER
@@ -288,7 +288,7 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                                         onChange={() => {
                                             setCornersSelection('under');
                                             const k = parseInt(cornerLine.split('.')[0]);
-                                            let probOver = calculatePoissonProbability(k, totalCorners);
+                                            const probOver = calculatePoissonProbability(k, totalCorners);
                                             // Prob Under = 1 - Prob Over
                                             if(manualOdds) calculateEdge(1 - probOver, manualOdds);
                                         }}
@@ -303,8 +303,8 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                                         setCornerLine(e.target.value);
                                         if(manualOdds) {
                                              const k = parseInt(e.target.value.split('.')[0]);
-                                             let probOver = calculatePoissonProbability(k, totalCorners);
-                                             let finalProb = cornersSelection === 'over' ? probOver : (1 - probOver);
+                                             const probOver = calculatePoissonProbability(k, totalCorners);
+                                             const finalProb = cornersSelection === 'over' ? probOver : (1 - probOver);
                                              calculateEdge(finalProb, manualOdds);
                                         }
                                     }}
@@ -322,8 +322,8 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                                     onChange={(e) => {
                                         setManualOdds(e.target.value);
                                         const k = parseInt(cornerLine.split('.')[0]);
-                                        let probOver = calculatePoissonProbability(k, totalCorners);
-                                        let finalProb = cornersSelection === 'over' ? probOver : (1 - probOver);
+                                        const probOver = calculatePoissonProbability(k, totalCorners);
+                                        const finalProb = cornersSelection === 'over' ? probOver : (1 - probOver);
                                         calculateEdge(finalProb, e.target.value);
                                     }}
                                     className="odds-input"

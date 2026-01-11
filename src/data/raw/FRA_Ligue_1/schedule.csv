@@ -1,4 +1,4 @@
-league,season,game,week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,referee,match_report,notes,game_id
+week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,referee,match_report,notes,game_id
 1,Fri,2025-08-15,20:45,Rennes,1.5,1–0,1.7,Marseille,28360,Roazhon Park,Jérémie Pignard,/en/matches/fbd5fc84/Rennes-Marseille-August-15-2025-Ligue-1,,fbd5fc84
 1,Sat,2025-08-16,17:00,Lens,1.4,0–1,1.4,Lyon,38137,Stade Bollaert-Delelis,Romain Lissorgue,/en/matches/5959d3ad/Lens-Lyon-August-16-2025-Ligue-1,,5959d3ad
 1,Sat,2025-08-16,19:00,Monaco,1.8,3–1,0.6,Le Havre,11734,Stade Louis II,Ruddy Buquet,/en/matches/772d8629/Monaco-Le-Havre-August-16-2025-Ligue-1,,772d8629

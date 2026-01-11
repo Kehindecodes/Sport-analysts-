@@ -132,39 +132,6 @@ const NBAMatchCard: React.FC<NBAMatchCardProps> = ({ match }) => {
                 </div>
               )}
 
-              {/* Model Factors */}
-              {prediction?.totals_details && (
-                <div className="stat-card">
-                  <div className="stat-title">Model Factors</div>
-                  <div className="stat-list">
-                    {prediction.totals_details.pace_proj && (
-                      <div className="stat-row">
-                        <span>Pace Projection</span>
-                        <span className="stat-value">{prediction.totals_details.pace_proj.toFixed(1)}</span>
-                      </div>
-                    )}
-                    {prediction.totals_details.eff_proj && (
-                      <div className="stat-row">
-                        <span>Efficiency Projection</span>
-                        <span className="stat-value">{prediction.totals_details.eff_proj.toFixed(1)}</span>
-                      </div>
-                    )}
-                    {prediction.totals_details.fatigue !== undefined && (
-                      <div className="stat-row">
-                        <span>Fatigue Factor</span>
-                        <span className="stat-value">{prediction.totals_details.fatigue.toFixed(2)}</span>
-                      </div>
-                    )}
-                    {prediction.totals_details.recent_combined && (
-                      <div className="stat-row">
-                        <span>Recent Form</span>
-                        <span className="stat-value">{prediction.totals_details.recent_combined.toFixed(1)}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-
               {/* Vegas Spread Comparison */}
               {vegasSpread !== undefined && vegasSpread !== null && (
                 <div className="stat-card">

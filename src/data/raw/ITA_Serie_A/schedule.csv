@@ -1,4 +1,4 @@
-league,season,game,week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,referee,match_report,notes,game_id
+week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,referee,match_report,notes,game_id
 1,Sat,2025-08-23,18:30,Genoa,1970-01-01 00:00:00.000000000,0–0,0.4,Lecce,32576.0,Stadio Comunale Luigi Ferraris,Davide Massa,/en/matches/87b7c76e/Genoa-Lecce-August-23-2025-Serie-A,,87b7c76e,,,
 1,Sat,2025-08-23,20:45,Milan,1970-01-01 00:00:00.000000001,1–2,0.2,Cremonese,75011.0,Stadio Giuseppe Meazza,Giuseppe Collu,/en/matches/f12e0a33/Milan-Cremonese-August-23-2025-Serie-A,,f12e0a33,,,
 1,Sat,2025-08-23,20:45,Roma,1970-01-01 00:00:00.000000001,1–0,0.6,Bologna,63681.0,Stadio Olimpico,Luca Zufferli,/en/matches/1d23e909/Roma-Bologna-August-23-2025-Serie-A,,1d23e909,,,

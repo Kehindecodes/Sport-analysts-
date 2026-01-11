@@ -1,14 +1,15 @@
 .match-card {
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.03);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
-  color: #333;
+  color: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   position: relative;
 }
 
@@ -24,30 +25,26 @@
   transition: opacity 0.3s ease;
 }
 
-.match-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 64px rgba(0, 0, 0, 0.16);
-}
 
-.match-card:hover::before {
-  opacity: 1;
-}
+
+
 
 .match-header {
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  background: rgba(255, 255, 255, 0.05);
   padding: 16px;
   text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .league-name {
   font-size: 0.8em;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.8);
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -59,7 +56,7 @@
   align-items: center;
   padding: 24px;
   flex-grow: 1;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .team {
@@ -74,15 +71,13 @@
 .team-name {
   font-weight: 700;
   font-size: clamp(0.85em, 2vw, 1.1em);
-  color: #1e293b;
+  color: rgba(255, 255, 255, 0.9);
   margin-top: 8px;
   line-height: 1.3;
   transition: color 0.3s ease;
 }
 
-.team:hover .team-name {
-  color: #667eea;
-}
+
 
 .score-display {
   flex: 0 0 80px;
@@ -96,21 +91,25 @@
 .score {
   font-size: clamp(1.2em, 3vw, 1.6em);
   font-weight: 800;
-  color: #1e293b;
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
   padding: 8px 16px;
   border-radius: 24px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .vs {
-  color: #94a3b8;
+  color: rgba(255, 255, 255, 0.7);
   font-size: clamp(0.85em, 2.5vw, 1em);
   font-weight: 600;
-  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  background: rgba(255, 255, 255, 0.05);
   padding: 8px 16px;
   border-radius: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 /* Enhanced Modal Styles */
@@ -131,16 +130,17 @@
 }
 
 .modal-container {
-  background: rgba(255, 255, 255, 0.98);
+  background: rgba(15, 15, 15, 0.95);
   border-radius: 24px;
   width: 100%;
   max-width: 580px;
   max-height: calc(100vh - 40px);
   overflow-y: auto;
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
   animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   position: relative;
 }
 
@@ -329,20 +329,21 @@
 
 .modal-header {
   padding: 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: 24px 24px 0 0;
 }
 
 .modal-teams {
   font-weight: 800;
   font-size: 1.2em;
-  color: #1e293b;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -350,16 +351,16 @@
 
 .modal-vs {
   margin: 0 10px;
-  color: #94a3b8;
+  color: rgba(255, 255, 255, 0.7);
   font-weight: 500;
   font-size: 0.9em;
 }
 
 .modal-close {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.1);
   border: none;
   font-size: 1.6em;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.8);
   cursor: pointer;
   padding: 8px 12px;
   border-radius: 12px;
@@ -369,10 +370,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .modal-close:hover {
-  background: rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.2);
   color: #ef4444;
   transform: rotate(90deg);
 }
@@ -380,19 +383,20 @@
 .modal-tabs {
   display: flex;
   padding: 16px 24px;
-  background: rgba(255, 255, 255, 0.5);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   gap: 12px;
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .modal-tabs button {
   flex: 1;
   padding: 12px 16px;
   border: none;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.7);
   font-weight: 600;
   font-size: 0.9em;
   cursor: pointer;
@@ -401,43 +405,42 @@
 }
 
 .modal-tabs button:hover {
-  background: rgba(255, 255, 255, 0.9);
-  color: #334155;
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
   transform: translateY(-2px);
 }
 
 .modal-tabs button.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
   color: white;
-  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 212, 255, 0.3);
   transform: translateY(-2px);
 }
 
 .modal-body {
   padding: 24px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .stat-card {
-  background: linear-gradient(135deg, rgba(248, 250, 252, 0.8) 0%, rgba(226, 232, 240, 0.8) 100%);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 20px;
   padding: 24px;
   text-align: center;
   margin-bottom: 24px;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-}
+
 
 .stat-title {
   font-size: 0.9em;
-  color: #666;
+  color: rgba(255, 255, 255, 0.7);
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 10px;
@@ -446,12 +449,12 @@
 .stat-main-value {
   font-size: 2em;
   font-weight: 700;
-  color: #212529 !important; /* Force dark */
+  color: rgba(255, 255, 255, 0.9) !important; /* Force light */
 }
 
 .stat-value {
   font-weight: 600;
-  color: #212529 !important; /* Force dark */
+  color: rgba(255, 255, 255, 0.8) !important; /* Force light */
 }
 
 .stat-badge {
@@ -480,15 +483,16 @@
 
 /* Updated MatchCard Styles */
 .prediction-summary {
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding: 20px;
-  background: linear-gradient(135deg, rgba(248, 250, 252, 0.8) 0%, rgba(226, 232, 240, 0.8) 100%);
+  background: rgba(255, 255, 255, 0.03);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .stats-container {
@@ -510,14 +514,13 @@
   font-size: 0.75em; /* Slightly smaller */
   font-weight: 600;
   text-transform: uppercase;
-  color: #888 !important;
+  color: rgba(255, 255, 255, 0.6) !important;
 }
 
 .summary-value {
   font-weight: 700;
   font-size: 1em;
-  font-size: 1em;
-  color: #333 !important; /* Ensure text is dark */
+  color: rgba(255, 255, 255, 0.9) !important; /* Ensure text is light */
 }
 
 .yes-text {
@@ -552,8 +555,8 @@
 /* NBA Predictions Summary */
 .predictions-summary {
   padding: 15px;
-  border-top: 1px solid #eaeaea;
-  background-color: #f8f9fa;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .prediction-row {
@@ -561,7 +564,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px dashed #eee;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
 }
 
 .prediction-row:last-child {
@@ -570,7 +573,7 @@
 
 .prediction-row .label {
   font-size: 0.85em;
-  color: #666;
+  color: rgba(255, 255, 255, 0.7);
   font-weight: 600;
   white-space: nowrap;
   margin-right: 10px;
@@ -578,7 +581,7 @@
 
 .prediction-row .value {
   font-weight: 700;
-  color: #333;
+  color: rgba(255, 255, 255, 0.9);
   text-align: right;
 }
 
@@ -598,19 +601,19 @@
 }
 
 .prediction-row .edge.positive {
-  background-color: #d4edda;
-  color: #155724;
+  background-color: rgba(40, 167, 69, 0.2);
+  color: #4ade80;
 }
 
 .prediction-row .edge.negative {
-  background-color: #f8d7da;
-  color: #721c24;
+  background-color: rgba(220, 53, 69, 0.2);
+  color: #f87171;
 }
 
 .prediction-details {
   padding: 15px;
-  background-color: #fff;
-  border-top: 1px solid #eaeaea;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .prediction-details h4 {
@@ -640,16 +643,16 @@
 
 .detail-value {
   font-weight: 700;
-  color: #333;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .recommendation {
   margin-top: 10px;
   padding: 10px;
-  background-color: #fff3cd;
-  border: 1px solid #ffeeba;
+  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 193, 7, 0.3);
   border-radius: 6px;
-  color: #856404;
+  color: #fbbf24;
   font-weight: 600;
   text-align: center;
 }
@@ -658,12 +661,12 @@
   padding: 8px;
   text-align: center;
   font-size: 0.8em;
-  color: #999;
-  border-top: 1px solid #eaeaea;
+  color: rgba(255, 255, 255, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .league-badge {
-  background-color: #6c9bd1;
+  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
   color: white;
   padding: 4px 10px;
   border-radius: 4px;
@@ -683,24 +686,24 @@
 
 .match-teams .team {
   font-weight: 600;
-  color: #333;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .match-teams .team.predicted-winner {
-  color: #28a745;
+  color: #4ade80;
 }
 
 .match-teams .versus {
-  color: #999;
+  color: rgba(255, 255, 255, 0.6);
   font-size: 0.85em;
 }
 
 .recommendation-banner {
   margin-top: 10px;
   padding: 8px;
-  background-color: #fff3cd;
-  border: 1px solid #ffeeba;
-  color: #856404;
+  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  color: #fbbf24;
   border-radius: 4px;
   font-size: 0.9em;
   font-weight: 600;
@@ -724,13 +727,13 @@
 }
 
 .value-bet-card {
-  background: #fff5f5;
-  border: 1px solid #ffc9c9;
+  background: rgba(220, 53, 69, 0.1);
+  border: 1px solid rgba(220, 53, 69, 0.3);
   border-radius: 6px;
   padding: 10px;
   margin-bottom: 8px;
   font-size: 0.9em;
-  color: #333 !important; /* Force dark text */
+  color: rgba(255, 255, 255, 0.9) !important;
 }
 
 .vb-market {
@@ -756,19 +759,19 @@
 
 .vb-prob {
   font-size: 0.8em;
-  color: #555 !important;
+  color: rgba(255, 255, 255, 0.7) !important;
   margin-top: 4px;
-  border-top: 1px dashed #ced4da;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
   padding-top: 4px;
 }
 
 /* MANUAL ODDS CALCULATOR */
 .manual-calc-section {
-  background: #f8f9fa;
+  background: rgba(255, 255, 255, 0.05);
   padding: 12px;
   border-radius: 8px;
   margin: 10px 0;
-  border: 1px dashed #ced4da;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
   text-align: center;
 }
 
@@ -783,18 +786,18 @@
 .odds-input {
   width: 60%;
   padding: 8px;
-  border: 1px solid #ced4da;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 4px;
   font-size: 1em;
   text-align: center;
   outline: none;
-  color: #333; /* Force dark text */
-  background: white;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .odds-input:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.25);
 }
 
 .calc-controls {
@@ -814,7 +817,7 @@
 .calc-toggle-label {
   margin-right: 15px;
   font-size: 0.9em;
-  color: #212529 !important; /* Force dark */
+  color: rgba(255, 255, 255, 0.8) !important;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
@@ -831,15 +834,15 @@
 }
 
 .edge-result.positive {
-  background-color: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
+  background-color: rgba(40, 167, 69, 0.1);
+  color: #4ade80;
+  border: 1px solid rgba(40, 167, 69, 0.3);
 }
 
 .edge-result.negative {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
+  background-color: rgba(220, 53, 69, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(220, 53, 69, 0.3);
 }
 
 .view-details-btn {
@@ -913,11 +916,11 @@
   align-items: center;
   margin-bottom: 8px;
   padding: 4px 0;
-  border-bottom: 1px dashed #eee;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
 }
 
 .stat-row span {
-  color: #555;
+  color: rgba(255, 255, 255, 0.8);
   font-weight: 500;
 }
 
@@ -927,9 +930,16 @@
 }
 
 .yes {
-  color: #28a745;
+  color: #4ade80;
   font-weight: 700;
-  background: rgba(40, 167, 69, 0.1);
+  background: rgba(40, 167, 69, 0.2);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.no {
+  color: #f87171;
+  font-weight: 700;
+  background: rgba(220, 53, 69, 0.2);
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -957,7 +967,7 @@
 
 .stat-divider {
   height: 1px;
-  background-color: #eee;
+  background-color: rgba(255, 255, 255, 0.1);
   margin: 10px 0;
 }
 
@@ -981,12 +991,12 @@
 
 .team-stat-name {
   font-weight: 600;
-  color: #333;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .team-stat-range {
   font-size: 0.8em;
-  color: #999;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* Enhanced Responsive Design - Mobile First */

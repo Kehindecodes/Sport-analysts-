@@ -1,4 +1,4 @@
-league,season,game,week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,referee,match_report,notes,game_id
+week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,referee,match_report,notes,game_id
 1,Fri,2025-08-22,20:30,Bayern Munich,1.7,6–0,0.5,RB Leipzig,75000,Allianz Arena,Florian Badstübner,/en/matches/8eb0f477/Bayern-Munich-RB-Leipzig-August-22-2025-Bundesliga,,8eb0f477
 1,Sat,2025-08-23,15:30,Eint Frankfurt,2.7,4–1,0.5,Werder Bremen,59500,Deutsche Bank Park,Harm Osmers,/en/matches/c5a0f8ab/Eintracht-Frankfurt-Werder-Bremen-August-23-2025-Bundesliga,,c5a0f8ab
 1,Sat,2025-08-23,15:30,Freiburg,2.4,1–3,1.3,Augsburg,33600,Europa-Park Stadion,Felix Zwayer,/en/matches/88a38ef6/Freiburg-Augsburg-August-23-2025-Bundesliga,,88a38ef6

@@ -1,27 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import DatePicker from './DatePicker';
+import React, { useState, useEffect, useCallback } from 'react';
 import NBAMatchCard from './NBAMatchCard';
 import { getNBAMatches } from '../api';
 import type { NBAMatch } from '../api';
 import './Dashboard.css'; // Reuse Dashboard styles
 
-const NBADashboard: React.FC = () => {
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+interface NBADashboardProps {
+  selectedDate: string;
+}
+
+const NBADashboard: React.FC<NBADashboardProps> = ({ selectedDate }) => {
   const [matches, setMatches] = useState<NBAMatch[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchMatches();
-  }, [selectedDate]);
-
-  const fetchMatches = async () => {
+  const fetchMatches = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      // Format date as YYYY-MM-DD
-      const dateStr = selectedDate.toISOString().split('T')[0];
-      const response = await getNBAMatches(dateStr);
+      const response = await getNBAMatches(selectedDate);
 
       if (response.status === 'no_matches') {
           setMatches([]);
@@ -36,30 +32,34 @@ const NBADashboard: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedDate]);
+
+  useEffect(() => {
+    fetchMatches();
+  }, [fetchMatches]);
 
   return (
-    <div className="dashboard-container">
-      <div className="dashboard-header">
-        <h2>NBA Schedule & Predictions</h2>
-        <div className="controls">
-          <DatePicker selectedDate={selectedDate.toISOString().split('T')[0]} onChange={(d) => setSelectedDate(new Date(d))} />
-          <button className="refresh-btn" onClick={fetchMatches} disabled={loading}>
-            {loading ? 'Refreshing...' : 'Refresh'}
-          </button>
-        </div>
-      </div>
-
+    <div className="dashboard">
       {error && <div className="error-message">{error}</div>}
 
-      <div className="matches-grid">
-        {matches.map((match, index) => (
-          <NBAMatchCard key={`${match.home_team}-${match.away_team}-${index}`} match={match} />
-        ))}
-        {!loading && matches.length === 0 && !error && (
+      {loading ? (
+        <div className="loading">
+          <div className="spinner"></div>
+          Loading matches...
+        </div>
+      ) : (
+        <div className="matches-container">
+          {matches.length === 0 && !error ? (
             <div className="no-matches">No matches scheduled for this date.</div>
-        )}
-      </div>
+          ) : (
+            <div className="matches-grid">
+              {matches.map((match, index) => (
+                <NBAMatchCard key={`${match.home_team}-${match.away_team}-${index}`} match={match} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };
