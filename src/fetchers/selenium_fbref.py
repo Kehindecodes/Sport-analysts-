@@ -1,0 +1,131 @@
+import time
+import random
+import io
+import json
+import logging
+from pathlib import Path
+from typing import Optional, Union, Callable
+
+import soccerdata
+import seleniumbase as sb
+from soccerdata.fbref import FBref, FBREF_DATADIR, FBREF_HEADERS
+from soccerdata._common import BaseReader, logger
+from soccerdata._config import LEAGUE_DICT
+
+class SeleniumFBref(FBref):
+    """
+    A subclass of FBref that uses SeleniumBase (UC mode) to bypass blocking.
+    """
+    @classmethod
+    def _all_leagues(cls) -> dict[str, str]:
+        if not hasattr(cls, "_all_leagues_dict"):
+            cls._all_leagues_dict = {
+                k: v["FBref"] for k, v in LEAGUE_DICT.items() if "FBref" in v
+            }
+            cls._all_leagues_dict.update({"Big 5 European Leagues Combined": "Big 5 European Leagues Combined"})
+        return cls._all_leagues_dict
+
+    def __init__(
+        self,
+        leagues: Optional[Union[str, list[str]]] = None,
+        seasons: Optional[Union[str, int, list]] = None,
+        proxy: Optional[Union[str, list[str], Callable[[], str]]] = None,
+        no_cache: bool = False,
+        no_store: bool = False,
+        data_dir: Path = FBREF_DATADIR,
+        headless: bool = False, # Default to False to allow CAPTCHA solving
+    ):
+        BaseReader.__init__(
+            self,
+            leagues=leagues,
+            proxy=proxy,
+            no_cache=no_cache,
+            no_store=no_store,
+            data_dir=data_dir,
+        )
+        self.rate_limit = 7
+        self.seasons = seasons
+        self.headless = headless
+        self._driver = self._init_webdriver()
+
+    def _init_webdriver(self) -> "sb.Driver":
+        if hasattr(self, "_driver"):
+            self._driver.quit()
+
+        proxy_str = self.proxy() if self.proxy else None
+        if callable(self.proxy):
+             proxy_str = self.proxy()
+
+        resolver_rules = None
+        if proxy_str is not None:
+             resolver_rules = "MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"
+
+        # Initialize SeleniumBase Driver with UC mode
+        return sb.Driver(
+            uc=True,
+            headless=self.headless,
+            host_resolver_rules=resolver_rules,
+            proxy=proxy_str,
+            guest_mode=True, # Optional: might help
+        )
+
+    def _download_and_save(
+        self,
+        url: str,
+        filepath: Optional[Path] = None,
+        var: Optional[Union[str, list[str]]] = None,
+    ):
+        import time
+        from selenium.common.exceptions import JavascriptException
+
+        for i in range(5):
+            try:
+                self._driver.get(url)
+
+                # Wait for Cloudflare
+                # "Just a moment" is standard CF title
+                max_wait = 60
+                start_time = time.time()
+                while time.time() - start_time < max_wait:
+                    source = self._driver.page_source
+                    if "Just a moment" not in self._driver.title and "Challenge Validation" not in source:
+                        break
+                    time.sleep(1)
+
+                if var is None:
+                    response = self._driver.execute_script(
+                        "return document.body.innerHTML;"
+                    ).encode("utf-8")
+                    if response == b"":
+                        raise Exception("Empty response.")
+                else:
+                    if not isinstance(var, str):
+                         var = var[0] # simplistic handling
+                    try:
+                        response = json.dumps(self._driver.execute_script("return " + var)).encode("utf-8")
+                    except JavascriptException:
+                        response = json.dumps(None).encode("utf-8")
+
+                if not self.no_store and filepath is not None:
+                    filepath.parent.mkdir(parents=True, exist_ok=True)
+                    with filepath.open(mode="wb") as fh:
+                        fh.write(response)
+                return io.BytesIO(response)
+            except Exception as e:
+                logger.exception(
+                    "Error while scraping %s. Retrying in %d seconds... (attempt %d of 5).",
+                    url,
+                    i * 10,
+                    i + 1,
+                )
+                time.sleep(i * 10)
+                continue
+
+        raise ConnectionError(f"Could not download {url}.")
+
+    def quit(self):
+        if hasattr(self, "_driver"):
+            try:
+                self._driver.quit()
+            except:
+                pass

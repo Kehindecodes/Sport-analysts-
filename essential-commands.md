@@ -12,6 +12,9 @@ Ensure your virtual environment is active before running any Python scripts.
 # Activate Python Virtual Environment
 source .venv/bin/activate
 
+# fetcher virtual environment
+source .venv_scraper/bin/activate
+
 # Install/Update Frontend Dependencies
 cd web && npm install && cd ..
 ```
@@ -26,8 +29,11 @@ Fetch new data for leagues and seasons.
 # Weekly Update (Fetch latest results for all active leagues)
 python -m src.fetchers.update_weekly_data
 
+# Weekly Update (Fetch latest results for all active leagues)
+python3 update_weekly_data.py                    # Update all leagues
+python3 update_weekly_data.py --league "ENG-Premier League"  # Update single league
+
 # Robust League Fetch (Fetch full season data for a specific league)
-# Replace "ENG_Premier_League" with league directory name
 python -m src.fetchers.fetch_all_data_robust --league "ENG_Premier_League"
 
 # NBA Data Update
