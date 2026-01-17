@@ -11,9 +11,11 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the rest of the application code
+# Copy the rest of the application code
 COPY src/ src/
-COPY data/ data/
-COPY models/ models/
+COPY data/ src/data/
+COPY models/ src/models/
+COPY football.db src/football.db
 
 # Make port 8000 available to the world outside this container
 EXPOSE 8000
@@ -22,4 +24,4 @@ EXPOSE 8000
 ENV PYTHONPATH=/app
 
 # Run app.py when the container launches
-CMD sh -c "exec uvicorn src.api:app --host 0.0.0.0 --port ${PORT:-8000}"
+CMD sh -c "exec uvicorn src.app.api:app --host 0.0.0.0 --port ${PORT:-8000}"

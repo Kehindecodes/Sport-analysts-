@@ -16,10 +16,11 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy Backend Code
+# Copy Backend Code
 COPY src/ src/
-# Data and models are in src/ directory - inference.py expects them there
-# (base_dir = os.path.dirname(os.path.dirname(__file__)) resolves to /app/src)
-# Note: src already contains models/ and data/ subdirectories from the COPY above
+COPY data/ src/data/
+COPY models/ src/models/
+COPY football.db src/football.db
 
 # Copy Frontend Build from Stage 1
 COPY --from=frontend-build /app/web/dist /app/static

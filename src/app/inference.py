@@ -30,103 +30,207 @@ TEAM_ALIASES = {
 class ShotPredictor:
     def __init__(self, model_path=None, data_path=None, pass_model_path=None, pass_data_path=None):
         base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        self.base_dir = base_dir
 
-        if model_path is None:
-            shot_model_path = os.path.join(base_dir, "models", "shot_prediction_model.pkl")
-        else:
-            shot_model_path = model_path
+        # Model Paths
+        self.shot_model_path = model_path if model_path else os.path.join(base_dir, "models", "shot_prediction_model.pkl")
+        self.shot_data_path = data_path if data_path else os.path.join(base_dir, "data", "processed", "training_data.csv")
 
-        if data_path is None:
-            shot_data_path = os.path.join(base_dir, "data", "processed", "training_data.csv")
-        else:
-            shot_data_path = data_path
+        self.pass_model_path = pass_model_path if pass_model_path else os.path.join(base_dir, "models", "pass_prediction_model.pkl")
+        self.pass_data_path = pass_data_path if pass_data_path else os.path.join(base_dir, "data", "processed", "training_data_passes.csv")
 
-        if pass_model_path is None:
-            pass_model_path = os.path.join(base_dir, "models", "pass_prediction_model.pkl")
-        if pass_data_path is None:
-            pass_data_path = os.path.join(base_dir, "data", "processed", "training_data_passes.csv")
+        self.btts_model_path = os.path.join(base_dir, "models", "btts_model.pkl")
+        self.schedule_path = os.path.join(base_dir, "data", "processed", "training_data_btts.csv")
 
-        btts_model_path = os.path.join(base_dir, "models", "btts_model.pkl")
-        goals_model_path = os.path.join(base_dir, "models", "goals_model.pkl")
-        schedule_path = os.path.join(base_dir, "data", "processed", "training_data_btts.csv")
-        goals_data_path = os.path.join(base_dir, "data", "processed", "training_data_goals.csv")
-        # We might need possession stats too, but let's see if we can do without or load it
-        poss_path = os.path.join(base_dir, "data", "raw", "team_possession_stats.csv")
+        self.goals_model_path = os.path.join(base_dir, "models", "goals_model.pkl")
+        self.goals_data_path = os.path.join(base_dir, "data", "processed", "training_data_goals.csv")
 
-        print(f"Loading shot model from {shot_model_path}...")
+        self.asian_handicap_model_path = os.path.join(base_dir, "models", "asian_handicap_model.pkl")
+        self.asian_handicap_data_path = os.path.join(base_dir, "data", "processed", "training_data_asian_handicap.csv")
+
+        self.corners_model_path = os.path.join(base_dir, "models", "corners_model.pkl")
+
+        # Initialize attributes to None (Lazy Loading)
+        self._shot_model = None
+        self._shot_data = None
+
+        self._pass_model = None
+        self._pass_data = None
+
+        self._btts_model = None
+        self._schedule = None
+
+        self._goals_model = None
+        self._goals_data = None
+
+        self._asian_handicap_model = None
+        self._asian_handicap_data = None
+
+        self._corners_model = None
+
+        self._elo_ratings = None
+
+    def _load_shot_resources(self):
+        if self._shot_model is not None: return
+
+        print(f"Loading shot model from {self.shot_model_path}...")
         try:
-            self.shot_model = joblib.load(shot_model_path)
-            self.shot_data = pd.read_csv(shot_data_path)
-            self.shot_data['date'] = pd.to_datetime(self.shot_data['date'])
-            self.data = self.shot_data
+            self._shot_model = joblib.load(self.shot_model_path)
+            self._shot_data = pd.read_csv(self.shot_data_path)
+            self._shot_data['date'] = pd.to_datetime(self._shot_data['date'])
             print("Shot model and data loaded successfully.")
         except FileNotFoundError as e:
             print(f"Error loading shot resources: {e}")
-            self.shot_model = None
-            self.shot_data = None
-            self.data = None
-        self.corners_model = None
+            self._shot_model = None
+            self._shot_data = None
 
-        print(f"Loading pass model from {pass_model_path}...")
+    def _load_pass_resources(self):
+        if self._pass_model is not None: return
+
+        print(f"Loading pass model from {self.pass_model_path}...")
         try:
-            self.pass_model = joblib.load(pass_model_path)
-            self.pass_data = pd.read_csv(pass_data_path)
-            self.pass_data['date'] = pd.to_datetime(self.pass_data['date'])
+            self._pass_model = joblib.load(self.pass_model_path)
+            self._pass_data = pd.read_csv(self.pass_data_path)
+            self._pass_data['date'] = pd.to_datetime(self._pass_data['date'])
             print("Pass model and data loaded successfully.")
         except FileNotFoundError as e:
             print(f"Error loading pass resources: {e}")
-            self.pass_model = None
-            self.pass_data = None
+            self._pass_model = None
+            self._pass_data = None
 
-        print(f"Loading BTTS model from {btts_model_path}...")
+    def _load_btts_resources(self):
+        if self._btts_model is not None: return
+
+        print(f"Loading BTTS model from {self.btts_model_path}...")
         try:
-            self.btts_model = joblib.load(btts_model_path)
-            self.schedule = pd.read_csv(schedule_path)
-            self.schedule['date'] = pd.to_datetime(self.schedule['date'])
-            # Filter completed matches
-            self.schedule = self.schedule[self.schedule['home_score'].notna()]
+            self._btts_model = joblib.load(self.btts_model_path)
+            self._schedule = pd.read_csv(self.schedule_path)
+            self._schedule['date'] = pd.to_datetime(self._schedule['date'])
+            self._schedule = self._schedule[self._schedule['home_score'].notna()]
             print("BTTS model and schedule loaded successfully.")
         except FileNotFoundError as e:
             print(f"Error loading BTTS resources: {e}")
-            self.btts_model = None
-            self.schedule = None
+            self._btts_model = None
+            self._schedule = None
 
-        print(f"Loading Goals model from {goals_model_path}...")
+    def _load_goals_resources(self):
+        if self._goals_model is not None: return
+
+        print(f"Loading Goals model from {self.goals_model_path}...")
         try:
-            self.goals_model = joblib.load(goals_model_path)
-            self.goals_data = pd.read_csv(goals_data_path)
-            self.goals_data['date'] = pd.to_datetime(self.goals_data['date'])
+            self._goals_model = joblib.load(self.goals_model_path)
+            self._goals_data = pd.read_csv(self.goals_data_path)
+            self._goals_data['date'] = pd.to_datetime(self._goals_data['date'])
             print("Goals model and data loaded successfully.")
         except FileNotFoundError as e:
             print(f"Error loading Goals resources: {e}")
-            self.goals_model = None
-            self.goals_data = None
+            self._goals_model = None
+            self._goals_data = None
 
-        # Load Asian Handicap model
-        asian_handicap_model_path = os.path.join(base_dir, "models", "asian_handicap_model.pkl")
-        asian_handicap_data_path = os.path.join(base_dir, "data", "processed", "training_data_asian_handicap.csv")
+    def _load_asian_handicap_resources(self):
+        if self._asian_handicap_model is not None: return
 
-        print(f"Loading Asian Handicap model from {asian_handicap_model_path}...")
+        print(f"Loading Asian Handicap model from {self.asian_handicap_model_path}...")
         try:
-            self.asian_handicap_model = joblib.load(asian_handicap_model_path)
-            self.asian_handicap_data = pd.read_csv(asian_handicap_data_path)
-            self.asian_handicap_data['date'] = pd.to_datetime(self.asian_handicap_data['date'])
+            self._asian_handicap_model = joblib.load(self.asian_handicap_model_path)
+            self._asian_handicap_data = pd.read_csv(self.asian_handicap_data_path)
+            self._asian_handicap_data['date'] = pd.to_datetime(self._asian_handicap_data['date'])
             print("Asian Handicap model loaded successfully.")
         except FileNotFoundError as e:
             print(f"Error loading Asian Handicap resources: {e}")
-            self.asian_handicap_model = None
-            self.asian_handicap_data = None
+            self._asian_handicap_model = None
+            self._asian_handicap_data = None
 
-        # Load ELO ratings
-        elo_path = os.path.join(base_dir, "data", "processed", "current_elo_ratings.csv")
-        self.elo_ratings = {}
+    def _load_elo_ratings(self):
+        if self._elo_ratings is not None: return
+
+        elo_path = os.path.join(self.base_dir, "data", "processed", "current_elo_ratings.csv")
+        self._elo_ratings = {}
         try:
             if os.path.exists(elo_path):
                 elo_df = pd.read_csv(elo_path)
-                self.elo_ratings = dict(zip(elo_df['Team'], elo_df['Elo']))
-                print(f"Loaded {len(self.elo_ratings)} Elo ratings for ShotPredictor.")
+                self._elo_ratings = dict(zip(elo_df['Team'], elo_df['Elo']))
+                print(f"Loaded {len(self._elo_ratings)} Elo ratings for ShotPredictor.")
         except Exception as e:
             print(f"Error loading Elo ratings: {e}")
+
+    def _load_corners_resources(self):
+        if self._corners_model is not None: return
+
+        print(f"Loading corners model from {self.corners_model_path}...")
+        try:
+           self._corners_model = joblib.load(self.corners_model_path)
+           print("Corners model loaded successfully.")
+        except FileNotFoundError as e:
+            print(f"Error loading Corners model: {e}")
+            self._corners_model = None
+
+    # Properties to access models (triggers loading)
+    @property
+    def shot_model(self):
+        self._load_shot_resources()
+        return self._shot_model
+
+    @property
+    def shot_data(self):
+        self._load_shot_resources()
+        return self._shot_data
+
+    @property # Use for self.data alias
+    def data(self):
+        self._load_shot_resources()
+        return self._shot_data
+
+    @property
+    def pass_model(self):
+        self._load_pass_resources()
+        return self._pass_model
+
+    @property
+    def pass_data(self):
+        self._load_pass_resources()
+        return self._pass_data
+
+    @property
+    def btts_model(self):
+        self._load_btts_resources()
+        return self._btts_model
+
+    @property
+    def schedule(self):
+        self._load_btts_resources()
+        return self._schedule
+
+    @property
+    def goals_model(self):
+        self._load_goals_resources()
+        return self._goals_model
+
+    @property
+    def goals_data(self):
+        self._load_goals_resources()
+        return self._goals_data
+
+    @property
+    def asian_handicap_model(self):
+        self._load_asian_handicap_resources()
+        return self._asian_handicap_model
+
+    @property
+    def asian_handicap_data(self):
+        self._load_asian_handicap_resources()
+        return self._asian_handicap_data
+
+    @property
+    def elo_ratings(self):
+        self._load_elo_ratings()
+        return self._elo_ratings
+
+    @property
+    def corners_model(self):
+        self._load_corners_resources()
+        return self._corners_model
+
 
     def _find_best_match(self, name, candidates, cutoff=0.6):
         """Finds the best fuzzy match for a name in a list of candidates."""
@@ -786,11 +890,7 @@ class ShotPredictor:
         """
         # Load model if not loaded
         if self.corners_model is None:
-            model_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models", "corners_model.pkl")
-            if os.path.exists(model_path):
-                self.corners_model = joblib.load(model_path)
-            else:
-                raise FileNotFoundError(f"Corners model not found at {model_path}")
+             raise FileNotFoundError(f"Corners model not found at {self.corners_model_path}")
 
         data_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "processed", "training_data_corners.csv")
         if not os.path.exists(data_path):

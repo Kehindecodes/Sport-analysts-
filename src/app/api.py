@@ -167,6 +167,11 @@ from urllib.parse import unquote_plus
 def read_root():
     return {"message": "Football Shot Predictor API is running"}
 
+@api_router.get("/health")
+def health_check():
+    """Lightweight health check for Render"""
+    return {"status": "ok"}
+
 @api_router.post("/predict", response_model=PredictionResponse)
 def predict_shots(request: PredictionRequest):
     try:
