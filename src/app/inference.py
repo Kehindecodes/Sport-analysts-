@@ -6,7 +6,6 @@ import os
 import difflib
 from scipy.stats import poisson
 import json
-from src.fetchers.fetch_xg_data import get_team_xg_stats, get_xg_data_source
 
 TEAM_ALIASES = {
     # Full Name -> Opponent Column Name
@@ -63,7 +62,6 @@ class ShotPredictor:
 
         self._goals_model = None
         self._goals_data = None
-        self.xg_cache = None
 
         self._asian_handicap_model = None
         self._asian_handicap_data = None
@@ -622,6 +620,56 @@ class ShotPredictor:
 
         return matches.apply(normalize, axis=1)
 
+    def _get_rolling_xg(self, team_name, date, n_matches: int = 5):
+        """
+        Calculate rolling xG stats from FBRef schedule data.
+        Returns: {'xg_avg': float, 'xga_avg': float} or None if insufficient data.
+        """
+        history = self._get_team_history(team_name, date)
+        if history.empty or len(history) < 1:
+            return None
+
+        recent = history.head(n_matches)
+        # Filter out NaN xg values
+        valid_xg = recent.dropna(subset=['xg_for', 'xg_against'])
+        if valid_xg.empty:
+            return None
+
+        return {
+            'xg_avg': float(valid_xg['xg_for'].mean()),
+            'xga_avg': float(valid_xg['xg_against'].mean())
+        }
+
+    def _get_venue_cs_rate(self, team_name, date, at_home: bool, n_matches: int = 5) -> float:
+        """
+        Get clean sheet rate for venue-specific matches (home or away).
+        Used for Clean Sheet Toggle adjustment.
+        """
+        history = self._get_team_history(team_name, date)
+        if history.empty:
+            return 0.0
+        venue_matches = history[history['is_home'] == (1 if at_home else 0)].head(n_matches)
+        if venue_matches.empty:
+            return 0.0
+        return float(venue_matches['clean_sheet'].mean())
+
+    def _get_h2h_total_goals(self, home_team, away_team, date, n_matches: int = 5) -> float:
+        """
+        Get average total goals from H2H history.
+        Used for Chaos Multiplier adjustment.
+        """
+        if self.schedule is None:
+            return 0.0
+        h2h = self.schedule[
+            (((self.schedule['home_team'] == home_team) & (self.schedule['away_team'] == away_team)) |
+             ((self.schedule['home_team'] == away_team) & (self.schedule['away_team'] == home_team))) &
+            (self.schedule['date'] < date)
+        ].copy()
+        if h2h.empty:
+            return 0.0
+        h2h['total_goals'] = h2h['home_score'] + h2h['away_score']
+        return float(h2h.head(n_matches)['total_goals'].mean())
+
     def get_btts_features(self, home_team, away_team, date_str, league=None):
         """
         Generate features for BTTS prediction matching the new Poisson-based model.
@@ -985,14 +1033,6 @@ class ShotPredictor:
         if self.goals_model is None:
             return None
 
-        # Lazy load xG cache
-        if hasattr(self, 'xg_cache') and self.xg_cache is None:
-            try:
-                self.xg_cache = get_xg_data_source()
-            except Exception as e:
-                print(f"Error loading xG cache: {e}")
-                self.xg_cache = {}
-
         # Fuzzy match
         if self.schedule is not None:
              unique_teams = pd.concat([self.schedule['home_team'], self.schedule['away_team']]).unique().astype(str)
@@ -1033,26 +1073,26 @@ class ShotPredictor:
         high = int(poisson.ppf(0.90, mean))
 
         # Calculate individual team xG/lambda for scoreline models
-        # First attempt: Try external Understat xG data
+        # Use rolling L5 FBRef xG data for consistency with training
         home_xg = None
         away_xg = None
         xg_source = "calculated"
 
-        if league:
-            h_stats = get_team_xg_stats(league, home_team, self.xg_cache)
-            a_stats = get_team_xg_stats(league, away_team, self.xg_cache)
+        target_date = pd.to_datetime(date_str)
+        h_stats = self._get_rolling_xg(home_team, target_date, n_matches=5)
+        a_stats = self._get_rolling_xg(away_team, target_date, n_matches=5)
 
-            if h_stats and a_stats:
-                # Blend: (Home Attack + Away Defense) / 2
-                # We use the predicted total goals (mean) and split it by the external xG ratio
-                ext_h_xg = (float(h_stats['xg_avg']) + float(a_stats['xga_avg'])) / 2
-                ext_a_xg = (float(a_stats['xg_avg']) + float(h_stats['xga_avg'])) / 2
+        if h_stats and a_stats:
+            # Blend: (Home Attack + Away Defense) / 2
+            # We use the predicted total goals (mean) and split it by the rolling xG ratio
+            ext_h_xg = (h_stats['xg_avg'] + a_stats['xga_avg']) / 2
+            ext_a_xg = (a_stats['xg_avg'] + h_stats['xga_avg']) / 2
 
-                ext_total = ext_h_xg + ext_a_xg
-                if ext_total > 0:
-                    home_xg = mean * (ext_h_xg / ext_total)
-                    away_xg = mean * (ext_a_xg / ext_total)
-                    xg_source = "external (understat)"
+            ext_total = ext_h_xg + ext_a_xg
+            if ext_total > 0:
+                home_xg = mean * (ext_h_xg / ext_total)
+                away_xg = mean * (ext_a_xg / ext_total)
+                xg_source = "rolling_L5 (fbref)"
 
         # Fallback: We'll use the ratio from the internal features to split the predicted total
         if home_xg is None or away_xg is None:
@@ -1066,6 +1106,36 @@ class ShotPredictor:
             home_xg = mean * home_ratio
             away_xg = mean * away_ratio
 
+        # === CLEAN SHEET TOGGLE ===
+        # Adjust xG based on venue-specific defensive form
+        home_cs_rate = self._get_venue_cs_rate(home_team, target_date, at_home=True)
+        away_cs_rate = self._get_venue_cs_rate(away_team, target_date, at_home=False)
+
+        # High CS rate at home → reduce away_xg (up to 25% reduction)
+        if home_cs_rate > 0.5:
+            away_xg *= (1.0 - (home_cs_rate - 0.5) * 0.5)
+        # High CS rate away → reduce home_xg (up to 24% reduction)
+        if away_cs_rate > 0.4:
+            home_xg *= (1.0 - (away_cs_rate - 0.4) * 0.4)
+
+        # === CHAOS MULTIPLIER ===
+        # Boost xG for historically high-scoring matchups
+        h2h_avg = self._get_h2h_total_goals(home_team, away_team, target_date)
+        if h2h_avg > 3.5:
+            chaos_boost = 1.0 + (h2h_avg - 3.5) * 0.08  # 8% per goal above 3.5
+            home_xg *= chaos_boost
+            away_xg *= chaos_boost
+
+        # === DYNAMIC RHO ===
+        # Adjust correlation parameter based on expected scoring level
+        combined_xg = home_xg + away_xg
+        if combined_xg > 3.5:
+            dynamic_rho = -0.02  # High-scoring → weaker draw correlation
+        elif combined_xg < 2.0:
+            dynamic_rho = -0.10  # Low-scoring → stronger draw correlation
+        else:
+            dynamic_rho = -0.05  # Default
+
         return {
             'predicted_goals': float(mean),
             'home_xg': float(home_xg),
@@ -1074,7 +1144,11 @@ class ShotPredictor:
             'prob_over_3_5': float(prob_over_3_5),
             'lower_bound': int(low),
             'upper_bound': int(high),
-            'xg_source': xg_source
+            'xg_source': xg_source,
+            'dynamic_rho': float(dynamic_rho),
+            'home_cs_rate_L5': float(home_cs_rate),
+            'away_cs_rate_L5': float(away_cs_rate),
+            'h2h_total_avg': float(h2h_avg)
         }
 
     def get_asian_handicap_features(self, home_team, away_team, date_str, league=None):

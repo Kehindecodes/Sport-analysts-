@@ -1,40 +1,26 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
 import MatchCard from './MatchCard';
 import type { Match } from './MatchCard';
+import { useMatchContext } from '../context/MatchContext';
 import './Dashboard.css';
-
-const API_URL = import.meta.env.VITE_API_URL || "/api";
-
-interface MatchesResponse {
-  matches: Match[];
-}
-
-const getMatches = async (date: string): Promise<MatchesResponse> => {
-  const response = await axios.get<MatchesResponse>(`${API_URL}/matches`, { params: { date } });
-  return response.data;
-};
 
 interface DashboardProps {
   selectedDate: string;
 }
 
 const Dashboard: React.FC<DashboardProps> = ({ selectedDate }) => {
+  const { getMatchesForDate, loading } = useMatchContext();
   const [matches, setMatches] = useState<Match[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
   const [selectedLeague, setSelectedLeague] = useState<string>('All');
 
   const fetchMatches = useCallback(async () => {
-    setLoading(true);
     try {
-      const data = await getMatches(selectedDate);
-      setMatches(data.matches);
+      const data = await getMatchesForDate(selectedDate);
+      setMatches(data);
     } catch (error) {
       console.error("Error fetching matches:", error);
-    } finally {
-      setLoading(false);
     }
-  }, [selectedDate]);
+  }, [selectedDate, getMatchesForDate]);
 
   useEffect(() => {
     fetchMatches();

@@ -678,7 +678,7 @@ def get_matches(date: str):
                                         "home_team": home_team,
                                         "away_team": away_team,
                                         "date": row.get('date', date),
-                                        "time": row.get('time', 'N/A'),
+                                        "time": row['time'] if pd.notna(row.get('time')) else '00:00',
                                         "status": "NS",
                                         "score": None,
                                         "predictions": predictions
