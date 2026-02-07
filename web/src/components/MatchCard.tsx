@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import type { Match } from '../api';
+import React, { useState, useEffect } from 'react';
+import type { Match, CorrectScoreResponse } from '../api';
+import { predictCorrectScore } from '../api';
 import './MatchCard.css';
 
 interface MatchCardProps {
@@ -7,13 +8,15 @@ interface MatchCardProps {
 }
 
 const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ match, onClose }) => {
-    const [activeTab, setActiveTab] = useState<'winner' | 'btts' | 'goals' | 'corners' | 'handicap'>('winner');
+    const [activeTab, setActiveTab] = useState<'winner' | 'btts' | 'goals' | 'corners' | 'handicap' | 'scores'>('winner');
     const [manualOdds, setManualOdds] = useState<string>('');
     const [manualEdge, setManualEdge] = useState<{edge: number, isValue: boolean} | null>(null);
-    const [cornerLine, setCornerLine] = useState<string>('9.5'); // Default line
+    const [cornerLine, setCornerLine] = useState<string>('9.5');
     const [bttsSelection, setBttsSelection] = useState<'yes' | 'no'>('yes');
     const [goalsSelection, setGoalsSelection] = useState<'over' | 'under'>('over');
     const [cornersSelection, setCornersSelection] = useState<'over' | 'under'>('over');
+    const [correctScoreData, setCorrectScoreData] = useState<CorrectScoreResponse | null>(null);
+    const [loadingScores, setLoadingScores] = useState(false);
 
     const calculatePoissonProbability = (k: number, lambda: number): number => {
         let sum = 0;
@@ -47,6 +50,25 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
         setManualOdds('');
         setManualEdge(null);
     }, [activeTab]);
+
+    // Fetch correct score data when scores tab is selected
+    useEffect(() => {
+        if (activeTab === 'scores' && !correctScoreData && !loadingScores) {
+            setLoadingScores(true);
+            predictCorrectScore({
+                home_team: match.home_team,
+                away_team: match.away_team,
+                home_xg: match.predictions.goals.home_xg,
+                away_xg: match.predictions.goals.away_xg,
+                league: match.league
+            })
+            .then(data => {
+                setCorrectScoreData(data);
+                setLoadingScores(false);
+            })
+            .catch(() => setLoadingScores(false));
+        }
+    }, [activeTab, match, correctScoreData, loadingScores]);
 
 
     const renderContent = () => {
@@ -434,6 +456,81 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                         </div>
                     </div>
                 );
+            case 'scores':
+                if (loadingScores) {
+                    return (
+                        <div className="modal-content-panel">
+                            <div className="stat-card">
+                                <div className="stat-title">Loading Scorelines...</div>
+                            </div>
+                        </div>
+                    );
+                }
+                if (!correctScoreData) {
+                    return (
+                        <div className="modal-content-panel">
+                            <div className="stat-card">
+                                <div className="stat-title">Correct Score Prediction</div>
+                                <div className="stat-main-value">Loading...</div>
+                            </div>
+                        </div>
+                    );
+                }
+                return (
+                    <div className="modal-content-panel">
+                        <div className="stat-card">
+                            <div className="stat-title">🎯 Top Predicted Scorelines</div>
+                            <div className="stat-sub-text">Dixon-Coles Model</div>
+                        </div>
+
+                        <div className="stat-list">
+                            {correctScoreData.top_scorelines.map(([score, prob], idx) => (
+                                <div key={score} className="stat-row">
+                                    <span style={{ fontWeight: idx === 0 ? 'bold' : 'normal' }}>
+                                        {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : ''} {score}
+                                    </span>
+                                    <span className="stat-value">{(prob * 100).toFixed(1)}%</span>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="stat-divider"></div>
+
+                        <div className="stat-group">
+                            <div className="stat-label">Derived Probabilities</div>
+                            <div className="stat-row">
+                                <span>BTTS</span>
+                                <span className="stat-value">{(correctScoreData.btts_prob * 100).toFixed(0)}%</span>
+                            </div>
+                            <div className="stat-row">
+                                <span>Over 2.5 Goals</span>
+                                <span className="stat-value">{(correctScoreData.over_25_prob * 100).toFixed(0)}%</span>
+                            </div>
+                            <div className="stat-row">
+                                <span>Expected Goals</span>
+                                <span className="stat-value">{correctScoreData.expected_goals.toFixed(2)}</span>
+                            </div>
+                        </div>
+
+                        <div className="stat-divider"></div>
+
+                        <div className="stat-group">
+                            <div className="stat-label">1X2 from Score Matrix</div>
+                            <div className="stat-row">
+                                <span>Home Win</span>
+                                <span className="stat-value">{(correctScoreData.home_win_prob * 100).toFixed(1)}%</span>
+                            </div>
+                            <div className="stat-row">
+                                <span>Draw</span>
+                                <span className="stat-value">{(correctScoreData.draw_prob * 100).toFixed(1)}%</span>
+                            </div>
+                            <div className="stat-row">
+                                <span>Away Win</span>
+                                <span className="stat-value">{(correctScoreData.away_win_prob * 100).toFixed(1)}%</span>
+                            </div>
+                        </div>
+                    </div>
+                );
             default:
                 return null;
         }
@@ -455,7 +552,8 @@ const PredictionModal: React.FC<{ match: Match; onClose: () => void }> = ({ matc
                     <button className={activeTab === 'btts' ? 'active' : ''} onClick={() => setActiveTab('btts')}>BTTS</button>
                     <button className={activeTab === 'goals' ? 'active' : ''} onClick={() => setActiveTab('goals')}>Goals</button>
                     <button className={activeTab === 'corners' ? 'active' : ''} onClick={() => setActiveTab('corners')}>Corners</button>
-                    <button className={activeTab === 'handicap' ? 'active' : ''} onClick={() => setActiveTab('handicap')}>Handicap</button>
+                    <button className={activeTab === 'scores' ? 'active' : ''} onClick={() => setActiveTab('scores')}>Scores</button>
+                    <button className={activeTab === 'handicap' ? 'active' : ''} onClick={() => setActiveTab('handicap')}>AH</button>
                 </div>
                 <div className="modal-body">
                     {renderContent()}

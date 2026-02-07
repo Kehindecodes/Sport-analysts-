@@ -12,23 +12,23 @@ const Navbar: React.FC<NavbarProps> = ({ selectedSport, onSportChange }) => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <div className="navbar-logo">
-          <span className="logo-icon">⚽🏀</span>
-          <span className="logo-text">Sports Predictor</span>
+        <div className="navbar-brand">
+          <span className="brand-icon">⚽</span>
+          <span className="brand-text">PredictPro</span>
         </div>
 
-        <div className="navbar-links">
+        <div className="sport-tabs">
           <button
-            className={`nav-link ${selectedSport === 'football' ? 'active' : ''}`}
+            className={`sport-tab ${selectedSport === 'football' ? 'active' : ''}`}
             onClick={() => onSportChange('football')}
           >
-            <span>⚽</span> Football
+            Football
           </button>
           <button
-            className={`nav-link ${selectedSport === 'nba' ? 'active' : ''}`}
+            className={`sport-tab ${selectedSport === 'nba' ? 'active' : ''}`}
             onClick={() => onSportChange('nba')}
           >
-            <span>🏀</span> NBA
+            NBA
           </button>
         </div>
       </div>

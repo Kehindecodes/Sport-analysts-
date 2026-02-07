@@ -23,11 +23,11 @@ export interface PredictionResponse {
 }
 
 export const predictShots = async (
-  data: PredictionRequest
+  data: PredictionRequest,
 ): Promise<PredictionResponse> => {
   const response = await axios.post<PredictionResponse>(
     `${API_URL}/predict`,
-    data
+    data,
   );
   return response.data;
 };
@@ -43,11 +43,11 @@ export interface PassPredictionResponse {
 }
 
 export const predictPasses = async (
-  data: PredictionRequest
+  data: PredictionRequest,
 ): Promise<PassPredictionResponse> => {
   const response = await axios.post<PassPredictionResponse>(
     `${API_URL}/predict_passes`,
-    data
+    data,
   );
   return response.data;
 };
@@ -73,7 +73,7 @@ export const getPlayerTeam = async (player: string): Promise<string | null> => {
       `${API_URL}/player_team`,
       {
         params: { player },
-      }
+      },
     );
     return response.data.team;
   } catch (error) {
@@ -88,16 +88,18 @@ export interface BTTSPredictionResponse {
 }
 
 export const predictBTTS = async (
-  data: PredictionRequest
+  data: PredictionRequest,
 ): Promise<BTTSPredictionResponse> => {
   const response = await axios.post<BTTSPredictionResponse>(
     `${API_URL}/predict_btts`,
-    data
+    data,
   );
   return response.data;
 };
 export interface GoalsPredictionResponse {
   predicted_goals: number;
+  home_xg: number;
+  away_xg: number;
   prob_over_2_5: number;
   prob_over_3_5: number;
   lower_bound: number;
@@ -105,11 +107,11 @@ export interface GoalsPredictionResponse {
 }
 
 export const predictGoals = async (
-  data: PredictionRequest
+  data: PredictionRequest,
 ): Promise<GoalsPredictionResponse> => {
   const response = await axios.post<GoalsPredictionResponse>(
     `${API_URL}/predict_goals`,
-    data
+    data,
   );
   return response.data;
 };
@@ -125,11 +127,11 @@ export interface CornersPredictionResponse {
 }
 
 export const predictCorners = async (
-  data: PredictionRequest
+  data: PredictionRequest,
 ): Promise<CornersPredictionResponse> => {
   const response = await axios.post<CornersPredictionResponse>(
     `${API_URL}/predict_corners`,
-    data
+    data,
   );
   return response.data;
 };
@@ -251,23 +253,55 @@ export interface NBAMatchesResponse {
 }
 
 export const predictNBASpread = async (
-  data: NBAMatchRequest
+  data: NBAMatchRequest,
 ): Promise<NBASpreadPrediction> => {
   const response = await axios.post<NBASpreadPrediction>(
     `${API_URL}/nba/predict`,
-    data
+    data,
   );
   return response.data;
 };
 
 export const getNBAMatches = async (
-  date: string
+  date: string,
 ): Promise<NBAMatchesResponse> => {
   const response = await axios.get<NBAMatchesResponse>(
     `${API_URL}/nba/matches`,
     {
       params: { date },
-    }
+    },
+  );
+  return response.data;
+};
+
+// Correct Score (Dixon-Coles) API Types and Functions
+export interface CorrectScoreRequest {
+  home_team: string;
+  away_team: string;
+  home_xg: number;
+  away_xg: number;
+  league?: string;
+}
+
+export interface CorrectScoreResponse {
+  home_team: string;
+  away_team: string;
+  top_scorelines: [string, number][];
+  btts_prob: number;
+  over_25_prob: number;
+  under_25_prob: number;
+  expected_goals: number;
+  home_win_prob: number;
+  draw_prob: number;
+  away_win_prob: number;
+}
+
+export const predictCorrectScore = async (
+  data: CorrectScoreRequest,
+): Promise<CorrectScoreResponse> => {
+  const response = await axios.post<CorrectScoreResponse>(
+    `${API_URL}/predict/correct-score`,
+    data,
   );
   return response.data;
 };

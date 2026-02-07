@@ -1,6 +1,7 @@
 """
 Improved Match Outcome Model Training Script
-Uses refined 11-feature set with Elo as anchor
+Uses refined feature set with Elo + Betting Odds as anchor
+Includes confidence threshold for high-accuracy predictions
 """
 
 import pandas as pd
@@ -30,6 +31,39 @@ def train_match_outcome_model():
     print(f"\nTotal games: {len(df)}")
     print("\nClass Distribution:")
     print(df['Target'].value_counts().sort_index())
+
+    # =========================================================
+    # LOAD BETTING ODDS DATA
+    # =========================================================
+    odds_path = os.path.join(base_dir, "data", "processed", "betting_odds.csv")
+    if os.path.exists(odds_path):
+        print("\nLoading betting odds data...")
+        odds_df = pd.read_csv(odds_path)
+        odds_df['date'] = pd.to_datetime(odds_df['date'])
+
+        # Merge on date, home_team, away_team
+        df = pd.merge(
+            df,
+            odds_df[['date', 'home_team', 'away_team', 'home_prob', 'draw_prob', 'away_prob', 'favorite_prob', 'odds_home_edge']],
+            on=['date', 'home_team', 'away_team'],
+            how='left'
+        )
+        odds_matched = df['home_prob'].notna().sum()
+        print(f"Matched {odds_matched}/{len(df)} games with odds ({odds_matched/len(df)*100:.1f}%)")
+
+        # Fill missing odds with neutral values
+        df['home_prob'] = df['home_prob'].fillna(0.40)
+        df['draw_prob'] = df['draw_prob'].fillna(0.28)
+        df['away_prob'] = df['away_prob'].fillna(0.32)
+        df['favorite_prob'] = df['favorite_prob'].fillna(0.40)
+        df['odds_home_edge'] = df['odds_home_edge'].fillna(0.08)
+    else:
+        print("\nWARNING: Betting odds not found. Run fetch_betting_odds.py first!")
+        df['home_prob'] = 0.40
+        df['draw_prob'] = 0.28
+        df['away_prob'] = 0.32
+        df['favorite_prob'] = 0.40
+        df['odds_home_edge'] = 0.08
 
     # =========================================================
     # FEATURE ENGINEERING - User's Refined 11-Feature Set
@@ -84,27 +118,34 @@ def train_match_outcome_model():
     df['H2H_Draw_Rate'] = df['H2H_Draws_L5'] / total_h2h
 
     # =========================================================
-    # FEATURE SELECTION - Full 12 Features (Added PPG Form)
+    # FEATURE SELECTION - With Betting Odds Features
     # =========================================================
     feature_cols = [
-        # 1. Anchor (Quality)
+        # 1. BETTING ODDS (Most Powerful Features!)
+        'home_prob',        # Bookmaker implied home win probability
+        'draw_prob',        # Bookmaker implied draw probability
+        'away_prob',        # Bookmaker implied away win probability
+        'favorite_prob',    # How strong is the favorite
+        'odds_home_edge',   # Home advantage per bookmakers
+
+        # 2. Anchor (Quality)
         'Elo_Diff',
 
-        # 2. Performance Engine
+        # 3. Performance Engine
         'xG_Diff',          # Attack quality (~15%)
         'xGA_Diff',         # Defense solidity (~10%)
         'SoT_Diff',         # Pressure/intensity (~8%)
 
-        # 3. Form & Results (Crucial Link)
-        'Points_Per_Game_L5_Diff', # Form Momentum (New!)
+        # 4. Form & Results
+        'Points_Per_Game_L5_Diff', # Form Momentum
         'Net_Goals_Diff',   # Killer instinct (~12%)
         'Streak_Diff',      # Momentum (~5%)
 
-        # 4. Context (Rest_Diff removed - always 0)
+        # 5. Context
         'Poss_Diff',        # Style/tempo (~5%)
         'Conversion_Diff',  # Finishing luck (~4%)
 
-        # 5. History
+        # 6. History
         'H2H_Home_Dominance',  # (~6%)
         'H2H_Draw_Rate',       # Helps predict draws
     ]
@@ -217,7 +258,39 @@ def train_match_outcome_model():
 
     for _, row in importances.iterrows():
         bar = '█' * int(row['Importance'] * 50)
-        print(f"  {row['Feature']:20s} {row['Importance']:.3f} {bar}")
+        print(f"  {row['Feature']:25s} {row['Importance']:.3f} {bar}")
+
+    # =========================================================
+    # CONFIDENCE THRESHOLD EVALUATION
+    # =========================================================
+    print("\n" + "=" * 60)
+    print("CONFIDENCE THRESHOLD ANALYSIS")
+    print("=" * 60)
+
+    y_prob = model.predict_proba(X_test)
+    max_confidence = y_prob.max(axis=1)
+
+    thresholds = [0.40, 0.45, 0.50, 0.55, 0.60, 0.65]
+    print("\n  Threshold | Matches | Accuracy | Coverage")
+    print("  " + "-" * 45)
+
+    for thresh in thresholds:
+        mask = max_confidence >= thresh
+        n_matches = mask.sum()
+        if n_matches > 0:
+            acc = accuracy_score(y_test[mask], y_pred[mask])
+            coverage = n_matches / len(y_test) * 100
+            print(f"    {thresh:.0%}     |  {n_matches:4d}   |  {acc:.1%}   |  {coverage:.1f}%")
+
+    # Best threshold analysis
+    print("\n--- High-Confidence Predictions (>55% conf) ---")
+    high_conf_mask = max_confidence >= 0.55
+    if high_conf_mask.sum() > 0:
+        high_conf_acc = accuracy_score(y_test[high_conf_mask], y_pred[high_conf_mask])
+        print(f"Matches: {high_conf_mask.sum()}")
+        print(f"**Accuracy: {high_conf_acc:.1%}**")
+    else:
+        print("No high-confidence predictions found.")
 
     # =========================================================
     # SAVE MODEL

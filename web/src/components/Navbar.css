@@ -4,109 +4,83 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(15, 15, 15, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 0;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  height: 64px;
 }
 
 .navbar-container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--space-md);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 70px;
+  height: 100%;
 }
 
-.navbar-logo {
+.navbar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-weight: 700;
-  font-size: 1.25rem;
+  gap: var(--space-sm);
 }
 
-.logo-icon {
+.brand-icon {
   font-size: 1.5rem;
 }
 
-.logo-text {
-  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.brand-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
-.navbar-links {
+.sport-tabs {
   display: flex;
-  gap: 8px;
+  gap: var(--space-xs);
+  background: var(--bg-primary);
+  padding: 4px;
+  border-radius: var(--radius-md);
 }
 
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  font-weight: 600;
-  font-size: 0.95rem;
+.sport-tab {
+  padding: 8px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
 }
 
-.nav-link:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.9);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
+.sport-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
 }
 
-.nav-link.active {
-  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
+.sport-tab.active {
+  background: var(--accent-primary);
   color: white;
-  border-color: transparent;
-  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
 }
 
-.nav-link span {
-  font-size: 1.1rem;
-}
+/* Mobile */
+@media (max-width: 640px) {
+  .navbar {
+    height: 56px;
+  }
 
-/* Mobile Styles */
-@media (max-width: 768px) {
   .navbar-container {
-    padding: 0 16px;
-    height: 60px;
+    padding: 0 var(--space-sm);
   }
 
-  .navbar-logo {
+  .brand-text {
     font-size: 1.1rem;
-    gap: 8px;
   }
 
-  .logo-icon {
-    font-size: 1.3rem;
-  }
-
-  .navbar-links {
-    gap: 4px;
-  }
-
-  .nav-link {
-    padding: 10px 16px;
-    font-size: 0.9rem;
-    gap: 6px;
-  }
-
-  .nav-link span {
-    font-size: 1rem;
+  .sport-tab {
+    padding: 6px 14px;
+    font-size: 13px;
   }
 }

@@ -880,6 +880,8 @@ class ShotPredictor:
             'league_avg_goals': league_avg_goals,
             'elo_diff': elo_diff,
             'elo_sum': elo_sum,
+            'exp_home_goals': exp_home_goals,
+            'exp_away_goals': exp_away_goals,
         }
 
         return pd.DataFrame([features])
@@ -1020,8 +1022,22 @@ class ShotPredictor:
         low = max(0, int(poisson.ppf(0.10, mean)))
         high = int(poisson.ppf(0.90, mean))
 
+        # Calculate individual team xG/lambda for scoreline models
+        # We'll use the ratio from the features to split the predicted total
+        exp_home = features['exp_home_goals'].iloc[0]
+        exp_away = features['exp_away_goals'].iloc[0]
+
+        total_xg = exp_home + exp_away
+        home_ratio = exp_home / total_xg if total_xg > 0 else 0.5
+        away_ratio = exp_away / total_xg if total_xg > 0 else 0.5
+
+        home_xg = mean * home_ratio
+        away_xg = mean * away_ratio
+
         return {
             'predicted_goals': float(mean),
+            'home_xg': float(home_xg),
+            'away_xg': float(away_xg),
             'prob_over_2_5': float(prob_over_2_5),
             'prob_over_3_5': float(prob_over_3_5),
             'lower_bound': int(low),
@@ -1244,10 +1260,15 @@ class MatchOutcomePredictor:
         self.model_path = os.path.join(base_dir, "models", "match_outcome_model.pkl")
         self.data_path = os.path.join(base_dir, "data", "processed", "training_data_match_outcome.csv")
         self.elo_path = os.path.join(base_dir, "data", "processed", "current_elo_ratings.csv")
+        # Odds cache is in project root/data/cache, not src/data/cache
+        project_root = os.path.dirname(base_dir)
+        self.odds_cache_path = os.path.join(project_root, "data", "cache", "football_odds_cache.json")
+
 
         self.model = None
         self.df = None
         self.elo_ratings = {}
+        self.odds_cache = {}  # Team -> odds dict
 
         self.load_model()
 
@@ -1257,6 +1278,20 @@ class MatchOutcomePredictor:
             print("Match outcome model loaded.")
         else:
             print(f"Match outcome model not found at {self.model_path}")
+
+        # Load odds cache
+        if os.path.exists(self.odds_cache_path):
+            try:
+                with open(self.odds_cache_path, 'r') as f:
+                    cache_raw = json.load(f)
+                # Flatten all leagues into single dict
+                for league_key, league_data in cache_raw.items():
+                    if 'data' in league_data:
+                        for team, odds in league_data['data'].items():
+                            self.odds_cache[team] = odds
+                print(f"Loaded odds for {len(self.odds_cache)} teams from cache.")
+            except Exception as e:
+                print(f"Error loading odds cache: {e}")
 
         if os.path.exists(self.data_path):
             self.df = pd.read_csv(self.data_path)
@@ -1444,21 +1479,61 @@ class MatchOutcomePredictor:
         h2h_dom = h2h['H2H_Home_Wins_L5'] / total_h2h
         h2h_draw = h2h['H2H_Draws_L5'] / total_h2h
 
-        # 3. Construct Feature DataFrame (Order MUST match training)
+        # 3. Get odds from cache (if available)
+        # Try home team first, then common variants
+        home_odds = self.odds_cache.get(home_team) or self.odds_cache.get(home_team.replace(" FC", "")) or {}
+
+        # Calculate implied probabilities from odds
+        if home_odds:
+            home_o = home_odds.get('home_win', 2.5)
+            draw_o = home_odds.get('draw', 3.5)
+            away_o = home_odds.get('away_win', 3.0)
+            # Convert to probabilities (removing overround)
+            total_implied = (1/home_o) + (1/draw_o) + (1/away_o)
+            home_prob = (1/home_o) / total_implied
+            draw_prob = (1/draw_o) / total_implied
+            away_prob = (1/away_o) / total_implied
+            favorite_prob = max(home_prob, draw_prob, away_prob)
+            odds_home_edge = home_prob - away_prob
+        else:
+            # Defaults if no odds available
+            home_prob = 0.40
+            draw_prob = 0.28
+            away_prob = 0.32
+            favorite_prob = 0.40
+            odds_home_edge = 0.08
+
+        # Construct Feature DataFrame (Order MUST match training - 16 features)
         features = {
+            # BETTING ODDS (from cache or defaults)
+            'home_prob': home_prob,
+            'draw_prob': draw_prob,
+            'away_prob': away_prob,
+            'favorite_prob': favorite_prob,
+            'odds_home_edge': odds_home_edge,
+
+            # QUALITY
             'Elo_Diff': elo_diff,
+
+            # PERFORMANCE
             'xG_Diff': xg_diff,
             'xGA_Diff': xga_diff,
             'SoT_Diff': sot_diff,
+
+            # FORM
             'Points_Per_Game_L5_Diff': ppg_diff,
             'Net_Goals_Diff': net_goals_diff,
             'Streak_Diff': streak_diff,
-            'Rest_Diff': rest_diff,
+
+            # CONTEXT
             'Poss_Diff': poss_diff,
             'Conversion_Diff': conv_diff,
+
+            # HISTORY
             'H2H_Home_Dominance': h2h_dom,
             'H2H_Draw_Rate': h2h_draw
         }
+
 
         X = pd.DataFrame([features])
 
@@ -1477,7 +1552,10 @@ class MatchOutcomePredictor:
             }
         except Exception as e:
             print(f"Prediction error: {e}")
+            import traceback
+            traceback.print_exc()
             return {"home_win": 0.33, "draw": 0.33, "away_win": 0.33}
+
 
 if __name__ == "__main__":
     # Test
