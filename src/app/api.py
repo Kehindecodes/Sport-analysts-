@@ -626,6 +626,52 @@ def get_matches(date: str):
                                         }
                                     }
 
+                                    # Add Dixon-Coles score matrix probabilities for confidence badge
+                                    try:
+                                        score_model = get_correct_score_model()
+                                        score_pred = score_model.predict_match(
+                                            home_xg=goals_pred['home_xg'],
+                                            away_xg=goals_pred['away_xg'],
+                                            league=league_name
+                                        )
+
+                                        # Get top scoreline
+                                        top_scoreline = score_pred['top_scorelines'][0] if score_pred['top_scorelines'] else ("0-0", 0)
+
+                                        # Derive picks from probabilities
+                                        home_win_prob = score_pred['outcome']['home_win']
+                                        draw_prob = score_pred['outcome']['draw']
+                                        away_win_prob = score_pred['outcome']['away_win']
+                                        btts_prob = score_pred['btts']
+                                        over_25_prob = score_pred['goals']['over_2.5']
+
+                                        # Determine outcome pick
+                                        if home_win_prob > draw_prob and home_win_prob > away_win_prob:
+                                            outcome_pick = "Home"
+                                        elif away_win_prob > draw_prob and away_win_prob > home_win_prob:
+                                            outcome_pick = "Away"
+                                        else:
+                                            outcome_pick = "Draw"
+
+                                        predictions["score_matrix"] = {
+                                            "top_score": top_scoreline[0],
+                                            "top_score_prob": top_scoreline[1],
+                                            "home_win_prob": home_win_prob,
+                                            "draw_prob": draw_prob,
+                                            "away_win_prob": away_win_prob,
+                                            "btts_prob": btts_prob,
+                                            "over_25_prob": over_25_prob,
+                                            "top_scorelines": score_pred['top_scorelines'][:5],
+                                            "picks": {
+                                                "outcome": outcome_pick,
+                                                "goals": "Over 2.5" if over_25_prob >= 0.5 else "Under 2.5",
+                                                "btts": "Yes" if btts_prob >= 0.5 else "No"
+                                            }
+                                        }
+                                    except Exception as e:
+                                        print(f"Score matrix prediction failed for {home_team}: {e}")
+                                        predictions["score_matrix"] = None
+
                                     all_matches.append({
                                         "league": league_name,
                                         "home_team": home_team,

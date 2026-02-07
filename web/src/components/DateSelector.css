@@ -1,143 +1,85 @@
 .date-selector {
-  padding: 40px 20px;
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--space-sm) 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
 
-.date-selector-container {
-  max-width: 800px;
+.date-selector::-webkit-scrollbar {
+  display: none;
+}
+
+.date-bar {
+  max-width: 1400px;
   margin: 0 auto;
-  text-align: center;
-}
-
-.date-selector-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 24px;
-  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.date-buttons {
+  padding: 0 var(--space-md);
   display: flex;
+  gap: var(--space-sm);
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
 }
 
-.date-btn {
-  padding: 14px 24px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  min-width: 120px;
-}
-
-.date-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.9);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
-}
-
-.date-btn.active {
-  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
-  color: white;
-  border-color: transparent;
-  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
-}
-
-.custom-date {
+.date-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-}
-
-.custom-date label {
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.95rem;
-}
-
-.custom-date input {
-  padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  font-family: 'Inter', sans-serif;
-  font-size: 1rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+  min-width: 70px;
+  gap: 2px;
 }
 
-.custom-date input:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+.date-item:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
 }
 
-.custom-date input:focus {
-  outline: none;
-  border-color: #00d4ff;
-  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+.date-item.active {
+  background: var(--accent-primary);
+  color: white;
 }
 
-/* Mobile Styles */
-@media (max-width: 768px) {
-  .date-selector {
-    padding: 30px 16px;
-  }
-
-  .date-selector-title {
-    font-size: 1.3rem;
-    margin-bottom: 20px;
-  }
-
-  .date-buttons {
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-
-  .date-btn {
-    padding: 12px 20px;
-    font-size: 0.9rem;
-    min-width: 100px;
-  }
-
-  .custom-date {
-    gap: 10px;
-  }
-
-  .custom-date input {
-    padding: 10px 14px;
-    font-size: 0.9rem;
-  }
+.date-item.today:not(.active) {
+  border-color: var(--accent-primary);
 }
 
-@media (max-width: 480px) {
-  .date-buttons {
-    flex-direction: column;
-    align-items: center;
+.date-day {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.date-number {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.date-month {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .date-bar {
+    justify-content: flex-start;
+    padding: 0 var(--space-sm);
   }
 
-  .date-btn {
-    width: 200px;
-    max-width: 80vw;
+  .date-item {
+    min-width: 60px;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .date-number {
+    font-size: 16px;
   }
 }

@@ -8,56 +8,53 @@ interface DateSelectorProps {
 
 const DateSelector: React.FC<DateSelectorProps> = ({ selectedDate, onDateChange }) => {
   const today = new Date();
-  const yesterday = new Date(today);
-  yesterday.setDate(today.getDate() - 1);
-  const tomorrow = new Date(today);
-  tomorrow.setDate(today.getDate() + 1);
 
-  const formatDate = (date: Date) => date.toISOString().split('T')[0];
+  // Generate 7 days: 3 before, today, 3 after
+  const dates = [];
+  for (let i = -3; i <= 3; i++) {
+    const date = new Date(today);
+    date.setDate(today.getDate() + i);
+    dates.push(date);
+  }
 
-  const handleQuickSelect = (date: Date) => {
-    onDateChange(formatDate(date));
+  const formatDateKey = (date: Date) => date.toISOString().split('T')[0];
+
+  const formatDayName = (date: Date) => {
+    const dayDiff = Math.round((date.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    if (dayDiff === 0) return 'Today';
+    if (dayDiff === -1) return 'Yesterday';
+    if (dayDiff === 1) return 'Tomorrow';
+    return date.toLocaleDateString('en-US', { weekday: 'short' });
   };
 
-  const handleCustomDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    onDateChange(event.target.value);
+  const formatDayNumber = (date: Date) => {
+    return date.getDate();
+  };
+
+  const formatMonth = (date: Date) => {
+    return date.toLocaleDateString('en-US', { month: 'short' });
   };
 
   return (
     <div className="date-selector">
-      <div className="date-selector-container">
-        <h3 className="date-selector-title">Select Date</h3>
-        <div className="date-buttons">
-          <button
-            className={`date-btn ${selectedDate === formatDate(yesterday) ? 'active' : ''}`}
-            onClick={() => handleQuickSelect(yesterday)}
-          >
-            Yesterday
-          </button>
-          <button
-            className={`date-btn ${selectedDate === formatDate(today) ? 'active' : ''}`}
-            onClick={() => handleQuickSelect(today)}
-          >
-            Today
-          </button>
-          <button
-            className={`date-btn ${selectedDate === formatDate(tomorrow) ? 'active' : ''}`}
-            onClick={() => handleQuickSelect(tomorrow)}
-          >
-            Tomorrow
-          </button>
-        </div>
-        <div className="custom-date">
-          <label htmlFor="custom-date-input">Custom Date:</label>
-          <input
-            id="custom-date-input"
-            type="date"
-            value={selectedDate}
-            onChange={handleCustomDateChange}
-            max={formatDate(new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000))} // 30 days from today
-            min={formatDate(new Date(today.getTime() - 365 * 24 * 60 * 60 * 1000))} // 1 year ago
-          />
-        </div>
+      <div className="date-bar">
+        {dates.map((date) => {
+          const key = formatDateKey(date);
+          const isSelected = selectedDate === key;
+          const isToday = formatDateKey(today) === key;
+
+          return (
+            <button
+              key={key}
+              className={`date-item ${isSelected ? 'active' : ''} ${isToday ? 'today' : ''}`}
+              onClick={() => onDateChange(key)}
+            >
+              <span className="date-day">{formatDayName(date)}</span>
+              <span className="date-number">{formatDayNumber(date)}</span>
+              <span className="date-month">{formatMonth(date)}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
