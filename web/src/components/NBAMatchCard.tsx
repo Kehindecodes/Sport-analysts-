@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { NBAMatch } from '../api';
-import './MatchCard.css'; // Reuse MatchCard styles
+import './NBAMatchCard.css';
 
 interface NBAMatchCardProps {
   match: NBAMatch;

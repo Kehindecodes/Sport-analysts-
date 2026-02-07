@@ -1,0 +1,54 @@
+/* NBA Dashboard Specifics */
+.nba-dashboard {
+  --nba-primary: #1d428a; /* NBA Blue */
+  --nba-secondary: #c9082a; /* NBA Red */
+  --nba-accent: var(--accent-primary);
+  --nba-bg-card: #1e1e1e;
+  --nba-text-primary: #ffffff;
+  --nba-text-secondary: #a0a0a0;
+
+  padding: var(--space-lg) 0;
+  min-height: 80vh;
+}
+
+.nba-dashboard .matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--space-lg);
+}
+
+.nba-dashboard .loading-state {
+  color: var(--nba-accent);
+}
+
+.nba-dashboard .loader {
+  border-top-color: var(--nba-accent);
+  border-left-color: var(--nba-primary);
+  border-right-color: var(--nba-primary);
+  border-bottom-color: var(--nba-primary);
+}
+
+.nba-dashboard .error-message {
+  background: rgba(201, 8, 42, 0.1);
+  border: 1px solid var(--nba-secondary);
+  color: #ff4d4d;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.nba-dashboard .no-matches {
+  text-align: center;
+  color: var(--nba-text-secondary);
+  padding: 4rem 0;
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .nba-dashboard .matches-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}

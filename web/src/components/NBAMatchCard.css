@@ -1,0 +1,331 @@
+/* NBA Match Card */
+.nba-card {
+  --card-bg: #1e1e1e;
+  --card-border: #333;
+  --text-main: #fff;
+  --text-sub: #aaa;
+  --accent-color: var(--accent-primary);
+  --win-green: #10b981;
+  --loss-red: #ef4444;
+
+  background: linear-gradient(145deg, #1e1e1e, #18191a);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  color: var(--text-main);
+  padding: 1.25rem;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.nba-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+  border-color: var(--accent-color);
+}
+
+.nba-card .match-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nba-card .league-badge {
+  background: linear-gradient(90deg, #1d428a, #c9082a);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.nba-card .match-time {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  font-weight: 500;
+}
+
+/* Teams Layout */
+.nba-card .match-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.nba-card .team {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nba-card .team.home {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.nba-card .team.away {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.nba-card .team-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.nba-card .predicted-winner .team-name {
+  color: var(--accent-color);
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.nba-card .versus {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  font-weight: 600;
+  margin: 0 1rem;
+  opacity: 0.6;
+}
+
+/* Predictions Area */
+.nba-card .predictions-summary {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.nba-card .prediction-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.nba-card .prediction-row:last-child {
+  margin-bottom: 0;
+}
+
+.nba-card .label {
+  color: var(--text-sub);
+}
+
+.nba-card .value {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.nba-card .value.positive {
+  color: var(--win-green);
+}
+
+.nba-card .value.negative {
+  color: var(--loss-red);
+}
+
+.nba-card .edge {
+  font-size: 0.75rem;
+  margin-left: 0.5rem;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.nba-card .edge.positive {
+  color: var(--win-green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.nba-card .edge.negative {
+  color: var(--loss-red);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.nba-card .recommendation {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+  color: var(--accent-color);
+  font-weight: 600;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Button */
+.nba-card .view-details-btn {
+  width: 100%;
+  padding: 0.6rem;
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--text-sub);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nba-card:hover .view-details-btn {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: white;
+}
+
+/* --- MODAL STYLES --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal-container {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: modalSlideUp 0.3s ease-out;
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-secondary);
+}
+
+.modal-teams {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-vs {
+  font-weight: 400;
+  color: var(--text-muted);
+  margin: 0 0.5rem;
+  font-size: 1rem;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+.modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Modal Stat Cards */
+.stat-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.stat-title {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.stat-main-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.stat-main-value.positive { color: var(--win-green); }
+.stat-main-value.negative { color: var(--loss-red); }
+
+.stat-sub-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.95rem;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stat-value.positive { color: var(--win-green); }
+.stat-value.negative { color: var(--loss-red); }
+
+.edge-result {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.edge-result.positive {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--win-green);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.edge-result.negative {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--loss-red);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}

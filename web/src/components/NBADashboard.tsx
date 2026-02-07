@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import NBAMatchCard from './NBAMatchCard';
 import { getNBAMatches } from '../api';
 import type { NBAMatch } from '../api';
-import './Dashboard.css'; // Reuse Dashboard styles
+import './NBADashboard.css';
 
 interface NBADashboardProps {
   selectedDate: string;
@@ -39,13 +39,13 @@ const NBADashboard: React.FC<NBADashboardProps> = ({ selectedDate }) => {
   }, [fetchMatches]);
 
   return (
-    <div className="dashboard">
+    <div className="dashboard nba-dashboard">
       {error && <div className="error-message">{error}</div>}
 
       {loading ? (
-        <div className="loading">
-          <div className="spinner"></div>
-          Loading matches...
+        <div className="loading-state">
+          <div className="loader"></div>
+          <span>Loading matches...</span>
         </div>
       ) : (
         <div className="matches-container">
