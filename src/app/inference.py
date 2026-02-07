@@ -6,6 +6,7 @@ import os
 import difflib
 from scipy.stats import poisson
 import json
+from src.fetchers.fetch_xg_data import get_team_xg_stats, get_xg_data_source
 
 TEAM_ALIASES = {
     # Full Name -> Opponent Column Name
@@ -62,6 +63,7 @@ class ShotPredictor:
 
         self._goals_model = None
         self._goals_data = None
+        self.xg_cache = None
 
         self._asian_handicap_model = None
         self._asian_handicap_data = None
@@ -983,6 +985,14 @@ class ShotPredictor:
         if self.goals_model is None:
             return None
 
+        # Lazy load xG cache
+        if hasattr(self, 'xg_cache') and self.xg_cache is None:
+            try:
+                self.xg_cache = get_xg_data_source()
+            except Exception as e:
+                print(f"Error loading xG cache: {e}")
+                self.xg_cache = {}
+
         # Fuzzy match
         if self.schedule is not None:
              unique_teams = pd.concat([self.schedule['home_team'], self.schedule['away_team']]).unique().astype(str)
@@ -1023,16 +1033,38 @@ class ShotPredictor:
         high = int(poisson.ppf(0.90, mean))
 
         # Calculate individual team xG/lambda for scoreline models
-        # We'll use the ratio from the features to split the predicted total
-        exp_home = features['exp_home_goals'].iloc[0]
-        exp_away = features['exp_away_goals'].iloc[0]
+        # First attempt: Try external Understat xG data
+        home_xg = None
+        away_xg = None
+        xg_source = "calculated"
 
-        total_xg = exp_home + exp_away
-        home_ratio = exp_home / total_xg if total_xg > 0 else 0.5
-        away_ratio = exp_away / total_xg if total_xg > 0 else 0.5
+        if league:
+            h_stats = get_team_xg_stats(league, home_team, self.xg_cache)
+            a_stats = get_team_xg_stats(league, away_team, self.xg_cache)
 
-        home_xg = mean * home_ratio
-        away_xg = mean * away_ratio
+            if h_stats and a_stats:
+                # Blend: (Home Attack + Away Defense) / 2
+                # We use the predicted total goals (mean) and split it by the external xG ratio
+                ext_h_xg = (float(h_stats['xg_avg']) + float(a_stats['xga_avg'])) / 2
+                ext_a_xg = (float(a_stats['xg_avg']) + float(h_stats['xga_avg'])) / 2
+
+                ext_total = ext_h_xg + ext_a_xg
+                if ext_total > 0:
+                    home_xg = mean * (ext_h_xg / ext_total)
+                    away_xg = mean * (ext_a_xg / ext_total)
+                    xg_source = "external (understat)"
+
+        # Fallback: We'll use the ratio from the internal features to split the predicted total
+        if home_xg is None or away_xg is None:
+            exp_home = features['exp_home_goals'].iloc[0]
+            exp_away = features['exp_away_goals'].iloc[0]
+
+            total_xg = exp_home + exp_away
+            home_ratio = exp_home / total_xg if total_xg > 0 else 0.5
+            away_ratio = exp_away / total_xg if total_xg > 0 else 0.5
+
+            home_xg = mean * home_ratio
+            away_xg = mean * away_ratio
 
         return {
             'predicted_goals': float(mean),
@@ -1041,7 +1073,8 @@ class ShotPredictor:
             'prob_over_2_5': float(prob_over_2_5),
             'prob_over_3_5': float(prob_over_3_5),
             'lower_bound': int(low),
-            'upper_bound': int(high)
+            'upper_bound': int(high),
+            'xg_source': xg_source
         }
 
     def get_asian_handicap_features(self, home_team, away_team, date_str, league=None):

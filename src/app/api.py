@@ -610,7 +610,8 @@ def get_matches(date: str):
                                             "prob_over_2_5": goals_pred['prob_over_2_5'],
                                             "prob_over_3_5": goals_pred['prob_over_3_5'],
                                             "lower_bound": goals_pred['lower_bound'],
-                                            "upper_bound": goals_pred['upper_bound']
+                                            "upper_bound": goals_pred['upper_bound'],
+                                            "xg_source": goals_pred.get('xg_source', 'unknown')
                                         },
                                         "corners": {
                                             "home_predicted": corners_home['predicted_corners'],
