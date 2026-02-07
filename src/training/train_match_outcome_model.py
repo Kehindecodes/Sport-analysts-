@@ -67,9 +67,7 @@ def train_match_outcome_model():
 
 
     # --- 4. CONTEXT & STYLE ---
-    # Rest days difference (TBD - using 0 as placeholder for now)
-    # TODO: Calculate from date difference between matches
-    df['Rest_Diff'] = 0
+    # Note: Rest_Diff removed from features (would require schedule data)
 
     # Possession difference
     df['Poss_Diff'] = df['Home_Avg_Poss_L5'] - df['Away_Avg_Poss_L5']
@@ -102,8 +100,7 @@ def train_match_outcome_model():
         'Net_Goals_Diff',   # Killer instinct (~12%)
         'Streak_Diff',      # Momentum (~5%)
 
-        # 4. Context
-        'Rest_Diff',        # Fatigue
+        # 4. Context (Rest_Diff removed - always 0)
         'Poss_Diff',        # Style/tempo (~5%)
         'Conversion_Diff',  # Finishing luck (~4%)
 

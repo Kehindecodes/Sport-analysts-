@@ -367,9 +367,9 @@ def preprocess_passes_data():
     print(final_df['league'].value_counts(dropna=False))
 
     # final_df = final_df.dropna(subset=['avg_passes_last5_per90'])
-    # Don't drop yet, let's see what we have
-    final_df = final_df[final_df['avg_passes_last5_per90'].notna()]
-    print(f"Shape after filter: {final_df.shape}")
+    # Don't drop - fill with 0 for players with no history
+    final_df['avg_passes_last5_per90'] = final_df['avg_passes_last5_per90'].fillna(0)
+    print(f"Shape after fillna: {final_df.shape}")
 
     # Select only the required features
     final_df = final_df[features]

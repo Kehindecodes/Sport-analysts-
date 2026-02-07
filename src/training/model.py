@@ -1,6 +1,6 @@
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, RandomizedSearchCV
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.preprocessing import OneHotEncoder
@@ -66,9 +66,19 @@ def train_model():
             ('cat', categorical_transformer, categorical_features)
         ])
 
-    # Model Pipeline
-    model = Pipeline(steps=[('preprocessor', preprocessor),
-                            ('regressor', RandomForestRegressor(n_estimators=100, random_state=42))])
+    # Model Pipeline with RandomForest (will be tuned)
+    base_pipeline = Pipeline(steps=[
+        ('preprocessor', preprocessor),
+        ('regressor', RandomForestRegressor(random_state=42, n_jobs=-1))
+    ])
+
+    # Hyperparameter tuning
+    param_dist = {
+        'regressor__n_estimators': [100, 200, 300],
+        'regressor__max_depth': [10, 15, 20, None],
+        'regressor__min_samples_split': [2, 5, 10],
+        'regressor__min_samples_leaf': [1, 2, 4],
+    }
 
     # Split data (Time-based)
     # Ensure data is sorted by date
@@ -84,8 +94,23 @@ def train_model():
 
     print(f"Train size: {len(X_train)}, Test size: {len(X_test)}")
 
-    print("Training model...")
-    model.fit(X_train, y_train)
+    print("Training model with hyperparameter tuning...")
+    search = RandomizedSearchCV(
+        base_pipeline,
+        param_distributions=param_dist,
+        n_iter=20,
+        cv=3,
+        scoring='neg_mean_absolute_error',
+        random_state=42,
+        n_jobs=-1,
+        verbose=1
+    )
+    search.fit(X_train, y_train)
+
+    print(f"\nBest Parameters: {search.best_params_}")
+    print(f"Best CV MAE: {-search.best_score_:.4f}")
+
+    model = search.best_estimator_
 
     # Predictions
     y_pred = model.predict(X_test)
