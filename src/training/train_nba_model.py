@@ -10,11 +10,17 @@ import json
 # -------------------------------------------------
 # 1. LOAD DATA
 # -------------------------------------------------
+# Setup absolute paths
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_DIR = os.path.join(BASE_DIR, 'models')
+os.makedirs(MODEL_DIR, exist_ok=True)
+DATA_PATH = os.path.join(BASE_DIR, 'data', 'processed', 'nba', 'nba_data.csv')
+
 try:
-    df = pd.read_csv('src/data/processed/nba/nba_data.csv')
-    print(f"Loaded {len(df)} games from src/data/processed/nba/nba_data.csv")
+    df = pd.read_csv(DATA_PATH)
+    print(f"Loaded {len(df)} games from {DATA_PATH}")
 except FileNotFoundError:
-    print("Error: src/data/processed/nba/nba_data.csv not found. Please run src/nba_fetcher.py first.")
+    print(f"Error: {DATA_PATH} not found. Please run src/nba_fetcher.py first.")
     exit(1)
 
 # -------------------------------------------------
@@ -69,7 +75,7 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
 # Save scaler for inference later
-joblib.dump(scaler, 'models/nba_scaler.pkl')
+joblib.dump(scaler, os.path.join(MODEL_DIR, 'nba_scaler.pkl'))
 
 # Use time-series split (not random) for proper validation
 # Sort by date first
@@ -102,8 +108,8 @@ xgb_reg = xgb.XGBRegressor(
 xgb_reg.fit(X_train, y_train)
 
 # Save model
-xgb_reg.save_model("models/nba_spread_model.json")
-print("Model saved to models/nba_spread_model.json")
+xgb_reg.save_model(os.path.join(MODEL_DIR, 'nba_spread_model.json'))
+print(f"Model saved to {os.path.join(MODEL_DIR, 'nba_spread_model.json')}")
 
 # -------------------------------------------------
 # 4. EVALUATION

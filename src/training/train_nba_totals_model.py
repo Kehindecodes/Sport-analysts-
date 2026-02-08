@@ -10,7 +10,10 @@ import joblib
 import os
 
 DATA_PATH = 'src/data/processed/nba/nba_data.csv'
-MODEL_DIR = 'models/'
+# Get absolute path to src/models
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_DIR = os.path.join(BASE_DIR, 'models')
+os.makedirs(MODEL_DIR, exist_ok=True)
 
 def train_totals_model():
     print("Loading data...")
