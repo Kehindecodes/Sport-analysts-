@@ -11,10 +11,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the rest of the application code
-# Copy the rest of the application code
-COPY src/ src/
-COPY data/ src/data/
 COPY models/ src/models/
+COPY src/ src/
 COPY football.db src/football.db
 
 # Make port 8000 available to the world outside this container

@@ -16,10 +16,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy Backend Code
-# Copy Backend Code
-COPY src/ src/
-COPY data/ src/data/
 COPY models/ src/models/
+COPY src/ src/
 COPY football.db src/football.db
 
 # Copy Frontend Build from Stage 1
