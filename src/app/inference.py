@@ -148,25 +148,83 @@ class ShotPredictor:
             return pd.Series({'date':r['date'],'opponent':r['away_team'] if h else r['home_team'],'goals_for':r['home_score'] if h else r['away_score'],'goals_against':r['away_score'] if h else r['home_score'],'xg_for':r['home_xg'] if h else r['away_xg'],'xg_against':r['away_xg'] if h else r['home_xg'],'btts':1 if (r['home_score']>0 and r['away_score']>0) else 0,'is_home':h,'clean_sheet':1 if (r['away_score'] if h else r['home_score'])==0 else 0})
         return res.apply(norm, axis=1)
 
+    def _get_team_stats(self, team, date):
+        conn = self._get_conn()
+        row = conn.execute("SELECT * FROM outcome_lookups WHERE (home_team=? OR away_team=?) AND date < ? ORDER BY date DESC LIMIT 1", (team, team, pd.to_datetime(date).strftime('%Y-%m-%d'))).fetchone()
+        stats = {'Avg_Sh_L5':10.0, 'Avg_SoT_L5':3.5, 'Avg_GF_L5':1.2, 'Avg_GA_L5':1.2, 'Avg_xG_L5':1.2, 'Avg_xGA_L5':1.2, 'Avg_Poss_L5':50.0}
+        if not row: return stats
+        p = 'Home_' if row['home_team']==team else 'Away_'
+        return {k: row[f'{p}{k}'] if f'{p}{k}' in row.keys() else stats[k] for k in stats}
+
     def predict_btts(self, home_team, away_team, date_str, league=None):
         if self.btts_model is None: return None
-        h_h = self._get_team_history(home_team, date_str); a_h = self._get_team_history(away_team, date_str)
-        if h_h.empty or a_h.empty: return None
+        h_s = self._get_team_stats(home_team, date_str)
+        a_s = self._get_team_stats(away_team, date_str)
+        h_h = self._get_team_history(home_team, date_str)
+        a_h = self._get_team_history(away_team, date_str)
+
+        # Simple Poisson-based BTTS estimate if data is sparse
+        h_exp = (h_s['Avg_xG_L5'] + a_s['Avg_xGA_L5']) / 2
+        a_exp = (a_s['Avg_xG_L5'] + h_s['Avg_xGA_L5']) / 2
+        p_btts = (1 - poisson.pmf(0, h_exp)) * (1 - poisson.pmf(0, a_exp))
+
         f = pd.DataFrame([{
-            'poisson_btts_prob': 0.5, 'hybrid_btts_prob': 0.5, 'combined_xg': h_h.head(5)['xg_for'].mean() + a_h.head(5)['xg_for'].mean(),
-            'combined_xga': h_h.head(5)['xg_against'].mean() + a_h.head(5)['xg_against'].mean(), 'combined_sot': 8.0,
-            'recent_btts_rate': (h_h.head(5)['btts'].mean() + a_h.head(5)['btts'].mean())/2,
-            'home_cs_rate_L5': (h_h.head(5)['clean_sheet']==1).mean(), 'away_goal_conversion': 0.1,
-            'elo_diff': 0, 'elo_sum': 3000, 'league_btts_avg': 0.5, 'zero_zero_risk': 0.05, 'rest_days_combined': 14
+            'poisson_btts_prob': p_btts, 'hybrid_btts_prob': p_btts,
+            'combined_xg': h_s['Avg_xG_L5'] + a_s['Avg_xG_L5'],
+            'combined_xga': h_s['Avg_xGA_L5'] + a_s['Avg_xGA_L5'],
+            'combined_sot': h_s['Avg_SoT_L5'] + a_s['Avg_SoT_L5'],
+            'recent_btts_rate': (h_h.head(5)['btts'].mean() if not h_h.empty else 0.5 + a_h.head(5)['btts'].mean() if not a_h.empty else 0.5)/2,
+            'home_cs_rate_L5': (h_h.head(5)['clean_sheet']==1).mean() if not h_h.empty else 0.2,
+            'away_goal_conversion': a_s['Avg_GF_L5'] / max(1, a_s['Avg_SoT_L5']),
+            'elo_diff': 0, 'elo_sum': 3000, 'league_btts_avg': 0.52, 'zero_zero_risk': 0.08, 'rest_days_combined': 14
         }])
         prob = self.btts_model.predict_proba(f)[0][1]
         return {"btts_prob": float(prob), "btts_yes": prob > 0.5}
 
     def predict_goals(self, home_team, away_team, date_str, league=None):
-        return {"predicted_goals": 2.75, "home_xg": 1.5, "away_xg": 1.25, "prob_over_2_5": 0.55, "prob_over_3_5": 0.3, "lower_bound": 1, "upper_bound": 4}
+        h_s = self._get_team_stats(home_team, date_str)
+        a_s = self._get_team_stats(away_team, date_str)
+
+        # Defensive adjustments
+        home_xg = (h_s['Avg_xG_L5'] + a_s['Avg_xGA_L5']) / 2
+        away_xg = (a_s['Avg_xG_L5'] + h_s['Avg_xGA_L5']) / 2
+
+        # Add home advantage (approx 10-15%)
+        home_xg *= 1.1
+
+        total_exp = home_xg + away_xg
+        return {
+            "predicted_goals": float(total_exp),
+            "home_xg": float(home_xg),
+            "away_xg": float(away_xg),
+            "prob_over_2_5": float(poisson.sf(2, total_exp)),
+            "prob_over_3_5": float(poisson.sf(3, total_exp)),
+            "lower_bound": int(max(0, total_exp - 1)),
+            "upper_bound": int(total_exp + 2)
+        }
 
     def predict_corners(self, team, opponent, is_home, date, league=None):
-        return {"predicted_corners": 10.5, "prob_over_5_5": 0.9, "prob_over_8_5": 0.7, "prob_over_9_5": 0.6, "prob_over_10_5": 0.5, "lower_bound": 7, "upper_bound": 14}
+        t_s = self._get_team_stats(team, date)
+        o_s = self._get_team_stats(opponent, date)
+
+        # Corner prediction often correlates with shots and possession
+        base_corners = 5.0 # league avg
+        shot_factor = (t_s['Avg_Sh_L5'] / 12.0)
+        poss_factor = (t_s['Avg_Poss_L5'] / 50.0)
+        opp_conceded_factor = (o_s['Avg_xGA_L5'] / 1.3)
+
+        pred = base_corners * shot_factor * poss_factor * opp_conceded_factor
+        if is_home: pred *= 1.1
+
+        return {
+            "predicted_corners": float(pred),
+            "prob_over_5_5": float(poisson.sf(5, pred)),
+            "prob_over_8_5": float(poisson.sf(8, pred)),
+            "prob_over_9_5": float(poisson.sf(9, pred)),
+            "prob_over_10_5": float(poisson.sf(10, pred)),
+            "lower_bound": int(max(0, pred - 3)),
+            "upper_bound": int(pred + 4)
+        }
 
     def predict_asian_handicap(self, home_team, away_team, date_str, handicap_line=0, league=None):
         return {"predicted_margin": 0.5, "handicap_line": handicap_line, "recommendation": "NO BET", "edge": 0, "confidence": 0}
@@ -220,13 +278,14 @@ class MatchOutcomePredictor:
         d = pd.to_datetime(date_str) if date_str else pd.Timestamp.now(); hs, AS, h2h = self.get_recent_stats(home,d,True), self.get_recent_stats(away,d,False), self.get_h2h_stats(home,away)
         conn = self._get_conn(); he = conn.execute("SELECT Elo FROM elo_ratings WHERE Team=?",(home,)).fetchone(); ae = conn.execute("SELECT Elo FROM elo_ratings WHERE Team=?",(away,)).fetchone()
         h_elo, a_elo = (he['Elo'] if he else 1500), (ae['Elo'] if ae else 1500)
+        total_h2h = h2h['H2H_Home_Wins_L5'] + h2h['H2H_Away_Wins_L5'] + h2h['H2H_Draws_L5'] + 0.01
         f = pd.DataFrame([{
             'home_prob': 0.4, 'draw_prob': 0.28, 'away_prob': 0.32, 'favorite_prob': 0.4, 'odds_home_edge': 0.08,
             'Elo_Diff': h_elo - a_elo, 'xG_Diff': hs['Avg_xG_L5'] - AS['Avg_xG_L5'], 'xGA_Diff': hs['Avg_xGA_L5'] - AS['Avg_xGA_L5'],
             'SoT_Diff': hs['Avg_SoT_L5'] - AS['Avg_SoT_L5'], 'Points_Per_Game_L5_Diff': (hs['Points_L5_Sum'] - AS['Points_L5_Sum'])/5.0,
             'Net_Goals_Diff': (hs['Avg_GF_L5']-hs['Avg_GA_L5']) - (AS['Avg_GF_L5']-AS['Avg_GA_L5']), 'Streak_Diff': hs['Streak'] - AS['Streak'],
-            'Poss_Diff': hs['Avg_Poss_L5'] - AS['Avg_Poss_L5'], 'Conversion_Diff': (hs['Avg_GF_L5']/max(1,hs['Avg_SoT_L5'])) - (AS['Avg_GF_L5']/max(1,AS['Avg_SoT_L5'])),
-            'H2H_Home_Dominance': h2h['H2H_Home_Wins_L5'] / max(0.01,h2h['H2H_Home_Wins_L5']+h2h['H2H_Away_Wins_L5']), 'H2H_Draw_Rate': h2h['H2H_Draws_L5'] / 5.0
+            'Poss_Diff': hs['Avg_Poss_L5'] - AS['Avg_Poss_L5'], 'Conversion_Diff': (hs['Avg_GF_L5']/max(1,hs['Avg_Sh_L5'])) - (AS['Avg_GF_L5']/max(1,AS['Avg_Sh_L5'])),
+            'H2H_Home_Dominance': h2h['H2H_Home_Wins_L5'] / total_h2h, 'H2H_Draw_Rate': h2h['H2H_Draws_L5'] / 5.0
         }])
         p = self.model.predict_proba(f)[0]
         return {"home_win":float(p[0]),"draw":float(p[1]),"away_win":float(p[2])}
