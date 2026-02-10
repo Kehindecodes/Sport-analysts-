@@ -16,6 +16,7 @@ from .database import engine, Base, get_db
 from .db_models import MatchResult
 import concurrent.futures
 from functools import partial
+import threading
 
 # Add src directory to sys.path to allow imports of the models package
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -52,37 +53,46 @@ _predictor = None
 _match_outcome_predictor = None
 _nba_predictor = None
 _nba_totals_predictor = None
+_load_lock = threading.Lock()
 
 def get_predictor():
-    """Lazy load ShotPredictor on first use"""
+    """Lazy load ShotPredictor on first use (Thread-safe)"""
     global _predictor
     if _predictor is None:
-        print("Lazy loading ShotPredictor...")
-        _predictor = ShotPredictor()
+        with _load_lock:
+            if _predictor is None:
+                print("Lazy loading ShotPredictor...")
+                _predictor = ShotPredictor()
     return _predictor
 
 def get_match_outcome_predictor():
-    """Lazy load MatchOutcomePredictor on first use"""
+    """Lazy load MatchOutcomePredictor on first use (Thread-safe)"""
     global _match_outcome_predictor
     if _match_outcome_predictor is None:
-        print("Lazy loading MatchOutcomePredictor...")
-        _match_outcome_predictor = MatchOutcomePredictor()
+        with _load_lock:
+            if _match_outcome_predictor is None:
+                print("Lazy loading MatchOutcomePredictor...")
+                _match_outcome_predictor = MatchOutcomePredictor()
     return _match_outcome_predictor
 
 def get_nba_predictor():
-    """Lazy load NBA predictor on first use"""
+    """Lazy load NBA predictor on first use (Thread-safe)"""
     global _nba_predictor
     if _nba_predictor is None:
-        print("Lazy loading NBA predictor...")
-        _nba_predictor = NBAPredictor()
+        with _load_lock:
+            if _nba_predictor is None:
+                print("Lazy loading NBA predictor...")
+                _nba_predictor = NBAPredictor()
     return _nba_predictor
 
 def get_nba_totals_predictor():
-    """Lazy load NBA Totals predictor on first use"""
+    """Lazy load NBA Totals predictor on first use (Thread-safe)"""
     global _nba_totals_predictor
     if _nba_totals_predictor is None:
-        print("Lazy loading NBA Totals predictor...")
-        _nba_totals_predictor = NBATotalsPredictor()
+        with _load_lock:
+            if _nba_totals_predictor is None:
+                print("Lazy loading NBA Totals predictor...")
+                _nba_totals_predictor = NBATotalsPredictor()
     return _nba_totals_predictor
 
 # Create API Router
@@ -704,11 +714,17 @@ def get_matches(date: str):
                 json.dump(result, f)
             return result
 
-        # 3. Process matches in parallel
-        # Note: We use ThreadPoolExecutor because the heaviest part is I/O and model predictions
-        # while keeping the code simple. Max 10 threads to avoid overloading Render free tier CPU.
+        # 3. Pre-warm Predictors (To avoid race conditions and memory spikes during threading)
+        # This ensures models are loaded into RAM once before threads start.
+        predictor = get_predictor()
+        predictor.pre_warm_all()
+        get_match_outcome_predictor()
+
+        # 4. Process matches in parallel
+        # Note: We use ThreadPoolExecutor because the heaviest part is I/O and model predictions.
+        # Reduced max_workers from 10 to 5 to avoid OOM crashes on Render free tier (512MB RAM).
         processed_matches = []
-        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
             # Prepare tasks
             future_to_match = {
                 executor.submit(_process_match_parallel, m, date, m['odds_data']): m

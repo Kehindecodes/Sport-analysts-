@@ -15,9 +15,9 @@ from fastapi.testclient import TestClient
 client = TestClient(app)
 
 def test_get_matches():
-    today = datetime.now().strftime('%Y-%m-%d')
-    print(f"Fetching matches for {today}...")
-    response = client.get(f"/api/matches?date={today}")
+    date = '2026-02-11'
+    print(f"\n--- Testing API for {date} ---")
+    response = client.get(f"/api/matches?date={date}")
 
     if response.status_code != 200:
         print(f"Error: {response.status_code}")

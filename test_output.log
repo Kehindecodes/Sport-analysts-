@@ -1,0 +1,15 @@
+✓ Loaded NBA odds cache from disk
+✓ Loaded football odds cache from disk (1 leagues)
+
+--- Testing API for 2026-02-11 ---
+Found 5 matches.
+[Premier League] Sunderland None Liverpool - Status: NS
+  Outcome: Home 0.26, Draw 0.37, Away 0.37
+[Premier League] Crystal Palace None Burnley - Status: NS
+  Outcome: Home 0.46, Draw 0.36, Away 0.18
+[Premier League] Nott'ham Forest None Wolves - Status: NS
+  Outcome: Home 0.43, Draw 0.35, Away 0.22
+[Premier League] Manchester City None Fulham - Status: NS
+  Outcome: Home 0.50, Draw 0.30, Away 0.20
+[Premier League] Aston Villa None Brighton - Status: NS
+  Outcome: Home 0.34, Draw 0.36, Away 0.29

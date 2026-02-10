@@ -6,6 +6,7 @@ import os
 import difflib
 from scipy.stats import poisson
 import json
+import threading
 
 TEAM_ALIASES = {
     # Full Name -> Opponent Column Name
@@ -69,49 +70,56 @@ class ShotPredictor:
         self._corners_model = None
 
         self._elo_ratings = None
+        self._load_lock = threading.Lock()
 
     def _load_shot_resources(self):
         if self._shot_model is not None: return
 
-        print(f"Loading shot model from {self.shot_model_path}...")
-        try:
-            self._shot_model = joblib.load(self.shot_model_path)
-            self._shot_data = pd.read_csv(self.shot_data_path)
-            self._shot_data['date'] = pd.to_datetime(self._shot_data['date'])
-            print("Shot model and data loaded successfully.")
-        except FileNotFoundError as e:
-            print(f"Error loading shot resources: {e}")
-            self._shot_model = None
-            self._shot_data = None
+        with self._load_lock:
+            if self._shot_model is not None: return
+            print(f"Loading shot model from {self.shot_model_path}...")
+            try:
+                self._shot_model = joblib.load(self.shot_model_path)
+                self._shot_data = pd.read_csv(self.shot_data_path)
+                self._shot_data['date'] = pd.to_datetime(self._shot_data['date'])
+                print("Shot model and data loaded successfully.")
+            except FileNotFoundError as e:
+                print(f"Error loading shot resources: {e}")
+                self._shot_model = None
+                self._shot_data = None
 
     def _load_pass_resources(self):
         if self._pass_model is not None: return
 
-        print(f"Loading pass model from {self.pass_model_path}...")
-        try:
-            self._pass_model = joblib.load(self.pass_model_path)
-            self._pass_data = pd.read_csv(self.pass_data_path)
-            self._pass_data['date'] = pd.to_datetime(self._pass_data['date'])
-            print("Pass model and data loaded successfully.")
-        except FileNotFoundError as e:
-            print(f"Error loading pass resources: {e}")
-            self._pass_model = None
-            self._pass_data = None
+        with self._load_lock:
+            if self._pass_model is not None: return
+            print(f"Loading pass model from {self.pass_model_path}...")
+            try:
+                self._pass_model = joblib.load(self.pass_model_path)
+                self._pass_data = pd.read_csv(self.pass_data_path)
+                self._pass_data['date'] = pd.to_datetime(self._pass_data['date'])
+                print("Pass model and data loaded successfully.")
+            except FileNotFoundError as e:
+                print(f"Error loading pass resources: {e}")
+                self._pass_model = None
+                self._pass_data = None
 
     def _load_btts_resources(self):
         if self._btts_model is not None: return
 
-        print(f"Loading BTTS model from {self.btts_model_path}...")
-        try:
-            self._btts_model = joblib.load(self.btts_model_path)
-            self._schedule = pd.read_csv(self.schedule_path)
-            self._schedule['date'] = pd.to_datetime(self._schedule['date'])
-            self._schedule = self._schedule[self._schedule['home_score'].notna()]
-            print("BTTS model and schedule loaded successfully.")
-        except FileNotFoundError as e:
-            print(f"Error loading BTTS resources: {e}")
-            self._btts_model = None
-            self._schedule = None
+        with self._load_lock:
+            if self._btts_model is None:
+                print(f"Loading BTTS model from {self.btts_model_path}...")
+                try:
+                    self._btts_model = joblib.load(self.btts_model_path)
+                    self._schedule = pd.read_csv(self.schedule_path)
+                    self._schedule['date'] = pd.to_datetime(self._schedule['date'])
+                    self._schedule = self._schedule[self._schedule['home_score'].notna()]
+                    print("BTTS model and schedule loaded successfully.")
+                except FileNotFoundError as e:
+                    print(f"Error loading BTTS resources: {e}")
+                    self._btts_model = None
+                    self._schedule = None
 
     def _load_goals_resources(self):
         if self._goals_model is not None: return
@@ -130,16 +138,18 @@ class ShotPredictor:
     def _load_asian_handicap_resources(self):
         if self._asian_handicap_model is not None: return
 
-        print(f"Loading Asian Handicap model from {self.asian_handicap_model_path}...")
-        try:
-            self._asian_handicap_model = joblib.load(self.asian_handicap_model_path)
-            self._asian_handicap_data = pd.read_csv(self.asian_handicap_data_path)
-            self._asian_handicap_data['date'] = pd.to_datetime(self._asian_handicap_data['date'])
-            print("Asian Handicap model loaded successfully.")
-        except FileNotFoundError as e:
-            print(f"Error loading Asian Handicap resources: {e}")
-            self._asian_handicap_model = None
-            self._asian_handicap_data = None
+        with self._load_lock:
+            if self._asian_handicap_model is None:
+                print(f"Loading Asian Handicap model from {self.asian_handicap_model_path}...")
+                try:
+                    self._asian_handicap_model = joblib.load(self.asian_handicap_model_path)
+                    self._asian_handicap_data = pd.read_csv(self.asian_handicap_data_path)
+                    self._asian_handicap_data['date'] = pd.to_datetime(self._asian_handicap_data['date'])
+                    print("Asian Handicap model loaded successfully.")
+                except FileNotFoundError as e:
+                    print(f"Error loading Asian Handicap resources: {e}")
+                    self._asian_handicap_model = None
+                    self._asian_handicap_data = None
 
     def _load_elo_ratings(self):
         if self._elo_ratings is not None: return
@@ -180,6 +190,18 @@ class ShotPredictor:
     def data(self):
         self._load_shot_resources()
         return self._shot_data
+
+    def pre_warm_all(self):
+        """Force load all models and data (call before multi-threading)"""
+        print("Pre-warming ShotPredictor models...")
+        self._load_shot_resources()
+        self._load_pass_resources()
+        self._load_btts_resources()
+        self._load_goals_resources()
+        self._load_asian_handicap_resources()
+        self._load_elo_ratings()
+        self._load_corners_resources()
+        print("ShotPredictor pre-warming complete.")
 
     @property
     def pass_model(self):
