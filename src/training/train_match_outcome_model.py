@@ -25,7 +25,7 @@ def train_match_outcome_model():
         raise FileNotFoundError(f"Data file not found at {data_path}. Please run preprocessing first.")
 
     df = pd.read_csv(data_path)
-    df['date'] = pd.to_datetime(df['date'])
+    df['date'] = pd.to_datetime(df['date']).dt.normalize()
     df = df.sort_values('date')
 
     print(f"\nTotal games: {len(df)}")
@@ -39,7 +39,7 @@ def train_match_outcome_model():
     if os.path.exists(odds_path):
         print("\nLoading betting odds data...")
         odds_df = pd.read_csv(odds_path)
-        odds_df['date'] = pd.to_datetime(odds_df['date'])
+        odds_df['date'] = pd.to_datetime(odds_df['date']).dt.normalize()
 
         # Merge on date, home_team, away_team
         df = pd.merge(

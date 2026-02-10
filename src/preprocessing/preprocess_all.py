@@ -32,6 +32,15 @@ def main():
     # 5. Preprocess Corners
     run_script("preprocessing_corners.py")
 
+    # 6. Preprocess Match Outcome
+    run_script("preprocessing_match_outcome.py")
+
+    # 7. Add Elo and Derived Features
+    run_script("add_elo_to_training.py")
+
+    # 8. Preprocess Asian Handicap
+    run_script("preprocessing_asian_handicap.py")
+
     print("==================================================")
     print("All data preprocessed successfully!")
     print("==================================================")

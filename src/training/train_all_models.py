@@ -19,10 +19,10 @@ def main():
     print("Starting full model retraining...")
 
     # 1. Train Shot Prediction Model
-    run_script("model.py")
+    # run_script("model.py")
 
     # 2. Train Pass Prediction Model
-    run_script("train_pass_model.py")
+    # run_script("train_pass_model.py")
 
     # 3. Train BTTS Model
     run_script("train_btts_model.py")
@@ -31,7 +31,7 @@ def main():
     run_script("train_goals_model.py")
 
     # 5. Train Corners Model
-    run_script("train_corners_model.py")
+    # run_script("train_corners_model.py")
 
     # 6. Train Match Outcome Model
     run_script("train_match_outcome_model.py")
