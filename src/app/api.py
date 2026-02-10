@@ -714,10 +714,9 @@ def get_matches(date: str):
                 json.dump(result, f)
             return result
 
-        # 3. Pre-warm Predictors (To avoid race conditions and memory spikes during threading)
-        # This ensures models are loaded into RAM once before threads start.
-        predictor = get_predictor()
-        predictor.pre_warm_all()
+        # 3. Predictors are lazy-loaded via get_predictor() and get_match_outcome_predictor()
+        # No pre-warming needed with SQLite as data is fetched on-demand.
+        get_predictor()
         get_match_outcome_predictor()
 
         # 4. Process matches in parallel
