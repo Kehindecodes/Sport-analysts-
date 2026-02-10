@@ -43,9 +43,9 @@ const NBADashboard: React.FC<NBADashboardProps> = ({ selectedDate }) => {
       {error && <div className="error-message">{error}</div>}
 
       {loading ? (
-        <div className="loading-state">
+        <div className="nba-loading">
           <div className="loader"></div>
-          <span>Loading matches...</span>
+          <span>Loading NBA Action...</span>
         </div>
       ) : (
         <div className="matches-container">

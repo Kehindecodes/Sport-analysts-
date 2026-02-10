@@ -14,6 +14,8 @@ import json
 from datetime import datetime, date, timedelta
 from .database import engine, Base, get_db
 from .db_models import MatchResult
+import concurrent.futures
+from functools import partial
 
 # Add src directory to sys.path to allow imports of the models package
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -28,6 +30,8 @@ PREDICTION_STATUS = {
 # Persistent cache file path (survives server restarts)
 CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "cache")
 os.makedirs(CACHE_DIR, exist_ok=True)
+MATCHES_CACHE_DIR = os.path.join(CACHE_DIR, "matches_responses")
+os.makedirs(MATCHES_CACHE_DIR, exist_ok=True)
 FOOTBALL_ODDS_CACHE_FILE = os.path.join(CACHE_DIR, "football_odds_cache.json")
 NBA_ODDS_CACHE_FILE = os.path.join(CACHE_DIR, "nba_odds_cache.json")
 
@@ -470,17 +474,198 @@ LEAGUE_DIRS = {
     "ITA_Serie_A": "Serie A"
 }
 
+def _process_match_parallel(match_data, date, odds_data):
+    """Helper function to process a single match prediction in a separate thread."""
+    home_team = match_data['home_team']
+    away_team = match_data['away_team']
+    league_name = match_data['league_name']
+    match_time = match_data['time']
+    row_date = match_data['row_date']
+
+    try:
+        predictor = get_predictor()
+        match_outcome_predictor = get_match_outcome_predictor()
+
+        try:
+            btts_pred = predictor.predict_btts(home_team, away_team, date, league_name)
+        except Exception as e:
+            btts_pred = None
+
+        try:
+            goals_pred = predictor.predict_goals(home_team, away_team, date, league_name)
+        except Exception as e:
+            goals_pred = None
+
+        try:
+            corners_home = predictor.predict_corners(home_team, away_team, 1, date, league_name)
+            corners_away = predictor.predict_corners(away_team, home_team, 0, date, league_name)
+        except Exception as e:
+            corners_home = corners_away = None
+
+        try:
+            match_outcome_pred = match_outcome_predictor.predict_match(home_team, away_team, date)
+        except Exception as e:
+            match_outcome_pred = None
+
+        if not all([btts_pred, goals_pred, corners_home, corners_away, match_outcome_pred]):
+            return None
+
+        # Get Odds
+        value_bets = []
+        match_odds = odds_data.get(home_team)
+        if not match_odds:
+            import difflib
+            matches = difflib.get_close_matches(home_team, odds_data.keys(), n=1, cutoff=0.6)
+            if matches:
+                match_odds = odds_data[matches[0]]
+
+        # Asian Handicap
+        handicap_line = match_odds.get('handicap_line', 0) if match_odds else 0
+        asian_handicap_pred = predictor.predict_asian_handicap(home_team, away_team, date, handicap_line, league_name)
+
+        if match_odds:
+            # Match Winner Value
+            for key, prob in [('home_win', match_outcome_pred['home_win']),
+                            ('away_win', match_outcome_pred['away_win']),
+                            ('draw', match_outcome_pred['draw'])]:
+                odd = match_odds.get(key)
+                if odd:
+                    edge = prob - (1/odd)
+                    if edge > 0.05:
+                        value_bets.append({
+                            "market": "Match Winner",
+                            "selection": home_team if key == 'home_win' else (away_team if key == 'away_win' else "Draw"),
+                            "odds": odd,
+                            "edge": round(edge * 100, 1),
+                            "model_prob": round(prob * 100, 1)
+                        })
+            # Goals Value
+            if goals_pred:
+                prob_over_25 = goals_pred.get('prob_over_2_5', 0)
+                over_odd = match_odds.get('over_2_5')
+                if over_odd:
+                    edge = prob_over_25 - (1/over_odd)
+                    if edge > 0.05:
+                        value_bets.append({
+                            "market": "Goals",
+                            "selection": "Over 2.5 Goals",
+                            "odds": over_odd,
+                            "edge": round(edge * 100, 1),
+                            "model_prob": round(prob_over_25 * 100, 1)
+                        })
+
+        predictions = {
+            "match_outcome": {
+                "home_win": match_outcome_pred['home_win'],
+                "draw": match_outcome_pred['draw'],
+                "away_win": match_outcome_pred['away_win'],
+                "odds": match_odds,
+                "value_bets": value_bets
+            },
+            "btts": {
+                "home_team": home_team,
+                "away_team": away_team,
+                "btts_prob": float(btts_pred['btts_prob']),
+                "btts_yes": bool(btts_pred['btts_yes'])
+            },
+            "goals": {
+                "predicted_goals": goals_pred['predicted_goals'],
+                "home_xg": goals_pred['home_xg'],
+                "away_xg": goals_pred['away_xg'],
+                "prob_over_2_5": goals_pred['prob_over_2_5'],
+                "prob_over_3_5": goals_pred['prob_over_3_5'],
+                "lower_bound": goals_pred['lower_bound'],
+                "upper_bound": goals_pred['upper_bound'],
+                "xg_source": goals_pred.get('xg_source', 'unknown')
+            },
+            "corners": {
+                "home_predicted": corners_home['predicted_corners'],
+                "away_predicted": corners_away['predicted_corners'],
+                "total_predicted": corners_home['predicted_corners'] + corners_away['predicted_corners']
+            },
+            "asian_handicap": {
+                "predicted_margin": asian_handicap_pred['predicted_margin'] if asian_handicap_pred else 0,
+                "handicap_line": asian_handicap_pred['handicap_line'] if asian_handicap_pred else 0,
+                "edge": asian_handicap_pred['edge'] if asian_handicap_pred else 0,
+                "recommendation": asian_handicap_pred['recommendation'] if asian_handicap_pred else "N/A",
+                "confidence": asian_handicap_pred['confidence'] if asian_handicap_pred else 0
+            }
+        }
+
+        # Score Matrix
+        try:
+            score_model = get_correct_score_model()
+            score_pred = score_model.predict_match(
+                home_xg=goals_pred['home_xg'],
+                away_xg=goals_pred['away_xg'],
+                league=league_name
+            )
+            top_scoreline = score_pred['top_scorelines'][0] if score_pred['top_scorelines'] else ("0-0", 0)
+
+            home_win_prob = score_pred['outcome']['home_win']
+            draw_prob = score_pred['outcome']['draw']
+            away_win_prob = score_pred['outcome']['away_win']
+            btts_prob = score_pred['btts']
+            over_25_prob = score_pred['goals']['over_2.5']
+
+            if home_win_prob > draw_prob and home_win_prob > away_win_prob:
+                outcome_pick = "Home"
+            elif away_win_prob > draw_prob and away_win_prob > home_win_prob:
+                outcome_pick = "Away"
+            else:
+                outcome_pick = "Draw"
+
+            predictions["score_matrix"] = {
+                "top_score": top_scoreline[0],
+                "top_score_prob": top_scoreline[1],
+                "home_win_prob": home_win_prob,
+                "draw_prob": draw_prob,
+                "away_win_prob": away_win_prob,
+                "btts_prob": btts_prob,
+                "over_25_prob": over_25_prob,
+                "top_scorelines": score_pred['top_scorelines'][:5],
+                "picks": {
+                    "outcome": outcome_pick,
+                    "goals": "Over 2.5" if over_25_prob >= 0.5 else "Under 2.5",
+                    "btts": "Yes" if btts_prob >= 0.5 else "No"
+                }
+            }
+        except Exception as e:
+            predictions["score_matrix"] = None
+
+        return {
+            "league": league_name,
+            "home_team": home_team,
+            "away_team": away_team,
+            "date": row_date,
+            "time": match_time,
+            "status": "NS",
+            "score": None,
+            "predictions": predictions
+        }
+    except Exception as e:
+        print(f"Error processing match in thread: {e}")
+        return None
+
 @api_router.get("/matches")
 def get_matches(date: str):
     try:
-        target_date = datetime.strptime(date, "%Y-%m-%d").date()
-        all_matches = []
-        status = "no_matches"
-        message = f"No matches scheduled for {date}."
+        # 1. Check Cache
+        cache_path = os.path.join(MATCHES_CACHE_DIR, f"matches_{date}.json")
+        if os.path.exists(cache_path):
+            try:
+                with open(cache_path, 'r') as f:
+                    cached_data = json.load(f)
+                return cached_data
+            except Exception as e:
+                print(f"Cache read error for {date}: {e}")
 
+        target_date = datetime.strptime(date, "%Y-%m-%d").date()
+        all_matches_to_process = []
+
+        # 2. Collect all matches across leagues
         for dir_name, league_name in LEAGUE_DIRS.items():
             schedule_path = os.path.join(base_dir, "data", "raw", dir_name, "schedule.csv")
-
             if os.path.exists(schedule_path):
                 try:
                     df = pd.read_csv(schedule_path)
@@ -489,207 +674,66 @@ def get_matches(date: str):
                         day_fixtures = df[df['date_obj'] == target_date]
 
                         if not day_fixtures.empty:
-                            status = "ready"
-                            message = "Matches found."
-
-                            # Fetch Odds for this league
+                            # Fetch Odds for this league once
                             league_key_map = {
                                 "ENG_Premier_League": "soccer_epl",
                                 "ESP_La_Liga": "soccer_spain_la_liga",
                                 "FRA_Ligue_1": "soccer_france_ligue_one",
                                 "GER_Bundesliga": "soccer_germany_bundesliga",
-                                "ITA_Serie_A": "soccer_italy_serie_a",
-                                "ENG_Championship": "soccer_efl_champ"
+                                "ITA_Serie_A": "soccer_italy_serie_a"
                             }
-
-
-                            odds_data = {}
                             api_league_key = league_key_map.get(dir_name)
-                            if api_league_key:
-                                odds_data = fetch_football_odds(api_league_key)
+                            odds_data = fetch_football_odds(api_league_key) if api_league_key else {}
 
                             for _, row in day_fixtures.iterrows():
-                                home_team = row['home_team']
-                                away_team = row['away_team']
-
-                                try:
-                                    predictor = get_predictor()
-                                    match_outcome_predictor = get_match_outcome_predictor()
-
-                                    try:
-                                        btts_pred = predictor.predict_btts(home_team, away_team, date, league_name)
-                                    except Exception as e:
-                                        print(f"BTTS prediction failed for {home_team}: {e}")
-                                        btts_pred = None
-
-                                    try:
-                                        goals_pred = predictor.predict_goals(home_team, away_team, date, league_name)
-                                    except Exception as e:
-                                        print(f"Goals prediction failed for {home_team}: {e}")
-                                        goals_pred = None
-
-                                    try:
-                                        corners_home = predictor.predict_corners(home_team, away_team, 1, date, league_name)
-                                        corners_away = predictor.predict_corners(away_team, home_team, 0, date, league_name)
-                                    except Exception as e:
-                                        print(f"Corners prediction failed for {home_team}: {e}")
-                                        corners_home = corners_away = None
-
-                                    try:
-                                        match_outcome_pred = match_outcome_predictor.predict_match(home_team, away_team, date)
-                                    except Exception as e:
-                                        print(f"Match outcome prediction failed for {home_team}: {e}")
-                                        match_outcome_pred = None
-
-                                    if not all([btts_pred, goals_pred, corners_home, corners_away, match_outcome_pred]):
-                                        print(f"Skipping {home_team} vs {away_team}: btts={btts_pred is not None}, goals={goals_pred is not None}, corners_h={corners_home is not None}, corners_a={corners_away is not None}, outcome={match_outcome_pred is not None}")
-                                        continue
-
-                                    # Get Odds
-                                    value_bets = []
-                                    match_odds = odds_data.get(home_team)
-                                    if not match_odds:
-                                        import difflib
-                                        matches = difflib.get_close_matches(home_team, odds_data.keys(), n=1, cutoff=0.6)
-                                        if matches:
-                                            match_odds = odds_data[matches[0]]
-
-                                    # Asian Handicap
-                                    handicap_line = match_odds.get('handicap_line', 0) if match_odds else 0
-                                    asian_handicap_pred = predictor.predict_asian_handicap(home_team, away_team, date, handicap_line, league_name)
-
-                                    if match_odds:
-                                        # Match Winner Value
-                                        for key, prob in [('home_win', match_outcome_pred['home_win']),
-                                                        ('away_win', match_outcome_pred['away_win']),
-                                                        ('draw', match_outcome_pred['draw'])]:
-                                            odd = match_odds.get(key)
-                                            if odd:
-                                                edge = prob - (1/odd)
-                                                if edge > 0.05:
-                                                    value_bets.append({
-                                                        "market": "Match Winner",
-                                                        "selection": home_team if key == 'home_win' else (away_team if key == 'away_win' else "Draw"),
-                                                        "odds": odd,
-                                                        "edge": round(edge * 100, 1),
-                                                        "model_prob": round(prob * 100, 1)
-                                                    })
-                                        # Goals Value
-                                        if goals_pred:
-                                            prob_over_25 = goals_pred.get('prob_over_2_5', 0)
-                                            over_odd = match_odds.get('over_2_5')
-                                            if over_odd:
-                                                edge = prob_over_25 - (1/over_odd)
-                                                if edge > 0.05:
-                                                    value_bets.append({
-                                                        "market": "Goals",
-                                                        "selection": "Over 2.5 Goals",
-                                                        "odds": over_odd,
-                                                        "edge": round(edge * 100, 1),
-                                                        "model_prob": round(prob_over_25 * 100, 1)
-                                                    })
-
-                                    predictions = {
-                                        "match_outcome": {
-                                            "home_win": match_outcome_pred['home_win'],
-                                            "draw": match_outcome_pred['draw'],
-                                            "away_win": match_outcome_pred['away_win'],
-                                            "odds": match_odds,
-                                            "value_bets": value_bets
-                                        },
-                                        "btts": {
-                                            "home_team": home_team,
-                                            "away_team": away_team,
-                                            "btts_prob": float(btts_pred['btts_prob']),
-                                            "btts_yes": bool(btts_pred['btts_yes'])
-                                        },
-                                        "goals": {
-                                            "predicted_goals": goals_pred['predicted_goals'],
-                                            "home_xg": goals_pred['home_xg'],
-                                            "away_xg": goals_pred['away_xg'],
-                                            "prob_over_2_5": goals_pred['prob_over_2_5'],
-                                            "prob_over_3_5": goals_pred['prob_over_3_5'],
-                                            "lower_bound": goals_pred['lower_bound'],
-                                            "upper_bound": goals_pred['upper_bound'],
-                                            "xg_source": goals_pred.get('xg_source', 'unknown')
-                                        },
-                                        "corners": {
-                                            "home_predicted": corners_home['predicted_corners'],
-                                            "away_predicted": corners_away['predicted_corners'],
-                                            "total_predicted": corners_home['predicted_corners'] + corners_away['predicted_corners']
-                                        },
-                                        "asian_handicap": {
-                                            "predicted_margin": asian_handicap_pred['predicted_margin'] if asian_handicap_pred else 0,
-                                            "handicap_line": asian_handicap_pred['handicap_line'] if asian_handicap_pred else 0,
-                                            "edge": asian_handicap_pred['edge'] if asian_handicap_pred else 0,
-                                            "recommendation": asian_handicap_pred['recommendation'] if asian_handicap_pred else "N/A",
-                                            "confidence": asian_handicap_pred['confidence'] if asian_handicap_pred else 0
-                                        }
-                                    }
-
-                                    # Add Dixon-Coles score matrix probabilities for confidence badge
-                                    try:
-                                        score_model = get_correct_score_model()
-                                        score_pred = score_model.predict_match(
-                                            home_xg=goals_pred['home_xg'],
-                                            away_xg=goals_pred['away_xg'],
-                                            league=league_name
-                                        )
-
-                                        # Get top scoreline
-                                        top_scoreline = score_pred['top_scorelines'][0] if score_pred['top_scorelines'] else ("0-0", 0)
-
-                                        # Derive picks from probabilities
-                                        home_win_prob = score_pred['outcome']['home_win']
-                                        draw_prob = score_pred['outcome']['draw']
-                                        away_win_prob = score_pred['outcome']['away_win']
-                                        btts_prob = score_pred['btts']
-                                        over_25_prob = score_pred['goals']['over_2.5']
-
-                                        # Determine outcome pick
-                                        if home_win_prob > draw_prob and home_win_prob > away_win_prob:
-                                            outcome_pick = "Home"
-                                        elif away_win_prob > draw_prob and away_win_prob > home_win_prob:
-                                            outcome_pick = "Away"
-                                        else:
-                                            outcome_pick = "Draw"
-
-                                        predictions["score_matrix"] = {
-                                            "top_score": top_scoreline[0],
-                                            "top_score_prob": top_scoreline[1],
-                                            "home_win_prob": home_win_prob,
-                                            "draw_prob": draw_prob,
-                                            "away_win_prob": away_win_prob,
-                                            "btts_prob": btts_prob,
-                                            "over_25_prob": over_25_prob,
-                                            "top_scorelines": score_pred['top_scorelines'][:5],
-                                            "picks": {
-                                                "outcome": outcome_pick,
-                                                "goals": "Over 2.5" if over_25_prob >= 0.5 else "Under 2.5",
-                                                "btts": "Yes" if btts_prob >= 0.5 else "No"
-                                            }
-                                        }
-                                    except Exception as e:
-                                        print(f"Score matrix prediction failed for {home_team}: {e}")
-                                        predictions["score_matrix"] = None
-
-                                    all_matches.append({
-                                        "league": league_name,
-                                        "home_team": home_team,
-                                        "away_team": away_team,
-                                        "date": row.get('date', date),
-                                        "time": row['time'] if pd.notna(row.get('time')) else '00:00',
-                                        "status": "NS",
-                                        "score": None,
-                                        "predictions": predictions
-                                    })
-                                except Exception as e:
-                                    print(f"Error predicting for {home_team} vs {away_team}: {e}")
-                                    continue
+                                all_matches_to_process.append({
+                                    "home_team": row['home_team'],
+                                    "away_team": row['away_team'],
+                                    "league_name": league_name,
+                                    "time": row['time'] if pd.notna(row.get('time')) else '00:00',
+                                    "row_date": row.get('date', date),
+                                    "odds_data": odds_data
+                                })
                 except Exception as e:
                     print(f"Error reading schedule for {league_name}: {e}")
 
-        return {"matches": all_matches, "status": status, "message": message}
+        if not all_matches_to_process:
+            result = {"matches": [], "status": "no_matches", "message": f"No matches scheduled for {date}."}
+            # Still cache empty results to avoid repeated disk hits for dead dates
+            with open(cache_path, 'w') as f:
+                json.dump(result, f)
+            return result
+
+        # 3. Process matches in parallel
+        # Note: We use ThreadPoolExecutor because the heaviest part is I/O and model predictions
+        # while keeping the code simple. Max 10 threads to avoid overloading Render free tier CPU.
+        processed_matches = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
+            # Prepare tasks
+            future_to_match = {
+                executor.submit(_process_match_parallel, m, date, m['odds_data']): m
+                for m in all_matches_to_process
+            }
+
+            for future in concurrent.futures.as_completed(future_to_match):
+                res = future.result()
+                if res:
+                    processed_matches.append(res)
+
+        result = {
+            "matches": processed_matches,
+            "status": "ready" if processed_matches else "no_matches",
+            "message": "Matches found." if processed_matches else f"No matches scheduled for {date}."
+        }
+
+        # 4. Save to Cache
+        try:
+            with open(cache_path, 'w') as f:
+                json.dump(result, f)
+        except Exception as e:
+            print(f"Cache write error: {e}")
+
+        return result
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

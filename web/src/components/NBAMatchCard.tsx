@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { NBAMatch } from '../api';
-import './NBAMatchCard.css';
+import './NBAMatchCard.css'; // Use new NBA styles
 
 interface NBAMatchCardProps {
   match: NBAMatch;
@@ -13,17 +13,19 @@ const NBAMatchCard: React.FC<NBAMatchCardProps> = ({ match }) => {
   const margin = prediction?.predicted_margin ?? 0;
   const projectedTotal = prediction?.projected_total ?? 0;
   const vegasSpread = prediction?.vegas_spread;
-  const vegasTotals = prediction?.vegas_totals_line;
+  const vegasTotalsLine = prediction?.vegas_totals_line;
 
-  // Determine winner prediction
+  // Derived variables for Modal usage
   const homeWins = margin > 0;
   const spreadEdge = prediction?.edge;
   const totalsEdge = prediction?.totals_edge;
 
-  const handleViewDetails = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setShowModal(true);
-  };
+  // Format Gametime
+  const displayTime = match.time || match.date;
+
+  // Determine Status (Simple approximation since status field is missing)
+  // If we had scores, we could determine if live/final. Without scores, assume scheduled.
+  const isLive = false;
 
   const closeModal = () => {
     setShowModal(false);
@@ -31,134 +33,118 @@ const NBAMatchCard: React.FC<NBAMatchCardProps> = ({ match }) => {
 
   return (
     <>
-      <div className="match-card nba-card">
-        <div className="match-header">
-          <span className="league-badge">NBA</span>
-          <span className="match-time">{match.time || 'TBD'}</span>
+      <div className={`nba-match-card ${isLive ? 'live' : ''}`} onClick={() => setShowModal(true)}>
+
+        {/* Header: Time & Status */}
+        <div className="nba-card-header">
+          <span className="nba-time">{displayTime}</span>
+          <span className={`nba-status-badge`}>
+            SCHEDULED
+          </span>
         </div>
 
-        <div className="match-teams">
-          <div className={`team home ${homeWins ? 'predicted-winner' : ''}`}>
-            <span className="team-name">{match.home_team}</span>
-          </div>
-          <div className="versus">VS</div>
-          <div className={`team away ${!homeWins ? 'predicted-winner' : ''}`}>
-            <span className="team-name">{match.away_team}</span>
-          </div>
-        </div>
-
-        {prediction && (
-          <div className="predictions-summary">
-            <div className="prediction-row">
-              <span className="label">Predicted Margin:</span>
-              <span className={`value ${margin > 0 ? 'positive' : 'negative'}`}>
-                {margin > 0 ? '+' : ''}{margin.toFixed(1)}
-              </span>
+        {/* Prediction Confidence Pill (if high confidence) */}
+        {Math.abs(margin) > 5 && (
+            <div className="nba-confidence">
+                {margin > 0 ? "HOME LOCK" : "AWAY LOCK"}
             </div>
-
-            {projectedTotal > 0 && (
-              <div className="prediction-row">
-                <span className="label">Projected Total:</span>
-                <span className="value">{projectedTotal.toFixed(1)} pts</span>
-              </div>
-            )}
-
-            {vegasSpread !== undefined && vegasSpread !== null && (
-              <div className="prediction-row">
-                <span className="label">Vegas Spread:</span>
-                <span className="value">{vegasSpread > 0 ? '+' : ''}{vegasSpread}</span>
-                {spreadEdge != null && (
-                  <span className={`edge ${spreadEdge > 0 ? 'positive' : 'negative'}`}>
-                    Edge: {spreadEdge > 0 ? '+' : ''}{spreadEdge.toFixed(1)}
-                  </span>
-                )}
-              </div>
-            )}
-
-            {prediction.recommendation && (
-              <div className="recommendation">
-                {prediction.recommendation}
-              </div>
-            )}
-          </div>
         )}
 
-        <button className="view-details-btn" onClick={handleViewDetails}>
-          View Details
-        </button>
+        {/* Teams & Scores */}
+        <div className="nba-teams">
+          <div className="nba-team-row">
+            <span className={`nba-team-name ${margin < 0 ? 'winner' : ''}`}>{match.away_team}</span>
+            <span className="nba-team-score">-</span>
+          </div>
+          <div className="nba-team-row">
+            <span className={`nba-team-name ${margin > 0 ? 'winner' : ''}`}>{match.home_team}</span>
+            <span className="nba-team-score">-</span>
+          </div>
+        </div>
+
+        {/* Betting Insights */}
+        <div className="nba-insights">
+            <div className="nba-stat-box">
+                <span className="nba-stat-label">Model Spread</span>
+                <span className={`nba-stat-value ${Math.abs(margin - (vegasSpread || 0)) > 3 ? 'highlight' : ''}`}>
+                    {margin > 0 ? `Home +${margin.toFixed(1)}` : `Away ${margin.toFixed(1)}`}
+                </span>
+                {vegasSpread && <span className="nba-sub-stat">Vegas: {vegasSpread}</span>}
+            </div>
+
+            <div className="nba-stat-box">
+                <span className="nba-stat-label">Total Proj</span>
+                <span className={`nba-stat-value ${Math.abs(projectedTotal - (vegasTotalsLine || 0)) > 5 ? 'highlight' : ''}`}>
+                    {projectedTotal.toFixed(1)}
+                </span>
+                {vegasTotalsLine && <span className="nba-sub-stat">Vegas: {vegasTotalsLine}</span>}
+            </div>
+        </div>
       </div>
 
-      {/* Modal */}
+      {/* Modal - Keeping minimal logic but using NBA styling classes where possible */}
       {showModal && (
         <div className="modal-overlay" onClick={closeModal}>
-          <div className="modal-container" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
+          <div className="modal-container no-padding" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header nba-modal-header">
               <span className="modal-teams">
-                {match.home_team} <span className="modal-vs">vs</span> {match.away_team}
+                {match.away_team} @ {match.home_team}
               </span>
               <button className="modal-close" onClick={closeModal}>×</button>
             </div>
 
-            <div className="modal-body">
-              {/* Spread Prediction */}
-              <div className="stat-card">
-                <div className="stat-title">Predicted Margin</div>
-                <div className={`stat-main-value ${margin > 0 ? 'positive' : 'negative'}`}>
-                  {margin > 0 ? '+' : ''}{margin.toFixed(1)}
-                </div>
-                <div className="stat-sub-text">
-                  {homeWins ? match.home_team : match.away_team} favored to win
+            <div className="modal-body nba-modal-body">
+              {/* Spread Prediction Detail */}
+              <div className="nba-stat-card">
+                <div className="nba-stat-title">Spread Edge</div>
+                <div className="nba-stat-grid">
+                    <div className="nba-stat-row">
+                        <span>Model</span>
+                        <span className={margin > 0 ? 'positive' : 'negative'}>
+                            {margin > 0 ? `Home +${margin.toFixed(1)}` : `Away ${margin.toFixed(1)}`}
+                        </span>
+                    </div>
+                    {vegasSpread !== undefined && (
+                    <div className="nba-stat-row">
+                        <span>Vegas</span>
+                        <span>{vegasSpread}</span>
+                    </div>
+                    )}
+                    {spreadEdge != null && (
+                        <div className={`nba-edge-result ${spreadEdge > 0 ? 'positive' : 'negative'}`}>
+                            Edge: {spreadEdge.toFixed(1)} pts
+                        </div>
+                    )}
                 </div>
               </div>
 
-              {/* Totals Prediction */}
+              {/* Totals Prediction Detail */}
               {projectedTotal > 0 && (
-                <div className="stat-card">
-                  <div className="stat-title">Projected Total</div>
-                  <div className="stat-main-value">{projectedTotal.toFixed(1)}</div>
-                  <div className="stat-sub-text">Combined points</div>
-                  {vegasTotals && (
-                    <div className="stat-row" style={{ marginTop: '10px' }}>
-                      <span>Vegas Line:</span>
-                      <span>{vegasTotals}</span>
+                <div className="nba-stat-card">
+                  <div className="nba-stat-title">Totals Edge</div>
+                  <div className="nba-stat-grid">
+                    <div className="nba-stat-row">
+                        <span>Projected</span>
+                        <span>{projectedTotal.toFixed(1)}</span>
                     </div>
-                  )}
-                  {totalsEdge != null && (
-                    <div className={`edge-result ${totalsEdge > 0 ? 'positive' : 'negative'}`}>
-                      Edge: {totalsEdge > 0 ? '+' : ''}{totalsEdge.toFixed(1)} pts
-                      {totalsEdge > 0 ? ' (Over)' : ' (Under)'}
+                    {vegasTotalsLine !== undefined && (
+                    <div className="nba-stat-row">
+                        <span>Vegas Line</span>
+                        <span>{vegasTotalsLine}</span>
                     </div>
-                  )}
-                </div>
-              )}
-
-              {/* Vegas Spread Comparison */}
-              {vegasSpread !== undefined && vegasSpread !== null && (
-                <div className="stat-card">
-                  <div className="stat-title">Spread Comparison</div>
-                  <div className="stat-list">
-                    <div className="stat-row">
-                      <span>Vegas Spread</span>
-                      <span className="stat-value">{vegasSpread > 0 ? '+' : ''}{vegasSpread}</span>
-                    </div>
-                    <div className="stat-row">
-                      <span>Model Prediction</span>
-                      <span className={`stat-value ${margin > 0 ? 'positive' : 'negative'}`}>
-                        {margin > 0 ? '+' : ''}{margin.toFixed(1)}
-                      </span>
-                    </div>
-                    {spreadEdge != null && (
-                      <div className={`edge-result ${spreadEdge > 0 ? 'positive' : 'negative'}`}>
-                        Edge: {spreadEdge > 0 ? '+' : ''}{spreadEdge.toFixed(1)} pts
-                      </div>
+                    )}
+                    {totalsEdge != null && (
+                        <div className={`nba-edge-result ${totalsEdge > 0 ? 'positive' : 'negative'}`}>
+                            Edge: {totalsEdge.toFixed(1)} pts ({totalsEdge > 0 ? 'Over' : 'Under'})
+                        </div>
                     )}
                   </div>
                 </div>
               )}
 
               {prediction?.recommendation && (
-                <div className="recommendation">
-                  {prediction.recommendation}
+                <div className="nba-recommendation">
+                  <strong>Pick:</strong> {prediction.recommendation}
                 </div>
               )}
             </div>
@@ -170,4 +156,3 @@ const NBAMatchCard: React.FC<NBAMatchCardProps> = ({ match }) => {
 };
 
 export default NBAMatchCard;
-

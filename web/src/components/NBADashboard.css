@@ -1,54 +1,35 @@
-/* NBA Dashboard Specifics */
+/* NBA Dashboard - Value Betting Theme */
 .nba-dashboard {
-  --nba-primary: #1d428a; /* NBA Blue */
-  --nba-secondary: #c9082a; /* NBA Red */
-  --nba-accent: var(--accent-primary);
-  --nba-bg-card: #1e1e1e;
-  --nba-text-primary: #ffffff;
-  --nba-text-secondary: #a0a0a0;
-
-  padding: var(--space-lg) 0;
-  min-height: 80vh;
+  /* Inherit shared dashboard grid layout via composition in TSX,
+     but adding specific overrides here if needed */
+  padding-top: var(--space-lg);
 }
 
-.nba-dashboard .matches-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: var(--space-lg);
+/* Specific NBA Header/Filter Styling */
+.nba-dashboard .league-pills {
+  border-bottom-color: var(--accent-orange);
 }
 
-.nba-dashboard .loading-state {
-  color: var(--nba-accent);
+.nba-dashboard .league-pill.active {
+  background: var(--accent-orange);
+  color: #fff; /* White text on orange */
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.4); /* Glow effect */
 }
 
-.nba-dashboard .loader {
-  border-top-color: var(--nba-accent);
-  border-left-color: var(--nba-primary);
-  border-right-color: var(--nba-primary);
-  border-bottom-color: var(--nba-primary);
+/* Loading State - Basketball Bounce? */
+.nba-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  color: var(--accent-orange);
+  font-weight: 600;
+  animation: pulse 1.5s infinite;
 }
 
-.nba-dashboard .error-message {
-  background: rgba(201, 8, 42, 0.1);
-  border: 1px solid var(--nba-secondary);
-  color: #ff4d4d;
-  padding: var(--space-md);
-  border-radius: var(--radius-md);
-  text-align: center;
-  margin-bottom: var(--space-lg);
-}
-
-.nba-dashboard .no-matches {
-  text-align: center;
-  color: var(--nba-text-secondary);
-  padding: 4rem 0;
-  font-size: 1.1rem;
-}
-
-/* Responsive */
-@media (max-width: 640px) {
-  .nba-dashboard .matches-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-md);
-  }
+@keyframes pulse {
+  0% { opacity: 0.6; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0.6; transform: scale(0.98); }
 }
