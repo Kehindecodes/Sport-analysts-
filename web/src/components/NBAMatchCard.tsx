@@ -16,7 +16,6 @@ const NBAMatchCard: React.FC<NBAMatchCardProps> = ({ match }) => {
   const vegasTotalsLine = prediction?.vegas_totals_line;
 
   // Derived variables for Modal usage
-  const homeWins = margin > 0;
   const spreadEdge = prediction?.edge;
   const totalsEdge = prediction?.totals_edge;
 

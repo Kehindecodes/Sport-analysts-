@@ -738,31 +738,31 @@ def get_matches(date: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@api_router.post("/update-results")
-def update_results(date: str, db: Session = Depends(get_db)):
-    try:
-        target_date = datetime.strptime(date, "%Y-%m-%d").date()
+# @api_router.post("/update-results")
+# def update_results(date: str, db: Session = Depends(get_db)):
+#     try:
+#         target_date = datetime.strptime(date, "%Y-%m-%d").date()
 
-        # This is a placeholder for fetching actual results from an external API
-        # For now, we will just simulate updating scores if they are missin
-        # In a real scenario, you would fetch from an API like Football-Data.org or API-Football
+#         # This is a placeholder for fetching actual results from an external API
+#         # For now, we will just simulate updating scores if they are missin
+#         # In a real scenario, you would fetch from an API like Football-Data.org or API-Football
 
-        matches = db.query(MatchResult).filter(MatchResult.date == target_date).all()
+#         matches = db.query(MatchResult).filter(MatchResult.date == target_date).all()
 
-        updated_count = 0
-        for match in matches:
-            # Simulate fetching result (replace with actual API call)
-            # For demonstration, we'll check if we have data in schedule.csv that might have been updated
-            # But since schedule.csv is static in this context, we'll just leave it as a placeholder
-            # or potentially implement a manual update payload if needed.
+#         updated_count = 0
+#         for match in matches:
+#             # Simulate fetching result (replace with actual API call)
+#             # For demonstration, we'll check if we have data in schedule.csv that might have been updated
+#             # But since schedule.csv is static in this context, we'll just leave it as a placeholder
+#             # or potentially implement a manual update payload if needed.
 
-            # For now, let's just say we successfully "checked"
-            pass
+#             # For now, let's just say we successfully "checked"
+#             pass
 
-        return {"message": f"Checked {len(matches)} matches for updates", "updated": updated_count}
+#         return {"message": f"Checked {len(matches)} matches for updates", "updated": updated_count}
 
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+#     except Exception as e:
+#         raise HTTPException(status_code=500, detail=str(e))
 
 # NBA Endpoints
 @api_router.post("/nba/predict", response_model=NBASpreadPredictionResponse)
