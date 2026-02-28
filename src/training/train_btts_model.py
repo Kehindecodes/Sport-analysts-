@@ -32,45 +32,38 @@ def train_btts_model():
 
     # PURE POISSON BTTS MODEL - No H2H (realistic ~57% ROC AUC)
     features = [
-        # 1. Hybrid BTTS Probability (Poisson-based, no leaky H2H)
+        # 1. Probabilistic Inputs
         'hybrid_btts_prob',
-
-        # 2. Poisson BTTS (physics-based)
         'poisson_btts_prob',
-
-        # 3. Zero-Zero Risk (P(0-0) - negative signal for BTTS)
         'zero_zero_risk',
 
-        # 4. Defense weakness (combined_xga)
+        # 2. Defensive Resilience (Crucial for "No BTTS")
+        'home_venue_cs_L5',      # Home Clean Sheet rate at home
+        'away_venue_fts_L5',    # Away Fail to Score rate away
+        'combined_def_eff',      # GA/xGA blend
+        'home_cs_rate_L5',      # Overall CS rate
+        'away_fts_rate_L5',      # Overall FTS rate
+
+        # 3. Game Control
+        'combined_poss',
+        'poss_diff',
+        'rest_days_combined',
+
+        # 4. Traditional Attack/Defense
         'combined_xga',
-
-        # 5. Attack power (combined_xg)
         'combined_xg',
-
-        # 6. League baseline (consolidated)
-        'league_btts_avg',
-
-        # 7. Combined Shots on Target
         'combined_sot',
-
-        # 8. Home CS rate - L5 Overall
-        'home_cs_rate_L5',
-
-        # 9. Mismatch indicator
-        'elo_diff',
-
-        # 10. Form (combined BTTS rate)
-        'recent_btts_rate',
-
-        # 11. Match quality
-        'elo_sum',
-
-        # 12. Away finishing efficiency
         'away_goal_conversion',
 
-        # 13. Fatigue
-        'rest_days_combined',
+        # 5. Form & Baseline
+        'recent_btts_rate',
+        'league_btts_avg',
+        'elo_diff',
+        'elo_sum',
     ]
+
+    # Add League One-Hot
+    categorical_features = ['league']
 
     target = 'btts'
 
@@ -85,18 +78,24 @@ def train_btts_model():
         df['date'] = pd.to_datetime(df['date'], format='mixed', errors='coerce')
         df = df.sort_values('date')
 
-    X = df[features]
+    X = df[features + categorical_features]
     y = df[target]
 
-    # Preprocessing Pipeline (All numerical now - no league one-hot)
+    # Preprocessing Pipeline
     numeric_transformer = Pipeline(steps=[
-        ('imputer', SimpleImputer(strategy='mean')),
+        ('imputer', SimpleImputer(strategy='median')),
         ('scaler', StandardScaler())
+    ])
+
+    categorical_transformer = Pipeline(steps=[
+        ('imputer', SimpleImputer(strategy='constant', fill_value='missing')),
+        ('onehot', OneHotEncoder(handle_unknown='ignore'))
     ])
 
     preprocessor = ColumnTransformer(
         transformers=[
-            ('num', numeric_transformer, features)
+            ('num', numeric_transformer, features),
+            ('cat', categorical_transformer, categorical_features)
         ])
 
     # Time-based split (last 20% for testing)
@@ -108,25 +107,31 @@ def train_btts_model():
     print(f"Train BTTS rate: {y_train.mean():.2%}")
     print(f"Test BTTS rate: {y_test.mean():.2%}")
 
+    # Calculate scale_pos_weight (Count negative / Count positive)
+    neg_count = (y_train == 0).sum()
+    pos_count = (y_train == 1).sum()
+    scale_weight = neg_count / pos_count
+    print(f"Using scale_pos_weight: {scale_weight:.2f} (targeting No BTTS)")
+
     # XGBoost with Hyperparameter Search
     print("\nRunning Hyperparameter Optimization...")
 
     param_dist = {
-        'classifier__n_estimators': [100, 200, 300],
-        'classifier__max_depth': [3, 4, 5, 6],
-        'classifier__learning_rate': [0.01, 0.05, 0.1],
-        'classifier__min_child_weight': [1, 3, 5],
-        'classifier__subsample': [0.6, 0.8, 1.0],
-        'classifier__colsample_bytree': [0.6, 0.8, 1.0],
-        'classifier__reg_alpha': [0, 0.01, 0.1],
-        'classifier__reg_lambda': [1, 5, 10],
+        'classifier__n_estimators': [200, 400],
+        'classifier__max_depth': [3, 4, 5],
+        'classifier__learning_rate': [0.01, 0.02, 0.05],
+        'classifier__min_child_weight': [3, 5, 7],
+        'classifier__subsample': [0.6, 0.7, 0.8],
+        'classifier__colsample_bytree': [0.6, 0.7, 0.8],
+        'classifier__gamma': [0, 0.1, 0.2]
     }
 
     base_model = Pipeline(steps=[
         ('preprocessor', preprocessor),
         ('classifier', XGBClassifier(
             random_state=42,
-            eval_metric='logloss'
+            eval_metric='logloss',
+            scale_pos_weight=scale_weight # Standard class weighting
         ))
     ])
 

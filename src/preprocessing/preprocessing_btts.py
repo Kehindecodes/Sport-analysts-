@@ -65,7 +65,22 @@ def load_data():
     shooting_df = pd.concat(all_shooting, ignore_index=True) if all_shooting else pd.DataFrame()
     print(f"Loaded {len(shooting_df)} shooting stat rows")
 
-    return schedule, elo_df, shooting_df
+    # Load possession stats
+    all_poss = []
+    for league in league_dirs:
+        poss_path = os.path.join(raw_data_dir, league, "team_possession_stats.csv")
+        if os.path.exists(poss_path):
+            try:
+                df = pd.read_csv(poss_path, low_memory=False)
+                df['league'] = league
+                all_poss.append(df)
+            except Exception as e:
+                print(f"Error loading possession for {league}: {e}")
+
+    poss_df = pd.concat(all_poss, ignore_index=True) if all_poss else pd.DataFrame()
+    print(f"Loaded {len(poss_df)} possession stat rows")
+
+    return schedule, elo_df, shooting_df, poss_df
 
 
 def calculate_poisson_btts(df):
@@ -167,7 +182,7 @@ def calculate_poisson_btts(df):
 
 
 def preprocess_btts():
-    schedule, elo_df, shooting_df = load_data()
+    schedule, elo_df, shooting_df, poss_df = load_data()
 
     # Clean Schedule
     schedule = schedule[schedule['score'].notna()]
@@ -223,11 +238,26 @@ def preprocess_btts():
         group['xga_last5'] = shifted['xg_against'].rolling(window=5, min_periods=1).mean()
         group['btts_rate_L5'] = shifted['btts'].rolling(window=5, min_periods=1).mean()
         group['goals_last5'] = shifted['goals_for'].rolling(window=5, min_periods=1).sum()
+        group['ga_last5'] = shifted['goals_against'].rolling(window=5, min_periods=1).sum()
         group['prev_date'] = shifted['date']
 
-        # L5 Overall Clean Sheet and FTS (NOT venue-specific for stability)
+        # L5 Overall Clean Sheet and FTS
         group['clean_sheet_rate_L5'] = shifted['clean_sheet'].rolling(window=5, min_periods=1).mean()
         group['fts_rate_L5'] = shifted['fail_to_score'].rolling(window=5, min_periods=1).mean()
+
+        # Efficiency Ratios (Attacking & Defensive Conversion)
+        # Gls / xG (How clinical)
+        group['att_efficiency_L5'] = np.where(
+            group['xg_last5'] > 0,
+            (group['goals_last5'] / 5) / group['xg_last5'],
+            1.0
+        )
+        # GA / xGA (How resilient - lower is better)
+        group['def_efficiency_L5'] = np.where(
+            group['xga_last5'] > 0,
+            (group['ga_last5'] / 5) / group['xga_last5'],
+            1.0
+        )
 
         # Volatility (std dev of total goals)
         group['variance_goals_L5'] = shifted['total_goals'].rolling(window=5, min_periods=2).std()
@@ -307,26 +337,63 @@ def preprocess_btts():
         team_matches['shots_last5'] = 0
         team_matches['goals_last5_shooting'] = 0
 
+    # === MERGE POSSESSION STATS ===
+    if len(poss_df) > 0 and 'Poss' in poss_df.columns:
+        poss_df['date'] = pd.to_datetime(poss_df['date'], format='mixed', errors='coerce')
+        poss_df = poss_df.sort_values(['team', 'date'])
+        poss_df['Poss'] = pd.to_numeric(poss_df['Poss'], errors='coerce')
+
+        def get_poss_rolling(group):
+            shifted = group.shift(1)
+            group['poss_last5'] = shifted['Poss'].rolling(window=5, min_periods=1).mean()
+            return group
+
+        poss_df = poss_df.groupby('team', group_keys=False).apply(get_poss_rolling)
+
+        team_matches = team_matches.merge(
+            poss_df[['date', 'team', 'poss_last5']].drop_duplicates(),
+            on=['date', 'team'],
+            how='left'
+        )
+        print(f"Merged Possession stats. Non-null: {team_matches['poss_last5'].notna().sum()}")
+    else:
+        team_matches['poss_last5'] = 50.0
+
     # === ASSEMBLE FINAL FEATURES ===
+    # Venue Specific Stats for "No BTTS" logic
+    def get_venue_stats(group):
+        shifted = group.shift(1)
+        # Home Clean Sheet rate (specifically at home)
+        group['venue_cs_rate_L5'] = shifted['clean_sheet'].rolling(window=5, min_periods=1).mean()
+        # Away FTS rate (specifically away)
+        group['venue_fts_rate_L5'] = shifted['fail_to_score'].rolling(window=5, min_periods=1).mean()
+        return group
+
+    team_matches = team_matches.groupby(['team', 'is_home'], group_keys=False).apply(get_venue_stats)
+
     home_feats = team_matches[team_matches['is_home'] == 1][[
         'date', 'team', 'xg_last5', 'xga_last5', 'clean_sheet_rate_L5',
         'fts_rate_L5', 'btts_rate_L5', 'rest_days', 'sot_last5', 'shots_last5',
-        'goals_last5_shooting', 'variance_goals_L5', 'h2h_btts_rate', 'h2h_match_count', 'league'
+        'goals_last5_shooting', 'variance_goals_L5', 'h2h_btts_rate', 'h2h_match_count',
+        'att_efficiency_L5', 'def_efficiency_L5', 'poss_last5', 'venue_cs_rate_L5', 'league'
     ]].copy()
     home_feats.columns = ['date', 'home_team', 'home_xg_L5', 'home_xga_L5', 'home_cs_rate_L5',
                           'home_fts_rate_L5', 'home_btts_rate_L5', 'home_rest_days',
                           'home_sot_L5', 'home_shots_L5', 'home_goals_L5',
-                          'home_variance_goals_L5', 'h2h_btts_rate', 'h2h_match_count', 'league']
+                          'home_variance_goals_L5', 'h2h_btts_rate', 'h2h_match_count',
+                          'home_att_eff_L5', 'home_def_eff_L5', 'home_poss_L5', 'home_venue_cs_L5', 'league']
 
     away_feats = team_matches[team_matches['is_home'] == 0][[
         'date', 'team', 'xg_last5', 'xga_last5', 'clean_sheet_rate_L5',
         'fts_rate_L5', 'btts_rate_L5', 'rest_days', 'sot_last5', 'shots_last5',
-        'goals_last5_shooting', 'variance_goals_L5'
+        'goals_last5_shooting', 'variance_goals_L5', 'att_efficiency_L5',
+        'def_efficiency_L5', 'poss_last5', 'venue_fts_rate_L5'
     ]].copy()
     away_feats.columns = ['date', 'away_team', 'away_xg_L5', 'away_xga_L5', 'away_cs_rate_L5',
                           'away_fts_rate_L5', 'away_btts_rate_L5', 'away_rest_days',
                           'away_sot_L5', 'away_shots_L5', 'away_goals_L5',
-                          'away_variance_goals_L5']
+                          'away_variance_goals_L5', 'away_att_eff_L5', 'away_def_eff_L5',
+                          'away_poss_L5', 'away_venue_fts_L5']
 
     # Merge into schedule (which now has poisson_btts_prob)
     final_df = schedule.merge(home_feats.drop(columns=['league']), on=['date', 'home_team'], how='inner')
@@ -339,6 +406,13 @@ def preprocess_btts():
 
     # 2. combined_xg (Attack power)
     final_df['combined_xg'] = final_df['home_xg_L5'] + final_df['away_xg_L5']
+
+    # 2b. Efficiency Blend
+    final_df['combined_def_eff'] = (final_df['home_def_eff_L5'] + final_df['away_att_eff_L5']) / 2
+
+    # 2c. Possession Control (High possession differential or high combined possession)
+    final_df['combined_poss'] = (final_df['home_poss_L5'] + final_df['away_poss_L5']) / 2
+    final_df['poss_diff'] = np.abs(final_df['home_poss_L5'] - final_df['away_poss_L5'])
 
     # 3. league_btts_avg (baseline - consolidated)
     league_btts_rates = {
