@@ -180,7 +180,7 @@ from urllib.parse import unquote_plus
 
 @api_router.get("/")
 def read_root():
-    return {"message": "Football Shot Predictor API is running"}
+    return {"message": "Football Shot Predictor API is running"}ff
 
 @api_router.get("/health")
 def health_check():
@@ -682,7 +682,7 @@ def get_matches(date: str):
                     if 'date' in df.columns:
                         df['date_obj'] = pd.to_datetime(df['date'], errors='coerce').dt.date
                         day_fixtures = df[df['date_obj'] == target_date]
-"""
+
                         if not day_fixtures.empty:
                             # Fetch Odds for this league once
                             league_key_map = {
@@ -706,7 +706,7 @@ def get_matches(date: str):
                                 })
                 except Exception as e:
                     print(f"Error reading schedule for {league_name}: {e}")
-"""
+
         if not all_matches_to_process:
             result = {"matches": [], "status": "no_matches", "message": f"No matches scheduled for {date}."}
             # Still cache empty results to avoid repeated disk hits for dead dates
