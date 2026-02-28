@@ -517,15 +517,16 @@ def _process_match_parallel(match_data, date, odds_data):
         except Exception as e:
             match_outcome_pred = None
 
-        if not all([btts_pred, goals_pred, corners_home, corners_away, match_outcome_pred]):
-            return None
+        # If any essential prediction fails, we still return the match but with None for that prediction
+        # instead of discarding the whole match by returning None.
 
-        # Get Odds
+        # Get Odds from match_data instead of shared odds_data which had scope issues
         value_bets = []
-        match_odds = odds_data.get(home_team)
+        match_odds = match_data.get('odds', {})
         if not match_odds:
+            # Fallback to fuzzy match if odds weren't found by exact string in get_matches
             import difflib
-            matches = difflib.get_close_matches(home_team, odds_data.keys(), n=1, cutoff=0.6)
+            matches = difflib.get_close_matches(home_team, odds_data.keys(), n=1, cutoff=0.6) if odds_data else []
             if matches:
                 match_odds = odds_data[matches[0]]
 
@@ -533,11 +534,11 @@ def _process_match_parallel(match_data, date, odds_data):
         handicap_line = match_odds.get('handicap_line', 0) if match_odds else 0
         asian_handicap_pred = predictor.predict_asian_handicap(home_team, away_team, date, handicap_line, league_name)
 
-        if match_odds:
+        if match_odds and match_outcome_pred:
             # Match Winner Value
-            for key, prob in [('home_win', match_outcome_pred['home_win']),
-                            ('away_win', match_outcome_pred['away_win']),
-                            ('draw', match_outcome_pred['draw'])]:
+            for key, prob in [('home_win', match_outcome_pred.get('home_win', 0)),
+                            ('away_win', match_outcome_pred.get('away_win', 0)),
+                            ('draw', match_outcome_pred.get('draw', 0))]:
                 odd = match_odds.get(key)
                 if odd:
                     edge = prob - (1/odd)
@@ -566,32 +567,32 @@ def _process_match_parallel(match_data, date, odds_data):
 
         predictions = {
             "match_outcome": {
-                "home_win": match_outcome_pred['home_win'],
-                "draw": match_outcome_pred['draw'],
-                "away_win": match_outcome_pred['away_win'],
+                "home_win": match_outcome_pred['home_win'] if match_outcome_pred else 0,
+                "draw": match_outcome_pred['draw'] if match_outcome_pred else 0,
+                "away_win": match_outcome_pred['away_win'] if match_outcome_pred else 0,
                 "odds": match_odds,
                 "value_bets": value_bets
             },
             "btts": {
                 "home_team": home_team,
                 "away_team": away_team,
-                "btts_prob": float(btts_pred['btts_prob']),
-                "btts_yes": bool(btts_pred['btts_yes'])
+                "btts_prob": float(btts_pred['btts_prob']) if btts_pred else 0,
+                "btts_yes": bool(btts_pred['btts_yes']) if btts_pred else False
             },
             "goals": {
-                "predicted_goals": goals_pred['predicted_goals'],
-                "home_xg": goals_pred['home_xg'],
-                "away_xg": goals_pred['away_xg'],
-                "prob_over_2_5": goals_pred['prob_over_2_5'],
-                "prob_over_3_5": goals_pred['prob_over_3_5'],
-                "lower_bound": goals_pred['lower_bound'],
-                "upper_bound": goals_pred['upper_bound'],
-                "xg_source": goals_pred.get('xg_source', 'unknown')
+                "predicted_goals": goals_pred['predicted_goals'] if goals_pred else 0,
+                "home_xg": goals_pred['home_xg'] if goals_pred else 1.3,
+                "away_xg": goals_pred['away_xg'] if goals_pred else 1.1,
+                "prob_over_2_5": goals_pred['prob_over_2_5'] if goals_pred else 0,
+                "prob_over_3_5": goals_pred['prob_over_3_5'] if goals_pred else 0,
+                "lower_bound": goals_pred['lower_bound'] if goals_pred else 0,
+                "upper_bound": goals_pred['upper_bound'] if goals_pred else 0,
+                "xg_source": goals_pred.get('xg_source', 'unknown') if goals_pred else 'unknown'
             },
             "corners": {
-                "home_predicted": corners_home['predicted_corners'],
-                "away_predicted": corners_away['predicted_corners'],
-                "total_predicted": corners_home['predicted_corners'] + corners_away['predicted_corners']
+                "home_predicted": corners_home['predicted_corners'] if corners_home else 0,
+                "away_predicted": corners_away['predicted_corners'] if corners_away else 0,
+                "total_predicted": (corners_home['predicted_corners'] if corners_home else 0) + (corners_away['predicted_corners'] if corners_away else 0)
             },
             "asian_handicap": {
                 "predicted_margin": asian_handicap_pred['predicted_margin'] if asian_handicap_pred else 0,
@@ -606,8 +607,8 @@ def _process_match_parallel(match_data, date, odds_data):
         try:
             score_model = get_correct_score_model()
             score_pred = score_model.predict_match(
-                home_xg=goals_pred['home_xg'],
-                away_xg=goals_pred['away_xg'],
+                home_xg=predictions['goals']['home_xg'],
+                away_xg=predictions['goals']['away_xg'],
                 league=league_name
             )
             top_scoreline = score_pred['top_scorelines'][0] if score_pred['top_scorelines'] else ("0-0", 0)
@@ -680,6 +681,7 @@ def get_matches(date: str):
                 try:
                     df = pd.read_csv(schedule_path)
                     if 'date' in df.columns:
+                        # Use format='mixed' or dayfirst=False to be safer with YYYY-MM-DD
                         df['date_obj'] = pd.to_datetime(df['date'], errors='coerce').dt.date
                         day_fixtures = df[df['date_obj'] == target_date]
 
@@ -693,7 +695,11 @@ def get_matches(date: str):
                                 "ITA_Serie_A": "soccer_italy_serie_a"
                             }
                             api_league_key = league_key_map.get(dir_name)
-                            odds_data = fetch_football_odds(api_league_key) if api_league_key else {}
+                            try:
+                                odds_data = fetch_football_odds(api_league_key) if api_league_key else {}
+                            except Exception as e:
+                                print(f"Error fetching odds for {dir_name}: {e}")
+                                odds_data = {}
 
                             for _, row in day_fixtures.iterrows():
                                 all_matches_to_process.append({

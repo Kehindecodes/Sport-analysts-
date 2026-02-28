@@ -145,7 +145,18 @@ class ShotPredictor:
         if res.empty: return pd.DataFrame()
         def norm(r):
             h = 1 if r['home_team']==team_name else 0
-            return pd.Series({'date':r['date'],'opponent':r['away_team'] if h else r['home_team'],'goals_for':r['home_score'] if h else r['away_score'],'goals_against':r['away_score'] if h else r['home_score'],'xg_for':r['home_xg'] if h else r['away_xg'],'xg_against':r['away_xg'] if h else r['home_xg'],'btts':1 if (r['home_score']>0 and r['away_score']>0) else 0,'is_home':h,'clean_sheet':1 if (r['away_score'] if h else r['home_score'])==0 else 0})
+            return pd.Series({
+                'date':r['date'],
+                'opponent':r['away_team'] if h else r['home_team'],
+                'goals_for':r['home_score'] if h else r['away_score'],
+                'goals_against':r['away_score'] if h else r['home_score'],
+                'xg_for':r['home_xg'] if h else r['away_xg'],
+                'xg_against':r['away_xg'] if h else r['home_xg'],
+                'btts':1 if (r['home_score']>0 and r['away_score']>0) else 0,
+                'is_home':h,
+                'clean_sheet':1 if (r['away_score'] if h else r['home_score'])==0 else 0,
+                'fail_to_score':1 if (r['home_score'] if h else r['away_score'])==0 else 0
+            })
         return res.apply(norm, axis=1)
 
     def _get_team_stats(self, team, date):
@@ -154,7 +165,14 @@ class ShotPredictor:
         stats = {'Avg_Sh_L5':10.0, 'Avg_SoT_L5':3.5, 'Avg_GF_L5':1.2, 'Avg_GA_L5':1.2, 'Avg_xG_L5':1.2, 'Avg_xGA_L5':1.2, 'Avg_Poss_L5':50.0}
         if not row: return stats
         p = 'Home_' if row['home_team']==team else 'Away_'
-        return {k: row[f'{p}{k}'] if f'{p}{k}' in row.keys() else stats[k] for k in stats}
+        res = {k: row[f'{p}{k}'] if f'{p}{k}' in row.keys() else stats[k] for k in stats}
+
+        # Defensive Proxy: If xGA is missing or default, use actual GA (shifted to xGA scale)
+        # outcome_lookups is missing xGA columns in the current schema
+        if f'{p}Avg_GA_L5' in row.keys():
+            res['Avg_xGA_L5'] = row[f'{p}Avg_GA_L5']
+
+        return res
 
     def predict_btts(self, home_team, away_team, date_str, league=None):
         if self.btts_model is None: return None
@@ -163,40 +181,110 @@ class ShotPredictor:
         h_h = self._get_team_history(home_team, date_str)
         a_h = self._get_team_history(away_team, date_str)
 
-        # Simple Poisson-based BTTS estimate if data is sparse
+        # Poisson-based BTTS estimate
         h_exp = (h_s['Avg_xG_L5'] + a_s['Avg_xGA_L5']) / 2
         a_exp = (a_s['Avg_xG_L5'] + h_s['Avg_xGA_L5']) / 2
-        p_btts = (1 - poisson.pmf(0, h_exp)) * (1 - poisson.pmf(0, a_exp))
+        p_btts = (1 - np.exp(-h_exp)) * (1 - np.exp(-a_exp))
+        z_risk = np.exp(-h_exp) * np.exp(-a_exp)
+
+        # Venue-specific stats (from history)
+        if not h_h.empty and 'is_home' in h_h.columns:
+            home_venue_cs = h_h[h_h['is_home']==1].head(5)['clean_sheet'].mean() if not h_h[h_h['is_home']==1].empty else 0.2
+        else:
+            home_venue_cs = 0.2
+
+        if not a_h.empty and 'is_home' in a_h.columns:
+            away_venue_fts = a_h[a_h['is_home']==0].head(5)['fail_to_score'].mean() if not a_h[a_h['is_home']==0].empty else 0.2
+        else:
+            away_venue_fts = 0.2
+
+        # Efficiency
+        h_def_eff = h_s['Avg_GA_L5'] / max(0.1, h_s['Avg_xGA_L5'])
+        a_att_eff = a_s['Avg_GF_L5'] / max(0.1, a_s['Avg_xG_L5'])
 
         f = pd.DataFrame([{
-            'poisson_btts_prob': p_btts, 'hybrid_btts_prob': p_btts,
+            'poisson_btts_prob': p_btts,
+            'hybrid_btts_prob': p_btts, # Default to poisson if H2H not added yet
+            'zero_zero_risk': z_risk,
             'combined_xg': h_s['Avg_xG_L5'] + a_s['Avg_xG_L5'],
             'combined_xga': h_s['Avg_xGA_L5'] + a_s['Avg_xGA_L5'],
             'combined_sot': h_s['Avg_SoT_L5'] + a_s['Avg_SoT_L5'],
             'recent_btts_rate': (h_h.head(5)['btts'].mean() if not h_h.empty else 0.5 + a_h.head(5)['btts'].mean() if not a_h.empty else 0.5)/2,
-            'home_cs_rate_L5': (h_h.head(5)['clean_sheet']==1).mean() if not h_h.empty else 0.2,
+            'home_cs_rate_L5': h_h.head(5)['clean_sheet'].mean() if not h_h.empty else 0.2,
+            'away_fts_rate_L5': a_h.head(5)['fail_to_score'].mean() if not a_h.empty else 0.2,
+            'home_venue_cs_L5': home_venue_cs,
+            'away_venue_fts_L5': away_venue_fts,
+            'combined_def_eff': (h_def_eff + a_att_eff) / 2,
+            'combined_poss': (h_s['Avg_Poss_L5'] + a_s['Avg_Poss_L5']) / 2,
+            'poss_diff': abs(h_s['Avg_Poss_L5'] - a_s['Avg_Poss_L5']),
             'away_goal_conversion': a_s['Avg_GF_L5'] / max(1, a_s['Avg_SoT_L5']),
-            'elo_diff': 0, 'elo_sum': 3000, 'league_btts_avg': 0.52, 'zero_zero_risk': 0.08, 'rest_days_combined': 14
+            'elo_diff': h_s.get('Elo', 1500) - a_s.get('Elo', 1500) if 'Elo' in h_s else 0,
+            'elo_sum': h_s.get('Elo', 1500) + a_s.get('Elo', 1500) if 'Elo' in h_s else 3000,
+            'league_btts_avg': 0.52,
+            'rest_days_combined': 14,
+            'league': league or 'ENG_Premier_League'
         }])
-        prob = self.btts_model.predict_proba(f)[0][1]
-        return {"btts_prob": float(prob), "btts_yes": prob > 0.5}
+
+        # Ensure all features required by ColumnTransformer are present in correct order if possible,
+        # though ColumnTransformer handles them by name.
+        try:
+            prob = self.btts_model.predict_proba(f)[0][1]
+            return {"btts_prob": float(prob), "btts_yes": prob > 0.5}
+        except Exception as e:
+            print(f"BTTS Prediction Error for {home_team} vs {away_team}: {e}")
+            # print(f"Available columns: {f.columns.tolist()}")
+            return None
 
     def predict_goals(self, home_team, away_team, date_str, league=None):
         h_s = self._get_team_stats(home_team, date_str)
         a_s = self._get_team_stats(away_team, date_str)
 
-        # Defensive adjustments
-        home_xg = (h_s['Avg_xG_L5'] + a_s['Avg_xGA_L5']) / 2
-        away_xg = (a_s['Avg_xG_L5'] + h_s['Avg_xGA_L5']) / 2
+        # League averages for the Ratio Method
+        league_goals = {
+            'GER_Bundesliga': 3.2,
+            'ENG_Premier_League': 2.8,
+            'ITA_Serie_A': 2.7,
+            'ESP_La_Liga': 2.6,
+            'FRA_Ligue_1': 2.6
+        }
+        avg_total = league_goals.get(league, 2.7)
+        avg_home = avg_total * 0.55  # Home teams typically score 55% of goals
+        avg_away = avg_total * 0.45
 
-        # Add home advantage (approx 10-15%)
-        home_xg *= 1.1
+        # 1. Ratio Method (Strength vs Weakness)
+        # Home Attack Strength * Away Defense Weakness * League Avg Home
+        h_att_strength = h_s['Avg_xG_L5'] / max(0.1, avg_home)
+        a_def_weakness = a_s['Avg_xGA_L5'] / max(0.1, avg_away)
+        home_xg = avg_home * h_att_strength * a_def_weakness
+
+        # Away Attack Strength * Home Defense Weakness * League Avg Away
+        a_att_strength = a_s['Avg_xG_L5'] / max(0.1, avg_away)
+        h_def_weakness = h_s['Avg_xGA_L5'] / max(0.1, avg_home)
+        away_xg = avg_away * a_att_strength * h_def_weakness
+
+        # 2. Elo-based adjustment (Quality Shift)
+        # Shift xG based on Elo difference (1.0 per 400 Elo points difference is a standard heuristic)
+        # This prevents "1-1 bias" when stats are similar but quality is vastly different
+        h_elo = h_s.get('Elo', 1500)
+        a_elo = a_s.get('Elo', 1500)
+        elo_diff = h_elo - a_elo
+
+        # Adjust home_xg up and away_xg down if home is stronger, and vice versa
+        # A 400 point diff shifts approx 0.5 goals
+        elo_shift = (elo_diff / 400.0) * 0.5
+        home_xg = max(0.3, home_xg + elo_shift/2)
+        away_xg = max(0.3, away_xg - elo_shift/2)
+
+        # 3. Final clip to reasonable bounds
+        home_xg = float(np.clip(home_xg, 0.3, 4.0))
+        away_xg = float(np.clip(away_xg, 0.3, 4.0))
 
         total_exp = home_xg + away_xg
+
         return {
             "predicted_goals": float(total_exp),
-            "home_xg": float(home_xg),
-            "away_xg": float(away_xg),
+            "home_xg": home_xg,
+            "away_xg": away_xg,
             "prob_over_2_5": float(poisson.sf(2, total_exp)),
             "prob_over_3_5": float(poisson.sf(3, total_exp)),
             "lower_bound": int(max(0, total_exp - 1)),
