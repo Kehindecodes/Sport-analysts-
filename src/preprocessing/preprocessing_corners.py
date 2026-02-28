@@ -17,15 +17,16 @@ def load_data():
 
     for league in league_dirs:
         league_path = os.path.join(raw_data_dir, league)
+        if not os.path.isdir(league_path) or league in ['__pycache__', 'missing_data']: continue
 
         # Load schedule
+        # ... (lines 22-31 kept same or similar)
         schedule_path = os.path.join(league_path, "schedule.csv")
         if os.path.exists(schedule_path):
             try:
                 df = pd.read_csv(schedule_path, on_bad_lines='skip')
                 df['league'] = league
                 all_schedules.append(df)
-                print(f"Loaded schedule for {league}: {len(df)} rows")
             except Exception as e:
                 print(f"Error loading schedule for {league}: {e}")
 
@@ -38,11 +39,10 @@ def load_data():
                 # Find and rename key columns
                 if 'SoT' not in df.columns:
                     for col in df.columns:
-                        if 'SoT' in str(col) or 'Standard.2' in str(col):
+                        if 'SoT' in str(col) or 'Standard.2' in str(col) or 'Standard_SoT' in str(col):
                             df = df.rename(columns={col: 'SoT'})
                             break
                 all_shooting.append(df)
-                print(f"Loaded shooting for {league}: {len(df)} rows")
             except Exception as e:
                 print(f"Error loading shooting for {league}: {e}")
 
@@ -53,17 +53,27 @@ def load_data():
                 df = pd.read_csv(passing_types_path, low_memory=False)
                 df['league'] = league
 
-                # Sum ALL Corner Kicks columns (right/left/straight foot)
-                ck_cols = [c for c in df.columns if 'Corner Kicks' in str(c)]
-                if ck_cols:
-                    for col in ck_cols:
-                        df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0)
-                    df['CK'] = df[ck_cols].sum(axis=1)
-                    print(f"  Summed {len(ck_cols)} Corner Kicks columns, avg: {df['CK'].mean():.2f}")
+                # Robust Corner Kicks identification
+                if 'CK' not in df.columns:
+                    # Look for PassTypes_CK, CornerKicks, Corner Kicks
+                    ck_main = next((c for c in df.columns if 'PassTypes_CK' in str(c) or 'Pass Types_CK' in str(c) or (str(c).endswith('_CK') and 'Pass' in str(c))), None)
+                    if ck_main:
+                        df['CK'] = pd.to_numeric(df[ck_main], errors='coerce').fillna(0)
+                        print(f"  Found Corner Kicks in {ck_main}, avg: {df['CK'].mean():.2f}")
+                    else:
+                        # Sum components if main CK missing?
+                        ck_cols = [c for c in df.columns if 'Corner Kicks' in str(c) or 'CornerKicks' in str(c)]
+                        if ck_cols:
+                            for col in ck_cols:
+                                df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0)
+                            df['CK'] = df[ck_cols].sum(axis=1)
+                            print(f"  Summed {len(ck_cols)} Corner Kicks columns, avg: {df['CK'].mean():.2f}")
 
-                # Rename Crosses column
-                if 'Pass Types.5' in df.columns:
-                    df = df.rename(columns={'Pass Types.5': 'Crs'})
+                # Robust Crosses identification
+                if 'Crs' not in df.columns:
+                    crs_col = next((c for c in df.columns if 'PassTypes_Crs' in str(c) or 'Pass Types_Crs' in str(c) or 'Pass Types.5' in str(c) or str(c).endswith('_Crs')), None)
+                    if crs_col:
+                        df['Crs'] = pd.to_numeric(df[crs_col], errors='coerce').fillna(0)
 
                 all_passing_types.append(df)
                 print(f"Loaded passing_types for {league}: {len(df)} rows")
@@ -169,6 +179,11 @@ def preprocess_corners():
 
     # Fill NaNs
     team_matches = team_matches.fillna(0)
+
+    # Ensure essential columns exist (even if 0) to avoid KeyErrors
+    for col in ['CK', 'SoT', 'Crs', 'Poss']:
+        if col not in team_matches.columns:
+            team_matches[col] = 0
 
     # Rename for clarity
     team_matches = team_matches.rename(columns={'CK': 'corners', 'SoT': 'shots_on_target', 'Crs': 'crosses', 'Poss': 'possession'})

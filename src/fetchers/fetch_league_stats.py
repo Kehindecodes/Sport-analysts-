@@ -6,6 +6,7 @@ import os
 import time
 import logging
 import argparse
+from utils import prepare_for_csv
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -46,7 +47,8 @@ def fetch_league(league):
                 logging.error(f"Error {season}: {e}")
 
         if all_dfs:
-            combined = pd.concat(all_dfs).reset_index()
+            combined = pd.concat(all_dfs)
+            combined = prepare_for_csv(combined)
             date_col = next((c for c in combined.columns if 'date' in str(c).lower()), None)
             team_col = next((c for c in combined.columns if 'team' in str(c).lower()), None)
             if date_col and team_col:

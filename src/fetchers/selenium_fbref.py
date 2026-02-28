@@ -77,6 +77,7 @@ class SeleniumFBref(FBref):
     ):
         import time
         from selenium.common.exceptions import JavascriptException
+        logging.info(f"SCRAPING URL: {url}")
 
         for i in range(5):
             try:
@@ -122,6 +123,54 @@ class SeleniumFBref(FBref):
                 continue
 
         raise ConnectionError(f"Could not download {url}.")
+
+    def read_leagues(self, split_up_big5: bool = False):
+        """Override to return a hardcoded DataFrame of leagues to bypass root page scraping."""
+        import pandas as pd
+        data = [
+            {"league": "ENG-Premier League", "FBref": "9", "region": "Europe", "country": "ENG"},
+            {"league": "ESP-La Liga", "FBref": "12", "region": "Europe", "country": "ESP"},
+            {"league": "ITA-Serie A", "FBref": "11", "region": "Europe", "country": "ITA"},
+            {"league": "GER-Bundesliga", "FBref": "20", "region": "Europe", "country": "GER"},
+            {"league": "FRA-Ligue 1", "FBref": "13", "region": "Europe", "country": "FRA"},
+        ]
+        df = pd.DataFrame(data)
+        df.set_index("league", inplace=True)
+        return df
+
+    def read_seasons(self, split_up_big5: bool = True):
+        """Override to return a hardcoded DataFrame of seasons for requested leagues."""
+        import pandas as pd
+        all_seasons = []
+        # Map for URLs (helper)
+        def read_leagues_id_map(league):
+            mapping = {
+                "ENG-Premier League": "9",
+                "ESP-La Liga": "12",
+                "ITA-Serie A": "11",
+                "GER-Bundesliga": "20",
+                "FRA-Ligue 1": "13"
+            }
+            return mapping.get(league, "9")
+
+        # We only need to provide info for the seasons we are interested in (2122-2526)
+        requested_seasons = self.seasons if isinstance(self.seasons, list) else [self.seasons]
+
+        # requested_seasons might be something like ['2425', '2526']
+        for league in self.leagues:
+            for season in requested_seasons:
+                id_val = read_leagues_id_map(league)
+                all_seasons.append({
+                    "league": league,
+                    "season": season,
+                    "url": f"/en/comps/{id_val}/{season}/{season}-Stats",
+                    "format": "round-robin"
+                })
+
+        df = pd.DataFrame(all_seasons)
+        if not df.empty:
+            df.set_index(["league", "season"], inplace=True)
+        return df
 
     def quit(self):
         if hasattr(self, "_driver"):

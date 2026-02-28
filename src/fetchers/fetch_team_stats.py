@@ -1,6 +1,7 @@
 import soccerdata
 import pandas as pd
 import os
+from utils import prepare_for_csv
 
 def fetch_team_stats():
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -51,19 +52,16 @@ def fetch_team_stats():
 
         if team_stats_list:
             new_poss = pd.concat(team_stats_list)
+            new_poss = prepare_for_csv(new_poss)
             # Concat with existing
             combined_poss = pd.concat([existing_poss, new_poss])
-            # Drop duplicates (based on team, date, opponent?)
-            # Or just write all and let preprocessing handle it?
-            # Better to drop duplicates to keep file clean.
-            # Assuming 'game_id' or similar unique key?
-            # Let's drop duplicates by all columns.
             combined_poss = combined_poss.drop_duplicates()
             combined_poss.to_csv(existing_poss_path, index=False)
             print(f"Team possession stats saved. Total rows: {len(combined_poss)}")
 
         if team_passing_list:
             new_pass = pd.concat(team_passing_list)
+            new_pass = prepare_for_csv(new_pass)
             combined_pass = pd.concat([existing_pass, new_pass])
             combined_pass = combined_pass.drop_duplicates()
             combined_pass.to_csv(existing_pass_path, index=False)

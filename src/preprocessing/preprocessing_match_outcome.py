@@ -33,138 +33,62 @@ def load_data():
 
         if os.path.exists(team_stats_path):
             try:
-                # Read with multi-level header
-                df = pd.read_csv(team_stats_path, header=[0, 1])
+                # Peek to see if flat
+                df_peek = pd.read_csv(team_stats_path, nrows=0)
+                if 'league' in df_peek.columns:
+                    df = pd.read_csv(team_stats_path)
+                    # Deduplicate columns if any (e.g. from manual edits or double headers)
+                    df = df.loc[:, ~df.columns.duplicated()]
+                else:
+                    # Multi-level header
+                    df = pd.read_csv(team_stats_path, header=[0, 1])
 
-                # Check if the header is malformed (i.e. second row is data)
-                # Heuristic: Check if 'season' column has a numeric string in level 1 (e.g. '2122')
-                # or if 'team' column has a known team name in level 1
-                is_malformed = False
-                try:
-                    # Check first few columns
-                    for col in df.columns[:5]:
-                        if isinstance(col, tuple) and len(col) > 1:
-                            val = str(col[1])
-                            # Check if it looks like a season (4 digits) or if level 0 is 'season'
-                            if col[0] == 'season' and val.isdigit() and len(val) == 4:
-                                is_malformed = True
-                                break
-                            # Check if level 0 is 'team' and level 1 is not empty/Unnamed
-                            if col[0] == 'team' and val and not val.startswith('Unnamed'):
-                                is_malformed = True
-                                break
-                except:
-                    pass
-
-                if is_malformed:
-                    print(f"Detected malformed header for {league}, reloading with header=0")
-                    df = pd.read_csv(team_stats_path, header=0)
-
-                # Flatten columns if MultiIndex
-                if isinstance(df.columns, pd.MultiIndex):
+                    # Flatten columns
                     new_columns = []
                     for col in df.columns:
                         c0, c1 = col
                         if "Unnamed" in str(c0): c0 = ""
                         if "Unnamed" in str(c1): c1 = ""
-
-                        col_name = ""
-                        if c0 and c1: col_name = f"{c0}_{c1}"
-                        elif c1: col_name = c1
-                        elif c0: col_name = c0
-                        else: col_name = "Unknown"
+                        col_name = f"{c0}_{c1}" if c0 and c1 else (c1 or c0 or "Unknown")
                         new_columns.append(col_name)
-                else:
-                    # Already single level (reloaded)
-                    new_columns = df.columns.tolist()
+                    df.columns = new_columns
 
+                # Filter out metadata rows
+                if 'team' in df.columns:
+                    df = df[df['team'] != 'team']
 
-                # Deduplicate columns
-                seen = {}
-                deduped_columns = []
-                for col in new_columns:
-                    if col in seen:
-                        seen[col] += 1
-                        deduped_columns.append(f"{col}_{seen[col]}")
-                    else:
-                        seen[col] = 0
-                        deduped_columns.append(col)
-
-                df.columns = deduped_columns
-
-                # Fix the first 4 columns which are often Unknown/Unnamed
-                # Based on inspection: 0=league, 1=season, 2=team, 3=game
-                rename_map = {}
-                if df.columns[0].startswith('Unknown') or df.columns[0].startswith('Unnamed'): rename_map[df.columns[0]] = 'league'
-                if df.columns[1].startswith('Unknown') or df.columns[1].startswith('Unnamed'): rename_map[df.columns[1]] = 'season'
-                if df.columns[2].startswith('Unknown') or df.columns[2].startswith('Unnamed'): rename_map[df.columns[2]] = 'team'
-                if df.columns[3].startswith('Unknown') or df.columns[3].startswith('Unnamed'): rename_map[df.columns[3]] = 'game'
-
-                df = df.rename(columns=rename_map)
-
-                # Filter out metadata rows (where team='team')
-                df = df[df['team'] != 'team']
-
-                # Rename standard columns
+                # Standardize column names
                 col_map = {
                     'Standard_Sh': 'Sh',
                     'Standard_SoT': 'SoT',
                     'Standard_Gls': 'GF_Stats',
+                    'Expected_xG': 'xG',
+                    'Expected_npxG': 'npxG'
                 }
+                # Check for flattened versions from multi-index
+                for c in df.columns:
+                    for k, v in col_map.items():
+                        if k in c and v not in df.columns:
+                            df = df.rename(columns={c: v})
 
-                # Check for 'team' column variations
-                if 'team' in df.columns:
-                    pass
-                elif 'Unnamed: 0_level_0_team' in df.columns:
-                     col_map['Unnamed: 0_level_0_team'] = 'team'
-                elif 'Unknown_team' in df.columns:
-                     col_map['Unknown_team'] = 'team'
+                # Fallback for La Liga/single-header by index if metadata is consistent
+                if 'Sh' not in df.columns and len(df.columns) > 14:
+                    if 'opponent' in df.columns or df.columns[11] == 'opponent':
+                         df = df.rename(columns={
+                             df.columns[12]: 'GF_Stats',
+                             df.columns[13]: 'Sh',
+                             df.columns[14]: 'SoT'
+                         })
+                         if len(df.columns) > 22:
+                             df = df.rename(columns={df.columns[22]: 'xG'})
 
-                df = df.rename(columns=col_map)
-
-                # Handle case where headers are missing (e.g. La Liga) and we have multiple "Standard" columns
-                if 'Sh' not in df.columns:
-                    # Check if we have duplicate "Standard" columns (which pandas might rename to Standard, Standard.1, etc.)
-                    # OR if we just have columns by index.
-                    # In La Liga file: league,season,team,game,date,round,day,venue,result,GF,GA,opponent,Standard,Standard...
-                    # Pandas read_csv with header=0 might dedup them to Standard, Standard.1, Standard.2...
-
-                    # Expected order from EPL:
-                    # 12: Gls (Standard)
-                    # 13: Sh (Standard)
-                    # 14: SoT (Standard)
-
-                    # Let's check the columns at these positions
-                    if len(df.columns) > 14:
-                        # We assume the first 12 cols are metadata + basic stats
-                        # 0:league, 1:season, 2:team, 3:game, 4:date, 5:round, 6:day, 7:venue, 8:result, 9:GF, 10:GA, 11:opponent
-
-                        # Verify some known columns
-                        if df.columns[11] == 'opponent':
-                             # Rename by index
-                             df.rename(columns={
-                                 df.columns[12]: 'GF_Stats',
-                                 df.columns[13]: 'Sh',
-                                 df.columns[14]: 'SoT'
-                             }, inplace=True)
-
-                             # Rename xG (Expected_xG) - usually index 22
-                             if len(df.columns) > 22:
-                                 df.rename(columns={df.columns[22]: 'xG'}, inplace=True)
-
-                             print(f"Renamed columns by index for {league}")
-
-                # Ensure team column exists
+                # Ensure essential columns exist
                 if 'team' not in df.columns:
-                    print(f"Warning: 'team' column not found in {league}. Columns: {df.columns.tolist()}")
+                    # Try to find by index if it's the 3rd column
+                    if len(df.columns) > 2:
+                        df = df.rename(columns={df.columns[2]: 'team'})
 
-                # Explicitly set league from directory name if missing or empty
                 df['league'] = league
-
-                # Rename Expected_xG to xG if present (for standard files)
-                if 'Expected_xG' in df.columns:
-                    df = df.rename(columns={'Expected_xG': 'xG'})
-
                 all_team_stats.append(df)
             except Exception as e:
                 print(f"Error reading team stats for {league}: {e}")
@@ -173,76 +97,32 @@ def load_data():
         possession_path = os.path.join(league_path, "team_possession_stats.csv")
         if os.path.exists(possession_path):
             try:
-                df_poss = pd.read_csv(possession_path, header=[0, 1])
+                # Peek
+                df_peek_poss = pd.read_csv(possession_path, nrows=0)
+                if 'league' in df_peek_poss.columns:
+                    df_poss = pd.read_csv(possession_path)
+                else:
+                    df_poss = pd.read_csv(possession_path, header=[0, 1])
+                    # Flatten
+                    df_poss.columns = [f"{c[0]}_{c[1]}" if "Unnamed" not in str(c[0]) and "Unnamed" not in str(c[1]) else (c[1] if "Unnamed" not in str(c[1]) else c[0]) for c in df_poss.columns]
 
-                # Flatten columns
-                new_cols_poss = []
-                for col in df_poss.columns:
-                    c0, c1 = col
-                    if "Unnamed" in str(c0): c0 = ""
-                    if "Unnamed" in str(c1): c1 = ""
-                    col_name = f"{c0}_{c1}" if c0 and c1 else (c1 or c0 or "Unknown")
-                    new_cols_poss.append(col_name)
-
-                df_poss.columns = new_cols_poss
-
-                # Rename metadata columns by index
-                # We assume the structure is consistent: 0=league, 1=season, 2=team, 3=game
-                cols = list(df_poss.columns)
-                if len(cols) > 4:
-                    cols[0] = 'league'
-                    cols[1] = 'season'
-                    cols[2] = 'team'
-                    cols[3] = 'game'
-                    df_poss.columns = cols
-
-                df_poss = df_poss[df_poss['team'] != 'team']
-                df_poss['league'] = league
-
-                # We only need 'Poss' column (and keys)
-                # 'Poss' is usually just 'Poss' after flattening if subheader was empty, or 'Unnamed: ..._Poss'
-                # Let's find the column that contains 'Poss'
+                # Rename to standard 'Poss'
                 poss_col = next((c for c in df_poss.columns if 'Poss' in c), None)
-
                 if poss_col:
-                    df_poss = df_poss[['league', 'season', 'team', 'date', poss_col]].rename(columns={poss_col: 'Poss'})
-                    # Ensure date is datetime for merging
+                    df_poss = df_poss.rename(columns={poss_col: 'Poss'})
+
+                if 'team' in df_poss.columns and 'date' in df_poss.columns and 'Poss' in df_poss.columns:
+                    df_poss = df_poss[['team', 'date', 'Poss']]
                     df_poss['date'] = pd.to_datetime(df_poss['date'], errors='coerce').dt.normalize()
 
-                    # Store in a list to concat later? Or just merge into team_stats immediately?
-                    # Better to return separate dataframe
-                    # But load_data returns tuple.
-                    # Let's append to a list and concat at end.
-                    pass
-                else:
-                    print(f"Warning: 'Poss' column not found in possession stats for {league}")
-                    df_poss = pd.DataFrame() # Empty
-
+                    # Merge into the last team_stats
+                    if all_team_stats:
+                        ts_df = all_team_stats[-1]
+                        ts_df['date'] = pd.to_datetime(ts_df['date'], errors='coerce').dt.normalize()
+                        ts_df = pd.merge(ts_df, df_poss, on=['team', 'date'], how='left')
+                        all_team_stats[-1] = ts_df
             except Exception as e:
                 print(f"Error reading possession stats for {league}: {e}")
-                df_poss = pd.DataFrame()
-        else:
-            df_poss = pd.DataFrame()
-
-        # We need to attach possession to team_stats.
-        # Since we are iterating leagues, we can merge here if we want, but all_team_stats is a list of DFs.
-        # Let's attach possession to the current df before appending to all_team_stats.
-
-        if not df_poss.empty and 'date' in df.columns and 'team' in df.columns:
-             # Ensure date in df is datetime
-             df['date'] = pd.to_datetime(df['date'], errors='coerce').dt.normalize()
-
-             # Merge
-             # Note: df_poss has league, season, team, date, Poss
-             # df has league, season, team, date, ...
-
-             # We merge on team and date.
-             df = pd.merge(df, df_poss[['team', 'date', 'Poss']], on=['team', 'date'], how='left')
-
-             # Update the df in all_team_stats (we just appended it, so pop and append new one? Or just modify df before appending)
-             # Wait, I already appended df to all_team_stats in line 159.
-             # I should move the append to AFTER this block.
-             all_team_stats[-1] = df # Update the last element
 
     if not all_schedules or not all_team_stats:
         raise FileNotFoundError("No data found in league directories.")
@@ -344,7 +224,7 @@ def preprocess_match_outcome_data():
         else:
             print(f"Warning: Column {col} not found in team_stats_df. Available: {team_stats_df.columns.tolist()}")
 
-    team_stats_df['date'] = pd.to_datetime(team_stats_df['date'], errors='coerce').dt.normalize()
+    team_stats_df['date'] = pd.to_datetime(team_stats_df['date'], format='mixed', errors='coerce').dt.normalize()
     team_stats_df = team_stats_df.dropna(subset=['date'])
 
     # --- 2. Calculate Streak ---

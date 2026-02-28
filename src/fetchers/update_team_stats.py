@@ -13,6 +13,7 @@ import os
 import argparse
 import logging
 from datetime import datetime
+from utils import prepare_for_csv
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -79,8 +80,7 @@ def update_stat_file(league, league_dir, stat_type, base_dir):
             logging.warning(f"No data returned for {stat_type}")
             return 0
 
-        new_data = new_data.reset_index()
-        logging.info(f"Fetched {len(new_data)} rows")
+        new_data = prepare_for_csv(new_data)
 
         # Find date column
         date_col = next((c for c in new_data.columns if 'date' in str(c).lower()), None)

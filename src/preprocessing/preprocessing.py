@@ -5,21 +5,25 @@ import re
 
 def load_flattened_data(filepath):
     """
-    Loads a CSV with multi-level headers and flattens them.
-    Assumes the first 3 rows contain header information.
+    Loads a CSV with either flat or multi-level headers and flattens them if needed.
     """
     try:
-        # We'll read with header=[0, 1] to capture the stats hierarchy
+        # Peek at the header
+        df_head = pd.read_csv(filepath, nrows=0)
+
+        # If 'league' is already a column, it's a flat/flattened CSV
+        if 'league' in df_head.columns:
+            return pd.read_csv(filepath)
+
+        # Otherwise, assume it might be multi-level
         df = pd.read_csv(filepath, header=[0, 1])
 
-        # Let's inspect the columns after loading
+        # Flatten multi-level columns
         new_columns = []
         for col in df.columns:
             c0, c1 = col
-            if "Unnamed" in str(c0):
-                c0 = ""
-            if "Unnamed" in str(c1):
-                c1 = ""
+            if "Unnamed" in str(c0): c0 = ""
+            if "Unnamed" in str(c1): c1 = ""
 
             if c0 and c1:
                 new_columns.append(f"{c0}_{c1}")
@@ -32,79 +36,24 @@ def load_flattened_data(filepath):
 
         df.columns = new_columns
 
-        # Check if we found and handled the metadata row
-        metadata_found = False
-        first_row = df.iloc[0]
-        if 'league' in first_row.values or 'season' in first_row.values:
-            # Rename columns based on this row for the initial columns
-            mapping = {}
-            for i, val in enumerate(first_row):
-                if isinstance(val, str) and val in ['league', 'season', 'game', 'team', 'player', 'date', 'opponent']:
-                    df.columns.values[i] = val
-
-            # Drop the metadata row
-            df = df.iloc[1:]
-            metadata_found = True
-
-        # Explicitly rename the first 5 columns ONLY if metadata row was not found
-        # This handles the 'fixed' player_summary_stats.csv which lost the metadata row
-        if not metadata_found and len(df.columns) >= 5:
-            # Check if it looks like player stats (has 'player' column implied or 5th column)
-            # Or just assume it's the fixed file structure: league, season, game, team, player
-            # But team stats has: league, season, team, game, date
-            # We can check the 3rd column (index 2). If it looks like a date/game string, it's game. If it looks like a team name, it's team.
-            # But that's hard to check on empty/header.
-            # Let's check the filename or context? load_flattened_data doesn't know filename.
-            # We can pass filename or type.
-            # Or we can check if column 4 is 'date' (from header).
-            # In team stats, col 4 is 'date'. In player stats, col 4 is 'player' (Unnamed).
-
-            # If col 4 name is "date", then it's likely team stats and we shouldn't rename it to player.
-            col4_name = df.columns[4]
-            if "date" not in str(col4_name).lower():
-                 # This is player stats.
-                 # Check if we need to rename ALL columns because they are corrupted
-                 # We check if column count matches expected (36 or 37)
-                 # Or if any column contains "Performance.1"
-                 if len(df.columns) in [36, 37] or any("Performance.1" in str(c) for c in df.columns):
-                     # Hardcode correct column names
-                     new_cols = [
-                         'league', 'season', 'game', 'team', 'player',
-                         'jersey_number', 'nation', 'pos', 'age', 'min',
-                         'Performance_Gls', 'Performance_Ast', 'Performance_PK', 'Performance_PKatt',
-                         'Performance_Sh', 'Performance_SoT', 'Performance_CrdY', 'Performance_CrdR',
-                         'Performance_Touches', 'Performance_Tkl', 'Performance_Int', 'Performance_Blocks',
-                         'Expected_xG', 'Expected_npxG', 'Expected_xAG',
-                         'SCA_SCA', 'SCA_GCA',
-                         'Passes_Cmp', 'Passes_Att', 'Passes_Cmp%', 'Passes_PrgP',
-                         'Carries_Carries', 'Carries_PrgC',
-                         'Take-Ons_Att', 'Take-Ons_Succ',
-                         'game_id'
-                     ]
-                     # Check length
-                     if len(df.columns) == len(new_cols):
-                         df.columns = new_cols
-                     elif len(df.columns) == len(new_cols) + 1:
-                         # Maybe extra column?
-                         df.columns = new_cols + ['extra']
-                     else:
-                         # Fallback to just renaming index cols
-                         df.columns.values[0] = 'league'
-                         df.columns.values[1] = 'season'
-                         df.columns.values[2] = 'game'
-                         df.columns.values[3] = 'team'
-                         df.columns.values[4] = 'player'
-                 else:
-                     df.columns.values[0] = 'league'
-                     df.columns.values[1] = 'season'
-                     df.columns.values[2] = 'game'
-                     df.columns.values[3] = 'team'
-                     df.columns.values[4] = 'player'
+        # Check for metadata row (soccerdata often includes index names as row 0)
+        if not df.empty:
+            first_row = df.iloc[0]
+            if 'league' in first_row.values or 'season' in first_row.values:
+                # Rename columns based on this row for the primary identification columns
+                for i, val in enumerate(first_row):
+                    if isinstance(val, str) and val in ['league', 'season', 'game', 'team', 'player', 'date', 'opponent', 'venue']:
+                        df.columns.values[i] = val
+                # Drop the metadata row
+                df = df.iloc[1:]
 
         # Clean up column names
-        df.columns = [c.strip() for c in df.columns]
+        df.columns = [str(c).strip() for c in df.columns]
 
         return df
+    except Exception as e:
+        print(f"Error loading {filepath}: {e}")
+        return None
     except Exception as e:
         print(f"Error loading {filepath}: {e}")
         return None
@@ -187,8 +136,8 @@ def preprocess_data():
         if 'game' in team_df.columns:
             team_df['date'] = team_df['game'].str.split(' ').str[0]
 
-    player_df['date'] = pd.to_datetime(player_df['date'])
-    team_df['date'] = pd.to_datetime(team_df['date'])
+    player_df['date'] = pd.to_datetime(player_df['date'], format='mixed', errors='coerce')
+    team_df['date'] = pd.to_datetime(team_df['date'], format='mixed', errors='coerce')
 
     # Sort
     player_df = player_df.sort_values(['player', 'date'])

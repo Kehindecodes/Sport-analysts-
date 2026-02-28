@@ -5,10 +5,19 @@ import re
 
 def load_flattened_data(filepath):
     """
-    Loads a CSV with multi-level headers and flattens them.
+    Loads a CSV with either flat or multi-level headers and flattens them if needed.
     """
     try:
+        # Peek at the header
+        df_head = pd.read_csv(filepath, nrows=0)
+
+        # If 'league' already a column, it's flat
+        if 'league' in df_head.columns:
+            return pd.read_csv(filepath)
+
+        # Otherwise, multi-level
         df = pd.read_csv(filepath, header=[0, 1])
+
         new_columns = []
         for col in df.columns:
             c0, c1 = col
@@ -20,56 +29,20 @@ def load_flattened_data(filepath):
             else: new_columns.append("Unknown")
         df.columns = new_columns
 
-        # Handle metadata row if present (row 0 of data)
-        metadata_found = False
+        # Handle metadata row
         if not df.empty:
             first_row = df.iloc[0]
             if 'league' in first_row.values or 'season' in first_row.values:
-                mapping = {}
                 for i, val in enumerate(first_row):
                     if isinstance(val, str) and val in ['league', 'season', 'game', 'team', 'player', 'date', 'opponent', 'venue']:
                         df.columns.values[i] = val
                 df = df.iloc[1:]
-                metadata_found = True
 
-        # Explicitly rename ONLY if metadata not found
-        if not metadata_found and len(df.columns) >= 5:
-             col4_name = df.columns[4]
-             if "date" not in str(col4_name).lower():
-                 # Player stats
-                 if len(df.columns) in [36, 37] or any("Performance.1" in str(c) for c in df.columns):
-                     new_cols = [
-                         'league', 'season', 'game', 'team', 'player',
-                         'jersey_number', 'nation', 'pos', 'age', 'min',
-                         'Performance_Gls', 'Performance_Ast', 'Performance_PK', 'Performance_PKatt',
-                         'Performance_Sh', 'Performance_SoT', 'Performance_CrdY', 'Performance_CrdR',
-                         'Performance_Touches', 'Performance_Tkl', 'Performance_Int', 'Performance_Blocks',
-                         'Expected_xG', 'Expected_npxG', 'Expected_xAG',
-                         'SCA_SCA', 'SCA_GCA',
-                         'Passes_Cmp', 'Passes_Att', 'Passes_Cmp%', 'Passes_PrgP',
-                         'Carries_Carries', 'Carries_PrgC',
-                         'Take-Ons_Att', 'Take-Ons_Succ',
-                         'game_id'
-                     ]
-                     if len(df.columns) == len(new_cols):
-                         df.columns = new_cols
-                     elif len(df.columns) == len(new_cols) + 1:
-                         df.columns = new_cols + ['extra']
-                     else:
-                        df.columns.values[0] = 'league'
-                        df.columns.values[1] = 'season'
-                        df.columns.values[2] = 'game'
-                        df.columns.values[3] = 'team'
-                        df.columns.values[4] = 'player'
-                 else:
-                    df.columns.values[0] = 'league'
-                    df.columns.values[1] = 'season'
-                    df.columns.values[2] = 'game'
-                    df.columns.values[3] = 'team'
-                    df.columns.values[4] = 'player'
-
-        df.columns = [c.strip() for c in df.columns]
+        df.columns = [str(c).strip() for c in df.columns]
         return df
+    except Exception as e:
+        print(f"Error loading {filepath}: {e}")
+        return None
     except Exception as e:
         print(f"Error loading {filepath}: {e}")
         return None

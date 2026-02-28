@@ -1,307 +1,307 @@
-week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,referee,match_report,notes,game_id
-1,Fri,2025-08-15,20:45,Rennes,1.5,1–0,1.7,Marseille,28360,Roazhon Park,Jérémie Pignard,/en/matches/fbd5fc84/Rennes-Marseille-August-15-2025-Ligue-1,,fbd5fc84
-1,Sat,2025-08-16,17:00,Lens,1.4,0–1,1.4,Lyon,38137,Stade Bollaert-Delelis,Romain Lissorgue,/en/matches/5959d3ad/Lens-Lyon-August-16-2025-Ligue-1,,5959d3ad
-1,Sat,2025-08-16,19:00,Monaco,1.8,3–1,0.6,Le Havre,11734,Stade Louis II,Ruddy Buquet,/en/matches/772d8629/Monaco-Le-Havre-August-16-2025-Ligue-1,,772d8629
-1,Sat,2025-08-16,21:05,Nice,0.8,0–1,0.6,Toulouse,23212,Allianz Riviera,Thomas Léonard,/en/matches/086666a1/Nice-Toulouse-August-16-2025-Ligue-1,,086666a1
-1,Sun,2025-08-17,17:15,Angers,1.0,1–0,0.9,Paris FC,12168,Stade Raymond Kopa,François Letexier,/en/matches/c69996e3/Angers-Paris-FC-August-17-2025-Ligue-1,,c69996e3
-1,Sun,2025-08-17,17:15,Auxerre,1.3,1–0,1.3,Lorient,16090,Stade de l'Abbé Deschamps,Abdelatif Kherradji,/en/matches/460d3465/Auxerre-Lorient-August-17-2025-Ligue-1,,460d3465
-1,Sun,2025-08-17,15:00,Brest,1.9,3–3,1.6,Lille,14840,Stade Francis-Le Blé,Clément Turpin,/en/matches/d26fb352/Brest-Lille-August-17-2025-Ligue-1,,d26fb352
-1,Sun,2025-08-17,17:15,Metz,0.3,0–1,0.6,Strasbourg,25009,Stade Saint-Symphorien,Mathieu Vernice,/en/matches/df64d32a/Metz-Strasbourg-August-17-2025-Ligue-1,,df64d32a
-1,Sun,2025-08-17,20:45,Nantes,0.1,0–1,1.4,Paris S-G,34053,Stade de la Beaujoire - Louis Fonteneau,Benoît Bastien,/en/matches/8ed2fa41/Nantes-Paris-Saint-Germain-August-17-2025-Ligue-1,,8ed2fa41
-2,Fri,2025-08-22,20:45,Paris S-G,1.8,1–0,0.2,Angers,47401,Parc des Princes,Hakim Ben El Hadj Salem,/en/matches/d1b5836d/Paris-Saint-Germain-Angers-August-22-2025-Ligue-1,,d1b5836d
-2,Sat,2025-08-23,21:05,Lyon,2.8,3–0,0.6,Metz,49853,Groupama Stadium,Eric Wattellier,/en/matches/6df797c8/Lyon-Metz-August-23-2025-Ligue-1,,6df797c8
-2,Sat,2025-08-23,17:00,Marseille,2.3,5–2,1.1,Paris FC,64074,Orange Vélodrome,Marc Bollengier,/en/matches/7c56af85/Marseille-Paris-FC-August-23-2025-Ligue-1,,7c56af85
-2,Sat,2025-08-23,19:00,Nice,1.9,3–1,1.5,Auxerre,22175,Allianz Riviera,Jeremy Stinat,/en/matches/1a63326e/Nice-Auxerre-August-23-2025-Ligue-1,,1a63326e
-2,Sun,2025-08-24,17:15,Le Havre,1.7,1–2,1.1,Lens,19375,Stade Océane,Guillaume Paradis,/en/matches/ecb4ebba/Le-Havre-Lens-August-24-2025-Ligue-1,,ecb4ebba
-2,Sun,2025-08-24,20:45,Lille,2.9,1–0,1.2,Monaco,43549,Decathlon Arena - Stade Pierre-Mauroy,Willy Delajod,/en/matches/1c61c286/Lille-Monaco-August-24-2025-Ligue-1,,1c61c286
-2,Sun,2025-08-24,15:00,Lorient,2.9,4–0,0.1,Rennes,12343,Stade Yves Allainmat,Jérôme Brisard,/en/matches/c085ae64/Lorient-Rennes-August-24-2025-Ligue-1,,c085ae64
-2,Sun,2025-08-24,17:15,Strasbourg,1.8,1–0,0.4,Nantes,22468,Stade de la Meinau,Bastien Dechepy,/en/matches/f5b0aa33/Strasbourg-Nantes-August-24-2025-Ligue-1,,f5b0aa33
-2,Sun,2025-08-24,17:15,Toulouse,1.3,2–0,0.9,Brest,23158,Stadium de Toulouse,Benoît Millot,/en/matches/d9a23dcd/Toulouse-Brest-August-24-2025-Ligue-1,,d9a23dcd
-3,Fri,2025-08-29,20:45,Lens,3.8,3–1,1.1,Brest,37232,Stade Bollaert-Delelis,Abdelatif Kherradji,/en/matches/ccf514b7/Lens-Brest-August-29-2025-Ligue-1,,ccf514b7
-3,Sat,2025-08-30,17:00,Lorient,1.1,1–7,3.5,Lille,15512,Stade Yves Allainmat,Romain Lissorgue,/en/matches/fecb23de/Lorient-Lille-August-30-2025-Ligue-1,,fecb23de
-3,Sat,2025-08-30,19:00,Nantes,0.5,1–0,0.7,Auxerre,28784,Stade de la Beaujoire - Louis Fonteneau,Stéphanie Frappart,/en/matches/9db213a2/Nantes-Auxerre-August-30-2025-Ligue-1,,9db213a2
-3,Sat,2025-08-30,21:05,Toulouse,2.2,3–6,2.6,Paris S-G,31515,Stadium de Toulouse,Eric Wattellier,/en/matches/3a38fbf2/Toulouse-Paris-Saint-Germain-August-30-2025-Ligue-1,,3a38fbf2
-3,Sun,2025-08-31,15:00,Angers,1.2,1–1,1.5,Rennes,11512,Stade Raymond Kopa,Marc Bollengier,/en/matches/e7cbffb3/Angers-Rennes-August-31-2025-Ligue-1,,e7cbffb3
-3,Sun,2025-08-31,17:15,Le Havre,2.6,3–1,0.6,Nice,16513,Stade Océane,Jérôme Brisard,/en/matches/d7190d58/Le-Havre-Nice-August-31-2025-Ligue-1,,d7190d58
-3,Sun,2025-08-31,20:45,Lyon,2.3,1–0,0.8,Marseille,52095,Groupama Stadium,François Letexier,/en/matches/2e7d7c7d/Choc-des-Olympiques-Lyon-Marseille-August-31-2025-Ligue-1,,2e7d7c7d
-3,Sun,2025-08-31,17:15,Monaco,1.9,3–2,1.6,Strasbourg,8718,Stade Louis II,Benoît Bastien,/en/matches/9fadc7e1/Monaco-Strasbourg-August-31-2025-Ligue-1,,9fadc7e1
-3,Sun,2025-08-31,17:15,Paris FC,3.2,3–2,1.8,Metz,17345,Stade Jean-Bouin,Gaël Angoula,/en/matches/adae2347/Paris-FC-Metz-August-31-2025-Ligue-1,,adae2347
-4,Fri,2025-09-12,20:45,Marseille,2.2,4–0,0.1,Lorient,64098,Orange Vélodrome,Thomas Léonard,/en/matches/eaff4ee4/Marseille-Lorient-September-12-2025-Ligue-1,,eaff4ee4
-4,Sat,2025-09-13,21:05,Auxerre,0.9,1–2,1.4,Monaco,16703,Stade de l'Abbé Deschamps,Romain Lissorgue,/en/matches/f3a8d388/Auxerre-Monaco-September-13-2025-Ligue-1,,f3a8d388
-4,Sat,2025-09-13,17:00,Nice,1.7,1–0,0.8,Nantes,20096,Allianz Riviera,Guillaume Paradis,/en/matches/3bd330c7/Nice-Nantes-September-13-2025-Ligue-1,,3bd330c7
-4,Sun,2025-09-14,17:15,Brest,2.5,1–2,1.6,Paris FC,14594,Stade Francis-Le Blé,Bastien Dechepy,/en/matches/52e5e5bd/Brest-Paris-FC-September-14-2025-Ligue-1,,52e5e5bd
-4,Sun,2025-09-14,15:00,Lille,2.1,2–1,0.8,Toulouse,42576,Decathlon Arena - Stade Pierre-Mauroy,Jeremy Stinat,/en/matches/6c0057cb/Lille-Toulouse-September-14-2025-Ligue-1,,6c0057cb
-4,Sun,2025-09-14,17:15,Metz,1.7,1–1,2.4,Angers,21107,Stade Saint-Symphorien,Benoît Millot,/en/matches/80b1df7f/Metz-Angers-September-14-2025-Ligue-1,,80b1df7f
-4,Sun,2025-09-14,17:15,Paris S-G,1.1,2–0,1.5,Lens,47642,Parc des Princes,Jérémie Pignard,/en/matches/e8f63a9b/Paris-Saint-Germain-Lens-September-14-2025-Ligue-1,,e8f63a9b
-4,Sun,2025-09-14,20:45,Rennes,2.1,3–1,1.7,Lyon,27392,Roazhon Park,Ruddy Buquet,/en/matches/e8a7d6a7/Rennes-Lyon-September-14-2025-Ligue-1,,e8a7d6a7
-4,Sun,2025-09-14,17:15,Strasbourg,1.4,1–0,0.6,Le Havre,26000,Stade de la Meinau,Willy Delajod,/en/matches/78ee6527/Strasbourg-Le-Havre-September-14-2025-Ligue-1,,78ee6527
-5,Fri,2025-09-19,20:45,Lyon,1.8,1–0,1.0,Angers,44437,Groupama Stadium,Clément Turpin,/en/matches/3d321db7/Lyon-Angers-September-19-2025-Ligue-1,,3d321db7
-5,Sat,2025-09-20,19:00,Brest,2.0,4–1,2.3,Nice,14158,Stade Francis-Le Blé,Benoît Bastien,/en/matches/cd6a399a/Brest-Nice-September-20-2025-Ligue-1,,cd6a399a
-5,Sat,2025-09-20,21:05,Lens,3.6,3–0,1.8,Lille,38223,Stade Bollaert-Delelis,Eric Wattellier,/en/matches/f940c93e/Lens-Lille-September-20-2025-Ligue-1,,f940c93e
-5,Sat,2025-09-20,17:00,Nantes,2.0,2–2,1.4,Rennes,31337,Stade de la Beaujoire - Louis Fonteneau,Mathieu Vernice,/en/matches/23cfe985/Nantes-Rennes-September-20-2025-Ligue-1,,23cfe985
-5,Sun,2025-09-21,17:15,Auxerre,0.7,1–0,2.2,Toulouse,15262,Stade de l'Abbé Deschamps,Marc Bollengier,/en/matches/a2ea8dfd/Auxerre-Toulouse-September-21-2025-Ligue-1,,a2ea8dfd
-5,Sun,2025-09-21,17:15,Le Havre,2.3,1–1,1.2,Lorient,17483,Stade Océane,Abdelatif Kherradji,/en/matches/d6f698f7/Le-Havre-Lorient-September-21-2025-Ligue-1,,d6f698f7
-5,Sun,2025-09-21,17:15,Monaco,3.5,5–2,2.2,Metz,6080,Stade Louis II,Stéphanie Frappart,/en/matches/08aea0af/Monaco-Metz-September-21-2025-Ligue-1,,08aea0af
-5,Sun,2025-09-21,15:00,Paris FC,1.6,2–3,2.0,Strasbourg,17912,Stade Jean-Bouin,François Letexier,/en/matches/08bc19be/Paris-FC-Strasbourg-September-21-2025-Ligue-1,,08bc19be
-5,Mon,2025-09-22,20:00,Marseille,1.1,1–0,0.7,Paris S-G,66190,Orange Vélodrome,Jérôme Brisard,/en/matches/e53e3ae2/Marseille-Paris-Saint-Germain-September-22-2025-Ligue-1,,e53e3ae2
-6,Fri,2025-09-26,20:45,Strasbourg,1.4,1–2,2.0,Marseille,23262,Stade de la Meinau,Jérémie Pignard,/en/matches/13d407ad/Strasbourg-Marseille-September-26-2025-Ligue-1,,13d407ad
-6,Sat,2025-09-27,17:00,Lorient,1.9,3–1,1.0,Monaco,15561,Stade Yves Allainmat,Ruddy Buquet,/en/matches/ce237644/Lorient-Monaco-September-27-2025-Ligue-1,,ce237644
-6,Sat,2025-09-27,21:05,Paris S-G,1.7,2–0,0.7,Auxerre,47792,Parc des Princes,Thomas Léonard,/en/matches/1012a2a6/Paris-Saint-Germain-Auxerre-September-27-2025-Ligue-1,,1012a2a6
-6,Sat,2025-09-27,19:00,Toulouse,2.0,2–2,1.2,Nantes,22822,Stadium de Toulouse,Benoît Millot,/en/matches/30f98e8d/Toulouse-Nantes-September-27-2025-Ligue-1,,30f98e8d
-6,Sun,2025-09-28,17:15,Angers,0.5,0–2,1.5,Brest,10210,Stade Raymond Kopa,Willy Delajod,/en/matches/40e25494/Angers-Brest-September-28-2025-Ligue-1,,40e25494
-6,Sun,2025-09-28,17:15,Lille,1.5,0–1,0.5,Lyon,45287,Decathlon Arena - Stade Pierre-Mauroy,Mathieu Vernice,/en/matches/ee984aec/Lille-Lyon-September-28-2025-Ligue-1,,ee984aec
-6,Sun,2025-09-28,17:15,Metz,0.5,0–0,0.3,Le Havre,19976,Stade Saint-Symphorien,Guillaume Paradis,/en/matches/9c7203aa/Metz-Le-Havre-September-28-2025-Ligue-1,,9c7203aa
-6,Sun,2025-09-28,15:00,Nice,1.0,1–1,1.8,Paris FC,20049,Allianz Riviera,Abdelatif Kherradji,/en/matches/5be99991/Nice-Paris-FC-September-28-2025-Ligue-1,,5be99991
-6,Sun,2025-09-28,20:45,Rennes,1.2,0–0,1.0,Lens,26414,Roazhon Park,Bastien Dechepy,/en/matches/2516801b/Rennes-Lens-September-28-2025-Ligue-1,,2516801b
-7,Fri,2025-10-03,20:45,Paris FC,1.0,2–0,0.7,Lorient,18084,Stade Jean-Bouin,Benoît Millot,/en/matches/9c3f352c/Paris-FC-Lorient-October-3-2025-Ligue-1,,9c3f352c
-7,Sat,2025-10-04,21:05,Auxerre,1.7,1–2,0.4,Lens,17243,Stade de l'Abbé Deschamps,François Letexier,/en/matches/7a29fd59/Auxerre-Lens-October-4-2025-Ligue-1,,7a29fd59
-7,Sat,2025-10-04,19:00,Brest,1.5,0–0,0.2,Nantes,14941,Stade Francis-Le Blé,Gaël Angoula,/en/matches/329f92b2/Brest-Nantes-October-4-2025-Ligue-1,,329f92b2
-7,Sat,2025-10-04,17:00,Metz,0.1,0–3,2.7,Marseille,28300,Stade Saint-Symphorien,Clément Turpin,/en/matches/0dfe9c56/Metz-Marseille-October-4-2025-Ligue-1,,0dfe9c56
-7,Sun,2025-10-05,17:15,Le Havre,1.7,2–2,1.0,Rennes,17802,Stade Océane,Jérémie Pignard,/en/matches/7bb1158d/Le-Havre-Rennes-October-5-2025-Ligue-1,,7bb1158d
-7,Sun,2025-10-05,20:45,Lille,0.5,1–1,1.5,Paris S-G,47355,Decathlon Arena - Stade Pierre-Mauroy,Benoît Bastien,/en/matches/d476968b/Lille-Paris-Saint-Germain-October-5-2025-Ligue-1,,d476968b
-7,Sun,2025-10-05,15:00,Lyon,1.2,1–2,1.2,Toulouse,51414,Groupama Stadium,Thomas Léonard,/en/matches/60ecc64f/Lyon-Toulouse-October-5-2025-Ligue-1,,60ecc64f
-7,Sun,2025-10-05,17:15,Monaco,2.9,2–2,1.1,Nice,8500,Stade Louis II,Willy Delajod,/en/matches/93639c78/Monaco-Nice-October-5-2025-Ligue-1,,93639c78
-7,Sun,2025-10-05,17:15,Strasbourg,4.6,5–0,0.3,Angers,22171,Stade de la Meinau,Guillaume Paradis,/en/matches/e2b6bcc0/Strasbourg-Angers-October-5-2025-Ligue-1,,e2b6bcc0
-8,Fri,2025-10-17,20:45,Paris S-G,2.7,3–3,2.3,Strasbourg,47754,Parc des Princes,Clément Turpin,/en/matches/99baddf3/Paris-Saint-Germain-Strasbourg-October-17-2025-Ligue-1,,99baddf3
-8,Sat,2025-10-18,19:00,Angers,1.8,1–1,1.9,Monaco,13423,Stade Raymond Kopa,Jeremy Stinat,/en/matches/aeed11a9/Angers-Monaco-October-18-2025-Ligue-1,,aeed11a9
-8,Sat,2025-10-18,21:05,Marseille,4.2,6–2,0.5,Le Havre,64869,Orange Vélodrome,Bastien Dechepy,/en/matches/0d90c694/Marseille-Le-Havre-October-18-2025-Ligue-1,,0d90c694
-8,Sat,2025-10-18,17:00,Nice,0.7,3–2,3.3,Lyon,24122,Allianz Riviera,Jérôme Brisard,/en/matches/b4b8f430/Nice-Lyon-October-18-2025-Ligue-1,,b4b8f430
-8,Sun,2025-10-19,15:00,Lens,1.6,2–1,0.5,Paris FC,33773,Stade Bollaert-Delelis,Gaël Angoula,/en/matches/3c82b9ba/Lens-Paris-FC-October-19-2025-Ligue-1,,3c82b9ba
-8,Sun,2025-10-19,17:15,Lorient,1.2,3–3,1.6,Brest,16607,Stade Yves Allainmat,Marc Bollengier,/en/matches/d9620be4/Lorient-Brest-October-19-2025-Ligue-1,,d9620be4
-8,Sun,2025-10-19,20:45,Nantes,0.6,0–2,2.5,Lille,29845,Stade de la Beaujoire - Louis Fonteneau,Thomas Léonard,/en/matches/98c265c0/Nantes-Lille-October-19-2025-Ligue-1,,98c265c0
-8,Sun,2025-10-19,17:15,Rennes,2.0,2–2,1.5,Auxerre,27148,Roazhon Park,Eric Wattellier,/en/matches/4bebc386/Rennes-Auxerre-October-19-2025-Ligue-1,,4bebc386
-8,Sun,2025-10-19,17:15,Toulouse,2.5,4–0,0.1,Metz,26078,Stadium de Toulouse,François Letexier,/en/matches/c8f84615/Toulouse-Metz-October-19-2025-Ligue-1,,c8f84615
-9,Fri,2025-10-24,20:45,Paris FC,1.2,1–2,0.9,Nantes,17522,Stade Jean-Bouin,Ruddy Buquet,/en/matches/e38cdc1f/Paris-FC-Nantes-October-24-2025-Ligue-1,,e38cdc1f
-9,Sat,2025-10-25,17:00,Brest,1.6,0–3,2.0,Paris S-G,14978,Stade Francis-Le Blé,Jérémie Pignard,/en/matches/c95d53be/Brest-Paris-Saint-Germain-October-25-2025-Ligue-1,,c95d53be
-9,Sat,2025-10-25,21:05,Lens,1.8,2–1,0.7,Marseille,38223,Stade Bollaert-Delelis,Stéphanie Frappart,/en/matches/401a34e7/Lens-Marseille-October-25-2025-Ligue-1,,401a34e7
-9,Sat,2025-10-25,19:00,Monaco,2.9,1–0,0.7,Toulouse,7086,Stade Louis II,Guillaume Paradis,/en/matches/fe7036bb/Monaco-Toulouse-October-25-2025-Ligue-1,,fe7036bb
-9,Sun,2025-10-26,17:15,Angers,1.1,2–0,1.9,Lorient,11682,Stade Raymond Kopa,Benoît Bastien,/en/matches/57e8593d/Angers-Lorient-October-26-2025-Ligue-1,,57e8593d
-9,Sun,2025-10-26,17:15,Auxerre,0.6,0–1,1.2,Le Havre,16729,Stade de l'Abbé Deschamps,Hakim Ben El Hadj Salem,/en/matches/b5814fa4/Auxerre-Le-Havre-October-26-2025-Ligue-1,,b5814fa4
-9,Sun,2025-10-26,15:00,Lille,2.9,6–1,1.3,Metz,42089,Decathlon Arena - Stade Pierre-Mauroy,Benoît Millot,/en/matches/513ba656/Lille-Metz-October-26-2025-Ligue-1,,513ba656
-9,Sun,2025-10-26,20:45,Lyon,1.7,2–1,0.5,Strasbourg,49058,Groupama Stadium,Eric Wattellier,/en/matches/cd22fe80/Lyon-Strasbourg-October-26-2025-Ligue-1,,cd22fe80
-9,Sun,2025-10-26,17:15,Rennes,1.7,1–2,0.7,Nice,27658,Roazhon Park,Marc Bollengier,/en/matches/b111d632/Rennes-Nice-October-26-2025-Ligue-1,,b111d632
-10,Wed,2025-10-29,19:00,Le Havre,1.0,1–0,0.6,Brest,18484,Stade Océane,Benoît Millot,/en/matches/ee77c6a4/Le-Havre-Brest-October-29-2025-Ligue-1,,ee77c6a4
-10,Wed,2025-10-29,19:00,Lorient,0.3,1–1,1.4,Paris S-G,16706,Stade Yves Allainmat,Willy Delajod,/en/matches/fae0cebf/Lorient-Paris-Saint-Germain-October-29-2025-Ligue-1,,fae0cebf
-10,Wed,2025-10-29,21:05,Marseille,1.3,2–2,1.0,Angers,64599,Orange Vélodrome,Thomas Léonard,/en/matches/4e9cae04/Marseille-Angers-October-29-2025-Ligue-1,,4e9cae04
-10,Wed,2025-10-29,19:00,Metz,3.3,2–0,1.3,Lens,20618,Stade Saint-Symphorien,Abdelatif Kherradji,/en/matches/e7ee16a0/Metz-Lens-October-29-2025-Ligue-1,,e7ee16a0
-10,Wed,2025-10-29,21:05,Nantes,1.6,3–5,4.3,Monaco,33653,Stade de la Beaujoire - Louis Fonteneau,Jérôme Brisard,/en/matches/61307c58/Nantes-Monaco-October-29-2025-Ligue-1,,61307c58
-10,Wed,2025-10-29,19:00,Nice,1.7,2–0,1.0,Lille,22441,Allianz Riviera,Bastien Dechepy,/en/matches/79a943de/Nice-Lille-October-29-2025-Ligue-1,,79a943de
-10,Wed,2025-10-29,21:05,Paris FC,0.6,3–3,1.3,Lyon,18445,Stade Jean-Bouin,Jeremy Stinat,/en/matches/43400423/Paris-FC-Lyon-October-29-2025-Ligue-1,,43400423
-10,Wed,2025-10-29,21:05,Strasbourg,3.9,3–0,0.4,Auxerre,22667,Stade de la Meinau,Ruddy Buquet,/en/matches/92626eca/Strasbourg-Auxerre-October-29-2025-Ligue-1,,92626eca
-10,Wed,2025-10-29,21:05,Toulouse,1.5,2–2,1.6,Rennes,25484,Stadium de Toulouse,Clément Turpin,/en/matches/f1f10fa5/Toulouse-Rennes-October-29-2025-Ligue-1,,f1f10fa5
-11,Sat,2025-11-01,21:05,Auxerre,1.2,0–1,0.5,Marseille,16529,Stade de l'Abbé Deschamps,Benoît Bastien,/en/matches/e98babb3/Auxerre-Marseille-November-1-2025-Ligue-1,,e98babb3
-11,Sat,2025-11-01,19:00,Monaco,0.8,0–1,1.0,Paris FC,10727,Stade Louis II,Eric Wattellier,/en/matches/a6e9b50e/Monaco-Paris-FC-November-1-2025-Ligue-1,,a6e9b50e
-11,Sat,2025-11-01,17:00,Paris S-G,2.2,1–0,0.4,Nice,47629,Parc des Princes,François Letexier,/en/matches/3f271d67/Paris-Saint-Germain-Nice-November-1-2025-Ligue-1,,3f271d67
-11,Sun,2025-11-02,20:45,Brest,1.5,0–0,0.2,Lyon,14534,Stade Francis-Le Blé,Clément Turpin,/en/matches/167e4077/Brest-Lyon-November-2-2025-Ligue-1,,167e4077
-11,Sun,2025-11-02,17:15,Lens,2.1,3–0,1.8,Lorient,37373,Stade Bollaert-Delelis,Jérémie Pignard,/en/matches/537900ec/Lens-Lorient-November-2-2025-Ligue-1,,537900ec
-11,Sun,2025-11-02,17:15,Lille,2.0,1–0,0.4,Angers,38802,Decathlon Arena - Stade Pierre-Mauroy,Jérôme Brisard,/en/matches/990dd8fe/Lille-Angers-November-2-2025-Ligue-1,,990dd8fe
-11,Sun,2025-11-02,17:15,Nantes,0.9,0–2,1.3,Metz,27150,Stade de la Beaujoire - Louis Fonteneau,Gaël Angoula,/en/matches/1d6a5a0b/Nantes-Metz-November-2-2025-Ligue-1,,1d6a5a0b
-11,Sun,2025-11-02,15:00,Rennes,2.3,4–1,1.6,Strasbourg,27658,Roazhon Park,Thomas Léonard,/en/matches/34522872/Rennes-Strasbourg-November-2-2025-Ligue-1,,34522872
-11,Sun,2025-11-02,17:15,Toulouse,1.1,0–0,1.5,Le Havre,20643,Stadium de Toulouse,Jeremy Stinat,/en/matches/75cf1ad9/Toulouse-Le-Havre-November-2-2025-Ligue-1,,75cf1ad9
-12,Fri,2025-11-07,20:45,Paris FC,1.9,0–1,1.1,Rennes,16587,Stade Jean-Bouin,Guillaume Paradis,/en/matches/3feea3e9/Paris-FC-Rennes-November-7-2025-Ligue-1,,3feea3e9
-12,Sat,2025-11-08,19:00,Le Havre,0.9,1–1,0.2,Nantes,19747,Stade Océane,Romain Lissorgue,/en/matches/dd1c75e9/Le-Havre-Nantes-November-8-2025-Ligue-1,,dd1c75e9
-12,Sat,2025-11-08,17:00,Marseille,3.5,3–0,0.9,Brest,66279,Orange Vélodrome,Willy Delajod,/en/matches/a42f9bcd/Marseille-Brest-November-8-2025-Ligue-1,,a42f9bcd
-12,Sat,2025-11-08,21:05,Monaco,2.6,1–4,3.1,Lens,9456,Stade Louis II,Bastien Dechepy,/en/matches/8351b4ea/Monaco-Lens-November-8-2025-Ligue-1,,8351b4ea
-12,Sun,2025-11-09,17:15,Angers,0.6,2–0,0.7,Auxerre,11428,Stade Raymond Kopa,Abdelatif Kherradji,/en/matches/9575a044/Angers-Auxerre-November-9-2025-Ligue-1,,9575a044
-12,Sun,2025-11-09,15:00,Lorient,1.3,1–1,1.3,Toulouse,15562,Stade Yves Allainmat,Hakim Ben El Hadj Salem,/en/matches/3b9a668d/Lorient-Toulouse-November-9-2025-Ligue-1,,3b9a668d
-12,Sun,2025-11-09,20:45,Lyon,0.7,2–3,1.4,Paris S-G,58257,Groupama Stadium,Benoît Bastien,/en/matches/76c23d28/Lyon-Paris-Saint-Germain-November-9-2025-Ligue-1,,76c23d28
-12,Sun,2025-11-09,17:15,Metz,1.6,2–1,0.9,Nice,20683,Stade Saint-Symphorien,Stéphanie Frappart,/en/matches/958a0a33/Metz-Nice-November-9-2025-Ligue-1,,958a0a33
-12,Sun,2025-11-09,17:15,Strasbourg,0.9,2–0,0.3,Lille,29000,Stade de la Meinau,François Letexier,/en/matches/9ec5732e/Strasbourg-Lille-November-9-2025-Ligue-1,,9ec5732e
-13,Fri,2025-11-21,20:45,Nice,1.2,1–5,2.8,Marseille,27089,Allianz Riviera,Jérémie Pignard,/en/matches/9fbe6212/Nice-Marseille-November-21-2025-Ligue-1,,9fbe6212
-13,Sat,2025-11-22,17:00,Lens,1.9,1–0,0.6,Strasbourg,38211,Stade Bollaert-Delelis,Jérôme Brisard,/en/matches/4d943a9e/Lens-Strasbourg-November-22-2025-Ligue-1,,4d943a9e
-13,Sat,2025-11-22,21:05,Paris S-G,3.4,3–0,1.3,Le Havre,47694,Parc des Princes,Mathieu Vernice,/en/matches/a64360fe/Paris-Saint-Germain-Le-Havre-November-22-2025-Ligue-1,,a64360fe
-13,Sat,2025-11-22,19:00,Rennes,3.7,4–1,1.4,Monaco,27681,Roazhon Park,Hakim Ben El Hadj Salem,/en/matches/7d63a57f/Rennes-Monaco-November-22-2025-Ligue-1,,7d63a57f
-13,Sun,2025-11-23,15:00,Auxerre,2.0,0–0,1.6,Lyon,17359,Stade de l'Abbé Deschamps,Thomas Léonard,/en/matches/f9cdf8a6/Auxerre-Lyon-November-23-2025-Ligue-1,,f9cdf8a6
-13,Sun,2025-11-23,17:15,Brest,3.1,3–2,1.0,Metz,13938,Stade Francis-Le Blé,Gaël Angoula,/en/matches/10782105/Brest-Metz-November-23-2025-Ligue-1,,10782105
-13,Sun,2025-11-23,20:45,Lille,3.9,4–2,1.5,Paris FC,39053,Decathlon Arena - Stade Pierre-Mauroy,Benoît Millot,/en/matches/bda1b915/Lille-Paris-FC-November-23-2025-Ligue-1,,bda1b915
-13,Sun,2025-11-23,17:15,Nantes,0.8,1–1,0.3,Lorient,25967,Stade de la Beaujoire - Louis Fonteneau,Ruddy Buquet,/en/matches/85a0e019/Nantes-Lorient-November-23-2025-Ligue-1,,85a0e019
-13,Sun,2025-11-23,17:15,Toulouse,1.9,0–1,0.4,Angers,19009,Stadium de Toulouse,Marc Bollengier,/en/matches/4399d22e/Toulouse-Angers-November-23-2025-Ligue-1,,4399d22e
-14,Fri,2025-11-28,20:45,Metz,1.0,0–1,0.8,Rennes,20291,Stade Saint-Symphorien,Jeremy Stinat,/en/matches/c25f4acf/Metz-Rennes-November-28-2025-Ligue-1,,c25f4acf
-14,Sat,2025-11-29,21:05,Marseille,1.8,2–2,0.7,Toulouse,65163,Orange Vélodrome,Eric Wattellier,/en/matches/8fedda5c/Marseille-Toulouse-November-29-2025-Ligue-1,,8fedda5c
-14,Sat,2025-11-29,17:00,Monaco,0.6,1–0,1.3,Paris S-G,11546,Stade Louis II,Clément Turpin,/en/matches/6ed4169c/Monaco-Paris-Saint-Germain-November-29-2025-Ligue-1,,6ed4169c
-14,Sat,2025-11-29,19:00,Paris FC,1.8,1–1,1.1,Auxerre,15007,Stade Jean-Bouin,François Letexier,/en/matches/f3bd6b47/Paris-FC-Auxerre-November-29-2025-Ligue-1,,f3bd6b47
-14,Sun,2025-11-30,17:15,Angers,1.3,1–2,1.9,Lens,12979,Stade Raymond Kopa,Guillaume Paradis,/en/matches/25c388ce/Angers-Lens-November-30-2025-Ligue-1,,25c388ce
-14,Sun,2025-11-30,17:15,Le Havre,1.2,0–1,1.5,Lille,20689,Stade Océane,Willy Delajod,/en/matches/6341b5bb/Le-Havre-Lille-November-30-2025-Ligue-1,,6341b5bb
-14,Sun,2025-11-30,17:15,Lorient,2.3,3–1,0.9,Nice,15648,Stade Yves Allainmat,Romain Lissorgue,/en/matches/f96e21d9/Lorient-Nice-November-30-2025-Ligue-1,,f96e21d9
-14,Sun,2025-11-30,20:45,Lyon,2.3,3–0,1.0,Nantes,46449,Groupama Stadium,Abdelatif Kherradji,/en/matches/0a34e64f/Lyon-Nantes-November-30-2025-Ligue-1,,0a34e64f
-14,Sun,2025-11-30,15:00,Strasbourg,0.8,1–2,1.1,Brest,30017,Stade de la Meinau,Bastien Dechepy,/en/matches/2c3a08e9/Strasbourg-Brest-November-30-2025-Ligue-1,,2c3a08e9
-15,Fri,2025-12-05,19:00,Brest,1.5,1–0,0.6,Monaco,14522,Stade Francis-Le Blé,Thomas Léonard,/en/matches/409f5358/Brest-Monaco-December-5-2025-Ligue-1,,409f5358
-15,Fri,2025-12-05,21:00,Lille,0.3,1–0,0.5,Marseille,48258,Decathlon Arena - Stade Pierre-Mauroy,Jérôme Brisard,/en/matches/684afd5f/Lille-Marseille-December-5-2025-Ligue-1,,684afd5f
-15,Sat,2025-12-06,17:00,Nantes,1.2,1–2,2.3,Lens,26654,Stade de la Beaujoire - Louis Fonteneau,Benoît Bastien,/en/matches/1dd5dec9/Nantes-Lens-December-6-2025-Ligue-1,,1dd5dec9
-15,Sat,2025-12-06,21:05,Paris S-G,2.2,5–0,0.2,Rennes,47823,Parc des Princes,Marc Bollengier,/en/matches/13c41c30/Paris-Saint-Germain-Rennes-December-6-2025-Ligue-1,,13c41c30
-15,Sat,2025-12-06,19:00,Toulouse,0.5,1–0,0.1,Strasbourg,22031,Stadium de Toulouse,Stéphanie Frappart,/en/matches/4955eaeb/Toulouse-Strasbourg-December-6-2025-Ligue-1,,4955eaeb
-15,Sun,2025-12-07,17:15,Auxerre,1.9,3–1,0.6,Metz,15588,Stade de l'Abbé Deschamps,Eric Wattellier,/en/matches/11ad7df8/Auxerre-Metz-December-7-2025-Ligue-1,,11ad7df8
-15,Sun,2025-12-07,17:15,Le Havre,1.8,0–0,1.2,Paris FC,17460,Stade Océane,Ruddy Buquet,/en/matches/80b3a9d2/Le-Havre-Paris-FC-December-7-2025-Ligue-1,,80b3a9d2
-15,Sun,2025-12-07,20:45,Lorient,2.5,1–0,0.4,Lyon,16213,Stade Yves Allainmat,Mathieu Vernice,/en/matches/a6944734/Lorient-Lyon-December-7-2025-Ligue-1,,a6944734
-15,Sun,2025-12-07,15:00,Nice,1.3,0–1,0.9,Angers,17630,Allianz Riviera,Jeremy Stinat,/en/matches/d8723514/Nice-Angers-December-7-2025-Ligue-1,,d8723514
-16,Fri,2025-12-12,20:45,Angers,2.2,4–1,0.4,Nantes,14308,Stade Raymond Kopa,Stéphanie Frappart,/en/matches/0a7d5ec7/Angers-Nantes-December-12-2025-Ligue-1,,0a7d5ec7
-16,Sat,2025-12-13,19:00,Metz,0.6,2–3,1.8,Paris S-G,28500,Stade Saint-Symphorien,Romain Lissorgue,/en/matches/6fce1682/Metz-Paris-Saint-Germain-December-13-2025-Ligue-1,,6fce1682
-16,Sat,2025-12-13,21:05,Paris FC,0.5,0–3,2.5,Toulouse,15822,Stade Jean-Bouin,Bastien Dechepy,/en/matches/bd83c05e/Paris-FC-Toulouse-December-13-2025-Ligue-1,,bd83c05e
-16,Sat,2025-12-13,17:00,Rennes,2.2,3–1,0.8,Brest,27959,Roazhon Park,Benoît Millot,/en/matches/3b0a6a02/Rennes-Brest-December-13-2025-Ligue-1,,3b0a6a02
-16,Sun,2025-12-14,17:15,Auxerre,2.7,3–4,0.5,Lille,16124,Stade de l'Abbé Deschamps,Jérémie Pignard,/en/matches/a32384b2/Auxerre-Lille-December-14-2025-Ligue-1,,a32384b2
-16,Sun,2025-12-14,17:15,Lens,1.6,2–0,0.8,Nice,37278,Stade Bollaert-Delelis,Willy Delajod,/en/matches/d087be9d/Lens-Nice-December-14-2025-Ligue-1,,d087be9d
-16,Sun,2025-12-14,15:00,Lyon,2.5,1–0,1.4,Le Havre,42168,Groupama Stadium,Marc Bollengier,/en/matches/fedc0902/Lyon-Le-Havre-December-14-2025-Ligue-1,,fedc0902
-16,Sun,2025-12-14,20:45,Marseille,1.8,1–0,2.2,Monaco,64509,Orange Vélodrome,François Letexier,/en/matches/fa8b8daf/Marseille-Monaco-December-14-2025-Ligue-1,,fa8b8daf
-16,Sun,2025-12-14,17:15,Strasbourg,0.7,0–0,0.5,Lorient,29951,Stade de la Meinau,Gaël Angoula,/en/matches/e8ace8e4/Strasbourg-Lorient-December-14-2025-Ligue-1,,e8ace8e4
-17,Fri,2026-01-02,20:45,Toulouse,0.7,0–3,1.6,Lens,30266,Stadium de Toulouse,Mathieu Vernice,/en/matches/26747200/Toulouse-Lens-January-2-2026-Ligue-1,,26747200
-17,Sat,2026-01-03,21:05,Lille,0.8,0–2,1.5,Rennes,41527,Decathlon Arena - Stade Pierre-Mauroy,Eric Wattellier,/en/matches/7141aa3c/Lille-Rennes-January-3-2026-Ligue-1,,7141aa3c
-17,Sat,2026-01-03,17:00,Monaco,0.5,1–3,1.4,Lyon,11828,Stade Louis II,Jérôme Brisard,/en/matches/6b9bd7bb/Monaco-Lyon-January-3-2026-Ligue-1,,6b9bd7bb
-17,Sat,2026-01-03,19:00,Nice,2.6,1–1,1.4,Strasbourg,18365,Allianz Riviera,Clément Turpin,/en/matches/e4d308b6/Nice-Strasbourg-January-3-2026-Ligue-1,,e4d308b6
-17,Sun,2026-01-04,17:15,Brest,1.9,2–0,0.7,Auxerre,13772,Stade Francis-Le Blé,Jeremy Stinat,/en/matches/17eddeb2/Brest-Auxerre-January-4-2026-Ligue-1,,17eddeb2
-17,Sun,2026-01-04,17:15,Le Havre,1.0,2–1,0.5,Angers,16099,Stade Océane,Hakim Ben El Hadj Salem,/en/matches/de2b3a9f/Le-Havre-Angers-January-4-2026-Ligue-1,,de2b3a9f
-17,Sun,2026-01-04,17:15,Lorient,1.4,1–1,0.4,Metz,12602,Stade Yves Allainmat,Guillaume Paradis,/en/matches/3b4e803c/Lorient-Metz-January-4-2026-Ligue-1,,3b4e803c
-17,Sun,2026-01-04,15:00,Marseille,0.7,0–2,3.6,Nantes,64780,Orange Vélodrome,Marc Bollengier,/en/matches/37010f17/Marseille-Nantes-January-4-2026-Ligue-1,,37010f17
-17,Sun,2026-01-04,20:45,Paris S-G,1.7,2–1,1.0,Paris FC,47000,Parc des Princes,Benoît Bastien,/en/matches/9dc082a7/Paris-Saint-Germain-Paris-FC-January-4-2026-Ligue-1,,9dc082a7
-18,Fri,2026-01-16,19:00,Monaco,,,,Lorient,,Stade Louis II,,,,
-18,Fri,2026-01-16,21:00,Paris S-G,,,,Lille,,Parc des Princes,,,,
-18,Sat,2026-01-17,21:05,Angers,,,,Marseille,,Stade Raymond Kopa,,,,
-18,Sat,2026-01-17,17:00,Lens,,,,Auxerre,,Stade Bollaert-Delelis,,,,
-18,Sat,2026-01-17,19:00,Toulouse,,,,Nice,,Stadium de Toulouse,,,,
-18,Sun,2026-01-18,20:45,Lyon,,,,Brest,,Groupama Stadium,,,,
-18,Sun,2026-01-18,17:15,Nantes,,,,Paris FC,,Stade de la Beaujoire - Louis Fonteneau,,,,
-18,Sun,2026-01-18,17:15,Rennes,,,,Le Havre,,Roazhon Park,,,,
-18,Sun,2026-01-18,15:00,Strasbourg,,,,Metz,,Stade de la Meinau,,,,
-19,Fri,2026-01-23,20:00,Auxerre,,,,Paris S-G,,Stade de l'Abbé Deschamps,,,,
-19,Sat,2026-01-24,19:00,Le Havre,,,,Monaco,,Stade Océane,,,,
-19,Sat,2026-01-24,21:05,Marseille,,,,Lens,,Orange Vélodrome,,,,
-19,Sat,2026-01-24,17:00,Rennes,,,,Lorient,,Roazhon Park,,,,
-19,Sun,2026-01-25,17:15,Brest,,,,Toulouse,,Stade Francis-Le Blé,,,,
-19,Sun,2026-01-25,20:45,Lille,,,,Strasbourg,,Decathlon Arena - Stade Pierre-Mauroy,,,,
-19,Sun,2026-01-25,17:15,Metz,,,,Lyon,,Stade Saint-Symphorien,,,,
-19,Sun,2026-01-25,15:00,Nantes,,,,Nice,,Stade de la Beaujoire - Louis Fonteneau,,,,
-19,Sun,2026-01-25,17:15,Paris FC,,,,Angers,,Stade Jean-Bouin,,,,
-20,Fri,2026-01-30,20:45,Lens,,,,Le Havre,,Stade Bollaert-Delelis,,,,
-20,Sat,2026-01-31,19:00,Lorient,,,,Nantes,,Stade Yves Allainmat,,,,
-20,Sat,2026-01-31,21:05,Monaco,,,,Rennes,,Stade Louis II,,,,
-20,Sat,2026-01-31,17:00,Paris FC,,,,Marseille,,Stade Jean-Bouin,,,,
-20,Sun,2026-02-01,17:15,Angers,,,,Metz,,Stade Raymond Kopa,,,,
-20,Sun,2026-02-01,15:00,Lyon,,,,Lille,,Groupama Stadium,,,,
-20,Sun,2026-02-01,17:15,Nice,,,,Brest,,Allianz Riviera,,,,
-20,Sun,2026-02-01,20:45,Strasbourg,,,,Paris S-G,,Stade de la Meinau,,,,
-20,Sun,2026-02-01,17:15,Toulouse,,,,Auxerre,,Stadium de Toulouse,,,,
-21,Sun,2026-02-08,,Angers,,,,Toulouse,,Stade Raymond Kopa,,,,
-21,Sun,2026-02-08,,Auxerre,,,,Paris FC,,Stade de l'Abbé Deschamps,,,,
-21,Sun,2026-02-08,,Brest,,,,Lorient,,Stade Francis-Le Blé,,,,
-21,Sun,2026-02-08,,Le Havre,,,,Strasbourg,,Stade Océane,,,,
-21,Sun,2026-02-08,,Lens,,,,Rennes,,Stade Bollaert-Delelis,,,,
-21,Sun,2026-02-08,,Metz,,,,Lille,,Stade Saint-Symphorien,,,,
-21,Sun,2026-02-08,,Nantes,,,,Lyon,,Stade de la Beaujoire - Louis Fonteneau,,,,
-21,Sun,2026-02-08,,Nice,,,,Monaco,,Allianz Riviera,,,,
-21,Sun,2026-02-08,,Paris S-G,,,,Marseille,,Parc des Princes,,,,
-22,Sun,2026-02-15,,Le Havre,,,,Toulouse,,Stade Océane,,,,
-22,Sun,2026-02-15,,Lille,,,,Brest,,Decathlon Arena - Stade Pierre-Mauroy,,,,
-22,Sun,2026-02-15,,Lorient,,,,Angers,,Stade Yves Allainmat,,,,
-22,Sun,2026-02-15,,Lyon,,,,Nice,,Groupama Stadium,,,,
-22,Sun,2026-02-15,,Marseille,,,,Strasbourg,,Orange Vélodrome,,,,
-22,Sun,2026-02-15,,Metz,,,,Auxerre,,Stade Saint-Symphorien,,,,
-22,Sun,2026-02-15,,Monaco,,,,Nantes,,Stade Louis II,,,,
-22,Sun,2026-02-15,,Paris FC,,,,Lens,,Stade Jean-Bouin,,,,
-22,Sun,2026-02-15,,Rennes,,,,Paris S-G,,Roazhon Park,,,,
-23,Sun,2026-02-22,,Angers,,,,Lille,,Stade Raymond Kopa,,,,
-23,Sun,2026-02-22,,Auxerre,,,,Rennes,,Stade de l'Abbé Deschamps,,,,
-23,Sun,2026-02-22,,Brest,,,,Marseille,,Stade Francis-Le Blé,,,,
-23,Sun,2026-02-22,,Lens,,,,Monaco,,Stade Bollaert-Delelis,,,,
-23,Sun,2026-02-22,,Nantes,,,,Le Havre,,Stade de la Beaujoire - Louis Fonteneau,,,,
-23,Sun,2026-02-22,,Nice,,,,Lorient,,Allianz Riviera,,,,
-23,Sun,2026-02-22,,Paris S-G,,,,Metz,,Parc des Princes,,,,
-23,Sun,2026-02-22,,Strasbourg,,,,Lyon,,Stade de la Meinau,,,,
-23,Sun,2026-02-22,,Toulouse,,,,Paris FC,,Stadium de Toulouse,,,,
-24,Sun,2026-03-01,,Le Havre,,,,Paris S-G,,Stade Océane,,,,
-24,Sun,2026-03-01,,Lille,,,,Nantes,,Decathlon Arena - Stade Pierre-Mauroy,,,,
-24,Sun,2026-03-01,,Lorient,,,,Auxerre,,Stade Yves Allainmat,,,,
-24,Sun,2026-03-01,,Marseille,,,,Lyon,,Orange Vélodrome,,,,
-24,Sun,2026-03-01,,Metz,,,,Brest,,Stade Saint-Symphorien,,,,
-24,Sun,2026-03-01,,Monaco,,,,Angers,,Stade Louis II,,,,
-24,Sun,2026-03-01,,Paris FC,,,,Nice,,Stade Jean-Bouin,,,,
-24,Sun,2026-03-01,,Rennes,,,,Toulouse,,Roazhon Park,,,,
-24,Sun,2026-03-01,,Strasbourg,,,,Lens,,Stade de la Meinau,,,,
-25,Sun,2026-03-08,,Auxerre,,,,Strasbourg,,Stade de l'Abbé Deschamps,,,,
-25,Sun,2026-03-08,,Brest,,,,Le Havre,,Stade Francis-Le Blé,,,,
-25,Sun,2026-03-08,,Lens,,,,Metz,,Stade Bollaert-Delelis,,,,
-25,Sun,2026-03-08,,Lille,,,,Lorient,,Decathlon Arena - Stade Pierre-Mauroy,,,,
-25,Sun,2026-03-08,,Lyon,,,,Paris FC,,Groupama Stadium,,,,
-25,Sun,2026-03-08,,Nantes,,,,Angers,,Stade de la Beaujoire - Louis Fonteneau,,,,
-25,Sun,2026-03-08,,Nice,,,,Rennes,,Allianz Riviera,,,,
-25,Sun,2026-03-08,,Paris S-G,,,,Monaco,,Parc des Princes,,,,
-25,Sun,2026-03-08,,Toulouse,,,,Marseille,,Stadium de Toulouse,,,,
-26,Sun,2026-03-15,,Angers,,,,Nice,,Stade Raymond Kopa,,,,
-26,Sun,2026-03-15,,Le Havre,,,,Lyon,,Stade Océane,,,,
-26,Sun,2026-03-15,,Lorient,,,,Lens,,Stade Yves Allainmat,,,,
-26,Sun,2026-03-15,,Marseille,,,,Auxerre,,Orange Vélodrome,,,,
-26,Sun,2026-03-15,,Metz,,,,Toulouse,,Stade Saint-Symphorien,,,,
-26,Sun,2026-03-15,,Monaco,,,,Brest,,Stade Louis II,,,,
-26,Sun,2026-03-15,,Paris S-G,,,,Nantes,,Parc des Princes,,,,
-26,Sun,2026-03-15,,Rennes,,,,Lille,,Roazhon Park,,,,
-26,Sun,2026-03-15,,Strasbourg,,,,Paris FC,,Stade de la Meinau,,,,
-27,Sun,2026-03-22,,Auxerre,,,,Brest,,Stade de l'Abbé Deschamps,,,,
-27,Sun,2026-03-22,,Lens,,,,Angers,,Stade Bollaert-Delelis,,,,
-27,Sun,2026-03-22,,Lyon,,,,Monaco,,Groupama Stadium,,,,
-27,Sun,2026-03-22,,Marseille,,,,Lille,,Orange Vélodrome,,,,
-27,Sun,2026-03-22,,Nantes,,,,Strasbourg,,Stade de la Beaujoire - Louis Fonteneau,,,,
-27,Sun,2026-03-22,,Nice,,,,Paris S-G,,Allianz Riviera,,,,
-27,Sun,2026-03-22,,Paris FC,,,,Le Havre,,Stade Jean-Bouin,,,,
-27,Sun,2026-03-22,,Rennes,,,,Metz,,Roazhon Park,,,,
-27,Sun,2026-03-22,,Toulouse,,,,Lorient,,Stadium de Toulouse,,,,
-28,Sun,2026-04-05,,Angers,,,,Lyon,,Stade Raymond Kopa,,,,
-28,Sun,2026-04-05,,Brest,,,,Rennes,,Stade Francis-Le Blé,,,,
-28,Sun,2026-04-05,,Le Havre,,,,Auxerre,,Stade Océane,,,,
-28,Sun,2026-04-05,,Lille,,,,Lens,,Decathlon Arena - Stade Pierre-Mauroy,,,,
-28,Sun,2026-04-05,,Lorient,,,,Paris FC,,Stade Yves Allainmat,,,,
-28,Sun,2026-04-05,,Metz,,,,Nantes,,Stade Saint-Symphorien,,,,
-28,Sun,2026-04-05,,Monaco,,,,Marseille,,Stade Louis II,,,,
-28,Sun,2026-04-05,,Paris S-G,,,,Toulouse,,Parc des Princes,,,,
-28,Sun,2026-04-05,,Strasbourg,,,,Nice,,Stade de la Meinau,,,,
-29,Sun,2026-04-12,,Auxerre,,,,Nantes,,Stade de l'Abbé Deschamps,,,,
-29,Sun,2026-04-12,,Brest,,,,Strasbourg,,Stade Francis-Le Blé,,,,
-29,Sun,2026-04-12,,Lens,,,,Paris S-G,,Stade Bollaert-Delelis,,,,
-29,Sun,2026-04-12,,Lyon,,,,Lorient,,Groupama Stadium,,,,
-29,Sun,2026-04-12,,Marseille,,,,Metz,,Orange Vélodrome,,,,
-29,Sun,2026-04-12,,Nice,,,,Le Havre,,Allianz Riviera,,,,
-29,Sun,2026-04-12,,Paris FC,,,,Monaco,,Stade Jean-Bouin,,,,
-29,Sun,2026-04-12,,Rennes,,,,Angers,,Roazhon Park,,,,
-29,Sun,2026-04-12,,Toulouse,,,,Lille,,Stadium de Toulouse,,,,
-30,Sun,2026-04-19,,Angers,,,,Le Havre,,Stade Raymond Kopa,,,,
-30,Sun,2026-04-19,,Lens,,,,Toulouse,,Stade Bollaert-Delelis,,,,
-30,Sun,2026-04-19,,Lille,,,,Nice,,Decathlon Arena - Stade Pierre-Mauroy,,,,
-30,Sun,2026-04-19,,Lorient,,,,Marseille,,Stade Yves Allainmat,,,,
-30,Sun,2026-04-19,,Metz,,,,Paris FC,,Stade Saint-Symphorien,,,,
-30,Sun,2026-04-19,,Monaco,,,,Auxerre,,Stade Louis II,,,,
-30,Sun,2026-04-19,,Nantes,,,,Brest,,Stade de la Beaujoire - Louis Fonteneau,,,,
-30,Sun,2026-04-19,,Paris S-G,,,,Lyon,,Parc des Princes,,,,
-30,Sun,2026-04-19,,Strasbourg,,,,Rennes,,Stade de la Meinau,,,,
-31,Sun,2026-04-26,,Angers,,,,Paris S-G,,Stade Raymond Kopa,,,,
-31,Sun,2026-04-26,,Brest,,,,Lens,,Stade Francis-Le Blé,,,,
-31,Sun,2026-04-26,,Le Havre,,,,Metz,,Stade Océane,,,,
-31,Sun,2026-04-26,,Lorient,,,,Strasbourg,,Stade Yves Allainmat,,,,
-31,Sun,2026-04-26,,Lyon,,,,Auxerre,,Groupama Stadium,,,,
-31,Sun,2026-04-26,,Marseille,,,,Nice,,Orange Vélodrome,,,,
-31,Sun,2026-04-26,,Paris FC,,,,Lille,,Stade Jean-Bouin,,,,
-31,Sun,2026-04-26,,Rennes,,,,Nantes,,Roazhon Park,,,,
-31,Sun,2026-04-26,,Toulouse,,,,Monaco,,Stadium de Toulouse,,,,
-32,Sun,2026-05-03,,Auxerre,,,,Angers,,Stade de l'Abbé Deschamps,,,,
-32,Sun,2026-05-03,,Lille,,,,Le Havre,,Decathlon Arena - Stade Pierre-Mauroy,,,,
-32,Sun,2026-05-03,,Lyon,,,,Rennes,,Groupama Stadium,,,,
-32,Sun,2026-05-03,,Metz,,,,Monaco,,Stade Saint-Symphorien,,,,
-32,Sun,2026-05-03,,Nantes,,,,Marseille,,Stade de la Beaujoire - Louis Fonteneau,,,,
-32,Sun,2026-05-03,,Nice,,,,Lens,,Allianz Riviera,,,,
-32,Sun,2026-05-03,,Paris FC,,,,Brest,,Stade Jean-Bouin,,,,
-32,Sun,2026-05-03,,Paris S-G,,,,Lorient,,Parc des Princes,,,,
-32,Sun,2026-05-03,,Strasbourg,,,,Toulouse,,Stade de la Meinau,,,,
-33,Sat,2026-05-09,21:00,Angers,,,,Strasbourg,,Stade Raymond Kopa,,,,
-33,Sat,2026-05-09,21:00,Auxerre,,,,Nice,,Stade de l'Abbé Deschamps,,,,
-33,Sat,2026-05-09,21:00,Le Havre,,,,Marseille,,Stade Océane,,,,
-33,Sat,2026-05-09,21:00,Lens,,,,Nantes,,Stade Bollaert-Delelis,,,,
-33,Sat,2026-05-09,21:00,Metz,,,,Lorient,,Stade Saint-Symphorien,,,,
-33,Sat,2026-05-09,21:00,Monaco,,,,Lille,,Stade Louis II,,,,
-33,Sat,2026-05-09,21:00,Paris S-G,,,,Brest,,Parc des Princes,,,,
-33,Sat,2026-05-09,21:00,Rennes,,,,Paris FC,,Roazhon Park,,,,
-33,Sat,2026-05-09,21:00,Toulouse,,,,Lyon,,Stadium de Toulouse,,,,
-34,Sat,2026-05-16,21:00,Brest,,,,Angers,,Stade Francis-Le Blé,,,,
-34,Sat,2026-05-16,21:00,Lille,,,,Auxerre,,Decathlon Arena - Stade Pierre-Mauroy,,,,
-34,Sat,2026-05-16,21:00,Lorient,,,,Le Havre,,Stade Yves Allainmat,,,,
-34,Sat,2026-05-16,21:00,Lyon,,,,Lens,,Groupama Stadium,,,,
-34,Sat,2026-05-16,21:00,Marseille,,,,Rennes,,Orange Vélodrome,,,,
-34,Sat,2026-05-16,21:00,Nantes,,,,Toulouse,,Stade de la Beaujoire - Louis Fonteneau,,,,
-34,Sat,2026-05-16,21:00,Nice,,,,Metz,,Allianz Riviera,,,,
-34,Sat,2026-05-16,21:00,Paris FC,,,,Paris S-G,,Stade Jean-Bouin,,,,
-34,Sat,2026-05-16,21:00,Strasbourg,,,,Monaco,,Stade de la Meinau,,,,
+week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,referee,match_report,notes,game_id,league,season,game
+1,Fri,2025-08-15,20:45 (19:45),Rennes,,1â0,,Marseille,28360,Roazhon Park,JÃ©rÃ©mie Pignard,/en/matches/fbd5fc84/Rennes-Marseille-August-15-2025-Ligue-1,,fbd5fc84,FRA-Ligue 1,2526,2025-08-15 Rennes-Marseille
+1,Sat,2025-08-16,17:00 (16:00),Lens,,0â1,,Lyon,38137,Stade Bollaert-Delelis,Romain Lissorgue,/en/matches/5959d3ad/Lens-Lyon-August-16-2025-Ligue-1,,5959d3ad,FRA-Ligue 1,2526,2025-08-16 Lens-Lyon
+1,Sat,2025-08-16,19:00 (18:00),Monaco,,3â1,,Le Havre,11734,Stade Louis II,Ruddy Buquet,/en/matches/772d8629/Monaco-Le-Havre-August-16-2025-Ligue-1,,772d8629,FRA-Ligue 1,2526,2025-08-16 Monaco-Le Havre
+1,Sat,2025-08-16,21:05 (20:05),Nice,,0â1,,Toulouse,23212,Allianz Riviera,Thomas LÃ©onard,/en/matches/086666a1/Nice-Toulouse-August-16-2025-Ligue-1,,086666a1,FRA-Ligue 1,2526,2025-08-16 Nice-Toulouse
+1,Sun,2025-08-17,17:15 (16:15),Angers,,1â0,,Paris FC,12168,Stade Raymond Kopa,FranÃ§ois Letexier,/en/matches/c69996e3/Angers-Paris-FC-August-17-2025-Ligue-1,,c69996e3,FRA-Ligue 1,2526,2025-08-17 Angers-Paris FC
+1,Sun,2025-08-17,17:15 (16:15),Auxerre,,1â0,,Lorient,16090,Stade de l'AbbÃ© Deschamps,Abdelatif Kherradji,/en/matches/460d3465/Auxerre-Lorient-August-17-2025-Ligue-1,,460d3465,FRA-Ligue 1,2526,2025-08-17 Auxerre-Lorient
+1,Sun,2025-08-17,15:00 (14:00),Brest,,3â3,,Lille,14840,Stade Francis-Le BlÃ©,ClÃ©ment Turpin,/en/matches/d26fb352/Brest-Lille-August-17-2025-Ligue-1,,d26fb352,FRA-Ligue 1,2526,2025-08-17 Brest-Lille
+1,Sun,2025-08-17,17:15 (16:15),Metz,,0â1,,Strasbourg,25009,Stade Saint-Symphorien,Mathieu Vernice,/en/matches/df64d32a/Metz-Strasbourg-August-17-2025-Ligue-1,,df64d32a,FRA-Ligue 1,2526,2025-08-17 Metz-Strasbourg
+1,Sun,2025-08-17,20:45 (19:45),Nantes,,0â1,,Paris Saint-Germain,34053,Stade de la Beaujoire - Louis Fonteneau,BenoÃ®t Bastien,/en/matches/8ed2fa41/Nantes-Paris-Saint-Germain-August-17-2025-Ligue-1,,8ed2fa41,FRA-Ligue 1,2526,2025-08-17 Nantes-Paris Saint-Germain
+2,Fri,2025-08-22,20:45 (19:45),Paris Saint-Germain,,1â0,,Angers,47401,Parc des Princes,Hakim Ben El Hadj Salem,/en/matches/d1b5836d/Paris-Saint-Germain-Angers-August-22-2025-Ligue-1,,d1b5836d,FRA-Ligue 1,2526,2025-08-22 Paris Saint-Germain-Angers
+2,Sat,2025-08-23,21:05 (20:05),Lyon,,3â0,,Metz,49853,Groupama Stadium,Eric Wattellier,/en/matches/6df797c8/Lyon-Metz-August-23-2025-Ligue-1,,6df797c8,FRA-Ligue 1,2526,2025-08-23 Lyon-Metz
+2,Sat,2025-08-23,17:00 (16:00),Marseille,,5â2,,Paris FC,64074,Orange VÃ©lodrome,Marc Bollengier,/en/matches/7c56af85/Marseille-Paris-FC-August-23-2025-Ligue-1,,7c56af85,FRA-Ligue 1,2526,2025-08-23 Marseille-Paris FC
+2,Sat,2025-08-23,19:00 (18:00),Nice,,3â1,,Auxerre,22175,Allianz Riviera,Jeremy Stinat,/en/matches/1a63326e/Nice-Auxerre-August-23-2025-Ligue-1,,1a63326e,FRA-Ligue 1,2526,2025-08-23 Nice-Auxerre
+2,Sun,2025-08-24,17:15 (16:15),Le Havre,,1â2,,Lens,19375,Stade OcÃ©ane,Guillaume Paradis,/en/matches/ecb4ebba/Le-Havre-Lens-August-24-2025-Ligue-1,,ecb4ebba,FRA-Ligue 1,2526,2025-08-24 Le Havre-Lens
+2,Sun,2025-08-24,20:45 (19:45),Lille,,1â0,,Monaco,43549,Decathlon Arena - Stade Pierre-Mauroy,Willy Delajod,/en/matches/1c61c286/Lille-Monaco-August-24-2025-Ligue-1,,1c61c286,FRA-Ligue 1,2526,2025-08-24 Lille-Monaco
+2,Sun,2025-08-24,15:00 (14:00),Lorient,,4â0,,Rennes,12343,Stade Yves Allainmat,JÃ©rÃ´me Brisard,/en/matches/c085ae64/Lorient-Rennes-August-24-2025-Ligue-1,,c085ae64,FRA-Ligue 1,2526,2025-08-24 Lorient-Rennes
+2,Sun,2025-08-24,17:15 (16:15),Strasbourg,,1â0,,Nantes,22468,Stade de la Meinau,Bastien Dechepy,/en/matches/f5b0aa33/Strasbourg-Nantes-August-24-2025-Ligue-1,,f5b0aa33,FRA-Ligue 1,2526,2025-08-24 Strasbourg-Nantes
+2,Sun,2025-08-24,17:15 (16:15),Toulouse,,2â0,,Brest,23158,Stadium de Toulouse,BenoÃ®t Millot,/en/matches/d9a23dcd/Toulouse-Brest-August-24-2025-Ligue-1,,d9a23dcd,FRA-Ligue 1,2526,2025-08-24 Toulouse-Brest
+3,Fri,2025-08-29,20:45 (19:45),Lens,,3â1,,Brest,37232,Stade Bollaert-Delelis,Abdelatif Kherradji,/en/matches/ccf514b7/Lens-Brest-August-29-2025-Ligue-1,,ccf514b7,FRA-Ligue 1,2526,2025-08-29 Lens-Brest
+3,Sat,2025-08-30,17:00 (16:00),Lorient,,1â7,,Lille,15512,Stade Yves Allainmat,Romain Lissorgue,/en/matches/fecb23de/Lorient-Lille-August-30-2025-Ligue-1,,fecb23de,FRA-Ligue 1,2526,2025-08-30 Lorient-Lille
+3,Sat,2025-08-30,19:00 (18:00),Nantes,,1â0,,Auxerre,28784,Stade de la Beaujoire - Louis Fonteneau,StÃ©phanie Frappart,/en/matches/9db213a2/Nantes-Auxerre-August-30-2025-Ligue-1,,9db213a2,FRA-Ligue 1,2526,2025-08-30 Nantes-Auxerre
+3,Sat,2025-08-30,21:05 (20:05),Toulouse,,3â6,,Paris Saint-Germain,31515,Stadium de Toulouse,Eric Wattellier,/en/matches/3a38fbf2/Toulouse-Paris-Saint-Germain-August-30-2025-Ligue-1,,3a38fbf2,FRA-Ligue 1,2526,2025-08-30 Toulouse-Paris Saint-Germain
+3,Sun,2025-08-31,15:00 (14:00),Angers,,1â1,,Rennes,11512,Stade Raymond Kopa,Marc Bollengier,/en/matches/e7cbffb3/Angers-Rennes-August-31-2025-Ligue-1,,e7cbffb3,FRA-Ligue 1,2526,2025-08-31 Angers-Rennes
+3,Sun,2025-08-31,17:15 (16:15),Le Havre,,3â1,,Nice,16513,Stade OcÃ©ane,JÃ©rÃ´me Brisard,/en/matches/d7190d58/Le-Havre-Nice-August-31-2025-Ligue-1,,d7190d58,FRA-Ligue 1,2526,2025-08-31 Le Havre-Nice
+3,Sun,2025-08-31,20:45 (19:45),Lyon,,1â0,,Marseille,52095,Groupama Stadium,FranÃ§ois Letexier,/en/matches/2e7d7c7d/Choc-des-Olympiques-Lyon-Marseille-August-31-2025-Ligue-1,,2e7d7c7d,FRA-Ligue 1,2526,2025-08-31 Lyon-Marseille
+3,Sun,2025-08-31,17:15 (16:15),Monaco,,3â2,,Strasbourg,8718,Stade Louis II,BenoÃ®t Bastien,/en/matches/9fadc7e1/Monaco-Strasbourg-August-31-2025-Ligue-1,,9fadc7e1,FRA-Ligue 1,2526,2025-08-31 Monaco-Strasbourg
+3,Sun,2025-08-31,17:15 (16:15),Paris FC,,3â2,,Metz,17345,Stade Jean-Bouin,GaÃ«l Angoula,/en/matches/adae2347/Paris-FC-Metz-August-31-2025-Ligue-1,,adae2347,FRA-Ligue 1,2526,2025-08-31 Paris FC-Metz
+4,Fri,2025-09-12,20:45 (19:45),Marseille,,4â0,,Lorient,64098,Orange VÃ©lodrome,Thomas LÃ©onard,/en/matches/eaff4ee4/Marseille-Lorient-September-12-2025-Ligue-1,,eaff4ee4,FRA-Ligue 1,2526,2025-09-12 Marseille-Lorient
+4,Sat,2025-09-13,21:05 (20:05),Auxerre,,1â2,,Monaco,16703,Stade de l'AbbÃ© Deschamps,Romain Lissorgue,/en/matches/f3a8d388/Auxerre-Monaco-September-13-2025-Ligue-1,,f3a8d388,FRA-Ligue 1,2526,2025-09-13 Auxerre-Monaco
+4,Sat,2025-09-13,17:00 (16:00),Nice,,1â0,,Nantes,20096,Allianz Riviera,Guillaume Paradis,/en/matches/3bd330c7/Nice-Nantes-September-13-2025-Ligue-1,,3bd330c7,FRA-Ligue 1,2526,2025-09-13 Nice-Nantes
+4,Sun,2025-09-14,17:15 (16:15),Brest,,1â2,,Paris FC,14594,Stade Francis-Le BlÃ©,Bastien Dechepy,/en/matches/52e5e5bd/Brest-Paris-FC-September-14-2025-Ligue-1,,52e5e5bd,FRA-Ligue 1,2526,2025-09-14 Brest-Paris FC
+4,Sun,2025-09-14,15:00 (14:00),Lille,,2â1,,Toulouse,42576,Decathlon Arena - Stade Pierre-Mauroy,Jeremy Stinat,/en/matches/6c0057cb/Lille-Toulouse-September-14-2025-Ligue-1,,6c0057cb,FRA-Ligue 1,2526,2025-09-14 Lille-Toulouse
+4,Sun,2025-09-14,17:15 (16:15),Metz,,1â1,,Angers,21107,Stade Saint-Symphorien,BenoÃ®t Millot,/en/matches/80b1df7f/Metz-Angers-September-14-2025-Ligue-1,,80b1df7f,FRA-Ligue 1,2526,2025-09-14 Metz-Angers
+4,Sun,2025-09-14,17:15 (16:15),Paris Saint-Germain,,2â0,,Lens,47642,Parc des Princes,JÃ©rÃ©mie Pignard,/en/matches/e8f63a9b/Paris-Saint-Germain-Lens-September-14-2025-Ligue-1,,e8f63a9b,FRA-Ligue 1,2526,2025-09-14 Paris Saint-Germain-Lens
+4,Sun,2025-09-14,20:45 (19:45),Rennes,,3â1,,Lyon,27392,Roazhon Park,Ruddy Buquet,/en/matches/e8a7d6a7/Rennes-Lyon-September-14-2025-Ligue-1,,e8a7d6a7,FRA-Ligue 1,2526,2025-09-14 Rennes-Lyon
+4,Sun,2025-09-14,17:15 (16:15),Strasbourg,,1â0,,Le Havre,26000,Stade de la Meinau,Willy Delajod,/en/matches/78ee6527/Strasbourg-Le-Havre-September-14-2025-Ligue-1,,78ee6527,FRA-Ligue 1,2526,2025-09-14 Strasbourg-Le Havre
+5,Fri,2025-09-19,20:45 (19:45),Lyon,,1â0,,Angers,44437,Groupama Stadium,ClÃ©ment Turpin,/en/matches/3d321db7/Lyon-Angers-September-19-2025-Ligue-1,,3d321db7,FRA-Ligue 1,2526,2025-09-19 Lyon-Angers
+5,Sat,2025-09-20,19:00 (18:00),Brest,,4â1,,Nice,14158,Stade Francis-Le BlÃ©,BenoÃ®t Bastien,/en/matches/cd6a399a/Brest-Nice-September-20-2025-Ligue-1,,cd6a399a,FRA-Ligue 1,2526,2025-09-20 Brest-Nice
+5,Sat,2025-09-20,21:05 (20:05),Lens,,3â0,,Lille,38223,Stade Bollaert-Delelis,Eric Wattellier,/en/matches/f940c93e/Lens-Lille-September-20-2025-Ligue-1,,f940c93e,FRA-Ligue 1,2526,2025-09-20 Lens-Lille
+5,Sat,2025-09-20,17:00 (16:00),Nantes,,2â2,,Rennes,31337,Stade de la Beaujoire - Louis Fonteneau,Mathieu Vernice,/en/matches/23cfe985/Nantes-Rennes-September-20-2025-Ligue-1,,23cfe985,FRA-Ligue 1,2526,2025-09-20 Nantes-Rennes
+5,Sun,2025-09-21,17:15 (16:15),Auxerre,,1â0,,Toulouse,15262,Stade de l'AbbÃ© Deschamps,Marc Bollengier,/en/matches/a2ea8dfd/Auxerre-Toulouse-September-21-2025-Ligue-1,,a2ea8dfd,FRA-Ligue 1,2526,2025-09-21 Auxerre-Toulouse
+5,Sun,2025-09-21,17:15 (16:15),Le Havre,,1â1,,Lorient,17483,Stade OcÃ©ane,Abdelatif Kherradji,/en/matches/d6f698f7/Le-Havre-Lorient-September-21-2025-Ligue-1,,d6f698f7,FRA-Ligue 1,2526,2025-09-21 Le Havre-Lorient
+5,Sun,2025-09-21,17:15 (16:15),Monaco,,5â2,,Metz,6080,Stade Louis II,StÃ©phanie Frappart,/en/matches/08aea0af/Monaco-Metz-September-21-2025-Ligue-1,,08aea0af,FRA-Ligue 1,2526,2025-09-21 Monaco-Metz
+5,Sun,2025-09-21,15:00 (14:00),Paris FC,,2â3,,Strasbourg,17912,Stade Jean-Bouin,FranÃ§ois Letexier,/en/matches/08bc19be/Paris-FC-Strasbourg-September-21-2025-Ligue-1,,08bc19be,FRA-Ligue 1,2526,2025-09-21 Paris FC-Strasbourg
+5,Mon,2025-09-22,20:00 (19:00),Marseille,,1â0,,Paris Saint-Germain,66190,Orange VÃ©lodrome,JÃ©rÃ´me Brisard,/en/matches/e53e3ae2/Marseille-Paris-Saint-Germain-September-22-2025-Ligue-1,,e53e3ae2,FRA-Ligue 1,2526,2025-09-22 Marseille-Paris Saint-Germain
+6,Fri,2025-09-26,20:45 (19:45),Strasbourg,,1â2,,Marseille,23262,Stade de la Meinau,JÃ©rÃ©mie Pignard,/en/matches/13d407ad/Strasbourg-Marseille-September-26-2025-Ligue-1,,13d407ad,FRA-Ligue 1,2526,2025-09-26 Strasbourg-Marseille
+6,Sat,2025-09-27,17:00 (16:00),Lorient,,3â1,,Monaco,15561,Stade Yves Allainmat,Ruddy Buquet,/en/matches/ce237644/Lorient-Monaco-September-27-2025-Ligue-1,,ce237644,FRA-Ligue 1,2526,2025-09-27 Lorient-Monaco
+6,Sat,2025-09-27,21:05 (20:05),Paris Saint-Germain,,2â0,,Auxerre,47792,Parc des Princes,Thomas LÃ©onard,/en/matches/1012a2a6/Paris-Saint-Germain-Auxerre-September-27-2025-Ligue-1,,1012a2a6,FRA-Ligue 1,2526,2025-09-27 Paris Saint-Germain-Auxerre
+6,Sat,2025-09-27,19:00 (18:00),Toulouse,,2â2,,Nantes,22822,Stadium de Toulouse,BenoÃ®t Millot,/en/matches/30f98e8d/Toulouse-Nantes-September-27-2025-Ligue-1,,30f98e8d,FRA-Ligue 1,2526,2025-09-27 Toulouse-Nantes
+6,Sun,2025-09-28,17:15 (16:15),Angers,,0â2,,Brest,10210,Stade Raymond Kopa,Willy Delajod,/en/matches/40e25494/Angers-Brest-September-28-2025-Ligue-1,,40e25494,FRA-Ligue 1,2526,2025-09-28 Angers-Brest
+6,Sun,2025-09-28,17:15 (16:15),Lille,,0â1,,Lyon,45287,Decathlon Arena - Stade Pierre-Mauroy,Mathieu Vernice,/en/matches/ee984aec/Lille-Lyon-September-28-2025-Ligue-1,,ee984aec,FRA-Ligue 1,2526,2025-09-28 Lille-Lyon
+6,Sun,2025-09-28,17:15 (16:15),Metz,,0â0,,Le Havre,19976,Stade Saint-Symphorien,Guillaume Paradis,/en/matches/9c7203aa/Metz-Le-Havre-September-28-2025-Ligue-1,,9c7203aa,FRA-Ligue 1,2526,2025-09-28 Metz-Le Havre
+6,Sun,2025-09-28,15:00 (14:00),Nice,,1â1,,Paris FC,20049,Allianz Riviera,Abdelatif Kherradji,/en/matches/5be99991/Nice-Paris-FC-September-28-2025-Ligue-1,,5be99991,FRA-Ligue 1,2526,2025-09-28 Nice-Paris FC
+6,Sun,2025-09-28,20:45 (19:45),Rennes,,0â0,,Lens,26414,Roazhon Park,Bastien Dechepy,/en/matches/2516801b/Rennes-Lens-September-28-2025-Ligue-1,,2516801b,FRA-Ligue 1,2526,2025-09-28 Rennes-Lens
+7,Fri,2025-10-03,20:45 (19:45),Paris FC,,2â0,,Lorient,18084,Stade Jean-Bouin,BenoÃ®t Millot,/en/matches/9c3f352c/Paris-FC-Lorient-October-3-2025-Ligue-1,,9c3f352c,FRA-Ligue 1,2526,2025-10-03 Paris FC-Lorient
+7,Sat,2025-10-04,21:05 (20:05),Auxerre,,1â2,,Lens,17243,Stade de l'AbbÃ© Deschamps,FranÃ§ois Letexier,/en/matches/7a29fd59/Auxerre-Lens-October-4-2025-Ligue-1,,7a29fd59,FRA-Ligue 1,2526,2025-10-04 Auxerre-Lens
+7,Sat,2025-10-04,19:00 (18:00),Brest,,0â0,,Nantes,14941,Stade Francis-Le BlÃ©,GaÃ«l Angoula,/en/matches/329f92b2/Brest-Nantes-October-4-2025-Ligue-1,,329f92b2,FRA-Ligue 1,2526,2025-10-04 Brest-Nantes
+7,Sat,2025-10-04,17:00 (16:00),Metz,,0â3,,Marseille,28300,Stade Saint-Symphorien,ClÃ©ment Turpin,/en/matches/0dfe9c56/Metz-Marseille-October-4-2025-Ligue-1,,0dfe9c56,FRA-Ligue 1,2526,2025-10-04 Metz-Marseille
+7,Sun,2025-10-05,17:15 (16:15),Le Havre,,2â2,,Rennes,17802,Stade OcÃ©ane,JÃ©rÃ©mie Pignard,/en/matches/7bb1158d/Le-Havre-Rennes-October-5-2025-Ligue-1,,7bb1158d,FRA-Ligue 1,2526,2025-10-05 Le Havre-Rennes
+7,Sun,2025-10-05,20:45 (19:45),Lille,,1â1,,Paris Saint-Germain,47355,Decathlon Arena - Stade Pierre-Mauroy,BenoÃ®t Bastien,/en/matches/d476968b/Lille-Paris-Saint-Germain-October-5-2025-Ligue-1,,d476968b,FRA-Ligue 1,2526,2025-10-05 Lille-Paris Saint-Germain
+7,Sun,2025-10-05,15:00 (14:00),Lyon,,1â2,,Toulouse,51414,Groupama Stadium,Thomas LÃ©onard,/en/matches/60ecc64f/Lyon-Toulouse-October-5-2025-Ligue-1,,60ecc64f,FRA-Ligue 1,2526,2025-10-05 Lyon-Toulouse
+7,Sun,2025-10-05,17:15 (16:15),Monaco,,2â2,,Nice,8500,Stade Louis II,Willy Delajod,/en/matches/93639c78/Monaco-Nice-October-5-2025-Ligue-1,,93639c78,FRA-Ligue 1,2526,2025-10-05 Monaco-Nice
+7,Sun,2025-10-05,17:15 (16:15),Strasbourg,,5â0,,Angers,22171,Stade de la Meinau,Guillaume Paradis,/en/matches/e2b6bcc0/Strasbourg-Angers-October-5-2025-Ligue-1,,e2b6bcc0,FRA-Ligue 1,2526,2025-10-05 Strasbourg-Angers
+8,Fri,2025-10-17,20:45 (19:45),Paris Saint-Germain,,3â3,,Strasbourg,47754,Parc des Princes,ClÃ©ment Turpin,/en/matches/99baddf3/Paris-Saint-Germain-Strasbourg-October-17-2025-Ligue-1,,99baddf3,FRA-Ligue 1,2526,2025-10-17 Paris Saint-Germain-Strasbourg
+8,Sat,2025-10-18,19:00 (18:00),Angers,,1â1,,Monaco,13423,Stade Raymond Kopa,Jeremy Stinat,/en/matches/aeed11a9/Angers-Monaco-October-18-2025-Ligue-1,,aeed11a9,FRA-Ligue 1,2526,2025-10-18 Angers-Monaco
+8,Sat,2025-10-18,21:05 (20:05),Marseille,,6â2,,Le Havre,64869,Orange VÃ©lodrome,Bastien Dechepy,/en/matches/0d90c694/Marseille-Le-Havre-October-18-2025-Ligue-1,,0d90c694,FRA-Ligue 1,2526,2025-10-18 Marseille-Le Havre
+8,Sat,2025-10-18,17:00 (16:00),Nice,,3â2,,Lyon,24122,Allianz Riviera,JÃ©rÃ´me Brisard,/en/matches/b4b8f430/Nice-Lyon-October-18-2025-Ligue-1,,b4b8f430,FRA-Ligue 1,2526,2025-10-18 Nice-Lyon
+8,Sun,2025-10-19,15:00 (14:00),Lens,,2â1,,Paris FC,33773,Stade Bollaert-Delelis,GaÃ«l Angoula,/en/matches/3c82b9ba/Lens-Paris-FC-October-19-2025-Ligue-1,,3c82b9ba,FRA-Ligue 1,2526,2025-10-19 Lens-Paris FC
+8,Sun,2025-10-19,17:15 (16:15),Lorient,,3â3,,Brest,16607,Stade Yves Allainmat,Marc Bollengier,/en/matches/d9620be4/Lorient-Brest-October-19-2025-Ligue-1,,d9620be4,FRA-Ligue 1,2526,2025-10-19 Lorient-Brest
+8,Sun,2025-10-19,20:45 (19:45),Nantes,,0â2,,Lille,29845,Stade de la Beaujoire - Louis Fonteneau,Thomas LÃ©onard,/en/matches/98c265c0/Nantes-Lille-October-19-2025-Ligue-1,,98c265c0,FRA-Ligue 1,2526,2025-10-19 Nantes-Lille
+8,Sun,2025-10-19,17:15 (16:15),Rennes,,2â2,,Auxerre,27148,Roazhon Park,Eric Wattellier,/en/matches/4bebc386/Rennes-Auxerre-October-19-2025-Ligue-1,,4bebc386,FRA-Ligue 1,2526,2025-10-19 Rennes-Auxerre
+8,Sun,2025-10-19,17:15 (16:15),Toulouse,,4â0,,Metz,26078,Stadium de Toulouse,FranÃ§ois Letexier,/en/matches/c8f84615/Toulouse-Metz-October-19-2025-Ligue-1,,c8f84615,FRA-Ligue 1,2526,2025-10-19 Toulouse-Metz
+9,Fri,2025-10-24,20:45 (19:45),Paris FC,,1â2,,Nantes,17522,Stade Jean-Bouin,Ruddy Buquet,/en/matches/e38cdc1f/Paris-FC-Nantes-October-24-2025-Ligue-1,,e38cdc1f,FRA-Ligue 1,2526,2025-10-24 Paris FC-Nantes
+9,Sat,2025-10-25,17:00 (16:00),Brest,,0â3,,Paris Saint-Germain,14978,Stade Francis-Le BlÃ©,JÃ©rÃ©mie Pignard,/en/matches/c95d53be/Brest-Paris-Saint-Germain-October-25-2025-Ligue-1,,c95d53be,FRA-Ligue 1,2526,2025-10-25 Brest-Paris Saint-Germain
+9,Sat,2025-10-25,21:05 (20:05),Lens,,2â1,,Marseille,38223,Stade Bollaert-Delelis,StÃ©phanie Frappart,/en/matches/401a34e7/Lens-Marseille-October-25-2025-Ligue-1,,401a34e7,FRA-Ligue 1,2526,2025-10-25 Lens-Marseille
+9,Sat,2025-10-25,19:00 (18:00),Monaco,,1â0,,Toulouse,7086,Stade Louis II,Guillaume Paradis,/en/matches/fe7036bb/Monaco-Toulouse-October-25-2025-Ligue-1,,fe7036bb,FRA-Ligue 1,2526,2025-10-25 Monaco-Toulouse
+9,Sun,2025-10-26,17:15,Angers,,2â0,,Lorient,11682,Stade Raymond Kopa,BenoÃ®t Bastien,/en/matches/57e8593d/Angers-Lorient-October-26-2025-Ligue-1,,57e8593d,FRA-Ligue 1,2526,2025-10-26 Angers-Lorient
+9,Sun,2025-10-26,17:15,Auxerre,,0â1,,Le Havre,16729,Stade de l'AbbÃ© Deschamps,Hakim Ben El Hadj Salem,/en/matches/b5814fa4/Auxerre-Le-Havre-October-26-2025-Ligue-1,,b5814fa4,FRA-Ligue 1,2526,2025-10-26 Auxerre-Le Havre
+9,Sun,2025-10-26,15:00,Lille,,6â1,,Metz,42089,Decathlon Arena - Stade Pierre-Mauroy,BenoÃ®t Millot,/en/matches/513ba656/Lille-Metz-October-26-2025-Ligue-1,,513ba656,FRA-Ligue 1,2526,2025-10-26 Lille-Metz
+9,Sun,2025-10-26,20:45,Lyon,,2â1,,Strasbourg,49058,Groupama Stadium,Eric Wattellier,/en/matches/cd22fe80/Lyon-Strasbourg-October-26-2025-Ligue-1,,cd22fe80,FRA-Ligue 1,2526,2025-10-26 Lyon-Strasbourg
+9,Sun,2025-10-26,17:15,Rennes,,1â2,,Nice,27658,Roazhon Park,Marc Bollengier,/en/matches/b111d632/Rennes-Nice-October-26-2025-Ligue-1,,b111d632,FRA-Ligue 1,2526,2025-10-26 Rennes-Nice
+10,Wed,2025-10-29,19:00,Le Havre,,1â0,,Brest,18484,Stade OcÃ©ane,BenoÃ®t Millot,/en/matches/ee77c6a4/Le-Havre-Brest-October-29-2025-Ligue-1,,ee77c6a4,FRA-Ligue 1,2526,2025-10-29 Le Havre-Brest
+10,Wed,2025-10-29,19:00,Lorient,,1â1,,Paris Saint-Germain,16706,Stade Yves Allainmat,Willy Delajod,/en/matches/fae0cebf/Lorient-Paris-Saint-Germain-October-29-2025-Ligue-1,,fae0cebf,FRA-Ligue 1,2526,2025-10-29 Lorient-Paris Saint-Germain
+10,Wed,2025-10-29,21:05,Marseille,,2â2,,Angers,64599,Orange VÃ©lodrome,Thomas LÃ©onard,/en/matches/4e9cae04/Marseille-Angers-October-29-2025-Ligue-1,,4e9cae04,FRA-Ligue 1,2526,2025-10-29 Marseille-Angers
+10,Wed,2025-10-29,19:00,Metz,,2â0,,Lens,20618,Stade Saint-Symphorien,Abdelatif Kherradji,/en/matches/e7ee16a0/Metz-Lens-October-29-2025-Ligue-1,,e7ee16a0,FRA-Ligue 1,2526,2025-10-29 Metz-Lens
+10,Wed,2025-10-29,21:05,Nantes,,3â5,,Monaco,33653,Stade de la Beaujoire - Louis Fonteneau,JÃ©rÃ´me Brisard,/en/matches/61307c58/Nantes-Monaco-October-29-2025-Ligue-1,,61307c58,FRA-Ligue 1,2526,2025-10-29 Nantes-Monaco
+10,Wed,2025-10-29,19:00,Nice,,2â0,,Lille,22441,Allianz Riviera,Bastien Dechepy,/en/matches/79a943de/Nice-Lille-October-29-2025-Ligue-1,,79a943de,FRA-Ligue 1,2526,2025-10-29 Nice-Lille
+10,Wed,2025-10-29,21:05,Paris FC,,3â3,,Lyon,18445,Stade Jean-Bouin,Jeremy Stinat,/en/matches/43400423/Paris-FC-Lyon-October-29-2025-Ligue-1,,43400423,FRA-Ligue 1,2526,2025-10-29 Paris FC-Lyon
+10,Wed,2025-10-29,21:05,Strasbourg,,3â0,,Auxerre,22667,Stade de la Meinau,Ruddy Buquet,/en/matches/92626eca/Strasbourg-Auxerre-October-29-2025-Ligue-1,,92626eca,FRA-Ligue 1,2526,2025-10-29 Strasbourg-Auxerre
+10,Wed,2025-10-29,21:05,Toulouse,,2â2,,Rennes,25484,Stadium de Toulouse,ClÃ©ment Turpin,/en/matches/f1f10fa5/Toulouse-Rennes-October-29-2025-Ligue-1,,f1f10fa5,FRA-Ligue 1,2526,2025-10-29 Toulouse-Rennes
+11,Sat,2025-11-01,21:05,Auxerre,,0â1,,Marseille,16529,Stade de l'AbbÃ© Deschamps,BenoÃ®t Bastien,/en/matches/e98babb3/Auxerre-Marseille-November-1-2025-Ligue-1,,e98babb3,FRA-Ligue 1,2526,2025-11-01 Auxerre-Marseille
+11,Sat,2025-11-01,19:00,Monaco,,0â1,,Paris FC,10727,Stade Louis II,Eric Wattellier,/en/matches/a6e9b50e/Monaco-Paris-FC-November-1-2025-Ligue-1,,a6e9b50e,FRA-Ligue 1,2526,2025-11-01 Monaco-Paris FC
+11,Sat,2025-11-01,17:00,Paris Saint-Germain,,1â0,,Nice,47629,Parc des Princes,FranÃ§ois Letexier,/en/matches/3f271d67/Paris-Saint-Germain-Nice-November-1-2025-Ligue-1,,3f271d67,FRA-Ligue 1,2526,2025-11-01 Paris Saint-Germain-Nice
+11,Sun,2025-11-02,20:45,Brest,,0â0,,Lyon,14534,Stade Francis-Le BlÃ©,ClÃ©ment Turpin,/en/matches/167e4077/Brest-Lyon-November-2-2025-Ligue-1,,167e4077,FRA-Ligue 1,2526,2025-11-02 Brest-Lyon
+11,Sun,2025-11-02,17:15,Lens,,3â0,,Lorient,37373,Stade Bollaert-Delelis,JÃ©rÃ©mie Pignard,/en/matches/537900ec/Lens-Lorient-November-2-2025-Ligue-1,,537900ec,FRA-Ligue 1,2526,2025-11-02 Lens-Lorient
+11,Sun,2025-11-02,17:15,Lille,,1â0,,Angers,38802,Decathlon Arena - Stade Pierre-Mauroy,JÃ©rÃ´me Brisard,/en/matches/990dd8fe/Lille-Angers-November-2-2025-Ligue-1,,990dd8fe,FRA-Ligue 1,2526,2025-11-02 Lille-Angers
+11,Sun,2025-11-02,17:15,Nantes,,0â2,,Metz,27150,Stade de la Beaujoire - Louis Fonteneau,GaÃ«l Angoula,/en/matches/1d6a5a0b/Nantes-Metz-November-2-2025-Ligue-1,,1d6a5a0b,FRA-Ligue 1,2526,2025-11-02 Nantes-Metz
+11,Sun,2025-11-02,15:00,Rennes,,4â1,,Strasbourg,27658,Roazhon Park,Thomas LÃ©onard,/en/matches/34522872/Rennes-Strasbourg-November-2-2025-Ligue-1,,34522872,FRA-Ligue 1,2526,2025-11-02 Rennes-Strasbourg
+11,Sun,2025-11-02,17:15,Toulouse,,0â0,,Le Havre,20643,Stadium de Toulouse,Jeremy Stinat,/en/matches/75cf1ad9/Toulouse-Le-Havre-November-2-2025-Ligue-1,,75cf1ad9,FRA-Ligue 1,2526,2025-11-02 Toulouse-Le Havre
+12,Fri,2025-11-07,20:45,Paris FC,,0â1,,Rennes,16587,Stade Jean-Bouin,Guillaume Paradis,/en/matches/3feea3e9/Paris-FC-Rennes-November-7-2025-Ligue-1,,3feea3e9,FRA-Ligue 1,2526,2025-11-07 Paris FC-Rennes
+12,Sat,2025-11-08,19:00,Le Havre,,1â1,,Nantes,19747,Stade OcÃ©ane,Romain Lissorgue,/en/matches/dd1c75e9/Le-Havre-Nantes-November-8-2025-Ligue-1,,dd1c75e9,FRA-Ligue 1,2526,2025-11-08 Le Havre-Nantes
+12,Sat,2025-11-08,17:00,Marseille,,3â0,,Brest,66279,Orange VÃ©lodrome,Willy Delajod,/en/matches/a42f9bcd/Marseille-Brest-November-8-2025-Ligue-1,,a42f9bcd,FRA-Ligue 1,2526,2025-11-08 Marseille-Brest
+12,Sat,2025-11-08,21:05,Monaco,,1â4,,Lens,9456,Stade Louis II,Bastien Dechepy,/en/matches/8351b4ea/Monaco-Lens-November-8-2025-Ligue-1,,8351b4ea,FRA-Ligue 1,2526,2025-11-08 Monaco-Lens
+12,Sun,2025-11-09,17:15,Angers,,2â0,,Auxerre,11428,Stade Raymond Kopa,Abdelatif Kherradji,/en/matches/9575a044/Angers-Auxerre-November-9-2025-Ligue-1,,9575a044,FRA-Ligue 1,2526,2025-11-09 Angers-Auxerre
+12,Sun,2025-11-09,15:00,Lorient,,1â1,,Toulouse,15562,Stade Yves Allainmat,Hakim Ben El Hadj Salem,/en/matches/3b9a668d/Lorient-Toulouse-November-9-2025-Ligue-1,,3b9a668d,FRA-Ligue 1,2526,2025-11-09 Lorient-Toulouse
+12,Sun,2025-11-09,20:45,Lyon,,2â3,,Paris Saint-Germain,58257,Groupama Stadium,BenoÃ®t Bastien,/en/matches/76c23d28/Lyon-Paris-Saint-Germain-November-9-2025-Ligue-1,,76c23d28,FRA-Ligue 1,2526,2025-11-09 Lyon-Paris Saint-Germain
+12,Sun,2025-11-09,17:15,Metz,,2â1,,Nice,20683,Stade Saint-Symphorien,StÃ©phanie Frappart,/en/matches/958a0a33/Metz-Nice-November-9-2025-Ligue-1,,958a0a33,FRA-Ligue 1,2526,2025-11-09 Metz-Nice
+12,Sun,2025-11-09,17:15,Strasbourg,,2â0,,Lille,29000,Stade de la Meinau,FranÃ§ois Letexier,/en/matches/9ec5732e/Strasbourg-Lille-November-9-2025-Ligue-1,,9ec5732e,FRA-Ligue 1,2526,2025-11-09 Strasbourg-Lille
+13,Fri,2025-11-21,20:45,Nice,,1â5,,Marseille,27089,Allianz Riviera,JÃ©rÃ©mie Pignard,/en/matches/9fbe6212/Nice-Marseille-November-21-2025-Ligue-1,,9fbe6212,FRA-Ligue 1,2526,2025-11-21 Nice-Marseille
+13,Sat,2025-11-22,17:00,Lens,,1â0,,Strasbourg,38211,Stade Bollaert-Delelis,JÃ©rÃ´me Brisard,/en/matches/4d943a9e/Lens-Strasbourg-November-22-2025-Ligue-1,,4d943a9e,FRA-Ligue 1,2526,2025-11-22 Lens-Strasbourg
+13,Sat,2025-11-22,21:05,Paris Saint-Germain,,3â0,,Le Havre,47694,Parc des Princes,Mathieu Vernice,/en/matches/a64360fe/Paris-Saint-Germain-Le-Havre-November-22-2025-Ligue-1,,a64360fe,FRA-Ligue 1,2526,2025-11-22 Paris Saint-Germain-Le Havre
+13,Sat,2025-11-22,19:00,Rennes,,4â1,,Monaco,27681,Roazhon Park,Hakim Ben El Hadj Salem,/en/matches/7d63a57f/Rennes-Monaco-November-22-2025-Ligue-1,,7d63a57f,FRA-Ligue 1,2526,2025-11-22 Rennes-Monaco
+13,Sun,2025-11-23,15:00,Auxerre,,0â0,,Lyon,17359,Stade de l'AbbÃ© Deschamps,Thomas LÃ©onard,/en/matches/f9cdf8a6/Auxerre-Lyon-November-23-2025-Ligue-1,,f9cdf8a6,FRA-Ligue 1,2526,2025-11-23 Auxerre-Lyon
+13,Sun,2025-11-23,17:15,Brest,,3â2,,Metz,13938,Stade Francis-Le BlÃ©,GaÃ«l Angoula,/en/matches/10782105/Brest-Metz-November-23-2025-Ligue-1,,10782105,FRA-Ligue 1,2526,2025-11-23 Brest-Metz
+13,Sun,2025-11-23,20:45,Lille,,4â2,,Paris FC,39053,Decathlon Arena - Stade Pierre-Mauroy,BenoÃ®t Millot,/en/matches/bda1b915/Lille-Paris-FC-November-23-2025-Ligue-1,,bda1b915,FRA-Ligue 1,2526,2025-11-23 Lille-Paris FC
+13,Sun,2025-11-23,17:15,Nantes,,1â1,,Lorient,25967,Stade de la Beaujoire - Louis Fonteneau,Ruddy Buquet,/en/matches/85a0e019/Nantes-Lorient-November-23-2025-Ligue-1,,85a0e019,FRA-Ligue 1,2526,2025-11-23 Nantes-Lorient
+13,Sun,2025-11-23,17:15,Toulouse,,0â1,,Angers,19009,Stadium de Toulouse,Marc Bollengier,/en/matches/4399d22e/Toulouse-Angers-November-23-2025-Ligue-1,,4399d22e,FRA-Ligue 1,2526,2025-11-23 Toulouse-Angers
+14,Fri,2025-11-28,20:45,Metz,,0â1,,Rennes,20291,Stade Saint-Symphorien,Jeremy Stinat,/en/matches/c25f4acf/Metz-Rennes-November-28-2025-Ligue-1,,c25f4acf,FRA-Ligue 1,2526,2025-11-28 Metz-Rennes
+14,Sat,2025-11-29,21:05,Marseille,,2â2,,Toulouse,65163,Orange VÃ©lodrome,Eric Wattellier,/en/matches/8fedda5c/Marseille-Toulouse-November-29-2025-Ligue-1,,8fedda5c,FRA-Ligue 1,2526,2025-11-29 Marseille-Toulouse
+14,Sat,2025-11-29,17:00,Monaco,,1â0,,Paris Saint-Germain,11546,Stade Louis II,ClÃ©ment Turpin,/en/matches/6ed4169c/Monaco-Paris-Saint-Germain-November-29-2025-Ligue-1,,6ed4169c,FRA-Ligue 1,2526,2025-11-29 Monaco-Paris Saint-Germain
+14,Sat,2025-11-29,19:00,Paris FC,,1â1,,Auxerre,15007,Stade Jean-Bouin,FranÃ§ois Letexier,/en/matches/f3bd6b47/Paris-FC-Auxerre-November-29-2025-Ligue-1,,f3bd6b47,FRA-Ligue 1,2526,2025-11-29 Paris FC-Auxerre
+14,Sun,2025-11-30,17:15,Angers,,1â2,,Lens,12979,Stade Raymond Kopa,Guillaume Paradis,/en/matches/25c388ce/Angers-Lens-November-30-2025-Ligue-1,,25c388ce,FRA-Ligue 1,2526,2025-11-30 Angers-Lens
+14,Sun,2025-11-30,17:15,Le Havre,,0â1,,Lille,20689,Stade OcÃ©ane,Willy Delajod,/en/matches/6341b5bb/Le-Havre-Lille-November-30-2025-Ligue-1,,6341b5bb,FRA-Ligue 1,2526,2025-11-30 Le Havre-Lille
+14,Sun,2025-11-30,17:15,Lorient,,3â1,,Nice,15648,Stade Yves Allainmat,Romain Lissorgue,/en/matches/f96e21d9/Lorient-Nice-November-30-2025-Ligue-1,,f96e21d9,FRA-Ligue 1,2526,2025-11-30 Lorient-Nice
+14,Sun,2025-11-30,20:45,Lyon,,3â0,,Nantes,46449,Groupama Stadium,Abdelatif Kherradji,/en/matches/0a34e64f/Lyon-Nantes-November-30-2025-Ligue-1,,0a34e64f,FRA-Ligue 1,2526,2025-11-30 Lyon-Nantes
+14,Sun,2025-11-30,15:00,Strasbourg,,1â2,,Brest,30017,Stade de la Meinau,Bastien Dechepy,/en/matches/2c3a08e9/Strasbourg-Brest-November-30-2025-Ligue-1,,2c3a08e9,FRA-Ligue 1,2526,2025-11-30 Strasbourg-Brest
+15,Fri,2025-12-05,19:00,Brest,,1â0,,Monaco,14522,Stade Francis-Le BlÃ©,Thomas LÃ©onard,/en/matches/409f5358/Brest-Monaco-December-5-2025-Ligue-1,,409f5358,FRA-Ligue 1,2526,2025-12-05 Brest-Monaco
+15,Fri,2025-12-05,21:00,Lille,,1â0,,Marseille,48258,Decathlon Arena - Stade Pierre-Mauroy,JÃ©rÃ´me Brisard,/en/matches/684afd5f/Lille-Marseille-December-5-2025-Ligue-1,,684afd5f,FRA-Ligue 1,2526,2025-12-05 Lille-Marseille
+15,Sat,2025-12-06,17:00,Nantes,,1â2,,Lens,26654,Stade de la Beaujoire - Louis Fonteneau,BenoÃ®t Bastien,/en/matches/1dd5dec9/Nantes-Lens-December-6-2025-Ligue-1,,1dd5dec9,FRA-Ligue 1,2526,2025-12-06 Nantes-Lens
+15,Sat,2025-12-06,21:05,Paris Saint-Germain,,5â0,,Rennes,47823,Parc des Princes,Marc Bollengier,/en/matches/13c41c30/Paris-Saint-Germain-Rennes-December-6-2025-Ligue-1,,13c41c30,FRA-Ligue 1,2526,2025-12-06 Paris Saint-Germain-Rennes
+15,Sat,2025-12-06,19:00,Toulouse,,1â0,,Strasbourg,22031,Stadium de Toulouse,StÃ©phanie Frappart,/en/matches/4955eaeb/Toulouse-Strasbourg-December-6-2025-Ligue-1,,4955eaeb,FRA-Ligue 1,2526,2025-12-06 Toulouse-Strasbourg
+15,Sun,2025-12-07,17:15,Auxerre,,3â1,,Metz,15588,Stade de l'AbbÃ© Deschamps,Eric Wattellier,/en/matches/11ad7df8/Auxerre-Metz-December-7-2025-Ligue-1,,11ad7df8,FRA-Ligue 1,2526,2025-12-07 Auxerre-Metz
+15,Sun,2025-12-07,17:15,Le Havre,,0â0,,Paris FC,17460,Stade OcÃ©ane,Ruddy Buquet,/en/matches/80b3a9d2/Le-Havre-Paris-FC-December-7-2025-Ligue-1,,80b3a9d2,FRA-Ligue 1,2526,2025-12-07 Le Havre-Paris FC
+15,Sun,2025-12-07,20:45,Lorient,,1â0,,Lyon,16213,Stade Yves Allainmat,Mathieu Vernice,/en/matches/a6944734/Lorient-Lyon-December-7-2025-Ligue-1,,a6944734,FRA-Ligue 1,2526,2025-12-07 Lorient-Lyon
+15,Sun,2025-12-07,15:00,Nice,,0â1,,Angers,17630,Allianz Riviera,Jeremy Stinat,/en/matches/d8723514/Nice-Angers-December-7-2025-Ligue-1,,d8723514,FRA-Ligue 1,2526,2025-12-07 Nice-Angers
+16,Fri,2025-12-12,20:45,Angers,,4â1,,Nantes,14308,Stade Raymond Kopa,StÃ©phanie Frappart,/en/matches/0a7d5ec7/Angers-Nantes-December-12-2025-Ligue-1,,0a7d5ec7,FRA-Ligue 1,2526,2025-12-12 Angers-Nantes
+16,Sat,2025-12-13,19:00,Metz,,2â3,,Paris Saint-Germain,28500,Stade Saint-Symphorien,Romain Lissorgue,/en/matches/6fce1682/Metz-Paris-Saint-Germain-December-13-2025-Ligue-1,,6fce1682,FRA-Ligue 1,2526,2025-12-13 Metz-Paris Saint-Germain
+16,Sat,2025-12-13,21:05,Paris FC,,0â3,,Toulouse,15822,Stade Jean-Bouin,Bastien Dechepy,/en/matches/bd83c05e/Paris-FC-Toulouse-December-13-2025-Ligue-1,,bd83c05e,FRA-Ligue 1,2526,2025-12-13 Paris FC-Toulouse
+16,Sat,2025-12-13,17:00,Rennes,,3â1,,Brest,27959,Roazhon Park,BenoÃ®t Millot,/en/matches/3b0a6a02/Rennes-Brest-December-13-2025-Ligue-1,,3b0a6a02,FRA-Ligue 1,2526,2025-12-13 Rennes-Brest
+16,Sun,2025-12-14,17:15,Auxerre,,3â4,,Lille,16124,Stade de l'AbbÃ© Deschamps,JÃ©rÃ©mie Pignard,/en/matches/a32384b2/Auxerre-Lille-December-14-2025-Ligue-1,,a32384b2,FRA-Ligue 1,2526,2025-12-14 Auxerre-Lille
+16,Sun,2025-12-14,17:15,Lens,,2â0,,Nice,37278,Stade Bollaert-Delelis,Willy Delajod,/en/matches/d087be9d/Lens-Nice-December-14-2025-Ligue-1,,d087be9d,FRA-Ligue 1,2526,2025-12-14 Lens-Nice
+16,Sun,2025-12-14,15:00,Lyon,,1â0,,Le Havre,42168,Groupama Stadium,Marc Bollengier,/en/matches/fedc0902/Lyon-Le-Havre-December-14-2025-Ligue-1,,fedc0902,FRA-Ligue 1,2526,2025-12-14 Lyon-Le Havre
+16,Sun,2025-12-14,20:45,Marseille,,1â0,,Monaco,64509,Orange VÃ©lodrome,FranÃ§ois Letexier,/en/matches/fa8b8daf/Marseille-Monaco-December-14-2025-Ligue-1,,fa8b8daf,FRA-Ligue 1,2526,2025-12-14 Marseille-Monaco
+16,Sun,2025-12-14,17:15,Strasbourg,,0â0,,Lorient,29951,Stade de la Meinau,GaÃ«l Angoula,/en/matches/e8ace8e4/Strasbourg-Lorient-December-14-2025-Ligue-1,,e8ace8e4,FRA-Ligue 1,2526,2025-12-14 Strasbourg-Lorient
+17,Fri,2026-01-02,20:45,Toulouse,,0â3,,Lens,30266,Stadium de Toulouse,Mathieu Vernice,/en/matches/26747200/Toulouse-Lens-January-2-2026-Ligue-1,,26747200,FRA-Ligue 1,2526,2026-01-02 Toulouse-Lens
+17,Sat,2026-01-03,21:05,Lille,,0â2,,Rennes,41527,Decathlon Arena - Stade Pierre-Mauroy,Eric Wattellier,/en/matches/7141aa3c/Lille-Rennes-January-3-2026-Ligue-1,,7141aa3c,FRA-Ligue 1,2526,2026-01-03 Lille-Rennes
+17,Sat,2026-01-03,17:00,Monaco,,1â3,,Lyon,11828,Stade Louis II,JÃ©rÃ´me Brisard,/en/matches/6b9bd7bb/Monaco-Lyon-January-3-2026-Ligue-1,,6b9bd7bb,FRA-Ligue 1,2526,2026-01-03 Monaco-Lyon
+17,Sat,2026-01-03,19:00,Nice,,1â1,,Strasbourg,18365,Allianz Riviera,ClÃ©ment Turpin,/en/matches/e4d308b6/Nice-Strasbourg-January-3-2026-Ligue-1,,e4d308b6,FRA-Ligue 1,2526,2026-01-03 Nice-Strasbourg
+17,Sun,2026-01-04,17:15,Brest,,2â0,,Auxerre,13772,Stade Francis-Le BlÃ©,Jeremy Stinat,/en/matches/17eddeb2/Brest-Auxerre-January-4-2026-Ligue-1,,17eddeb2,FRA-Ligue 1,2526,2026-01-04 Brest-Auxerre
+17,Sun,2026-01-04,17:15,Le Havre,,2â1,,Angers,16099,Stade OcÃ©ane,Hakim Ben El Hadj Salem,/en/matches/de2b3a9f/Le-Havre-Angers-January-4-2026-Ligue-1,,de2b3a9f,FRA-Ligue 1,2526,2026-01-04 Le Havre-Angers
+17,Sun,2026-01-04,17:15,Lorient,,1â1,,Metz,12602,Stade Yves Allainmat,Guillaume Paradis,/en/matches/3b4e803c/Lorient-Metz-January-4-2026-Ligue-1,,3b4e803c,FRA-Ligue 1,2526,2026-01-04 Lorient-Metz
+17,Sun,2026-01-04,15:00,Marseille,,0â2,,Nantes,64780,Orange VÃ©lodrome,Marc Bollengier,/en/matches/37010f17/Marseille-Nantes-January-4-2026-Ligue-1,,37010f17,FRA-Ligue 1,2526,2026-01-04 Marseille-Nantes
+17,Sun,2026-01-04,20:45,Paris Saint-Germain,,2â1,,Paris FC,47000,Parc des Princes,BenoÃ®t Bastien,/en/matches/9dc082a7/Paris-Saint-Germain-Paris-FC-January-4-2026-Ligue-1,,9dc082a7,FRA-Ligue 1,2526,2026-01-04 Paris Saint-Germain-Paris FC
+18,Fri,2026-01-16,19:00,Monaco,,1â3,,Lorient,4810,Stade Louis II,Willy Delajod,/en/matches/4f512aeb/Monaco-Lorient-January-16-2026-Ligue-1,,4f512aeb,FRA-Ligue 1,2526,2026-01-16 Monaco-Lorient
+18,Fri,2026-01-16,21:00,Paris Saint-Germain,,3â0,,Lille,46909,Parc des Princes,JÃ©rÃ´me Brisard,/en/matches/29fd89ee/Paris-Saint-Germain-Lille-January-16-2026-Ligue-1,,29fd89ee,FRA-Ligue 1,2526,2026-01-16 Paris Saint-Germain-Lille
+18,Sat,2026-01-17,21:05,Angers,,2â5,,Marseille,15266,Stade Raymond Kopa,Ruddy Buquet,/en/matches/f658b4eb/Angers-Marseille-January-17-2026-Ligue-1,,f658b4eb,FRA-Ligue 1,2526,2026-01-17 Angers-Marseille
+18,Sat,2026-01-17,17:00,Lens,,1â0,,Auxerre,38083,Stade Bollaert-Delelis,Bastien Dechepy,/en/matches/86beb029/Lens-Auxerre-January-17-2026-Ligue-1,,86beb029,FRA-Ligue 1,2526,2026-01-17 Lens-Auxerre
+18,Sat,2026-01-17,19:00,Toulouse,,5â1,,Nice,25284,Stadium de Toulouse,GaÃ«l Angoula,/en/matches/a8407367/Toulouse-Nice-January-17-2026-Ligue-1,,a8407367,FRA-Ligue 1,2526,2026-01-17 Toulouse-Nice
+18,Sun,2026-01-18,20:45,Lyon,,2â1,,Brest,46046,Groupama Stadium,Romain Lissorgue,/en/matches/e7242674/Lyon-Brest-January-18-2026-Ligue-1,,e7242674,FRA-Ligue 1,2526,2026-01-18 Lyon-Brest
+18,Sun,2026-01-18,17:15,Nantes,,1â2,,Paris FC,24768,Stade de la Beaujoire - Louis Fonteneau,BenoÃ®t Millot,/en/matches/d2f30d75/Nantes-Paris-FC-January-18-2026-Ligue-1,,d2f30d75,FRA-Ligue 1,2526,2026-01-18 Nantes-Paris FC
+18,Sun,2026-01-18,17:15,Rennes,,1â1,,Le Havre,27650,Roazhon Park,StÃ©phanie Frappart,/en/matches/679e58a5/Rennes-Le-Havre-January-18-2026-Ligue-1,,679e58a5,FRA-Ligue 1,2526,2026-01-18 Rennes-Le Havre
+18,Sun,2026-01-18,15:00,Strasbourg,,2â1,,Metz,30612,Stade de la Meinau,JÃ©rÃ©mie Pignard,/en/matches/409add73/Strasbourg-Metz-January-18-2026-Ligue-1,,409add73,FRA-Ligue 1,2526,2026-01-18 Strasbourg-Metz
+19,Fri,2026-01-23,20:00,Auxerre,,0â1,,Paris Saint-Germain,17254,Stade de l'AbbÃ© Deschamps,Mathieu Vernice,/en/matches/53ea2be5/Auxerre-Paris-Saint-Germain-January-23-2026-Ligue-1,,53ea2be5,FRA-Ligue 1,2526,2026-01-23 Auxerre-Paris Saint-Germain
+19,Sat,2026-01-24,19:00,Le Havre,,0â0,,Monaco,19033,Stade OcÃ©ane,Marc Bollengier,/en/matches/ddb83e61/Le-Havre-Monaco-January-24-2026-Ligue-1,,ddb83e61,FRA-Ligue 1,2526,2026-01-24 Le Havre-Monaco
+19,Sat,2026-01-24,21:05,Marseille,,3â1,,Lens,52673,Orange VÃ©lodrome,BenoÃ®t Bastien,/en/matches/f3276cb9/Marseille-Lens-January-24-2026-Ligue-1,,f3276cb9,FRA-Ligue 1,2526,2026-01-24 Marseille-Lens
+19,Sat,2026-01-24,17:00,Rennes,,0â2,,Lorient,28659,Roazhon Park,ClÃ©ment Turpin,/en/matches/249dd3df/Rennes-Lorient-January-24-2026-Ligue-1,,249dd3df,FRA-Ligue 1,2526,2026-01-24 Rennes-Lorient
+19,Sun,2026-01-25,17:15,Brest,,0â2,,Toulouse,13823,Stade Francis-Le BlÃ©,Guillaume Paradis,/en/matches/3307b22d/Brest-Toulouse-January-25-2026-Ligue-1,,3307b22d,FRA-Ligue 1,2526,2026-01-25 Brest-Toulouse
+19,Sun,2026-01-25,20:45,Lille,,1â4,,Strasbourg,38551,Decathlon Arena - Stade Pierre-Mauroy,Willy Delajod,/en/matches/b2ede629/Lille-Strasbourg-January-25-2026-Ligue-1,,b2ede629,FRA-Ligue 1,2526,2026-01-25 Lille-Strasbourg
+19,Sun,2026-01-25,17:15,Metz,,2â5,,Lyon,28244,Stade Saint-Symphorien,Eric Wattellier,/en/matches/b56d6e54/Metz-Lyon-January-25-2026-Ligue-1,,b56d6e54,FRA-Ligue 1,2526,2026-01-25 Metz-Lyon
+19,Sun,2026-01-25,15:00,Nantes,,1â4,,Nice,23112,Stade de la Beaujoire - Louis Fonteneau,Hakim Ben El Hadj Salem,/en/matches/6dc9ef35/Nantes-Nice-January-25-2026-Ligue-1,,6dc9ef35,FRA-Ligue 1,2526,2026-01-25 Nantes-Nice
+19,Sun,2026-01-25,17:15,Paris FC,,0â0,,Angers,15003,Stade Jean-Bouin,Thomas LÃ©onard,/en/matches/de4281bb/Paris-FC-Angers-January-25-2026-Ligue-1,,de4281bb,FRA-Ligue 1,2526,2026-01-25 Paris FC-Angers
+20,Fri,2026-01-30,20:45,Lens,,1â0,,Le Havre,38158,Stade Bollaert-Delelis,Jeremy Stinat,/en/matches/5c03d191/Lens-Le-Havre-January-30-2026-Ligue-1,,5c03d191,FRA-Ligue 1,2526,2026-01-30 Lens-Le Havre
+20,Sat,2026-01-31,19:00,Lorient,,2â1,,Nantes,14237,Stade Yves Allainmat,Bastien Dechepy,/en/matches/8feca3a6/Lorient-Nantes-January-31-2026-Ligue-1,,8feca3a6,FRA-Ligue 1,2526,2026-01-31 Lorient-Nantes
+20,Sat,2026-01-31,21:05,Monaco,,4â0,,Rennes,5319,Stade Louis II,Ruddy Buquet,/en/matches/28a1d84f/Monaco-Rennes-January-31-2026-Ligue-1,,28a1d84f,FRA-Ligue 1,2526,2026-01-31 Monaco-Rennes
+20,Sat,2026-01-31,17:00,Paris FC,,2â2,,Marseille,19209,Stade Jean-Bouin,JÃ©rÃ©mie Pignard,/en/matches/a554b193/Paris-FC-Marseille-January-31-2026-Ligue-1,,a554b193,FRA-Ligue 1,2526,2026-01-31 Paris FC-Marseille
+20,Sun,2026-02-01,17:15,Angers,,1â0,,Metz,10336,Stade Raymond Kopa,BenoÃ®t Millot,/en/matches/c2fd3a64/Angers-Metz-February-1-2026-Ligue-1,,c2fd3a64,FRA-Ligue 1,2526,2026-02-01 Angers-Metz
+20,Sun,2026-02-01,15:00,Lyon,,1â0,,Lille,56150,Groupama Stadium,FranÃ§ois Letexier,/en/matches/76b5396f/Lyon-Lille-February-1-2026-Ligue-1,,76b5396f,FRA-Ligue 1,2526,2026-02-01 Lyon-Lille
+20,Sun,2026-02-01,17:15,Nice,,2â2,,Brest,18757,Allianz Riviera,StÃ©phanie Frappart,/en/matches/a8ad76d2/Nice-Brest-February-1-2026-Ligue-1,,a8ad76d2,FRA-Ligue 1,2526,2026-02-01 Nice-Brest
+20,Sun,2026-02-01,20:45,Strasbourg,,1â2,,Paris Saint-Germain,31324,Stade de la Meinau,Eric Wattellier,/en/matches/fbaa262a/Strasbourg-Paris-Saint-Germain-February-1-2026-Ligue-1,,fbaa262a,FRA-Ligue 1,2526,2026-02-01 Strasbourg-Paris Saint-Germain
+20,Sun,2026-02-01,17:15,Toulouse,,0â0,,Auxerre,23704,Stadium de Toulouse,Romain Lissorgue,/en/matches/af901063/Toulouse-Auxerre-February-1-2026-Ligue-1,,af901063,FRA-Ligue 1,2526,2026-02-01 Toulouse-Auxerre
+21,Fri,2026-02-06,20:45,Metz,,0â0,,Lille,20378,Stade Saint-Symphorien,Guillaume Paradis,/en/matches/65afe9c0/Metz-Lille-February-6-2026-Ligue-1,,65afe9c0,FRA-Ligue 1,2526,2026-02-06 Metz-Lille
+21,Sat,2026-02-07,19:00,Brest,,2â0,,Lorient,14944,Stade Francis-Le BlÃ©,GaÃ«l Angoula,/en/matches/d34ec094/Brest-Lorient-February-7-2026-Ligue-1,,d34ec094,FRA-Ligue 1,2526,2026-02-07 Brest-Lorient
+21,Sat,2026-02-07,17:00,Lens,,3â1,,Rennes,38174,Stade Bollaert-Delelis,JÃ©rÃ©mie Pignard,/en/matches/7cf482da/Lens-Rennes-February-7-2026-Ligue-1,,7cf482da,FRA-Ligue 1,2526,2026-02-07 Lens-Rennes
+21,Sat,2026-02-07,21:05,Nantes,,0â1,,Lyon,30849,Stade de la Beaujoire - Louis Fonteneau,Mathieu Vernice,/en/matches/337b6509/Nantes-Lyon-February-7-2026-Ligue-1,,337b6509,FRA-Ligue 1,2526,2026-02-07 Nantes-Lyon
+21,Sun,2026-02-08,17:15,Angers,,1â0,,Toulouse,11237,Stade Raymond Kopa,ClÃ©ment Turpin,/en/matches/a01e1b1c/Angers-Toulouse-February-8-2026-Ligue-1,,a01e1b1c,FRA-Ligue 1,2526,2026-02-08 Angers-Toulouse
+21,Sun,2026-02-08,17:15,Auxerre,,0â0,,Paris FC,15834,Stade de l'AbbÃ© Deschamps,FranÃ§ois Letexier,/en/matches/2bc15f43/Auxerre-Paris-FC-February-8-2026-Ligue-1,,2bc15f43,FRA-Ligue 1,2526,2026-02-08 Auxerre-Paris FC
+21,Sun,2026-02-08,17:15,Le Havre,,2â1,,Strasbourg,18014,Stade OcÃ©ane,Abdelatif Kherradji,/en/matches/6f487335/Le-Havre-Strasbourg-February-8-2026-Ligue-1,,6f487335,FRA-Ligue 1,2526,2026-02-08 Le Havre-Strasbourg
+21,Sun,2026-02-08,15:00,Nice,,0â0,,Monaco,24243,Allianz Riviera,BenoÃ®t Bastien,/en/matches/653917b7/Nice-Monaco-February-8-2026-Ligue-1,,653917b7,FRA-Ligue 1,2526,2026-02-08 Nice-Monaco
+21,Sun,2026-02-08,20:45,Paris Saint-Germain,,5â0,,Marseille,47926,Parc des Princes,Willy Delajod,/en/matches/468775dd/Paris-Saint-Germain-Marseille-February-8-2026-Ligue-1,,468775dd,FRA-Ligue 1,2526,2026-02-08 Paris Saint-Germain-Marseille
+22,Fri,2026-02-13,21:05,Monaco,,3â1,,Nantes,5237,Stade Louis II,Eric Wattellier,/en/matches/c74bddc1/Monaco-Nantes-February-13-2026-Ligue-1,,c74bddc1,FRA-Ligue 1,2526,2026-02-13 Monaco-Nantes
+22,Fri,2026-02-13,19:00,Rennes,,3â1,,Paris Saint-Germain,28545,Roazhon Park,BenoÃ®t Bastien,/en/matches/9ff84087/Rennes-Paris-Saint-Germain-February-13-2026-Ligue-1,,9ff84087,FRA-Ligue 1,2526,2026-02-13 Rennes-Paris Saint-Germain
+22,Sat,2026-02-14,19:00,Lille,,1â1,,Brest,44145,Decathlon Arena - Stade Pierre-Mauroy,Hakim Ben El Hadj Salem,/en/matches/aae28368/Lille-Brest-February-14-2026-Ligue-1,,aae28368,FRA-Ligue 1,2526,2026-02-14 Lille-Brest
+22,Sat,2026-02-14,17:00,Marseille,,2â2,,Strasbourg,59238,Orange VÃ©lodrome,FranÃ§ois Letexier,/en/matches/5ccecb4a/Marseille-Strasbourg-February-14-2026-Ligue-1,,5ccecb4a,FRA-Ligue 1,2526,2026-02-14 Marseille-Strasbourg
+22,Sat,2026-02-14,21:05,Paris FC,,0â5,,Lens,17536,Stade Jean-Bouin,Bastien Dechepy,/en/matches/38da6e69/Paris-FC-Lens-February-14-2026-Ligue-1,,38da6e69,FRA-Ligue 1,2526,2026-02-14 Paris FC-Lens
+22,Sun,2026-02-15,15:00,Le Havre,,2â1,,Toulouse,18345,Stade OcÃ©ane,JÃ©rÃ´me Brisard,/en/matches/b0f2054b/Le-Havre-Toulouse-February-15-2026-Ligue-1,,b0f2054b,FRA-Ligue 1,2526,2026-02-15 Le Havre-Toulouse
+22,Sun,2026-02-15,17:15,Lorient,,2â0,,Angers,13720,Stade Yves Allainmat,StÃ©phanie Frappart,/en/matches/57b37863/Lorient-Angers-February-15-2026-Ligue-1,,57b37863,FRA-Ligue 1,2526,2026-02-15 Lorient-Angers
+22,Sun,2026-02-15,20:45,Lyon,,2â0,,Nice,48618,Groupama Stadium,Thomas LÃ©onard,/en/matches/7df88dc4/Lyon-Nice-February-15-2026-Ligue-1,,7df88dc4,FRA-Ligue 1,2526,2026-02-15 Lyon-Nice
+22,Sun,2026-02-15,17:15,Metz,,1â3,,Auxerre,22931,Stade Saint-Symphorien,Marc Bollengier,/en/matches/66636882/Metz-Auxerre-February-15-2026-Ligue-1,,66636882,FRA-Ligue 1,2526,2026-02-15 Metz-Auxerre
+23,Fri,2026-02-20,20:45,Brest,,2â0,,Marseille,14482,Stade Francis-Le BlÃ©,Romain Lissorgue,/en/matches/08084e64/Brest-Marseille-February-20-2026-Ligue-1,,08084e64,FRA-Ligue 1,2526,2026-02-20 Brest-Marseille
+23,Sat,2026-02-21,17:00,Lens,,2â3,,Monaco,37727,Stade Bollaert-Delelis,Willy Delajod,/en/matches/355277c5/Lens-Monaco-February-21-2026-Ligue-1,,355277c5,FRA-Ligue 1,2526,2026-02-21 Lens-Monaco
+23,Sat,2026-02-21,21:05,Paris Saint-Germain,,3â0,,Metz,7501,Parc des Princes,Abdelatif Kherradji,/en/matches/ac4da1f1/Paris-Saint-Germain-Metz-February-21-2026-Ligue-1,,ac4da1f1,FRA-Ligue 1,2526,2026-02-21 Paris Saint-Germain-Metz
+23,Sat,2026-02-21,19:00,Toulouse,,1â1,,Paris FC,31400,Stadium de Toulouse,BenoÃ®t Millot,/en/matches/4675af40/Toulouse-Paris-FC-February-21-2026-Ligue-1,,4675af40,FRA-Ligue 1,2526,2026-02-21 Toulouse-Paris FC
+23,Sun,2026-02-22,17:15,Angers,,0â1,,Lille,,Stade Raymond Kopa,Mathieu Vernice,/en/matches/d09c51d0/Angers-Lille-February-22-2026-Ligue-1,,d09c51d0,FRA-Ligue 1,2526,2026-02-22 Angers-Lille
+23,Sun,2026-02-22,15:00,Auxerre,,0â3,,Rennes,15894,Stade de l'AbbÃ© Deschamps,GaÃ«l Angoula,/en/matches/ada27536/Auxerre-Rennes-February-22-2026-Ligue-1,,ada27536,FRA-Ligue 1,2526,2026-02-22 Auxerre-Rennes
+23,Sun,2026-02-22,17:15,Nantes,,2â0,,Le Havre,23341,Stade de la Beaujoire - Louis Fonteneau,JÃ©rÃ©mie Pignard,/en/matches/2b2f68a6/Nantes-Le-Havre-February-22-2026-Ligue-1,,2b2f68a6,FRA-Ligue 1,2526,2026-02-22 Nantes-Le Havre
+23,Sun,2026-02-22,17:15,Nice,,3â3,,Lorient,18083,Allianz Riviera,Jeremy Stinat,/en/matches/5608e801/Nice-Lorient-February-22-2026-Ligue-1,,5608e801,FRA-Ligue 1,2526,2026-02-22 Nice-Lorient
+23,Sun,2026-02-22,20:45,Strasbourg,,3â1,,Lyon,29000,Stade de la Meinau,Ruddy Buquet,/en/matches/1c22b8d6/Strasbourg-Lyon-February-22-2026-Ligue-1,,1c22b8d6,FRA-Ligue 1,2526,2026-02-22 Strasbourg-Lyon
+24,Fri,2026-02-27,20:45,Strasbourg,,1â1,,Lens,,Stade de la Meinau,ClÃ©ment Turpin,/en/matches/aeb4b406/Strasbourg-Lens-February-27-2026-Ligue-1,,aeb4b406,FRA-Ligue 1,2526,2026-02-27 Strasbourg-Lens
+24,Sat,2026-02-28,21:05,Le Havre,,,,Paris Saint-Germain,,Stade OcÃ©ane,,,,,FRA-Ligue 1,2526,2026-02-28 Le Havre-Paris Saint-Germain
+24,Sat,2026-02-28,19:00,Monaco,,,,Angers,,Stade Louis II,,,,,FRA-Ligue 1,2526,2026-02-28 Monaco-Angers
+24,Sat,2026-02-28,17:00,Rennes,,,,Toulouse,,Roazhon Park,,,,,FRA-Ligue 1,2526,2026-02-28 Rennes-Toulouse
+24,Sun,2026-03-01,17:15,Lille,,,,Nantes,,Decathlon Arena - Stade Pierre-Mauroy,,,,,FRA-Ligue 1,2526,2026-03-01 Lille-Nantes
+24,Sun,2026-03-01,17:15,Lorient,,,,Auxerre,,Stade Yves Allainmat,,,,,FRA-Ligue 1,2526,2026-03-01 Lorient-Auxerre
+24,Sun,2026-03-01,20:45,Marseille,,,,Lyon,,Orange VÃ©lodrome,,,,,FRA-Ligue 1,2526,2026-03-01 Marseille-Lyon
+24,Sun,2026-03-01,17:15,Metz,,,,Brest,,Stade Saint-Symphorien,,,,,FRA-Ligue 1,2526,2026-03-01 Metz-Brest
+24,Sun,2026-03-01,15:00,Paris FC,,,,Nice,,Stade Jean-Bouin,,,,,FRA-Ligue 1,2526,2026-03-01 Paris FC-Nice
+25,Fri,2026-03-06,20:45,Paris Saint-Germain,,,,Monaco,,Parc des Princes,,,,,FRA-Ligue 1,2526,2026-03-06 Paris Saint-Germain-Monaco
+25,Sat,2026-03-07,19:00,Auxerre,,,,Strasbourg,,Stade de l'AbbÃ© Deschamps,,,,,FRA-Ligue 1,2526,2026-03-07 Auxerre-Strasbourg
+25,Sat,2026-03-07,17:00,Nantes,,,,Angers,,Stade de la Beaujoire - Louis Fonteneau,,,,,FRA-Ligue 1,2526,2026-03-07 Nantes-Angers
+25,Sat,2026-03-07,21:05,Toulouse,,,,Marseille,,Stadium de Toulouse,,,,,FRA-Ligue 1,2526,2026-03-07 Toulouse-Marseille
+25,Sun,2026-03-08,17:15,Brest,,,,Le Havre,,Stade Francis-Le BlÃ©,,,,,FRA-Ligue 1,2526,2026-03-08 Brest-Le Havre
+25,Sun,2026-03-08,15:00,Lens,,,,Metz,,Stade Bollaert-Delelis,,,,,FRA-Ligue 1,2526,2026-03-08 Lens-Metz
+25,Sun,2026-03-08,17:15,Lille,,,,Lorient,,Decathlon Arena - Stade Pierre-Mauroy,,,,,FRA-Ligue 1,2526,2026-03-08 Lille-Lorient
+25,Sun,2026-03-08,20:45,Lyon,,,,Paris FC,,Groupama Stadium,,,,,FRA-Ligue 1,2526,2026-03-08 Lyon-Paris FC
+25,Sun,2026-03-08,17:15,Nice,,,,Rennes,,Allianz Riviera,,,,,FRA-Ligue 1,2526,2026-03-08 Nice-Rennes
+26,Fri,2026-03-13,20:45,Marseille,,,,Auxerre,,Orange VÃ©lodrome,,,,,FRA-Ligue 1,2526,2026-03-13 Marseille-Auxerre
+26,Sat,2026-03-14,19:00,Angers,,,,Nice,,Stade Raymond Kopa,,,,,FRA-Ligue 1,2526,2026-03-14 Angers-Nice
+26,Sat,2026-03-14,17:00,Lorient,,,,Lens,,Stade Yves Allainmat,,,,,FRA-Ligue 1,2526,2026-03-14 Lorient-Lens
+26,Sat,2026-03-14,21:05,Monaco,,,,Brest,,Stade Louis II,,,,,FRA-Ligue 1,2526,2026-03-14 Monaco-Brest
+26,Sun,2026-03-15,17:15,Le Havre,,,,Lyon,,Stade OcÃ©ane,,,,,FRA-Ligue 1,2526,2026-03-15 Le Havre-Lyon
+26,Sun,2026-03-15,17:15,Metz,,,,Toulouse,,Stade Saint-Symphorien,,,,,FRA-Ligue 1,2526,2026-03-15 Metz-Toulouse
+26,Sun,2026-03-15,,Paris Saint-Germain,,,,Nantes,,Parc des Princes,,,,,FRA-Ligue 1,2526,2026-03-15 Paris Saint-Germain-Nantes
+26,Sun,2026-03-15,20:45,Rennes,,,,Lille,,Roazhon Park,,,,,FRA-Ligue 1,2526,2026-03-15 Rennes-Lille
+26,Sun,2026-03-15,15:00,Strasbourg,,,,Paris FC,,Stade de la Meinau,,,,,FRA-Ligue 1,2526,2026-03-15 Strasbourg-Paris FC
+27,Sun,2026-03-22,,Auxerre,,,,Brest,,Stade de l'AbbÃ© Deschamps,,,,,FRA-Ligue 1,2526,2026-03-22 Auxerre-Brest
+27,Sun,2026-03-22,,Lens,,,,Angers,,Stade Bollaert-Delelis,,,,,FRA-Ligue 1,2526,2026-03-22 Lens-Angers
+27,Sun,2026-03-22,,Lyon,,,,Monaco,,Groupama Stadium,,,,,FRA-Ligue 1,2526,2026-03-22 Lyon-Monaco
+27,Sun,2026-03-22,,Marseille,,,,Lille,,Orange VÃ©lodrome,,,,,FRA-Ligue 1,2526,2026-03-22 Marseille-Lille
+27,Sun,2026-03-22,,Nantes,,,,Strasbourg,,Stade de la Beaujoire - Louis Fonteneau,,,,,FRA-Ligue 1,2526,2026-03-22 Nantes-Strasbourg
+27,Sun,2026-03-22,,Nice,,,,Paris Saint-Germain,,Allianz Riviera,,,,,FRA-Ligue 1,2526,2026-03-22 Nice-Paris Saint-Germain
+27,Sun,2026-03-22,,Paris FC,,,,Le Havre,,Stade Jean-Bouin,,,,,FRA-Ligue 1,2526,2026-03-22 Paris FC-Le Havre
+27,Sun,2026-03-22,,Rennes,,,,Metz,,Roazhon Park,,,,,FRA-Ligue 1,2526,2026-03-22 Rennes-Metz
+27,Sun,2026-03-22,,Toulouse,,,,Lorient,,Stadium de Toulouse,,,,,FRA-Ligue 1,2526,2026-03-22 Toulouse-Lorient
+28,Sun,2026-04-05,,Angers,,,,Lyon,,Stade Raymond Kopa,,,,,FRA-Ligue 1,2526,2026-04-05 Angers-Lyon
+28,Sun,2026-04-05,,Brest,,,,Rennes,,Stade Francis-Le BlÃ©,,,,,FRA-Ligue 1,2526,2026-04-05 Brest-Rennes
+28,Sun,2026-04-05,,Le Havre,,,,Auxerre,,Stade OcÃ©ane,,,,,FRA-Ligue 1,2526,2026-04-05 Le Havre-Auxerre
+28,Sun,2026-04-05,,Lille,,,,Lens,,Decathlon Arena - Stade Pierre-Mauroy,,,,,FRA-Ligue 1,2526,2026-04-05 Lille-Lens
+28,Sun,2026-04-05,,Lorient,,,,Paris FC,,Stade Yves Allainmat,,,,,FRA-Ligue 1,2526,2026-04-05 Lorient-Paris FC
+28,Sun,2026-04-05,,Metz,,,,Nantes,,Stade Saint-Symphorien,,,,,FRA-Ligue 1,2526,2026-04-05 Metz-Nantes
+28,Sun,2026-04-05,,Monaco,,,,Marseille,,Stade Louis II,,,,,FRA-Ligue 1,2526,2026-04-05 Monaco-Marseille
+28,Sun,2026-04-05,,Paris Saint-Germain,,,,Toulouse,,Parc des Princes,,,,,FRA-Ligue 1,2526,2026-04-05 Paris Saint-Germain-Toulouse
+28,Sun,2026-04-05,,Strasbourg,,,,Nice,,Stade de la Meinau,,,,,FRA-Ligue 1,2526,2026-04-05 Strasbourg-Nice
+29,Sun,2026-04-12,,Auxerre,,,,Nantes,,Stade de l'AbbÃ© Deschamps,,,,,FRA-Ligue 1,2526,2026-04-12 Auxerre-Nantes
+29,Sun,2026-04-12,,Brest,,,,Strasbourg,,Stade Francis-Le BlÃ©,,,,,FRA-Ligue 1,2526,2026-04-12 Brest-Strasbourg
+29,Sun,2026-04-12,,Lens,,,,Paris Saint-Germain,,Stade Bollaert-Delelis,,,,,FRA-Ligue 1,2526,2026-04-12 Lens-Paris Saint-Germain
+29,Sun,2026-04-12,,Lyon,,,,Lorient,,Groupama Stadium,,,,,FRA-Ligue 1,2526,2026-04-12 Lyon-Lorient
+29,Sun,2026-04-12,,Marseille,,,,Metz,,Orange VÃ©lodrome,,,,,FRA-Ligue 1,2526,2026-04-12 Marseille-Metz
+29,Sun,2026-04-12,,Nice,,,,Le Havre,,Allianz Riviera,,,,,FRA-Ligue 1,2526,2026-04-12 Nice-Le Havre
+29,Sun,2026-04-12,,Paris FC,,,,Monaco,,Stade Jean-Bouin,,,,,FRA-Ligue 1,2526,2026-04-12 Paris FC-Monaco
+29,Sun,2026-04-12,,Rennes,,,,Angers,,Roazhon Park,,,,,FRA-Ligue 1,2526,2026-04-12 Rennes-Angers
+29,Sun,2026-04-12,,Toulouse,,,,Lille,,Stadium de Toulouse,,,,,FRA-Ligue 1,2526,2026-04-12 Toulouse-Lille
+30,Sun,2026-04-19,,Angers,,,,Le Havre,,Stade Raymond Kopa,,,,,FRA-Ligue 1,2526,2026-04-19 Angers-Le Havre
+30,Sun,2026-04-19,,Lens,,,,Toulouse,,Stade Bollaert-Delelis,,,,,FRA-Ligue 1,2526,2026-04-19 Lens-Toulouse
+30,Sun,2026-04-19,,Lille,,,,Nice,,Decathlon Arena - Stade Pierre-Mauroy,,,,,FRA-Ligue 1,2526,2026-04-19 Lille-Nice
+30,Sun,2026-04-19,,Lorient,,,,Marseille,,Stade Yves Allainmat,,,,,FRA-Ligue 1,2526,2026-04-19 Lorient-Marseille
+30,Sun,2026-04-19,,Metz,,,,Paris FC,,Stade Saint-Symphorien,,,,,FRA-Ligue 1,2526,2026-04-19 Metz-Paris FC
+30,Sun,2026-04-19,,Monaco,,,,Auxerre,,Stade Louis II,,,,,FRA-Ligue 1,2526,2026-04-19 Monaco-Auxerre
+30,Sun,2026-04-19,,Nantes,,,,Brest,,Stade de la Beaujoire - Louis Fonteneau,,,,,FRA-Ligue 1,2526,2026-04-19 Nantes-Brest
+30,Sun,2026-04-19,,Paris Saint-Germain,,,,Lyon,,Parc des Princes,,,,,FRA-Ligue 1,2526,2026-04-19 Paris Saint-Germain-Lyon
+30,Sun,2026-04-19,,Strasbourg,,,,Rennes,,Stade de la Meinau,,,,,FRA-Ligue 1,2526,2026-04-19 Strasbourg-Rennes
+31,Sun,2026-04-26,,Angers,,,,Paris Saint-Germain,,Stade Raymond Kopa,,,,,FRA-Ligue 1,2526,2026-04-26 Angers-Paris Saint-Germain
+31,Sun,2026-04-26,,Brest,,,,Lens,,Stade Francis-Le BlÃ©,,,,,FRA-Ligue 1,2526,2026-04-26 Brest-Lens
+31,Sun,2026-04-26,,Le Havre,,,,Metz,,Stade OcÃ©ane,,,,,FRA-Ligue 1,2526,2026-04-26 Le Havre-Metz
+31,Sun,2026-04-26,,Lorient,,,,Strasbourg,,Stade Yves Allainmat,,,,,FRA-Ligue 1,2526,2026-04-26 Lorient-Strasbourg
+31,Sun,2026-04-26,,Lyon,,,,Auxerre,,Groupama Stadium,,,,,FRA-Ligue 1,2526,2026-04-26 Lyon-Auxerre
+31,Sun,2026-04-26,,Marseille,,,,Nice,,Orange VÃ©lodrome,,,,,FRA-Ligue 1,2526,2026-04-26 Marseille-Nice
+31,Sun,2026-04-26,,Paris FC,,,,Lille,,Stade Jean-Bouin,,,,,FRA-Ligue 1,2526,2026-04-26 Paris FC-Lille
+31,Sun,2026-04-26,,Rennes,,,,Nantes,,Roazhon Park,,,,,FRA-Ligue 1,2526,2026-04-26 Rennes-Nantes
+31,Sun,2026-04-26,,Toulouse,,,,Monaco,,Stadium de Toulouse,,,,,FRA-Ligue 1,2526,2026-04-26 Toulouse-Monaco
+32,Sun,2026-05-03,,Auxerre,,,,Angers,,Stade de l'AbbÃ© Deschamps,,,,,FRA-Ligue 1,2526,2026-05-03 Auxerre-Angers
+32,Sun,2026-05-03,,Lille,,,,Le Havre,,Decathlon Arena - Stade Pierre-Mauroy,,,,,FRA-Ligue 1,2526,2026-05-03 Lille-Le Havre
+32,Sun,2026-05-03,,Lyon,,,,Rennes,,Groupama Stadium,,,,,FRA-Ligue 1,2526,2026-05-03 Lyon-Rennes
+32,Sun,2026-05-03,,Metz,,,,Monaco,,Stade Saint-Symphorien,,,,,FRA-Ligue 1,2526,2026-05-03 Metz-Monaco
+32,Sun,2026-05-03,,Nantes,,,,Marseille,,Stade de la Beaujoire - Louis Fonteneau,,,,,FRA-Ligue 1,2526,2026-05-03 Nantes-Marseille
+32,Sun,2026-05-03,,Nice,,,,Lens,,Allianz Riviera,,,,,FRA-Ligue 1,2526,2026-05-03 Nice-Lens
+32,Sun,2026-05-03,,Paris FC,,,,Brest,,Stade Jean-Bouin,,,,,FRA-Ligue 1,2526,2026-05-03 Paris FC-Brest
+32,Sun,2026-05-03,,Paris Saint-Germain,,,,Lorient,,Parc des Princes,,,,,FRA-Ligue 1,2526,2026-05-03 Paris Saint-Germain-Lorient
+32,Sun,2026-05-03,,Strasbourg,,,,Toulouse,,Stade de la Meinau,,,,,FRA-Ligue 1,2526,2026-05-03 Strasbourg-Toulouse
+33,Sat,2026-05-09,21:00 (20:00),Angers,,,,Strasbourg,,Stade Raymond Kopa,,,,,FRA-Ligue 1,2526,2026-05-09 Angers-Strasbourg
+33,Sat,2026-05-09,21:00 (20:00),Auxerre,,,,Nice,,Stade de l'AbbÃ© Deschamps,,,,,FRA-Ligue 1,2526,2026-05-09 Auxerre-Nice
+33,Sat,2026-05-09,21:00 (20:00),Le Havre,,,,Marseille,,Stade OcÃ©ane,,,,,FRA-Ligue 1,2526,2026-05-09 Le Havre-Marseille
+33,Sat,2026-05-09,21:00 (20:00),Lens,,,,Nantes,,Stade Bollaert-Delelis,,,,,FRA-Ligue 1,2526,2026-05-09 Lens-Nantes
+33,Sat,2026-05-09,21:00 (20:00),Metz,,,,Lorient,,Stade Saint-Symphorien,,,,,FRA-Ligue 1,2526,2026-05-09 Metz-Lorient
+33,Sat,2026-05-09,21:00 (20:00),Monaco,,,,Lille,,Stade Louis II,,,,,FRA-Ligue 1,2526,2026-05-09 Monaco-Lille
+33,Sat,2026-05-09,21:00 (20:00),Paris Saint-Germain,,,,Brest,,Parc des Princes,,,,,FRA-Ligue 1,2526,2026-05-09 Paris Saint-Germain-Brest
+33,Sat,2026-05-09,21:00 (20:00),Rennes,,,,Paris FC,,Roazhon Park,,,,,FRA-Ligue 1,2526,2026-05-09 Rennes-Paris FC
+33,Sat,2026-05-09,21:00 (20:00),Toulouse,,,,Lyon,,Stadium de Toulouse,,,,,FRA-Ligue 1,2526,2026-05-09 Toulouse-Lyon
+34,Sat,2026-05-16,21:00 (20:00),Brest,,,,Angers,,Stade Francis-Le BlÃ©,,,,,FRA-Ligue 1,2526,2026-05-16 Brest-Angers
+34,Sat,2026-05-16,21:00 (20:00),Lille,,,,Auxerre,,Decathlon Arena - Stade Pierre-Mauroy,,,,,FRA-Ligue 1,2526,2026-05-16 Lille-Auxerre
+34,Sat,2026-05-16,21:00 (20:00),Lorient,,,,Le Havre,,Stade Yves Allainmat,,,,,FRA-Ligue 1,2526,2026-05-16 Lorient-Le Havre
+34,Sat,2026-05-16,21:00 (20:00),Lyon,,,,Lens,,Groupama Stadium,,,,,FRA-Ligue 1,2526,2026-05-16 Lyon-Lens
+34,Sat,2026-05-16,21:00 (20:00),Marseille,,,,Rennes,,Orange VÃ©lodrome,,,,,FRA-Ligue 1,2526,2026-05-16 Marseille-Rennes
+34,Sat,2026-05-16,21:00 (20:00),Nantes,,,,Toulouse,,Stade de la Beaujoire - Louis Fonteneau,,,,,FRA-Ligue 1,2526,2026-05-16 Nantes-Toulouse
+34,Sat,2026-05-16,21:00 (20:00),Nice,,,,Metz,,Allianz Riviera,,,,,FRA-Ligue 1,2526,2026-05-16 Nice-Metz
+34,Sat,2026-05-16,21:00 (20:00),Paris FC,,,,Paris Saint-Germain,,Stade Jean-Bouin,,,,,FRA-Ligue 1,2526,2026-05-16 Paris FC-Paris Saint-Germain
+34,Sat,2026-05-16,21:00 (20:00),Strasbourg,,,,Monaco,,Stade de la Meinau,,,,,FRA-Ligue 1,2526,2026-05-16 Strasbourg-Monaco

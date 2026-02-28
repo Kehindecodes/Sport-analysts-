@@ -110,26 +110,6 @@ def prepare_elo_data(df):
     return df
 
 
-def add_elo_to_training_data():
-    """Main function to add Elo ratings to training data."""
-    print("=" * 60)
-    print("ADDING ELO RATINGS TO TRAINING DATA")
-    print("=" * 60)
-
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-    # Load training data
-    training_path = os.path.join(base_dir, "data", "processed", "training_data_match_outcome.csv")
-    training_df = pd.read_csv(training_path)
-    training_df['date'] = pd.to_datetime(training_df['date'])
-    print(f"\nTraining data: {len(training_df)} rows")
-
-    # Drop existing Elo columns if they exist (from previous runs)
-    elo_cols_to_drop = ['Home_Elo', 'Away_Elo', 'Elo_Diff']
-    existing_elo_cols = [c for c in elo_cols_to_drop if c in training_df.columns]
-    if existing_elo_cols:
-        print(f"  Dropping existing Elo columns: {existing_elo_cols}")
-        training_df = training_df.drop(columns=existing_elo_cols)
 def calculate_features(schedule_df):
     # Calculate Rest Days
     print("\nCalculating Rest Days...")
@@ -247,7 +227,7 @@ def add_elo_to_training_data():
     # Load training data
     training_path = os.path.join(base_dir, "data", "processed", "training_data_match_outcome.csv")
     training_df = pd.read_csv(training_path)
-    training_df['date'] = pd.to_datetime(training_df['date'])
+    training_df['date'] = pd.to_datetime(training_df['date'], format='mixed', errors='coerce')
     print(f"\nTraining data: {len(training_df)} rows")
 
     # Drop existing calculated columns if they exist

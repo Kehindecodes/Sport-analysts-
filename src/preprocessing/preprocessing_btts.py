@@ -35,13 +35,27 @@ def load_data():
 
     # Load shooting stats
     all_shooting = []
-    league_dirs = [d for d in os.listdir(raw_data_dir) if os.path.isdir(os.path.join(raw_data_dir, d))]
+    league_dirs = [d for d in os.listdir(raw_data_dir) if os.path.isdir(os.path.join(raw_data_dir, d)) and d not in ['__pycache__', 'missing_data']]
     for league in league_dirs:
         shooting_path = os.path.join(raw_data_dir, league, "team_shooting_stats.csv")
         if os.path.exists(shooting_path):
             try:
-                df = pd.read_csv(shooting_path, header=None, skiprows=2, low_memory=False)
-                df = df.rename(columns={2: 'team', 4: 'date', 13: 'Sh', 14: 'SoT', 12: 'Gls'})
+                # Peek for header
+                df_peek = pd.read_csv(shooting_path, nrows=0)
+                if 'league' in df_peek.columns:
+                    df = pd.read_csv(shooting_path)
+                    # Standardize names
+                    rename_map = {
+                        'Standard_Gls': 'Gls',
+                        'Standard_Sh': 'Sh',
+                        'Standard_SoT': 'SoT'
+                    }
+                    df = df.rename(columns=rename_map)
+                else:
+                    # Legacy format
+                    df = pd.read_csv(shooting_path, header=None, skiprows=2, low_memory=False)
+                    df = df.rename(columns={2: 'team', 4: 'date', 13: 'Sh', 14: 'SoT', 12: 'Gls'})
+
                 df = df[['team', 'date', 'Sh', 'SoT', 'Gls']]
                 df['league'] = league
                 all_shooting.append(df)
@@ -230,7 +244,7 @@ def preprocess_btts():
     team_matches['h2h_key'] = team_matches.apply(get_h2h_key, axis=1)
 
     # 1. Ensure date is datetime format
-    team_matches['date'] = pd.to_datetime(team_matches['date'])
+    team_matches['date'] = pd.to_datetime(team_matches['date'], format='mixed', errors='coerce')
 
     # 2. Sort by Date AND Time (Critical for same-day games)
     # If time column exists, use it; otherwise just sort by date

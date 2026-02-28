@@ -15,7 +15,8 @@ def run_script(script_name):
         sys.exit(1)
 
 def main():
-    print("Starting full data preprocessing...")
+    # 0. Merge local schedules into historical_schedules.csv
+    run_script("merge_local_schedules.py")
 
     # 1. Preprocess Shots (preprocessing.py)
     run_script("preprocessing.py")
