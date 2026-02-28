@@ -180,7 +180,7 @@ from urllib.parse import unquote_plus
 
 @api_router.get("/")
 def read_root():
-    return {"message": "Football Shot Predictor API is running"}ff
+    return {"message": "Football Shot Predictor API is running"}
 
 @api_router.get("/health")
 def health_check():
