@@ -51,6 +51,11 @@ interface ScoreMatrixPrediction {
   over_25_prob: number;
   top_scorelines: [string, number][];
   picks: ScoreMatrixPicks;
+  ensemble_probabilities?: {
+    match_outcome: string;
+    btts: number;
+    over_2_5: number;
+  };
 }
 
 interface MatchPredictions {
@@ -82,27 +87,6 @@ const MatchCard: React.FC<MatchCardProps> = ({ match }) => {
   const { home_win, draw, away_win } = match.predictions.match_outcome;
   const scoreMatrix = match.predictions.score_matrix;
 
-  // Calculate confidence badge based on model agreement
-  const getConfidenceBadge = (): { level: 'high' | 'medium' | 'low'; label: string; emoji: string } => {
-    if (!scoreMatrix) {
-      return { level: 'low', label: 'N/A', emoji: '⚪' };
-    }
-    const homeWinDiff = Math.abs(home_win - scoreMatrix.home_win_prob);
-    const drawDiff = Math.abs(draw - scoreMatrix.draw_prob);
-    const awayWinDiff = Math.abs(away_win - scoreMatrix.away_win_prob);
-    const avgDiff = (homeWinDiff + drawDiff + awayWinDiff) / 3;
-
-    if (avgDiff <= 0.05) {
-      return { level: 'high', label: 'High', emoji: '🟢' };
-    } else if (avgDiff <= 0.12) {
-      return { level: 'medium', label: 'Medium', emoji: '🟡' };
-    } else {
-      return { level: 'low', label: 'Low', emoji: '🔴' };
-    }
-  };
-
-  const confidence = getConfidenceBadge();
-
   // Navigate to details page
   const handleClick = () => {
     const dateStr = match.date || new Date().toISOString().split('T')[0];
@@ -122,12 +106,6 @@ const MatchCard: React.FC<MatchCardProps> = ({ match }) => {
 
   return (
     <div className="match-card" onClick={handleClick}>
-      {/* Confidence Badge */}
-      <div className={`confidence-badge confidence-${confidence.level}`} title={`Model Agreement: ${confidence.label}`}>
-        <span className="confidence-emoji">{confidence.emoji}</span>
-        <span className="confidence-label">{confidence.label}</span>
-      </div>
-
       {/* Teams Row */}
       <div className="card-teams">
         <div className="team home-team">
