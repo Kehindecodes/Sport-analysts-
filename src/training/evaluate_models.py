@@ -60,10 +60,11 @@ def evaluate_models():
             "target": "btts",
             "type": "classification",
             "features": [
-                'poisson_btts_prob', 'hybrid_btts_prob', 'combined_xg', 'combined_xga',
-                'combined_sot', 'recent_btts_rate', 'home_cs_rate_L5',
-                'away_goal_conversion', 'elo_diff', 'elo_sum', 'league_btts_avg',
-                'zero_zero_risk', 'rest_days_combined'
+                'hybrid_btts_prob', 'poisson_btts_prob', 'zero_zero_risk', 'home_venue_cs_L5',
+                'away_venue_fts_L5', 'combined_def_eff', 'home_cs_rate_L5', 'away_fts_rate_L5',
+                'combined_poss', 'poss_diff', 'rest_days_combined', 'combined_xga',
+                'combined_xg', 'combined_sot', 'away_goal_conversion', 'recent_btts_rate',
+                'league_btts_avg', 'elo_diff', 'elo_sum', 'league'
             ]
         },
         {

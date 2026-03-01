@@ -385,3 +385,93 @@ class NBAPredictor:
 class NBATotalsPredictor:
     def __init__(self): pass
     def predict_total(self, h, a, v=None): return {"projected_total": 220.5, "details": {"fatigue": 0}}
+
+class EnsemblePredictor:
+    def __init__(self, db_path=None):
+        self.match_predictor = MatchOutcomePredictor(db_path=db_path)
+        self.shot_predictor = ShotPredictor(db_path=db_path)
+
+        # Dynamically import DixonColesModel to avoid circular/path issues
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        import sys
+        if base_dir not in sys.path:
+            sys.path.insert(0, base_dir)
+
+        try:
+            from models.correct_score_model import DixonColesModel
+        except ImportError:
+            try:
+                from src.models.correct_score_model import DixonColesModel
+            except ImportError:
+                # If all else fails
+                sys.path.append(os.path.join(base_dir, 'models'))
+                from correct_score_model import DixonColesModel
+
+        self.dixon_coles = DixonColesModel()
+
+    def get_final_predictions(self, home_team, away_team, date_str, league=None, weights={"model": 0.6, "matrix": 0.4}):
+        # 1. Fetch from ML Models
+        model_1x2_pred = self.match_predictor.predict_match(home_team, away_team, date_str)
+        model_btts_pred = self.shot_predictor.predict_btts(home_team, away_team, date_str, league)
+        model_goals_pred = self.shot_predictor.predict_goals(home_team, away_team, date_str, league)
+
+        # Prepare Fallbacks if model returns None
+        if not model_1x2_pred:
+            model_1x2_pred = {"home_win": 0.33, "draw": 0.33, "away_win": 0.33}
+        if not model_btts_pred:
+            model_btts_pred = {"btts_prob": 0.5, "btts_yes": False}
+        if not model_goals_pred:
+            model_goals_pred = {"home_xg": 1.3, "away_xg": 1.2, "prob_over_2_5": 0.5}
+
+        home_xg = float(model_goals_pred.get("home_xg", 1.3))
+        away_xg = float(model_goals_pred.get("away_xg", 1.2))
+
+        # 2. Fetch from Dixon-Coles Score Matrix
+        matrix_pred = self.dixon_coles.predict_match(home_xg, away_xg, league)
+
+        matrix_1x2 = matrix_pred["outcome"]
+        matrix_btts = matrix_pred["btts"]
+        matrix_over25 = matrix_pred["goals"]["over_2.5"]
+
+        # 3. Blend Probabilities
+        w_model = weights.get("model", 0.6)
+        w_matrix = weights.get("matrix", 0.4)
+
+        final_1x2 = {
+            "home_win": float((model_1x2_pred.get("home_win", 0.33) * w_model) + (matrix_1x2.get("home_win", 0.33) * w_matrix)),
+            "draw": float((model_1x2_pred.get("draw", 0.33) * w_model) + (matrix_1x2.get("draw", 0.33) * w_matrix)),
+            "away_win": float((model_1x2_pred.get("away_win", 0.33) * w_model) + (matrix_1x2.get("away_win", 0.33) * w_matrix)),
+        }
+
+        # Normalize just in case
+        total_1x2 = sum(final_1x2.values())
+        if total_1x2 > 0:
+            final_1x2 = {k: float(v / total_1x2) for k, v in final_1x2.items()}
+
+        final_btts = (float(model_btts_pred.get("btts_prob", 0.5)) * w_model) + (float(matrix_btts) * w_matrix)
+        final_over25 = (float(model_goals_pred.get("prob_over_2_5", 0.5)) * w_model) + (float(matrix_over25) * w_matrix)
+
+        # Convert any numpy types to native Python types for JSON serialization
+        top_scorelines = [(str(score), float(prob)) for score, prob in matrix_pred["top_scorelines"]]
+
+        # Determine the most likely match outcome
+        best_outcome = max(final_1x2, key=final_1x2.get)
+
+        return {
+            "final_probabilities": {
+                "match_outcome": best_outcome,
+                "btts": float(final_btts),
+                "over_2_5": float(final_over25)
+            },
+            "model_probabilities": {
+                "match_outcome": {k: float(v) for k, v in model_1x2_pred.items()},
+                "btts": float(model_btts_pred.get("btts_prob", 0.5)),
+                "over_2_5": float(model_goals_pred.get("prob_over_2_5", 0.5))
+            },
+            "matrix_probabilities": {
+                "match_outcome": {k: float(v) for k, v in matrix_1x2.items()},
+                "btts": float(matrix_btts),
+                "over_2_5": float(matrix_over25)
+            },
+            "top_scorelines": top_scorelines
+        }

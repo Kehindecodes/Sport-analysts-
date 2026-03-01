@@ -32,4 +32,17 @@ try:
 except Exception as e:
     print(f"Asian Handicap Error: {e}")
 
+# Test Ensemble
+print("\n=== Testing Ensemble ===")
+from app.inference import EnsemblePredictor
+import json
+try:
+    ensemble_predictor = EnsemblePredictor()
+    ensemble_result = ensemble_predictor.get_final_predictions("Arsenal", "Chelsea", "2025-12-20", "ENG_Premier_League")
+    print(f"Ensemble Result:\n{json.dumps(ensemble_result, indent=2)}")
+except Exception as e:
+    import traceback
+    print(f"Ensemble Error: {e}")
+    traceback.print_exc()
+
 print("\n Done testing!")

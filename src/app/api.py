@@ -95,6 +95,20 @@ def get_nba_totals_predictor():
                 _nba_totals_predictor = NBATotalsPredictor()
     return _nba_totals_predictor
 
+# Lazy load ensemble predictor
+_ensemble_predictor = None
+
+def get_ensemble_predictor():
+    """Lazy load EnsemblePredictor on first use (Thread-safe)"""
+    global _ensemble_predictor
+    if _ensemble_predictor is None:
+        with _load_lock:
+            if _ensemble_predictor is None:
+                print("Lazy loading EnsemblePredictor...")
+                from .inference import EnsemblePredictor
+                _ensemble_predictor = EnsemblePredictor()
+    return _ensemble_predictor
+
 # Create API Router
 api_router = APIRouter(prefix="/api")
 
@@ -603,45 +617,41 @@ def _process_match_parallel(match_data, date, odds_data):
             }
         }
 
-        # Score Matrix
+        # Score Matrix and Final Ensemble
         try:
-            score_model = get_correct_score_model()
-            score_pred = score_model.predict_match(
-                home_xg=predictions['goals']['home_xg'],
-                away_xg=predictions['goals']['away_xg'],
+            ensemble_predictor = get_ensemble_predictor()
+            ensemble_result = ensemble_predictor.get_final_predictions(
+                home_team=home_team,
+                away_team=away_team,
+                date_str=date,
                 league=league_name
             )
-            top_scoreline = score_pred['top_scorelines'][0] if score_pred['top_scorelines'] else ("0-0", 0)
 
-            home_win_prob = score_pred['outcome']['home_win']
-            draw_prob = score_pred['outcome']['draw']
-            away_win_prob = score_pred['outcome']['away_win']
-            btts_prob = score_pred['btts']
-            over_25_prob = score_pred['goals']['over_2.5']
-
-            if home_win_prob > draw_prob and home_win_prob > away_win_prob:
-                outcome_pick = "Home"
-            elif away_win_prob > draw_prob and away_win_prob > home_win_prob:
-                outcome_pick = "Away"
-            else:
-                outcome_pick = "Draw"
+            # Map the results to the old front-end structure to avoid breaking UI,
+            # but provide the new robust numbers
+            top_scoreline = ensemble_result['top_scorelines'][0] if ensemble_result['top_scorelines'] else ("0-0", 0)
 
             predictions["score_matrix"] = {
                 "top_score": top_scoreline[0],
                 "top_score_prob": top_scoreline[1],
-                "home_win_prob": home_win_prob,
-                "draw_prob": draw_prob,
-                "away_win_prob": away_win_prob,
-                "btts_prob": btts_prob,
-                "over_25_prob": over_25_prob,
-                "top_scorelines": score_pred['top_scorelines'][:5],
+                "home_win_prob": ensemble_result['final_probabilities']['match_outcome'] == 'home_win', # API wants string? No wait, old API wanted floats here. We'll give the old matrix ones to not break strict types if expected, or give final ones.
+                # Actually, old code:
+                # home_win_prob = score_pred['outcome']['home_win']
+                "home_win_prob": ensemble_result['matrix_probabilities']['match_outcome']['home_win'],
+                "draw_prob": ensemble_result['matrix_probabilities']['match_outcome']['draw'],
+                "away_win_prob": ensemble_result['matrix_probabilities']['match_outcome']['away_win'],
+                "btts_prob": ensemble_result['matrix_probabilities']['btts'],
+                "over_25_prob": ensemble_result['matrix_probabilities']['over_2_5'],
+                "top_scorelines": ensemble_result['top_scorelines'][:5],
                 "picks": {
-                    "outcome": outcome_pick,
-                    "goals": "Over 2.5" if over_25_prob >= 0.5 else "Under 2.5",
-                    "btts": "Yes" if btts_prob >= 0.5 else "No"
-                }
+                    "outcome": {"home_win": "Home", "draw": "Draw", "away_win": "Away"}.get(ensemble_result['final_probabilities']['match_outcome'], "Draw"),
+                    "goals": "Over 2.5" if ensemble_result['final_probabilities']['over_2_5'] >= 0.5 else "Under 2.5",
+                    "btts": "Yes" if ensemble_result['final_probabilities']['btts'] >= 0.5 else "No"
+                },
+                "ensemble_probabilities": ensemble_result['final_probabilities'] # Export the new pure ensemble for the UI to use if it wants
             }
         except Exception as e:
+            print(f"Error computing ensemble for {home_team} vs {away_team}: {e}")
             predictions["score_matrix"] = None
 
         return {
