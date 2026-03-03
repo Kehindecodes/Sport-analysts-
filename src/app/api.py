@@ -671,6 +671,9 @@ def _process_match_parallel(match_data, date, odds_data):
 @api_router.get("/matches")
 def get_matches(date: str):
     try:
+        # Strip potential quotation marks from URL
+        date = date.strip('"').strip("'")
+
         # 1. Check Cache
         cache_path = os.path.join(MATCHES_CACHE_DIR, f"matches_{date}.json")
         if os.path.exists(cache_path):
@@ -776,6 +779,9 @@ def get_final_predictions_api(date: str):
     Intended for seamless 3rd party consumption.
     """
     try:
+        # Strip potential quotation marks from URL
+        date = date.strip('\"').strip('\'')
+
         # Call the existing matches endpoint to reuse caching and parallel loading logic
         all_matches_data = get_matches(date)
 

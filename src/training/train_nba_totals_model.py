@@ -32,23 +32,15 @@ def train_totals_model():
     # -------------------------------------------------
     print("Selecting features...")
 
-    # REFINED TOTALS FEATURES (ordered by expected importance)
+    # REFINED TOTALS FEATURES (Targeting Professional Benchmarks)
     feature_cols = [
-        # --- THE DRIVERS (Scoring & Speed) ---
-        'Combined_PTS',        # ~25-28% - Current Form (#1 Predictor, absorbs Off_Eff_Proj)
-        'Pace_Proj',           # ~14-15% - Game Speed (#2 Predictor for possessions)
-
-        # --- THE BARRIERS (Defense & Chaos) ---
-        'Combined_Def_RTG',    # ~12% - Defense Strength ("Under" engine)
-        'Combined_TOV',        # ~7% - Volatility/Fast Breaks
-
-        # --- THE PHYSICS (Clock) ---
-        'Combined_FT_Rate',    # ~9% - Free Throws stop clock, add points
-
-        # --- THE CONTEXT (Risk & Fatigue) ---
-        'Combined_Rest_Days',  # ~15-16% - Fatigue (absorbs B2B importance)
-        'Pace_STD_Combined',   # ~9% - Predictability/Risk
-        'Pace_Clash',          # ~8% - Fast vs Slow team friction
+        'Pace_Proj',           # ~25%
+        'Total_PTS_Proj',      # ~20%
+        'EMA_EFG_Diff',        # ~15% - Expected shooting
+        'EMA_TOV_Diff',        # ~10% - Pace/Chaos
+        'Venue_Off_Rtg_Diff',  # ~10%
+        'SOS_Adj_Diff',        # ~10%
+        'Rest_Diff',           # ~10%
     ]
     target_col = 'Total_Points'
 

@@ -6,7 +6,7 @@ from nba_api.stats.library.parameters import SeasonAll
 
 # Define seasons: Current (2025-26) + Last 3 (2024-25, 2023-24, 2022-23)
 # Note: Adjust seasons based on current date Dec 2025. 2025-26 is current.
-SEASONS = ['2022-23', '2023-24', '2024-25', '2025-26']
+SEASONS = ['2024-25', '2025-26']
 
 def calculate_possessions(row):
     # Standard possession formula: 0.96 * (FGA + 0.44*FTA - ORB + TOV)
@@ -18,15 +18,29 @@ def fetch_nba_data():
 
     for season in SEASONS:
         print(f"Fetching {season}...")
-        try:
-            # Fetch regular season games
-            log = leaguegamelog.LeagueGameLog(season=season, player_or_team_abbreviation='T', timeout=60)
-            df = log.get_data_frames()[0]
-            df['SEASON_ID'] = season
-            all_games.append(df)
-            time.sleep(1) # Be nice to the API
-        except Exception as e:
-            print(f"Error fetching {season}: {e}")
+        success = False
+        for attempt in range(5):
+            try:
+                # Fetch regular season games with 180s timeout
+                log = leaguegamelog.LeagueGameLog(season=season, player_or_team_abbreviation='T', timeout=180)
+                df = log.get_data_frames()[0]
+                df['SEASON_ID'] = season
+                all_games.append(df)
+
+                # Save raw season data as safety net
+                raw_path = f'src/data/processed/nba/raw_games_{season}.csv'
+                df.to_csv(raw_path, index=False)
+                print(f"  Successfully fetched and saved raw data for {season} to {raw_path}")
+
+                time.sleep(5) # Cooldown
+                success = True
+                break
+            except Exception as e:
+                backoff = 10 * (attempt + 1)
+                print(f"  Error fetching {season} (Attempt {attempt+1}): {e}. Retrying in {backoff}s...")
+                time.sleep(backoff)
+        if not success:
+            print(f"  FAILED to fetch {season} after 5 attempts. Moving on...")
 
     if not all_games:
         raise ValueError("No data fetched")
@@ -139,66 +153,65 @@ def game_df_to_team_stats(game_df):
 
     return combined_stats
 
-def calculate_rolling_stats(combined_stats, window=10):
+def calculate_rolling_stats(combined_stats, window=10, alpha=0.2):
     """
-    Calculates rolling averages for team stats.
+    Calculates rolling averages and EMAs for team stats.
     Shift(1) is used to ensure we predict using only PRE-GAME knowledge.
-    Now includes: win streaks, margin averages, volatility metrics, back-to-back flags.
     """
-    # Original Rolling Averages
+    # 1. Simple Moving Averages (Original)
     combined_stats['AVG_OFF_RTG'] = combined_stats.groupby('TEAM')['OFF_RTG'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
     combined_stats['AVG_DEF_RTG'] = combined_stats.groupby('TEAM')['DEF_RTG'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
     combined_stats['AVG_PACE'] = combined_stats.groupby('TEAM')['PACE'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
     combined_stats['AVG_TOV'] = combined_stats.groupby('TEAM')['TOV'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
     combined_stats['AVG_REB'] = combined_stats.groupby('TEAM')['REB'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
 
-    # NEW: Win Streaks (last 10 games)
+    # 2. Exponential Moving Averages (EMA) - BETTER FOR RECENT FORM
+    combined_stats['EMA_OFF_RTG'] = combined_stats.groupby('TEAM')['OFF_RTG'].transform(lambda x: x.shift(1).ewm(alpha=alpha, min_periods=1).mean())
+    combined_stats['EMA_DEF_RTG'] = combined_stats.groupby('TEAM')['DEF_RTG'].transform(lambda x: x.shift(1).ewm(alpha=alpha, min_periods=1).mean())
+    combined_stats['EMA_PACE'] = combined_stats.groupby('TEAM')['PACE'].transform(lambda x: x.shift(1).ewm(alpha=alpha, min_periods=1).mean())
+
+    # 3. Venue-Specific Splits (Home Form at Home / Away Form on Road)
+    # We group by Team AND is_home_side
+    combined_stats['VENUE_AVG_OFF_RTG'] = combined_stats.groupby(['TEAM', 'IS_HOME_SIDE'])['OFF_RTG'].transform(lambda x: x.shift(1).rolling(5, min_periods=1).mean())
+    combined_stats['VENUE_AVG_DEF_RTG'] = combined_stats.groupby(['TEAM', 'IS_HOME_SIDE'])['DEF_RTG'].transform(lambda x: x.shift(1).rolling(5, min_periods=1).mean())
+
+    # 4. Strength of Schedule (SOS) Adjustment Framework
+    # First, get season-to-date (cumulative) ratings for EVERY team to use as "strength" reference
+    combined_stats['SEASON_OFF_RTG_CUM'] = combined_stats.groupby(['TEAM', 'SEASON_ID' if 'SEASON_ID' in combined_stats.columns else 'TEAM'])['OFF_RTG'].transform(lambda x: x.shift(1).expanding().mean())
+    combined_stats['SEASON_DEF_RTG_CUM'] = combined_stats.groupby(['TEAM', 'SEASON_ID' if 'SEASON_ID' in combined_stats.columns else 'TEAM'])['DEF_RTG'].transform(lambda x: x.shift(1).expanding().mean())
+
+    # Fill NaNs for season start
+    combined_stats['SEASON_OFF_RTG_CUM'] = combined_stats['SEASON_OFF_RTG_CUM'].fillna(110)
+    combined_stats['SEASON_DEF_RTG_CUM'] = combined_stats['SEASON_DEF_RTG_CUM'].fillna(110)
+
+    # 5. Other Metrics
     combined_stats['WIN_STREAK'] = combined_stats.groupby('TEAM')['WIN'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).sum())
-
-    # NEW: Home/Away specific win streaks
-    home_games = combined_stats[combined_stats['IS_HOME_TEAM'] == 1].copy()
-    away_games = combined_stats[combined_stats['IS_HOME_TEAM'] == 0].copy()
-
-    home_games['HOME_WIN_STREAK'] = home_games.groupby('TEAM')['WIN'].transform(lambda x: x.shift(1).rolling(5, min_periods=1).sum())
-    away_games['AWAY_WIN_STREAK'] = away_games.groupby('TEAM')['WIN'].transform(lambda x: x.shift(1).rolling(5, min_periods=1).sum())
-
-    combined_stats = combined_stats.merge(home_games[['GAME_DATE', 'TEAM', 'HOME_WIN_STREAK']], on=['GAME_DATE', 'TEAM'], how='left')
-    combined_stats = combined_stats.merge(away_games[['GAME_DATE', 'TEAM', 'AWAY_WIN_STREAK']], on=['GAME_DATE', 'TEAM'], how='left')
-
-    # Forward fill home/away streaks for their respective game types
-    combined_stats['HOME_WIN_STREAK'] = combined_stats.groupby('TEAM')['HOME_WIN_STREAK'].transform(lambda x: x.fillna(method='ffill').fillna(2.5))
-    combined_stats['AWAY_WIN_STREAK'] = combined_stats.groupby('TEAM')['AWAY_WIN_STREAK'].transform(lambda x: x.fillna(method='ffill').fillna(2.5))
-
-    # NEW: Margin Averages (10 games)
     combined_stats['AVG_MARGIN'] = combined_stats.groupby('TEAM')['MARGIN'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
 
-    # NEW: Volatility Metrics (Std Dev)
+    # Volatility
     combined_stats['OFF_RTG_STD'] = combined_stats.groupby('TEAM')['OFF_RTG'].transform(lambda x: x.shift(1).rolling(window, min_periods=3).std())
-    combined_stats['DEF_RTG_STD'] = combined_stats.groupby('TEAM')['DEF_RTG'].transform(lambda x: x.shift(1).rolling(window, min_periods=3).std())
     combined_stats['PACE_STD'] = combined_stats.groupby('TEAM')['PACE'].transform(lambda x: x.shift(1).rolling(window, min_periods=3).std())
 
-    # NEW: Points averages (for totals model)
+    # 5. The "Four Factors" (EMA version)
+    combined_stats['EMA_EFG'] = combined_stats.groupby('TEAM')['EFG'].transform(lambda x: x.shift(1).ewm(alpha=alpha, min_periods=1).mean())
+    # TOV% proxy: TOV / POSS
+    combined_stats['TOV_PROX'] = combined_stats['TOV'] / (combined_stats['PACE'] if 'PACE' in combined_stats.columns else 100)
+    combined_stats['EMA_TOV'] = combined_stats.groupby('TEAM')['TOV_PROX'].transform(lambda x: x.shift(1).ewm(alpha=alpha, min_periods=1).mean())
+    # ORB% proxy: OREB / (OREB + OPP_DREB) - using simple REB for now if not available
+    combined_stats['EMA_REB'] = combined_stats.groupby('TEAM')['REB'].transform(lambda x: x.shift(1).ewm(alpha=alpha, min_periods=1).mean())
+    # FT Rate proxy: FTA / FGA
+    combined_stats['FT_RATE'] = combined_stats['FTA'] / (combined_stats['FGA'].replace(0, 1))
+    combined_stats['EMA_FT_RATE'] = combined_stats.groupby('TEAM')['FT_RATE'].transform(lambda x: x.shift(1).ewm(alpha=alpha, min_periods=1).mean())
+
+    # 6. Basic Averages (Rolling)
     combined_stats['AVG_PTS'] = combined_stats.groupby('TEAM')['PTS'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
     combined_stats['AVG_OPP_PTS'] = combined_stats.groupby('TEAM')['OPP_PTS'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
-
-    # NEW: Offensive/Defensive Rebounds
-    combined_stats['AVG_OREB'] = combined_stats.groupby('TEAM')['OREB'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
-    combined_stats['AVG_DREB'] = combined_stats.groupby('TEAM')['DREB'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
-
-    # NEW: FTA/FGA averages (for FT Rate calculation)
-    combined_stats['AVG_FTA'] = combined_stats.groupby('TEAM')['FTA'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
-    combined_stats['AVG_FGA'] = combined_stats.groupby('TEAM')['FGA'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
-
-    # NEW: eFG% average (Effective Field Goal %) - key shooting efficiency metric
-    combined_stats['AVG_EFG'] = combined_stats.groupby('TEAM')['EFG'].transform(lambda x: x.shift(1).rolling(window, min_periods=1).mean())
 
     # Rest Days
     combined_stats['PREV_GAME_DATE'] = combined_stats.groupby('TEAM')['GAME_DATE'].shift(1)
     combined_stats['REST_DAYS'] = (combined_stats['GAME_DATE'] - combined_stats['PREV_GAME_DATE']).dt.days
     combined_stats['REST_DAYS'] = combined_stats['REST_DAYS'].fillna(3)
     combined_stats.loc[combined_stats['REST_DAYS'] > 7, 'REST_DAYS'] = 7
-
-    # NEW: Back-to-Back Flag (0 rest days)
     combined_stats['IS_B2B'] = (combined_stats['REST_DAYS'] == 1).astype(int)
 
     return combined_stats
@@ -209,103 +222,108 @@ def create_model_data(game_df, combined_stats):
     Now includes new features: win streaks, margin avgs, volatility, OREB/DREB, B2B.
     """
     # Columns to merge for home team
-    home_cols = ['GAME_DATE', 'HOME_TEAM', 'HOME_AVG_OFF_RTG', 'HOME_AVG_DEF_RTG', 'HOME_AVG_PACE',
-                 'HOME_AVG_TOV', 'HOME_AVG_REB', 'HOME_REST', 'HOME_WIN_STREAK', 'HOME_AVG_MARGIN',
-                 'HOME_OFF_RTG_STD', 'HOME_DEF_RTG_STD', 'HOME_PACE_STD', 'HOME_AVG_PTS', 'HOME_AVG_OPP_PTS',
-                 'HOME_AVG_OREB', 'HOME_AVG_DREB', 'HOME_IS_B2B', 'HOME_AVG_FTA', 'HOME_AVG_FGA', 'HOME_AVG_EFG']
+    home_cols = ['GAME_DATE', 'HOME_TEAM', 'HOME_EMA_OFF_RTG', 'HOME_EMA_DEF_RTG', 'HOME_EMA_PACE', 'HOME_VENUE_OFF_RTG',
+                 'HOME_VENUE_DEF_RTG', 'HOME_SEASON_STRENGTH', 'HOME_REST', 'HOME_AVG_MARGIN',
+                 'HOME_OFF_RTG_STD', 'HOME_PACE_STD', 'HOME_AVG_PTS', 'HOME_AVG_OPP_PTS',
+                 'HOME_EMA_EFG', 'HOME_EMA_TOV', 'HOME_EMA_REB', 'HOME_EMA_FT_RATE',
+                 'HOME_IS_B2B']
 
     # Columns to merge for away team
-    away_cols = ['GAME_DATE', 'AWAY_TEAM', 'AWAY_AVG_OFF_RTG', 'AWAY_AVG_DEF_RTG', 'AWAY_AVG_PACE',
-                 'AWAY_AVG_TOV', 'AWAY_AVG_REB', 'AWAY_REST', 'AWAY_WIN_STREAK', 'AWAY_AVG_MARGIN',
-                 'AWAY_OFF_RTG_STD', 'AWAY_DEF_RTG_STD', 'AWAY_PACE_STD', 'AWAY_AVG_PTS', 'AWAY_AVG_OPP_PTS',
-                 'AWAY_AVG_OREB', 'AWAY_AVG_DREB', 'AWAY_IS_B2B', 'AWAY_AVG_FTA', 'AWAY_AVG_FGA', 'AWAY_AVG_EFG']
+    away_cols = ['GAME_DATE', 'AWAY_TEAM', 'AWAY_EMA_OFF_RTG', 'AWAY_EMA_DEF_RTG', 'AWAY_EMA_PACE', 'AWAY_VENUE_OFF_RTG',
+                 'AWAY_VENUE_DEF_RTG', 'AWAY_SEASON_STRENGTH', 'AWAY_REST', 'AWAY_AVG_MARGIN',
+                 'AWAY_OFF_RTG_STD', 'AWAY_PACE_STD', 'AWAY_AVG_PTS', 'AWAY_AVG_OPP_PTS',
+                 'AWAY_EMA_EFG', 'AWAY_EMA_TOV', 'AWAY_EMA_REB', 'AWAY_EMA_FT_RATE',
+                 'AWAY_IS_B2B']
 
     # Prepare Home Stats for Merge
     h_stats = combined_stats[combined_stats['IS_HOME_TEAM'] == 1].rename(columns={
         'TEAM': 'HOME_TEAM',
-        'AVG_OFF_RTG': 'HOME_AVG_OFF_RTG',
-        'AVG_DEF_RTG': 'HOME_AVG_DEF_RTG',
-        'AVG_PACE': 'HOME_AVG_PACE',
-        'AVG_TOV': 'HOME_AVG_TOV',
-        'AVG_REB': 'HOME_AVG_REB',
+        'EMA_OFF_RTG': 'HOME_EMA_OFF_RTG',
+        'EMA_DEF_RTG': 'HOME_EMA_DEF_RTG',
+        'EMA_PACE': 'HOME_EMA_PACE',
+        'VENUE_AVG_OFF_RTG': 'HOME_VENUE_OFF_RTG',
+        'VENUE_AVG_DEF_RTG': 'HOME_VENUE_DEF_RTG',
+        'SEASON_OFF_RTG_CUM': 'HOME_SEASON_STRENGTH',
         'REST_DAYS': 'HOME_REST',
-        'WIN_STREAK': 'HOME_WIN_STREAK_ALL',
-        'HOME_WIN_STREAK': 'HOME_WIN_STREAK',
         'AVG_MARGIN': 'HOME_AVG_MARGIN',
         'OFF_RTG_STD': 'HOME_OFF_RTG_STD',
-        'DEF_RTG_STD': 'HOME_DEF_RTG_STD',
         'PACE_STD': 'HOME_PACE_STD',
         'AVG_PTS': 'HOME_AVG_PTS',
         'AVG_OPP_PTS': 'HOME_AVG_OPP_PTS',
-        'AVG_OREB': 'HOME_AVG_OREB',
-        'AVG_DREB': 'HOME_AVG_DREB',
         'IS_B2B': 'HOME_IS_B2B',
-        'AVG_FTA': 'HOME_AVG_FTA',
-        'AVG_FGA': 'HOME_AVG_FGA',
-        'AVG_EFG': 'HOME_AVG_EFG'
+        'EMA_EFG': 'HOME_EMA_EFG',
+        'EMA_TOV': 'HOME_EMA_TOV',
+        'EMA_REB': 'HOME_EMA_REB',
+        'EMA_FT_RATE': 'HOME_EMA_FT_RATE'
     })
 
     # Prepare Away Stats for Merge
     a_stats = combined_stats[combined_stats['IS_HOME_TEAM'] == 0].rename(columns={
         'TEAM': 'AWAY_TEAM',
-        'AVG_OFF_RTG': 'AWAY_AVG_OFF_RTG',
-        'AVG_DEF_RTG': 'AWAY_AVG_DEF_RTG',
-        'AVG_PACE': 'AWAY_AVG_PACE',
-        'AVG_TOV': 'AWAY_AVG_TOV',
-        'AVG_REB': 'AWAY_AVG_REB',
+        'EMA_OFF_RTG': 'AWAY_EMA_OFF_RTG',
+        'EMA_DEF_RTG': 'AWAY_EMA_DEF_RTG',
+        'EMA_PACE': 'AWAY_EMA_PACE',
+        'VENUE_AVG_OFF_RTG': 'AWAY_VENUE_OFF_RTG',
+        'VENUE_AVG_DEF_RTG': 'AWAY_VENUE_DEF_RTG',
+        'SEASON_OFF_RTG_CUM': 'AWAY_SEASON_STRENGTH',
         'REST_DAYS': 'AWAY_REST',
-        'WIN_STREAK': 'AWAY_WIN_STREAK_ALL',
-        'AWAY_WIN_STREAK': 'AWAY_WIN_STREAK',
         'AVG_MARGIN': 'AWAY_AVG_MARGIN',
         'OFF_RTG_STD': 'AWAY_OFF_RTG_STD',
-        'DEF_RTG_STD': 'AWAY_DEF_RTG_STD',
         'PACE_STD': 'AWAY_PACE_STD',
         'AVG_PTS': 'AWAY_AVG_PTS',
         'AVG_OPP_PTS': 'AWAY_AVG_OPP_PTS',
-        'AVG_OREB': 'AWAY_AVG_OREB',
-        'AVG_DREB': 'AWAY_AVG_DREB',
         'IS_B2B': 'AWAY_IS_B2B',
-        'AVG_FTA': 'AWAY_AVG_FTA',
-        'AVG_FGA': 'AWAY_AVG_FGA',
-        'AVG_EFG': 'AWAY_AVG_EFG'
+        'EMA_EFG': 'AWAY_EMA_EFG',
+        'EMA_TOV': 'AWAY_EMA_TOV',
+        'EMA_REB': 'AWAY_EMA_REB',
+        'EMA_FT_RATE': 'AWAY_EMA_FT_RATE'
     })
 
+    # Whitelist of base match info to keep
+    base_cols = ['GAME_ID', 'GAME_DATE', 'SEASON_ID', 'HOME_TEAM_ID', 'HOME_TEAM', 'AWAY_TEAM_ID', 'AWAY_TEAM',
+                 'HOME_PTS', 'AWAY_PTS', 'HOME_OFF_RTG', 'AWAY_OFF_RTG', 'HOME_DEF_RTG', 'AWAY_DEF_RTG',
+                 'HOME_POSS', 'AWAY_POSS', 'GAME_POSS', 'PACE', 'HOME_EFG', 'AWAY_EFG',
+                 'HOME_TOV', 'AWAY_TOV', 'HOME_REB', 'AWAY_REB', 'HOME_OREB', 'AWAY_OREB',
+                 'HOME_DREB', 'AWAY_DREB', 'HOME_FTA', 'AWAY_FTA', 'HOME_FGA', 'AWAY_FGA']
+
+    # Drop EVERYTHING else to avoid merge collisions or stale features
+    cols_to_drop = [c for c in game_df.columns if c not in base_cols]
+    game_df_clean = game_df.drop(columns=cols_to_drop)
+
     # Merge into final dataset
-    final_df = pd.merge(game_df, h_stats[home_cols], on=['GAME_DATE', 'HOME_TEAM'])
+    final_df = pd.merge(game_df_clean, h_stats[home_cols], on=['GAME_DATE', 'HOME_TEAM'])
     final_df = pd.merge(final_df, a_stats[away_cols], on=['GAME_DATE', 'AWAY_TEAM'])
 
-    # Original Diffs
-    final_df['Pace_Diff'] = final_df['HOME_AVG_PACE'] - final_df['AWAY_AVG_PACE']
-    final_df['Off_Rtg_Diff'] = final_df['HOME_AVG_OFF_RTG'] - final_df['AWAY_AVG_OFF_RTG']
-    final_df['Def_Rtg_Diff'] = final_df['HOME_AVG_DEF_RTG'] - final_df['AWAY_AVG_DEF_RTG']
-    final_df['Turnover_Diff'] = final_df['HOME_AVG_TOV'] - final_df['AWAY_AVG_TOV']
-    final_df['Rebound_Diff'] = final_df['HOME_AVG_REB'] - final_df['AWAY_AVG_REB']
+    # 1. EMA Differentials (Form)
+    final_df['EMA_Off_Rtg_Diff'] = final_df['HOME_EMA_OFF_RTG'] - final_df['AWAY_EMA_DEF_RTG']
+    final_df['EMA_Def_Rtg_Diff'] = final_df['HOME_EMA_DEF_RTG'] - final_df['AWAY_EMA_OFF_RTG']
+    final_df['Net_Form_Diff'] = final_df['EMA_Off_Rtg_Diff'] - final_df['EMA_Def_Rtg_Diff']
+
+    # 2. Venue Adjustments
+    final_df['Venue_Off_Rtg_Diff'] = final_df['HOME_VENUE_OFF_RTG'] - final_df['AWAY_VENUE_DEF_RTG']
+    final_df['Venue_Def_Rtg_Diff'] = final_df['HOME_VENUE_DEF_RTG'] - final_df['AWAY_VENUE_OFF_RTG']
+
+    # 3. Strength of Schedule (SOS) Adjusted Ratings
+    # If Home team is playing a strong Away team, their Off_Rtg is more impressive
+    league_avg_rtg = 110 # NBA constant
+    final_df['Home_SOS_Adj_Off'] = final_df['HOME_EMA_OFF_RTG'] + (final_df['AWAY_SEASON_STRENGTH'] - league_avg_rtg)
+    final_df['Away_SOS_Adj_Off'] = final_df['AWAY_EMA_OFF_RTG'] + (final_df['HOME_SEASON_STRENGTH'] - league_avg_rtg)
+    final_df['SOS_Adj_Diff'] = final_df['Home_SOS_Adj_Off'] - final_df['Away_SOS_Adj_Off']
+
+    # 4. Contextual Features
     final_df['Rest_Diff'] = final_df['HOME_REST'] - final_df['AWAY_REST']
-    final_df['Home_Bias'] = 1
-
-    # NEW: Additional Diffs for Spread Model
-    final_df['Win_Streak_Diff'] = final_df['HOME_WIN_STREAK'] - final_df['AWAY_WIN_STREAK']
-    final_df['Margin_Diff'] = final_df['HOME_AVG_MARGIN'] - final_df['AWAY_AVG_MARGIN']
-    final_df['Off_RTG_STD_Combined'] = final_df['HOME_OFF_RTG_STD'] + final_df['AWAY_OFF_RTG_STD']
-    final_df['Def_RTG_STD_Combined'] = final_df['HOME_DEF_RTG_STD'] + final_df['AWAY_DEF_RTG_STD']
-    final_df['OREB_Diff'] = final_df['HOME_AVG_OREB'] - final_df['AWAY_AVG_OREB']
-    final_df['DREB_Diff'] = final_df['HOME_AVG_DREB'] - final_df['AWAY_AVG_DREB']
     final_df['B2B_Combined'] = final_df['HOME_IS_B2B'] + final_df['AWAY_IS_B2B']
-    final_df['EFG_Diff'] = final_df['HOME_AVG_EFG'] - final_df['AWAY_AVG_EFG']  # Key shooting efficiency metric
-
-    # NEW: FT Rate Diff (FTA/FGA ratio difference) - free throws add efficient points
-    home_ft_rate = final_df['HOME_AVG_FTA'] / final_df['HOME_AVG_FGA']
-    away_ft_rate = final_df['AWAY_AVG_FTA'] / final_df['AWAY_AVG_FGA']
-    final_df['FT_Rate_Diff'] = home_ft_rate - away_ft_rate
+    final_df['EMA_EFG_Diff'] = final_df['HOME_EMA_EFG'] - final_df['AWAY_EMA_EFG']
+    final_df['EMA_TOV_Diff'] = final_df['HOME_EMA_TOV'] - final_df['AWAY_EMA_TOV']
+    final_df['EMA_REB_Diff'] = final_df['HOME_EMA_REB'] - final_df['AWAY_EMA_REB']
+    final_df['EMA_FT_Rate_Diff'] = final_df['HOME_EMA_FT_RATE'] - final_df['AWAY_EMA_FT_RATE']
+    final_df['Form_Volatility'] = final_df['HOME_OFF_RTG_STD'] + final_df['AWAY_OFF_RTG_STD']
 
     # =========================================================
     # SYNTHETIC ATS (Against The Spread) CALCULATION
     # =========================================================
-    # 1. Calculate Expected Margin using pre-game Net Rating difference
-    # Net Rating = Off_Rtg - Def_Rtg (per 100 possessions, ~1:1 with margin)
-    home_net_rtg = final_df['HOME_AVG_OFF_RTG'] - final_df['HOME_AVG_DEF_RTG']
-    away_net_rtg = final_df['AWAY_AVG_OFF_RTG'] - final_df['AWAY_AVG_DEF_RTG']
-    final_df['Expected_Margin'] = home_net_rtg - away_net_rtg
+    # 1. Calculate Expected Margin using pre-game Net Rating difference (EMA based)
+    final_df['Expected_Margin'] = final_df['Net_Form_Diff']
 
     # 2. Calculate Performance vs Expectation (Actual - Expected)
     final_df['Actual_Margin'] = final_df['HOME_PTS'] - final_df['AWAY_PTS']
@@ -348,20 +366,12 @@ def create_model_data(game_df, combined_stats):
     # 5. Final ATS_Streak_Diff feature (replaces Win_Streak_Diff)
     final_df['ATS_Streak_Diff'] = final_df['HOME_ATS_STREAK'].fillna(2.5) - final_df['AWAY_ATS_STREAK'].fillna(2.5)
     # NEW: Features for Totals Model
-    final_df['Pace_Proj'] = (final_df['HOME_AVG_PACE'] + final_df['AWAY_AVG_PACE']) / 2
-    final_df['Off_Eff_Proj'] = final_df['HOME_AVG_OFF_RTG'] + final_df['AWAY_AVG_OFF_RTG']
-    final_df['Combined_PTS'] = final_df['HOME_AVG_PTS'] + final_df['AWAY_AVG_PTS']
-    final_df['Pace_STD_Combined'] = final_df['HOME_PACE_STD'] + final_df['AWAY_PACE_STD']
-    final_df['Combined_Def_RTG'] = final_df['HOME_AVG_DEF_RTG'] + final_df['AWAY_AVG_DEF_RTG']
+    # 5. Totals Model Features (Improved)
+    final_df['Pace_Proj'] = final_df['HOME_EMA_PACE'] if 'HOME_EMA_PACE' in final_df.columns else 100
+    final_df['Total_PTS_Proj'] = final_df['HOME_AVG_PTS'] + final_df['AWAY_AVG_PTS']
+    final_df['Pace_Volatility'] = final_df['HOME_PACE_STD'] + (final_df['AWAY_PACE_STD'] if 'AWAY_PACE_STD' in final_df.columns else 0)
 
-    # USER REQUESTED FEATURES FOR TOTALS MODEL
-    final_df['Combined_TOV'] = final_df['HOME_AVG_TOV'] + final_df['AWAY_AVG_TOV']  # High TOV → Chaos → Over
-    final_df['Combined_Rest_Days'] = final_df['HOME_REST'] + final_df['AWAY_REST']  # Continuous (0=both B2B, 6=both rested)
-    # FT Rate: FTA / FGA ratio - higher means more free throws = more scoring opportunities
-    final_df['Combined_FT_Rate'] = (final_df['HOME_AVG_FTA'] + final_df['AWAY_AVG_FTA']) / (final_df['HOME_AVG_FGA'] + final_df['AWAY_AVG_FGA'])
-    final_df['Pace_Clash'] = abs(final_df['HOME_AVG_PACE'] - final_df['AWAY_AVG_PACE'])  # Tempo mismatch
-
-    # Target
+    # Performance targets
     final_df['Home_Margin'] = final_df['HOME_PTS'] - final_df['AWAY_PTS']
     final_df['Total_Points'] = final_df['HOME_PTS'] + final_df['AWAY_PTS']
 
@@ -400,8 +410,8 @@ def fetch_nba_data():
     print(f"Processed {len(final_df)} games.")
 
     # Save
-    final_df.to_csv('data/processed/nba/nba_data.csv', index=False)
-    print("Saved to data/processed/nba/nba_data.csv")
+    final_df.to_csv('src/data/processed/nba/nba_data.csv', index=False)
+    print("Saved to src/data/processed/nba/nba_data.csv")
 
     # Extract Latest Stats for each team
     # We want the most recent rolling stats (AVG_OFF_RTG, etc.) before the next game.
@@ -418,54 +428,47 @@ def fetch_nba_data():
     latest_stats = {}
     teams = combined_stats['TEAM'].unique()
 
-    print("Calculating latest stats for current predictions...")
+    print("Calculating latest stats with EMA and Venue adjustments...")
     for team in teams:
         team_games = combined_stats[combined_stats['TEAM'] == team].sort_values('GAME_DATE')
-        if len(team_games) < 5: # Skip teams with very few games
+        if len(team_games) < 5:
             continue
 
-        # Get last 10 games
-        window_size = 10
-        last_window = team_games.tail(window_size)
+        # Global form (EMA)
+        latest_ema_off = team_games['OFF_RTG'].ewm(alpha=0.2).mean().iloc[-1]
+        latest_ema_def = team_games['DEF_RTG'].ewm(alpha=0.2).mean().iloc[-1]
 
-        # Core stats
-        avg_off_rtg = last_window['OFF_RTG'].mean()
-        avg_def_rtg = last_window['DEF_RTG'].mean()
-        avg_pace = last_window['PACE'].mean()
-        avg_tov = last_window['TOV'].mean()
-        avg_reb = last_window['REB'].mean()
+        # Venue-specific form
+        home_games = team_games[team_games['IS_HOME_SIDE'] == 1]
+        away_games = team_games[team_games['IS_HOME_SIDE'] == 0]
 
-        # NEW: Additional stats for 10-feature spread model
-        avg_efg = last_window['EFG'].mean() if 'EFG' in last_window.columns else 0.52
-        avg_oreb = last_window['OREB'].mean() if 'OREB' in last_window.columns else 10
-        avg_fta = last_window['FTA'].mean() if 'FTA' in last_window.columns else 20
-        avg_fga = last_window['FGA'].mean() if 'FGA' in last_window.columns else 85
-        off_rtg_std = last_window['OFF_RTG'].std() if len(last_window) > 1 else 8
-        pace_std = last_window['PACE'].std() if len(last_window) > 1 else 4
+        latest_home_off = home_games['OFF_RTG'].tail(5).mean() if not home_games.empty else latest_ema_off
+        latest_away_off = away_games['OFF_RTG'].tail(5).mean() if not away_games.empty else latest_ema_off
+        latest_home_def = home_games['DEF_RTG'].tail(5).mean() if not home_games.empty else latest_ema_def
+        latest_away_def = away_games['DEF_RTG'].tail(5).mean() if not away_games.empty else latest_ema_def
 
-        last_game_date = team_games.iloc[-1]['GAME_DATE']
+        # Cumulative season strength
+        latest_strength = team_games['OFF_RTG'].mean()
 
         latest_stats[team] = {
-            'AVG_OFF_RTG': avg_off_rtg,
-            'AVG_DEF_RTG': avg_def_rtg,
-            'AVG_PACE': avg_pace,
-            'AVG_TOV': avg_tov,
-            'AVG_REB': avg_reb,
-            'LAST_GAME_DATE': str(last_game_date.date()),
-            # NEW fields for spread model
-            'AVG_EFG': avg_efg,
-            'AVG_OREB': avg_oreb,
-            'AVG_FTA': avg_fta,
-            'AVG_FGA': avg_fga,
-            'OFF_RTG_STD': off_rtg_std,
-            'PACE_STD': pace_std,
-            'ATS_STREAK': 2.5  # Default neutral, would need historical data to calculate
+            'EMA_OFF_RTG': latest_ema_off,
+            'EMA_DEF_RTG': latest_ema_def,
+            'HOME_OFF_RTG': latest_home_off,
+            'AWAY_OFF_RTG': latest_away_off,
+            'HOME_DEF_RTG': latest_home_def,
+            'AWAY_DEF_RTG': latest_away_def,
+            'SEASON_STRENGTH': latest_strength,
+            'AVG_PTS': team_games['PTS'].tail(10).mean(),
+            'AVG_OPP_PTS': team_games['OPP_PTS'].tail(10).mean(),
+            'AVG_EFG': team_games['EFG'].tail(10).mean(),
+            'OFF_RTG_STD': team_games['OFF_RTG'].tail(10).std(),
+            'LAST_GAME_DATE': str(team_games.iloc[-1]['GAME_DATE'].date())
         }
 
     import json
-    with open('data/processed/nba/latest_nba_stats.json', 'w') as f:
+    with open('src/data/processed/nba/latest_nba_stats.json', 'w') as f:
         json.dump(latest_stats, f, indent=4)
-    print("Saved latest team stats to data/processed/nba/latest_nba_stats.json")
+    print("Saved latest team stats to src/data/processed/nba/latest_nba_stats.json")
 
 if __name__ == "__main__":
     fetch_nba_data()

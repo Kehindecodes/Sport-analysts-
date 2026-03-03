@@ -1,242 +1,242 @@
 {
     "ATL": {
-        "AVG_OFF_RTG": 114.43639487366855,
-        "AVG_DEF_RTG": 113.1806984156023,
-        "AVG_PACE": 102.26304,
-        "AVG_TOV": 14.2,
-        "AVG_REB": 42.4,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 116.78260487476939,
+        "AVG_DEF_RTG": 112.37373554597991,
+        "AVG_PACE": 100.43136000000001,
+        "AVG_TOV": 13.6,
+        "AVG_REB": 48.8,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "BKN": {
-        "AVG_OFF_RTG": 112.24191993759632,
-        "AVG_DEF_RTG": 115.8911928082362,
-        "AVG_PACE": 95.01696,
-        "AVG_TOV": 15.7,
-        "AVG_REB": 39.6,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 111.36288711020794,
+        "AVG_DEF_RTG": 122.81878354659361,
+        "AVG_PACE": 96.18624,
+        "AVG_TOV": 15.1,
+        "AVG_REB": 38.4,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "BOS": {
-        "AVG_OFF_RTG": 128.7547964867298,
-        "AVG_DEF_RTG": 117.00308259469243,
-        "AVG_PACE": 93.9648,
-        "AVG_TOV": 11.6,
-        "AVG_REB": 46.3,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 120.15811773913455,
+        "AVG_DEF_RTG": 108.08297434488254,
+        "AVG_PACE": 90.96383999999999,
+        "AVG_TOV": 13.0,
+        "AVG_REB": 50.7,
+        "LAST_GAME_DATE": "2026-03-02"
     },
     "CHA": {
-        "AVG_OFF_RTG": 124.1197157737324,
-        "AVG_DEF_RTG": 119.32517745923795,
-        "AVG_PACE": 95.11104,
-        "AVG_TOV": 15.0,
-        "AVG_REB": 46.0,
-        "LAST_GAME_DATE": "2026-01-08"
+        "AVG_OFF_RTG": 123.98858108581813,
+        "AVG_DEF_RTG": 114.1635296832965,
+        "AVG_PACE": 94.03008,
+        "AVG_TOV": 16.7,
+        "AVG_REB": 47.5,
+        "LAST_GAME_DATE": "2026-02-28"
     },
     "CHI": {
-        "AVG_OFF_RTG": 114.91211098587576,
-        "AVG_DEF_RTG": 120.33297306095338,
-        "AVG_PACE": 96.4896,
-        "AVG_TOV": 13.2,
-        "AVG_REB": 45.8,
-        "LAST_GAME_DATE": "2026-01-07"
+        "AVG_OFF_RTG": 108.43190607385282,
+        "AVG_DEF_RTG": 119.42045474593101,
+        "AVG_PACE": 100.37952,
+        "AVG_TOV": 18.9,
+        "AVG_REB": 41.2,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "CLE": {
-        "AVG_OFF_RTG": 121.5661497639223,
-        "AVG_DEF_RTG": 117.83138634566372,
-        "AVG_PACE": 100.09920000000001,
-        "AVG_TOV": 14.7,
-        "AVG_REB": 45.3,
-        "LAST_GAME_DATE": "2026-01-10"
+        "AVG_OFF_RTG": 122.36224980825048,
+        "AVG_DEF_RTG": 114.95516073558944,
+        "AVG_PACE": 96.68928,
+        "AVG_TOV": 14.5,
+        "AVG_REB": 43.4,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "DAL": {
-        "AVG_OFF_RTG": 111.80114251963778,
-        "AVG_DEF_RTG": 117.51487892164948,
-        "AVG_PACE": 94.64447999999999,
-        "AVG_TOV": 14.4,
-        "AVG_REB": 42.6,
-        "LAST_GAME_DATE": "2026-01-08"
+        "AVG_OFF_RTG": 113.45613247625514,
+        "AVG_DEF_RTG": 122.64920521771273,
+        "AVG_PACE": 100.77696,
+        "AVG_TOV": 14.2,
+        "AVG_REB": 42.3,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "DEN": {
-        "AVG_OFF_RTG": 120.09705323442113,
-        "AVG_DEF_RTG": 125.8008426005201,
-        "AVG_PACE": 97.81631999999999,
-        "AVG_TOV": 13.5,
-        "AVG_REB": 39.7,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 122.13368149318623,
+        "AVG_DEF_RTG": 115.28588339007715,
+        "AVG_PACE": 100.22015999999999,
+        "AVG_TOV": 14.9,
+        "AVG_REB": 46.9,
+        "LAST_GAME_DATE": "2026-03-02"
     },
     "DET": {
-        "AVG_OFF_RTG": 119.01217904732694,
-        "AVG_DEF_RTG": 109.44337027172045,
-        "AVG_PACE": 98.33088000000001,
-        "AVG_TOV": 15.8,
-        "AVG_REB": 44.2,
-        "LAST_GAME_DATE": "2026-01-07"
+        "AVG_OFF_RTG": 117.8052947087818,
+        "AVG_DEF_RTG": 107.4191197283046,
+        "AVG_PACE": 99.13343999999998,
+        "AVG_TOV": 14.6,
+        "AVG_REB": 49.2,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "GSW": {
-        "AVG_OFF_RTG": 123.05925895482002,
-        "AVG_DEF_RTG": 117.29104749053081,
-        "AVG_PACE": 97.85664,
-        "AVG_TOV": 13.8,
-        "AVG_REB": 42.5,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 115.2287483067822,
+        "AVG_DEF_RTG": 119.32289575264933,
+        "AVG_PACE": 96.22655999999999,
+        "AVG_TOV": 15.2,
+        "AVG_REB": 43.3,
+        "LAST_GAME_DATE": "2026-03-02"
     },
     "HOU": {
-        "AVG_OFF_RTG": 119.86806365337699,
-        "AVG_DEF_RTG": 115.43094906051431,
-        "AVG_PACE": 94.05311999999999,
-        "AVG_TOV": 14.6,
-        "AVG_REB": 49.8,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 118.57627972606318,
+        "AVG_DEF_RTG": 112.06339272974269,
+        "AVG_PACE": 94.49280000000002,
+        "AVG_TOV": 17.0,
+        "AVG_REB": 45.7,
+        "LAST_GAME_DATE": "2026-03-02"
     },
     "IND": {
-        "AVG_OFF_RTG": 113.06984409318015,
-        "AVG_DEF_RTG": 122.89711278956513,
-        "AVG_PACE": 99.71328000000001,
-        "AVG_TOV": 14.9,
-        "AVG_REB": 37.7,
-        "LAST_GAME_DATE": "2026-01-08"
+        "AVG_OFF_RTG": 112.30687149145339,
+        "AVG_DEF_RTG": 122.73212280293322,
+        "AVG_PACE": 101.16864,
+        "AVG_TOV": 16.0,
+        "AVG_REB": 40.0,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "LAC": {
-        "AVG_OFF_RTG": 126.93102718261079,
-        "AVG_DEF_RTG": 116.46549553790155,
-        "AVG_PACE": 91.58399999999997,
-        "AVG_TOV": 12.7,
-        "AVG_REB": 39.3,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 116.68592074328544,
+        "AVG_DEF_RTG": 112.46838183670488,
+        "AVG_PACE": 95.38368,
+        "AVG_TOV": 13.6,
+        "AVG_REB": 41.4,
+        "LAST_GAME_DATE": "2026-03-02"
     },
     "LAL": {
-        "AVG_OFF_RTG": 111.6967414593187,
-        "AVG_DEF_RTG": 118.21187826650382,
-        "AVG_PACE": 95.99231999999998,
-        "AVG_TOV": 15.7,
-        "AVG_REB": 40.1,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 118.84731441339537,
+        "AVG_DEF_RTG": 116.90163109373161,
+        "AVG_PACE": 95.75807999999999,
+        "AVG_TOV": 13.4,
+        "AVG_REB": 38.9,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "MEM": {
-        "AVG_OFF_RTG": 113.55809242524803,
-        "AVG_DEF_RTG": 116.01777935114046,
-        "AVG_PACE": 102.94271999999998,
-        "AVG_TOV": 17.0,
-        "AVG_REB": 46.4,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 117.24303235447856,
+        "AVG_DEF_RTG": 120.60173311669614,
+        "AVG_PACE": 100.47551999999999,
+        "AVG_TOV": 14.3,
+        "AVG_REB": 37.3,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "MIA": {
-        "AVG_OFF_RTG": 117.11824095164476,
-        "AVG_DEF_RTG": 116.42475121496003,
-        "AVG_PACE": 102.40511999999998,
-        "AVG_TOV": 14.8,
-        "AVG_REB": 45.8,
-        "LAST_GAME_DATE": "2026-01-06"
+        "AVG_OFF_RTG": 118.73185297862342,
+        "AVG_DEF_RTG": 112.40618184650039,
+        "AVG_PACE": 100.09535999999999,
+        "AVG_TOV": 13.4,
+        "AVG_REB": 51.2,
+        "LAST_GAME_DATE": "2026-02-28"
     },
     "MIL": {
-        "AVG_OFF_RTG": 117.38610853005864,
-        "AVG_DEF_RTG": 114.54752417905961,
-        "AVG_PACE": 95.31648,
-        "AVG_TOV": 14.4,
-        "AVG_REB": 43.7,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 113.2739210285489,
+        "AVG_DEF_RTG": 120.51269215345731,
+        "AVG_PACE": 95.25503999999998,
+        "AVG_TOV": 15.6,
+        "AVG_REB": 41.8,
+        "LAST_GAME_DATE": "2026-03-02"
     },
     "MIN": {
-        "AVG_OFF_RTG": 122.99092547094054,
-        "AVG_DEF_RTG": 117.01788755077453,
-        "AVG_PACE": 101.72543999999999,
-        "AVG_TOV": 13.1,
-        "AVG_REB": 45.4,
-        "LAST_GAME_DATE": "2026-01-10"
+        "AVG_OFF_RTG": 118.27782961538549,
+        "AVG_DEF_RTG": 115.86126843531568,
+        "AVG_PACE": 99.1584,
+        "AVG_TOV": 15.4,
+        "AVG_REB": 43.4,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "NOP": {
-        "AVG_OFF_RTG": 111.01223546947635,
-        "AVG_DEF_RTG": 120.48309200879456,
-        "AVG_PACE": 101.88288,
-        "AVG_TOV": 15.8,
-        "AVG_REB": 43.9,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 120.60929931053525,
+        "AVG_DEF_RTG": 119.2252096872995,
+        "AVG_PACE": 99.96672,
+        "AVG_TOV": 15.0,
+        "AVG_REB": 44.0,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "NYK": {
-        "AVG_OFF_RTG": 118.42108294645845,
-        "AVG_DEF_RTG": 123.59089810999356,
-        "AVG_PACE": 97.77408,
-        "AVG_TOV": 14.6,
-        "AVG_REB": 45.9,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 116.09294591746989,
+        "AVG_DEF_RTG": 109.81638929963317,
+        "AVG_PACE": 96.41471999999999,
+        "AVG_TOV": 12.9,
+        "AVG_REB": 43.7,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "OKC": {
-        "AVG_OFF_RTG": 119.29533664109235,
-        "AVG_DEF_RTG": 115.837570747562,
-        "AVG_PACE": 99.15456,
-        "AVG_TOV": 11.3,
-        "AVG_REB": 40.9,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 116.55363193553356,
+        "AVG_DEF_RTG": 110.44328878115842,
+        "AVG_PACE": 97.81056,
+        "AVG_TOV": 14.6,
+        "AVG_REB": 45.0,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "ORL": {
-        "AVG_OFF_RTG": 114.21840800476647,
-        "AVG_DEF_RTG": 117.04222034682068,
-        "AVG_PACE": 97.7952,
+        "AVG_OFF_RTG": 115.06920247011703,
+        "AVG_DEF_RTG": 109.81297504546635,
+        "AVG_PACE": 98.112,
         "AVG_TOV": 13.1,
-        "AVG_REB": 43.3,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_REB": 41.9,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "PHI": {
-        "AVG_OFF_RTG": 117.98901597163487,
-        "AVG_DEF_RTG": 115.2538967406791,
-        "AVG_PACE": 100.10304,
-        "AVG_TOV": 13.1,
-        "AVG_REB": 43.3,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 114.70119442704247,
+        "AVG_DEF_RTG": 119.8809464772052,
+        "AVG_PACE": 99.39455999999998,
+        "AVG_TOV": 13.6,
+        "AVG_REB": 41.1,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "PHX": {
-        "AVG_OFF_RTG": 120.92757484946314,
-        "AVG_DEF_RTG": 111.60256773983266,
-        "AVG_PACE": 96.09024,
-        "AVG_TOV": 14.2,
-        "AVG_REB": 46.7,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 111.3663876088978,
+        "AVG_DEF_RTG": 119.75034146053119,
+        "AVG_PACE": 93.12384,
+        "AVG_TOV": 12.8,
+        "AVG_REB": 44.1,
+        "LAST_GAME_DATE": "2026-02-26"
     },
     "POR": {
-        "AVG_OFF_RTG": 116.96591968357127,
-        "AVG_DEF_RTG": 116.36065795791099,
-        "AVG_PACE": 96.90432000000001,
-        "AVG_TOV": 15.4,
-        "AVG_REB": 45.7,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 113.13306067495242,
+        "AVG_DEF_RTG": 119.41300453778516,
+        "AVG_PACE": 100.0128,
+        "AVG_TOV": 18.3,
+        "AVG_REB": 45.0,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "SAC": {
-        "AVG_OFF_RTG": 109.1385489616134,
-        "AVG_DEF_RTG": 124.1819628903332,
-        "AVG_PACE": 91.92383999999998,
-        "AVG_TOV": 13.3,
-        "AVG_REB": 38.5,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 110.57469826830065,
+        "AVG_DEF_RTG": 126.33811851285584,
+        "AVG_PACE": 98.79936000000001,
+        "AVG_TOV": 13.9,
+        "AVG_REB": 44.5,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "SAS": {
-        "AVG_OFF_RTG": 117.9637067530861,
-        "AVG_DEF_RTG": 113.32921703101252,
-        "AVG_PACE": 99.15263999999999,
-        "AVG_TOV": 12.1,
-        "AVG_REB": 48.7,
-        "LAST_GAME_DATE": "2026-01-07"
+        "AVG_OFF_RTG": 122.54347915498631,
+        "AVG_DEF_RTG": 111.22007707595773,
+        "AVG_PACE": 100.63871999999999,
+        "AVG_TOV": 14.5,
+        "AVG_REB": 45.9,
+        "LAST_GAME_DATE": "2026-03-01"
     },
     "TOR": {
-        "AVG_OFF_RTG": 115.62035848914195,
-        "AVG_DEF_RTG": 113.33366475377537,
-        "AVG_PACE": 97.16928,
-        "AVG_TOV": 11.4,
-        "AVG_REB": 45.2,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 117.69003471663817,
+        "AVG_DEF_RTG": 112.12096459356476,
+        "AVG_PACE": 98.13503999999998,
+        "AVG_TOV": 13.5,
+        "AVG_REB": 41.7,
+        "LAST_GAME_DATE": "2026-02-28"
     },
     "UTA": {
-        "AVG_OFF_RTG": 118.29048020677376,
-        "AVG_DEF_RTG": 125.87355521194323,
-        "AVG_PACE": 100.67136,
-        "AVG_TOV": 15.1,
-        "AVG_REB": 42.9,
-        "LAST_GAME_DATE": "2026-01-08"
+        "AVG_OFF_RTG": 114.98554170622567,
+        "AVG_DEF_RTG": 118.88641779665213,
+        "AVG_PACE": 101.05536,
+        "AVG_TOV": 15.4,
+        "AVG_REB": 44.6,
+        "LAST_GAME_DATE": "2026-03-02"
     },
     "WAS": {
-        "AVG_OFF_RTG": 114.36793087239546,
-        "AVG_DEF_RTG": 119.08968544032265,
-        "AVG_PACE": 100.62528,
-        "AVG_TOV": 15.9,
-        "AVG_REB": 44.9,
-        "LAST_GAME_DATE": "2026-01-09"
+        "AVG_OFF_RTG": 111.60258960799058,
+        "AVG_DEF_RTG": 124.85923746445675,
+        "AVG_PACE": 100.60799999999999,
+        "AVG_TOV": 15.0,
+        "AVG_REB": 39.0,
+        "LAST_GAME_DATE": "2026-03-02"
     }
 }
