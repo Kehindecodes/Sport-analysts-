@@ -18,11 +18,11 @@ def run_script(script_name):
 def main():
     print("Starting full model retraining...")
 
-    # 1. Train Shot Prediction Model
-    run_script("model.py")
+    # 1. Train Shot Prediction Model - DISABLED due to missing player stats
+    # run_script("model.py")
 
-    # 2. Train Pass Prediction Model
-    run_script("train_pass_model.py")
+    # 2. Train Pass Prediction Model - DISABLED due to missing player stats
+    # run_script("train_pass_model.py")
 
     # 3. Train BTTS Model
     run_script("train_btts_model.py")

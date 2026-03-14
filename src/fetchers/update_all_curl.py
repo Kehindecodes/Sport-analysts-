@@ -23,7 +23,6 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(BASE_DIR, "data", "raw")
 
 LEAGUES = {
-    "ENG-Premier League": "ENG_Premier_League",
     "ESP-La Liga": "ESP_La_Liga",
     "FRA-Ligue 1": "FRA_Ligue_1",
     "GER-Bundesliga": "GER_Bundesliga",
@@ -114,7 +113,8 @@ def update_league(fbref, league_name, league_dir):
         logging.info(f"  {file_name}: last date = {last_date.date() if last_date else 'N/A'}")
 
         # Determine if we should skip team stats (but we might still want schedule)
-        skip_team_stats = last_date and last_date >= pd.Timestamp("2026-02-10")
+        # Removed hardcoded date skip to ensure full update
+        skip_team_stats = False
 
         if skip_team_stats:
             logging.info(f"  ⏭️ Team stats up to date ({last_date.date()}). Skipping fetch.")
@@ -160,6 +160,40 @@ def update_league(fbref, league_name, league_dir):
                 traceback.print_exc()
 
         time.sleep(1)
+
+    # --- Player Stats ---
+    player_path = os.path.join(output_dir, "player_summary_stats.csv")
+    logging.info(f"  Fetching player summary...")
+    try:
+        player_data = fbref.read_player_match_stats(stat_type="summary")
+        if not player_data.empty:
+            player_data = prepare_for_csv(player_data)
+            logging.info(f"  Fetched {len(player_data)} player rows")
+
+            # Filter by date
+            date_col = next((c for c in player_data.columns if c.lower() == 'date'), None)
+            if date_col:
+                player_data[date_col] = pd.to_datetime(player_data[date_col], errors='coerce')
+                player_data = player_data[player_data[date_col] < TODAY_CUTOFF]
+
+            last_player_date = get_last_date(player_path)
+            if last_player_date and date_col:
+                player_data = player_data[player_data[date_col] > last_player_date]
+                logging.info(f"  Filtered to {len(player_data)} new player rows (after {last_player_date.date()})")
+
+            if not player_data.empty:
+                if os.path.exists(player_path):
+                    existing = pd.read_csv(player_path, low_memory=False)
+                    combined = pd.concat([existing, player_data], ignore_index=True)
+                    combined.to_csv(player_path, index=False)
+                    logging.info(f"  ✅ Players updated (total: {len(combined)})")
+                else:
+                    player_data.to_csv(player_path, index=False)
+                    logging.info(f"  ✅ Created player summary with {len(player_data)} rows")
+            else:
+                logging.info("  No new player data")
+    except Exception as e:
+        logging.error(f"  ❌ Player stats: {e}")
 
     # --- Schedule ---
     schedule_path = os.path.join(output_dir, "schedule.csv")

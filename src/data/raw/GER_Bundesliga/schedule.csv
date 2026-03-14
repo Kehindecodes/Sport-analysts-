@@ -206,16 +206,16 @@ week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,re
 23,Sun,2026-02-22,19:30,Heidenheim,,3â3,,Stuttgart,15000,Voith-Arena,Sascha Stegemann,/en/matches/35871553/Heidenheim-Stuttgart-February-22-2026-Bundesliga,,35871553,GER-Bundesliga,2526,2026-02-22 Heidenheim-Stuttgart
 23,Sun,2026-02-22,17:30,St Pauli,,2â1,,Werder Bremen,29546,Millerntor-Stadion,SÃ¶ren Storks,/en/matches/651f6453/St-Pauli-Werder-Bremen-February-22-2026-Bundesliga,,651f6453,GER-Bundesliga,2526,2026-02-22 St Pauli-Werder Bremen
 24,Fri,2026-02-27,20:30,Augsburg,,2â0,,KÃ¶ln,30660,WWK Arena,Tobias Welz,/en/matches/d2700cf8/Augsburg-Koln-February-27-2026-Bundesliga,,d2700cf8,GER-Bundesliga,2526,2026-02-27 Augsburg-KÃ¶ln
-24,Sat,2026-02-28,18:30,Dortmund,,,,Bayern Munich,,Signal Iduna Park,,,,,GER-Bundesliga,2526,2026-02-28 Dortmund-Bayern Munich
-24,Sat,2026-02-28,15:30,Gladbach,,,,Union Berlin,,Stadion im Borussia-Park,,,,,GER-Bundesliga,2526,2026-02-28 Gladbach-Union Berlin
-24,Sat,2026-02-28,15:30,Hoffenheim,,,,St Pauli,,PreZero Arena,,,,,GER-Bundesliga,2526,2026-02-28 Hoffenheim-St Pauli
-24,Sat,2026-02-28,15:30,Leverkusen,,,,Mainz 05,,BayArena,,,,,GER-Bundesliga,2526,2026-02-28 Leverkusen-Mainz 05
-24,Sat,2026-02-28,15:30,Werder Bremen,,,,Heidenheim,,Weserstadion,,,,,GER-Bundesliga,2526,2026-02-28 Werder Bremen-Heidenheim
-24,Sun,2026-03-01,17:30,Eintracht Frankfurt,,,,Freiburg,,Deutsche Bank Park,,,,,GER-Bundesliga,2526,2026-03-01 Eintracht Frankfurt-Freiburg
-24,Sun,2026-03-01,19:30,Hamburger SV,,,,RB Leipzig,,Volksparkstadion,,,,,GER-Bundesliga,2526,2026-03-01 Hamburger SV-RB Leipzig
-24,Sun,2026-03-01,15:30,Stuttgart,,,,Wolfsburg,,MHPArena,,,,,GER-Bundesliga,2526,2026-03-01 Stuttgart-Wolfsburg
-17,Wed,2026-03-04,20:30,Hamburger SV,,,,Leverkusen,,Volksparkstadion,,,,,GER-Bundesliga,2526,2026-03-04 Hamburger SV-Leverkusen
-25,Fri,2026-03-06,20:30,Bayern Munich,,,,Gladbach,,Allianz Arena,,,,,GER-Bundesliga,2526,2026-03-06 Bayern Munich-Gladbach
+24,Sat,2026-02-28,18:30,Dortmund,,2â3,,Bayern Munich,81365,Signal Iduna Park,Sven Jablonski,/en/matches/6c019706/Der-Klassiker-Dortmund-Bayern-Munich-February-28-2026-Bundesliga,,6c019706,GER-Bundesliga,2526,2026-02-28 Dortmund-Bayern Munich
+24,Sat,2026-02-28,15:30,Gladbach,,1â0,,Union Berlin,52488,Stadion im Borussia-Park,Matthias JÃ¶llenbeck,/en/matches/cbd11b59/Monchengladbach-Union-Berlin-February-28-2026-Bundesliga,,cbd11b59,GER-Bundesliga,2526,2026-02-28 Gladbach-Union Berlin
+24,Sat,2026-02-28,15:30,Hoffenheim,,0â1,,St Pauli,27786,PreZero Arena,Deniz Aytekin,/en/matches/2bbbc519/Hoffenheim-St-Pauli-February-28-2026-Bundesliga,,2bbbc519,GER-Bundesliga,2526,2026-02-28 Hoffenheim-St Pauli
+24,Sat,2026-02-28,15:30,Leverkusen,,1â1,,Mainz 05,30210,BayArena,Tobias Stieler,/en/matches/1b5d1f9b/Leverkusen-Mainz-05-February-28-2026-Bundesliga,,1b5d1f9b,GER-Bundesliga,2526,2026-02-28 Leverkusen-Mainz 05
+24,Sat,2026-02-28,15:30,Werder Bremen,,2â0,,Heidenheim,40000,Weserstadion,Florian BadstÃ¼bner,/en/matches/87a8b203/Werder-Bremen-Heidenheim-February-28-2026-Bundesliga,,87a8b203,GER-Bundesliga,2526,2026-02-28 Werder Bremen-Heidenheim
+24,Sun,2026-03-01,17:30,Eintracht Frankfurt,,2â0,,Freiburg,59000,Deutsche Bank Park,Christian Dingert,/en/matches/46f9d386/Eintracht-Frankfurt-Freiburg-March-1-2026-Bundesliga,,46f9d386,GER-Bundesliga,2526,2026-03-01 Eintracht Frankfurt-Freiburg
+24,Sun,2026-03-01,19:30,Hamburger SV,,1â2,,RB Leipzig,57000,Volksparkstadion,Bastian Dankert,/en/matches/dd7f0052/Hamburger-SV-RB-Leipzig-March-1-2026-Bundesliga,,dd7f0052,GER-Bundesliga,2526,2026-03-01 Hamburger SV-RB Leipzig
+24,Sun,2026-03-01,15:30,Stuttgart,,4â0,,Wolfsburg,57500,MHPArena,Patrick Ittrich,/en/matches/128b47aa/Stuttgart-Wolfsburg-March-1-2026-Bundesliga,,128b47aa,GER-Bundesliga,2526,2026-03-01 Stuttgart-Wolfsburg
+17,Wed,2026-03-04,20:30,Hamburger SV,,0â1,,Leverkusen,57000,Volksparkstadion,SÃ¶ren Storks,/en/matches/06e9f9ba/Hamburger-SV-Leverkusen-March-4-2026-Bundesliga,,06e9f9ba,GER-Bundesliga,2526,2026-03-04 Hamburger SV-Leverkusen
+25,Fri,2026-03-06,20:30,Bayern Munich,,4â1,,Gladbach,,Allianz Arena,Robert SchrÃ¶der,/en/matches/ca3db0b6/Bayern-Munich-Monchengladbach-March-6-2026-Bundesliga,,ca3db0b6,GER-Bundesliga,2526,2026-03-06 Bayern Munich-Gladbach
 25,Sat,2026-03-07,15:30,Freiburg,,,,Leverkusen,,Europa-Park Stadion,,,,,GER-Bundesliga,2526,2026-03-07 Freiburg-Leverkusen
 25,Sat,2026-03-07,15:30,Heidenheim,,,,Hoffenheim,,Voith-Arena,,,,,GER-Bundesliga,2526,2026-03-07 Heidenheim-Hoffenheim
 25,Sat,2026-03-07,18:30,KÃ¶ln,,,,Dortmund,,RheinEnergieSTADION,,,,,GER-Bundesliga,2526,2026-03-07 KÃ¶ln-Dortmund
@@ -242,33 +242,33 @@ week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,re
 27,Sun,2026-03-22,19:30,Augsburg,,,,Stuttgart,,WWK Arena,,,,,GER-Bundesliga,2526,2026-03-22 Augsburg-Stuttgart
 27,Sun,2026-03-22,15:30,Mainz 05,,,,Eintracht Frankfurt,,Mewa Arena,,,,,GER-Bundesliga,2526,2026-03-22 Mainz 05-Eintracht Frankfurt
 27,Sun,2026-03-22,17:30,St Pauli,,,,Freiburg,,Millerntor-Stadion,,,,,GER-Bundesliga,2526,2026-03-22 St Pauli-Freiburg
-28,Sat,2026-04-04,,Eintracht Frankfurt,,,,KÃ¶ln,,Deutsche Bank Park,,,,,GER-Bundesliga,2526,2026-04-04 Eintracht Frankfurt-KÃ¶ln
-28,Sat,2026-04-04,,Freiburg,,,,Bayern Munich,,Europa-Park Stadion,,,,,GER-Bundesliga,2526,2026-04-04 Freiburg-Bayern Munich
-28,Sat,2026-04-04,,Gladbach,,,,Heidenheim,,Stadion im Borussia-Park,,,,,GER-Bundesliga,2526,2026-04-04 Gladbach-Heidenheim
-28,Sat,2026-04-04,,Hamburger SV,,,,Augsburg,,Volksparkstadion,,,,,GER-Bundesliga,2526,2026-04-04 Hamburger SV-Augsburg
-28,Sat,2026-04-04,,Hoffenheim,,,,Mainz 05,,PreZero Arena,,,,,GER-Bundesliga,2526,2026-04-04 Hoffenheim-Mainz 05
-28,Sat,2026-04-04,,Leverkusen,,,,Wolfsburg,,BayArena,,,,,GER-Bundesliga,2526,2026-04-04 Leverkusen-Wolfsburg
-28,Sat,2026-04-04,,Stuttgart,,,,Dortmund,,MHPArena,,,,,GER-Bundesliga,2526,2026-04-04 Stuttgart-Dortmund
-28,Sat,2026-04-04,,Union Berlin,,,,St Pauli,,Stadion An der Alten FÃ¶rsterei,,,,,GER-Bundesliga,2526,2026-04-04 Union Berlin-St Pauli
-28,Sat,2026-04-04,,Werder Bremen,,,,RB Leipzig,,Weserstadion,,,,,GER-Bundesliga,2526,2026-04-04 Werder Bremen-RB Leipzig
-29,Sat,2026-04-11,,Augsburg,,,,Hoffenheim,,WWK Arena,,,,,GER-Bundesliga,2526,2026-04-11 Augsburg-Hoffenheim
-29,Sat,2026-04-11,,Dortmund,,,,Leverkusen,,Signal Iduna Park,,,,,GER-Bundesliga,2526,2026-04-11 Dortmund-Leverkusen
-29,Sat,2026-04-11,,Heidenheim,,,,Union Berlin,,Voith-Arena,,,,,GER-Bundesliga,2526,2026-04-11 Heidenheim-Union Berlin
-29,Sat,2026-04-11,,KÃ¶ln,,,,Werder Bremen,,RheinEnergieSTADION,,,,,GER-Bundesliga,2526,2026-04-11 KÃ¶ln-Werder Bremen
-29,Sat,2026-04-11,,Mainz 05,,,,Freiburg,,Mewa Arena,,,,,GER-Bundesliga,2526,2026-04-11 Mainz 05-Freiburg
-29,Sat,2026-04-11,,RB Leipzig,,,,Gladbach,,Red Bull Arena,,,,,GER-Bundesliga,2526,2026-04-11 RB Leipzig-Gladbach
-29,Sat,2026-04-11,,St Pauli,,,,Bayern Munich,,Millerntor-Stadion,,,,,GER-Bundesliga,2526,2026-04-11 St Pauli-Bayern Munich
-29,Sat,2026-04-11,,Stuttgart,,,,Hamburger SV,,MHPArena,,,,,GER-Bundesliga,2526,2026-04-11 Stuttgart-Hamburger SV
-29,Sat,2026-04-11,,Wolfsburg,,,,Eintracht Frankfurt,,Volkswagen Arena,,,,,GER-Bundesliga,2526,2026-04-11 Wolfsburg-Eintracht Frankfurt
-30,Sat,2026-04-18,,Bayern Munich,,,,Stuttgart,,Allianz Arena,,,,,GER-Bundesliga,2526,2026-04-18 Bayern Munich-Stuttgart
-30,Sat,2026-04-18,,Eintracht Frankfurt,,,,RB Leipzig,,Deutsche Bank Park,,,,,GER-Bundesliga,2526,2026-04-18 Eintracht Frankfurt-RB Leipzig
-30,Sat,2026-04-18,,Freiburg,,,,Heidenheim,,Europa-Park Stadion,,,,,GER-Bundesliga,2526,2026-04-18 Freiburg-Heidenheim
-30,Sat,2026-04-18,,Gladbach,,,,Mainz 05,,Stadion im Borussia-Park,,,,,GER-Bundesliga,2526,2026-04-18 Gladbach-Mainz 05
-30,Sat,2026-04-18,,Hoffenheim,,,,Dortmund,,PreZero Arena,,,,,GER-Bundesliga,2526,2026-04-18 Hoffenheim-Dortmund
-30,Sat,2026-04-18,,Leverkusen,,,,Augsburg,,BayArena,,,,,GER-Bundesliga,2526,2026-04-18 Leverkusen-Augsburg
-30,Sat,2026-04-18,,St Pauli,,,,KÃ¶ln,,Millerntor-Stadion,,,,,GER-Bundesliga,2526,2026-04-18 St Pauli-KÃ¶ln
-30,Sat,2026-04-18,,Union Berlin,,,,Wolfsburg,,Stadion An der Alten FÃ¶rsterei,,,,,GER-Bundesliga,2526,2026-04-18 Union Berlin-Wolfsburg
-30,Sat,2026-04-18,,Werder Bremen,,,,Hamburger SV,,Weserstadion,,,,,GER-Bundesliga,2526,2026-04-18 Werder Bremen-Hamburger SV
+28,Sat,2026-04-04,15:30 (14:30),Freiburg,,,,Bayern Munich,,Europa-Park Stadion,,,,,GER-Bundesliga,2526,2026-04-04 Freiburg-Bayern Munich
+28,Sat,2026-04-04,15:30 (14:30),Gladbach,,,,Heidenheim,,Stadion im Borussia-Park,,,,,GER-Bundesliga,2526,2026-04-04 Gladbach-Heidenheim
+28,Sat,2026-04-04,15:30 (14:30),Hamburger SV,,,,Augsburg,,Volksparkstadion,,,,,GER-Bundesliga,2526,2026-04-04 Hamburger SV-Augsburg
+28,Sat,2026-04-04,15:30 (14:30),Hoffenheim,,,,Mainz 05,,PreZero Arena,,,,,GER-Bundesliga,2526,2026-04-04 Hoffenheim-Mainz 05
+28,Sat,2026-04-04,15:30 (14:30),Leverkusen,,,,Wolfsburg,,BayArena,,,,,GER-Bundesliga,2526,2026-04-04 Leverkusen-Wolfsburg
+28,Sat,2026-04-04,18:30 (17:30),Stuttgart,,,,Dortmund,,MHPArena,,,,,GER-Bundesliga,2526,2026-04-04 Stuttgart-Dortmund
+28,Sat,2026-04-04,15:30 (14:30),Werder Bremen,,,,RB Leipzig,,Weserstadion,,,,,GER-Bundesliga,2526,2026-04-04 Werder Bremen-RB Leipzig
+28,Sun,2026-04-05,17:30 (16:30),Eintracht Frankfurt,,,,KÃ¶ln,,Deutsche Bank Park,,,,,GER-Bundesliga,2526,2026-04-05 Eintracht Frankfurt-KÃ¶ln
+28,Sun,2026-04-05,15:30 (14:30),Union Berlin,,,,St Pauli,,Stadion An der Alten FÃ¶rsterei,,,,,GER-Bundesliga,2526,2026-04-05 Union Berlin-St Pauli
+29,Fri,2026-04-10,20:30 (19:30),Augsburg,,,,Hoffenheim,,WWK Arena,,,,,GER-Bundesliga,2526,2026-04-10 Augsburg-Hoffenheim
+29,Sat,2026-04-11,15:30 (14:30),Dortmund,,,,Leverkusen,,Signal Iduna Park,,,,,GER-Bundesliga,2526,2026-04-11 Dortmund-Leverkusen
+29,Sat,2026-04-11,15:30 (14:30),Heidenheim,,,,Union Berlin,,Voith-Arena,,,,,GER-Bundesliga,2526,2026-04-11 Heidenheim-Union Berlin
+29,Sat,2026-04-11,15:30 (14:30),RB Leipzig,,,,Gladbach,,Red Bull Arena,,,,,GER-Bundesliga,2526,2026-04-11 RB Leipzig-Gladbach
+29,Sat,2026-04-11,18:30 (17:30),St Pauli,,,,Bayern Munich,,Millerntor-Stadion,,,,,GER-Bundesliga,2526,2026-04-11 St Pauli-Bayern Munich
+29,Sat,2026-04-11,15:30 (14:30),Wolfsburg,,,,Eintracht Frankfurt,,Volkswagen Arena,,,,,GER-Bundesliga,2526,2026-04-11 Wolfsburg-Eintracht Frankfurt
+29,Sun,2026-04-12,15:30 (14:30),KÃ¶ln,,,,Werder Bremen,,RheinEnergieSTADION,,,,,GER-Bundesliga,2526,2026-04-12 KÃ¶ln-Werder Bremen
+29,Sun,2026-04-12,19:30 (18:30),Mainz 05,,,,Freiburg,,Mewa Arena,,,,,GER-Bundesliga,2526,2026-04-12 Mainz 05-Freiburg
+29,Sun,2026-04-12,17:30 (16:30),Stuttgart,,,,Hamburger SV,,MHPArena,,,,,GER-Bundesliga,2526,2026-04-12 Stuttgart-Hamburger SV
+30,Fri,2026-04-17,20:30 (19:30),St Pauli,,,,KÃ¶ln,,Millerntor-Stadion,,,,,GER-Bundesliga,2526,2026-04-17 St Pauli-KÃ¶ln
+30,Sat,2026-04-18,18:30 (17:30),Eintracht Frankfurt,,,,RB Leipzig,,Deutsche Bank Park,,,,,GER-Bundesliga,2526,2026-04-18 Eintracht Frankfurt-RB Leipzig
+30,Sat,2026-04-18,15:30 (14:30),Hoffenheim,,,,Dortmund,,PreZero Arena,,,,,GER-Bundesliga,2526,2026-04-18 Hoffenheim-Dortmund
+30,Sat,2026-04-18,15:30 (14:30),Leverkusen,,,,Augsburg,,BayArena,,,,,GER-Bundesliga,2526,2026-04-18 Leverkusen-Augsburg
+30,Sat,2026-04-18,15:30 (14:30),Union Berlin,,,,Wolfsburg,,Stadion An der Alten FÃ¶rsterei,,,,,GER-Bundesliga,2526,2026-04-18 Union Berlin-Wolfsburg
+30,Sat,2026-04-18,15:30 (14:30),Werder Bremen,,,,Hamburger SV,,Weserstadion,,,,,GER-Bundesliga,2526,2026-04-18 Werder Bremen-Hamburger SV
+30,Sun,2026-04-19,17:30 (16:30),Bayern Munich,,,,Stuttgart,,Allianz Arena,,,,,GER-Bundesliga,2526,2026-04-19 Bayern Munich-Stuttgart
+30,Sun,2026-04-19,15:30 (14:30),Freiburg,,,,Heidenheim,,Europa-Park Stadion,,,,,GER-Bundesliga,2526,2026-04-19 Freiburg-Heidenheim
+30,Sun,2026-04-19,19:30 (18:30),Gladbach,,,,Mainz 05,,Stadion im Borussia-Park,,,,,GER-Bundesliga,2526,2026-04-19 Gladbach-Mainz 05
 31,Sat,2026-04-25,,Augsburg,,,,Eintracht Frankfurt,,WWK Arena,,,,,GER-Bundesliga,2526,2026-04-25 Augsburg-Eintracht Frankfurt
 31,Sat,2026-04-25,,Dortmund,,,,Freiburg,,Signal Iduna Park,,,,,GER-Bundesliga,2526,2026-04-25 Dortmund-Freiburg
 31,Sat,2026-04-25,,Hamburger SV,,,,Hoffenheim,,Volksparkstadion,,,,,GER-Bundesliga,2526,2026-04-25 Hamburger SV-Hoffenheim

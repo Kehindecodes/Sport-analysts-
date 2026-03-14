@@ -160,383 +160,383 @@ week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,re
 20:45,Pisa,1970-01-01 00:00:00.000000000,0–2,1.7,Juventus,12640.0,Arena Garibaldi - Stadio Romeo Anconetan...,Fabio Maresca,/en/matches/606743fc/Pisa-Juventus-December-27-2025-Serie-A,,606743fc,,,,,,
 15:00,Torino,1970-01-01 00:00:00.000000001,1–2,0.7,Cagliari,,Stadio Olimpico Grande Torino,Daniele Doveri,/en/matches/23f8156a/Torino-Cagliari-December-27-2025-Serie-A,,23f8156a,,,,,,
 18:00,Udinese,1970-01-01 00:00:00.000000000,1–1,0.4,Lazio,,Bluenergy Stadium,Andrea Colombo,/en/matches/02faa96e/Udinese-Lazio-December-27-2025-Serie-A,,02faa96e,,,,,,
-1,Sat,2025-08-23 00:00:00.000000000,18:30 (17:30),Genoa,,0â0,,Lecce,32576,Stadio Comunale Luigi Ferraris,Davide Massa,/en/matches/87b7c76e/Genoa-Lecce-August-23-2025-Serie-A,,87b7c76e,ITA-Serie A,2526,2025-08-23 Genoa-Lecce
-1,Sat,2025-08-23 00:00:00.000000000,20:45 (19:45),Milan,,1â2,,Cremonese,75011,Stadio Giuseppe Meazza,Giuseppe Collu,/en/matches/f12e0a33/Milan-Cremonese-August-23-2025-Serie-A,,f12e0a33,ITA-Serie A,2526,2025-08-23 Milan-Cremonese
-1,Sat,2025-08-23 00:00:00.000000000,20:45 (19:45),Roma,,1â0,,Bologna,63681,Stadio Olimpico,Luca Zufferli,/en/matches/1d23e909/Roma-Bologna-August-23-2025-Serie-A,,1d23e909,ITA-Serie A,2526,2025-08-23 Roma-Bologna
-1,Sat,2025-08-23 00:00:00.000000000,18:30 (17:30),Sassuolo,,0â2,,Napoli,19106,Mapei Stadium - CittÃ del Tricolore,Giovanni Ayroldi,/en/matches/07e76b58/Sassuolo-Napoli-August-23-2025-Serie-A,,07e76b58,ITA-Serie A,2526,2025-08-23 Sassuolo-Napoli
-1,Sun,2025-08-24 00:00:00.000000000,20:45 (19:45),Atalanta,,1â1,,Pisa,22235,New Balance Arena,Alberto Arena,/en/matches/3f9d236d/Atalanta-Pisa-August-24-2025-Serie-A,,3f9d236d,ITA-Serie A,2526,2025-08-24 Atalanta-Pisa
-1,Sun,2025-08-24 00:00:00.000000000,18:30 (17:30),Cagliari,,1â1,,Fiorentina,15723,Unipol Domus,Simone Sozza,/en/matches/87bdf9a2/Cagliari-Fiorentina-August-24-2025-Serie-A,,87bdf9a2,ITA-Serie A,2526,2025-08-24 Cagliari-Fiorentina
-1,Sun,2025-08-24 00:00:00.000000000,18:30 (17:30),Como,,2â0,,Lazio,12055,Stadio Giuseppe Sinigaglia,Gianluca Manganiello,/en/matches/7d1f5f92/Como-Lazio-August-24-2025-Serie-A,,7d1f5f92,ITA-Serie A,2526,2025-08-24 Como-Lazio
-1,Sun,2025-08-24 00:00:00.000000000,20:45 (19:45),Juventus,,2â0,,Parma,41251,Allianz Stadium,Matteo Marcenaro,/en/matches/c81450f5/Juventus-Parma-August-24-2025-Serie-A,,c81450f5,ITA-Serie A,2526,2025-08-24 Juventus-Parma
-1,Mon,2025-08-25 00:00:00.000000000,20:45 (19:45),Inter,,5â0,,Torino,72332,Stadio Giuseppe Meazza,Federico La Penna,/en/matches/e31fc71f/Internazionale-Torino-August-25-2025-Serie-A,,e31fc71f,ITA-Serie A,2526,2025-08-25 Inter-Torino
-1,Mon,2025-08-25 00:00:00.000000000,18:30 (17:30),Udinese,,1â1,,Hellas Verona,20706,Bluenergy Stadium,Paride Tremolada,/en/matches/daabb1e7/Udinese-Hellas-Verona-August-25-2025-Serie-A,,daabb1e7,ITA-Serie A,2526,2025-08-25 Udinese-Hellas Verona
-2,Fri,2025-08-29 00:00:00.000000000,18:30 (17:30),Cremonese,,3â2,,Sassuolo,10300,Stadio Giovanni Zini,Marco Guida,/en/matches/a1a06adb/Cremonese-Sassuolo-August-29-2025-Serie-A,,a1a06adb,ITA-Serie A,2526,2025-08-29 Cremonese-Sassuolo
-2,Fri,2025-08-29 00:00:00.000000000,20:45 (19:45),Lecce,,0â2,,Milan,28227,Stadio Comunale Ettore Giardiniero,Livio Marinelli,/en/matches/52bcfb92/Lecce-Milan-August-29-2025-Serie-A,,52bcfb92,ITA-Serie A,2526,2025-08-29 Lecce-Milan
-2,Sat,2025-08-30 00:00:00.000000000,18:30 (17:30),Bologna,,1â0,,Como,28369,Stadio Renato Dall'Ara,Daniele Doveri,/en/matches/3915059e/Bologna-Como-August-30-2025-Serie-A,,3915059e,ITA-Serie A,2526,2025-08-30 Bologna-Como
-2,Sat,2025-08-30 00:00:00.000000000,20:45 (19:45),Napoli,,1â0,,Cagliari,50497,Stadio Diego Armando Maradona,Kevin Bonacina,/en/matches/3b406c14/Napoli-Cagliari-August-30-2025-Serie-A,,3b406c14,ITA-Serie A,2526,2025-08-30 Napoli-Cagliari
-2,Sat,2025-08-30 00:00:00.000000000,18:30 (17:30),Parma,,1â1,,Atalanta,17212,Stadio Ennio Tardini,Maurizio Mariani,/en/matches/f480af1b/Parma-Atalanta-August-30-2025-Serie-A,,f480af1b,ITA-Serie A,2526,2025-08-30 Parma-Atalanta
-2,Sat,2025-08-30 00:00:00.000000000,20:45 (19:45),Pisa,,0â1,,Roma,11554,Arena Garibaldi - Stadio Romeo Anconetan...,Giuseppe Collu,/en/matches/320ed988/Pisa-Roma-August-30-2025-Serie-A,,320ed988,ITA-Serie A,2526,2025-08-30 Pisa-Roma
-2,Sun,2025-08-31 00:00:00.000000000,18:30 (17:30),Genoa,,0â1,,Juventus,33522,Stadio Comunale Luigi Ferraris,Daniele Chiffi,/en/matches/c32d8523/Genoa-Juventus-August-31-2025-Serie-A,,c32d8523,ITA-Serie A,2526,2025-08-31 Genoa-Juventus
-2,Sun,2025-08-31 00:00:00.000000000,20:45 (19:45),Inter,,1â2,,Udinese,70796,Stadio Giuseppe Meazza,Matteo Marchetti,/en/matches/b75698d3/Internazionale-Udinese-August-31-2025-Serie-A,,b75698d3,ITA-Serie A,2526,2025-08-31 Inter-Udinese
-2,Sun,2025-08-31 00:00:00.000000000,20:45 (19:45),Lazio,,4â0,,Hellas Verona,43603,Stadio Olimpico,Valerio Crezzini,/en/matches/69e1ae6c/Lazio-Hellas-Verona-August-31-2025-Serie-A,,69e1ae6c,ITA-Serie A,2526,2025-08-31 Lazio-Hellas Verona
-2,Sun,2025-08-31 00:00:00.000000000,18:30 (17:30),Torino,,0â0,,Fiorentina,20127,Stadio Olimpico Grande Torino,Rosario Abisso,/en/matches/783774f4/Torino-Fiorentina-August-31-2025-Serie-A,,783774f4,ITA-Serie A,2526,2025-08-31 Torino-Fiorentina
-3,Sat,2025-09-13 00:00:00.000000000,15:00 (14:00),Cagliari,,2â0,,Parma,16078,Unipol Domus,Francesco Fourneau,/en/matches/5fc86d3a/Cagliari-Parma-September-13-2025-Serie-A,,5fc86d3a,ITA-Serie A,2526,2025-09-13 Cagliari-Parma
-3,Sat,2025-09-13 00:00:00.000000000,20:45 (19:45),Fiorentina,,1â3,,Napoli,21579,Stadio Artemio Franchi,Luca Zufferli,/en/matches/4ce66016/Fiorentina-Napoli-September-13-2025-Serie-A,,4ce66016,ITA-Serie A,2526,2025-09-13 Fiorentina-Napoli
-3,Sat,2025-09-13 00:00:00.000000000,18:00 (17:00),Juventus,,4â3,,Inter,41664,Allianz Stadium,Andrea Colombo,/en/matches/078df490/Derby-dItalia-Juventus-Internazionale-September-13-2025-Serie-A,,078df490,ITA-Serie A,2526,2025-09-13 Juventus-Inter
-3,Sun,2025-09-14 00:00:00.000000000,15:00 (14:00),Atalanta,,4â1,,Lecce,21261,New Balance Arena,Gianluca Manganiello,/en/matches/503f0f68/Atalanta-Lecce-September-14-2025-Serie-A,,503f0f68,ITA-Serie A,2526,2025-09-14 Atalanta-Lecce
-3,Sun,2025-09-14 00:00:00.000000000,20:45 (19:45),Milan,,1â0,,Bologna,69593,Stadio Giuseppe Meazza,Matteo Marcenaro,/en/matches/cc788bff/Milan-Bologna-September-14-2025-Serie-A,,cc788bff,ITA-Serie A,2526,2025-09-14 Milan-Bologna
-3,Sun,2025-09-14 00:00:00.000000000,15:00 (14:00),Pisa,,0â1,,Udinese,11126,Arena Garibaldi - Stadio Romeo Anconetan...,Davide Massa,/en/matches/1446d418/Pisa-Udinese-September-14-2025-Serie-A,,1446d418,ITA-Serie A,2526,2025-09-14 Pisa-Udinese
-3,Sun,2025-09-14 00:00:00.000000000,12:30 (11:30),Roma,,0â1,,Torino,62635,Stadio Olimpico,Giovanni Ayroldi,/en/matches/c55daa56/Roma-Torino-September-14-2025-Serie-A,,c55daa56,ITA-Serie A,2526,2025-09-14 Roma-Torino
-3,Sun,2025-09-14 00:00:00.000000000,18:00 (17:00),Sassuolo,,1â0,,Lazio,15016,Mapei Stadium - CittÃ del Tricolore,Paride Tremolada,/en/matches/0eaeb316/Sassuolo-Lazio-September-14-2025-Serie-A,,0eaeb316,ITA-Serie A,2526,2025-09-14 Sassuolo-Lazio
-3,Mon,2025-09-15 00:00:00.000000000,20:45 (19:45),Como,,1â1,,Genoa,11858,Stadio Giuseppe Sinigaglia,Marco Piccinini,/en/matches/a483a5a9/Como-Genoa-September-15-2025-Serie-A,,a483a5a9,ITA-Serie A,2526,2025-09-15 Como-Genoa
-3,Mon,2025-09-15 00:00:00.000000000,18:30 (17:30),Hellas Verona,,0â0,,Cremonese,21406,Stadio Marc'Antonio Bentegodi,Alberto Arena,/en/matches/af69bfa1/Hellas-Verona-Cremonese-September-15-2025-Serie-A,,af69bfa1,ITA-Serie A,2526,2025-09-15 Hellas Verona-Cremonese
-4,Fri,2025-09-19 00:00:00.000000000,20:45 (19:45),Lecce,,1â2,,Cagliari,26219,Stadio Comunale Ettore Giardiniero,Luca Zufferli,/en/matches/30bdd9a6/Lecce-Cagliari-September-19-2025-Serie-A,,30bdd9a6,ITA-Serie A,2526,2025-09-19 Lecce-Cagliari
-4,Sat,2025-09-20 00:00:00.000000000,15:00 (14:00),Bologna,,2â1,,Genoa,27976,Stadio Renato Dall'Ara,Giuseppe Collu,/en/matches/2db7ade4/Bologna-Genoa-September-20-2025-Serie-A,,2db7ade4,ITA-Serie A,2526,2025-09-20 Bologna-Genoa
-4,Sat,2025-09-20 00:00:00.000000000,18:00 (17:00),Hellas Verona,,1â1,,Juventus,27783,Stadio Marc'Antonio Bentegodi,Antonio Rapuano,/en/matches/7ffb9c39/Hellas-Verona-Juventus-September-20-2025-Serie-A,,7ffb9c39,ITA-Serie A,2526,2025-09-20 Hellas Verona-Juventus
-4,Sat,2025-09-20 00:00:00.000000000,20:45 (19:45),Udinese,,0â3,,Milan,24201,Bluenergy Stadium,Daniele Doveri,/en/matches/b0146cfe/Udinese-Milan-September-20-2025-Serie-A,,b0146cfe,ITA-Serie A,2526,2025-09-20 Udinese-Milan
-4,Sun,2025-09-21 00:00:00.000000000,15:00 (14:00),Cremonese,,0â0,,Parma,13548,Stadio Giovanni Zini,Federico La Penna,/en/matches/c8173faf/Cremonese-Parma-September-21-2025-Serie-A,,c8173faf,ITA-Serie A,2526,2025-09-21 Cremonese-Parma
-4,Sun,2025-09-21 00:00:00.000000000,18:00 (17:00),Fiorentina,,1â2,,Como,21158,Stadio Artemio Franchi,Kevin Bonacina,/en/matches/f504548c/Fiorentina-Como-September-21-2025-Serie-A,,f504548c,ITA-Serie A,2526,2025-09-21 Fiorentina-Como
-4,Sun,2025-09-21 00:00:00.000000000,20:45 (19:45),Inter,,2â1,,Sassuolo,68852,Stadio Giuseppe Meazza,Livio Marinelli,/en/matches/a11e9855/Internazionale-Sassuolo-September-21-2025-Serie-A,,a11e9855,ITA-Serie A,2526,2025-09-21 Inter-Sassuolo
-4,Sun,2025-09-21 00:00:00.000000000,12:30 (11:30),Lazio,,0â1,,Roma,61000,Stadio Olimpico,Simone Sozza,/en/matches/9bb3234c/Lazio-Roma-September-21-2025-Serie-A,,9bb3234c,ITA-Serie A,2526,2025-09-21 Lazio-Roma
-4,Sun,2025-09-21 00:00:00.000000000,15:00 (14:00),Torino,,0â3,,Atalanta,18259,Stadio Olimpico Grande Torino,Andrea Colombo,/en/matches/033d3773/Torino-Atalanta-September-21-2025-Serie-A,,033d3773,ITA-Serie A,2526,2025-09-21 Torino-Atalanta
-4,Mon,2025-09-22 00:00:00.000000000,20:45 (19:45),Napoli,,3â2,,Pisa,50312,Stadio Diego Armando Maradona,Valerio Crezzini,/en/matches/9c366f0d/Napoli-Pisa-September-22-2025-Serie-A,,9c366f0d,ITA-Serie A,2526,2025-09-22 Napoli-Pisa
-5,Sat,2025-09-27 00:00:00.000000000,20:45 (19:45),Cagliari,,0â2,,Inter,16282,Unipol Domus,Marco Piccinini,/en/matches/45413eb5/Cagliari-Internazionale-September-27-2025-Serie-A,,45413eb5,ITA-Serie A,2526,2025-09-27 Cagliari-Inter
-5,Sat,2025-09-27 00:00:00.000000000,15:00 (14:00),Como,,1â1,,Cremonese,10534,Stadio Giuseppe Sinigaglia,Marco Di Bello,/en/matches/53d0ff6b/Como-Cremonese-September-27-2025-Serie-A,,53d0ff6b,ITA-Serie A,2526,2025-09-27 Como-Cremonese
-5,Sat,2025-09-27 00:00:00.000000000,18:00 (17:00),Juventus,,1â1,,Atalanta,40893,Allianz Stadium,Simone Sozza,/en/matches/b08d79e5/Juventus-Atalanta-September-27-2025-Serie-A,,b08d79e5,ITA-Serie A,2526,2025-09-27 Juventus-Atalanta
-5,Sun,2025-09-28 00:00:00.000000000,18:00 (17:00),Lecce,,2â2,,Bologna,24548,Stadio Comunale Ettore Giardiniero,Francesco Fourneau,/en/matches/6a9877df/Lecce-Bologna-September-28-2025-Serie-A,,6a9877df,ITA-Serie A,2526,2025-09-28 Lecce-Bologna
-5,Sun,2025-09-28 00:00:00.000000000,20:45 (19:45),Milan,,2â1,,Napoli,73754,Stadio Giuseppe Meazza,Daniele Chiffi,/en/matches/57465d62/Milan-Napoli-September-28-2025-Serie-A,,57465d62,ITA-Serie A,2526,2025-09-28 Milan-Napoli
-5,Sun,2025-09-28 00:00:00.000000000,15:00 (14:00),Pisa,,0â0,,Fiorentina,11210,Arena Garibaldi - Stadio Romeo Anconetan...,Gianluca Manganiello,/en/matches/cbdbd24f/Pisa-Fiorentina-September-28-2025-Serie-A,,cbdbd24f,ITA-Serie A,2526,2025-09-28 Pisa-Fiorentina
-5,Sun,2025-09-28 00:00:00.000000000,15:00 (14:00),Roma,,2â0,,Hellas Verona,62334,Stadio Olimpico,Ermanno Feliciani,/en/matches/078aaaeb/Roma-Hellas-Verona-September-28-2025-Serie-A,,078aaaeb,ITA-Serie A,2526,2025-09-28 Roma-Hellas Verona
-5,Sun,2025-09-28 00:00:00.000000000,12:30 (11:30),Sassuolo,,3â1,,Udinese,11160,Mapei Stadium - CittÃ del Tricolore,Daniele Perenzoni,/en/matches/67e999eb/Sassuolo-Udinese-September-28-2025-Serie-A,,67e999eb,ITA-Serie A,2526,2025-09-28 Sassuolo-Udinese
-5,Mon,2025-09-29 00:00:00.000000000,20:45 (19:45),Genoa,,0â3,,Lazio,30824,Stadio Comunale Luigi Ferraris,Giovanni Ayroldi,/en/matches/5d6a80f9/Genoa-Lazio-September-29-2025-Serie-A,,5d6a80f9,ITA-Serie A,2526,2025-09-29 Genoa-Lazio
-5,Mon,2025-09-29 00:00:00.000000000,18:30 (17:30),Parma,,2â1,,Torino,17006,Stadio Ennio Tardini,Giuseppe Collu,/en/matches/0e5a5b81/Parma-Torino-September-29-2025-Serie-A,,0e5a5b81,ITA-Serie A,2526,2025-09-29 Parma-Torino
-6,Fri,2025-10-03 00:00:00.000000000,20:45 (19:45),Hellas Verona,,0â1,,Sassuolo,21963,Stadio Marc'Antonio Bentegodi,Francesco Fourneau,/en/matches/60eda0bf/Hellas-Verona-Sassuolo-October-3-2025-Serie-A,,60eda0bf,ITA-Serie A,2526,2025-10-03 Hellas Verona-Sassuolo
-6,Sat,2025-10-04 00:00:00.000000000,20:45 (19:45),Atalanta,,1â1,,Como,23042,New Balance Arena,Luca Zufferli,/en/matches/92c1aa5d/Atalanta-Como-October-4-2025-Serie-A,,92c1aa5d,ITA-Serie A,2526,2025-10-04 Atalanta-Como
-6,Sat,2025-10-04 00:00:00.000000000,18:00 (17:00),Inter,,4â1,,Cremonese,70750,Stadio Giuseppe Meazza,Ermanno Feliciani,/en/matches/ccebb38d/Internazionale-Cremonese-October-4-2025-Serie-A,,ccebb38d,ITA-Serie A,2526,2025-10-04 Inter-Cremonese
-6,Sat,2025-10-04 00:00:00.000000000,15:00 (14:00),Lazio,,3â3,,Torino,36000,Stadio Olimpico,Marco Piccinini,/en/matches/05baf688/Lazio-Torino-October-4-2025-Serie-A,,05baf688,ITA-Serie A,2526,2025-10-04 Lazio-Torino
-6,Sat,2025-10-04 00:00:00.000000000,15:00 (14:00),Parma,,0â1,,Lecce,19580,Stadio Ennio Tardini,Daniele Doveri,/en/matches/e57e2e5d/Parma-Lecce-October-4-2025-Serie-A,,e57e2e5d,ITA-Serie A,2526,2025-10-04 Parma-Lecce
-6,Sun,2025-10-05 00:00:00.000000000,15:00 (14:00),Bologna,,4â0,,Pisa,27972,Stadio Renato Dall'Ara,Rosario Abisso,/en/matches/314efeda/Bologna-Pisa-October-5-2025-Serie-A,,314efeda,ITA-Serie A,2526,2025-10-05 Bologna-Pisa
-6,Sun,2025-10-05 00:00:00.000000000,15:00 (14:00),Fiorentina,,1â2,,Roma,20548,Stadio Artemio Franchi,Andrea Colombo,/en/matches/a6a044a7/Fiorentina-Roma-October-5-2025-Serie-A,,a6a044a7,ITA-Serie A,2526,2025-10-05 Fiorentina-Roma
-6,Sun,2025-10-05 00:00:00.000000000,20:45 (19:45),Juventus,,0â0,,Milan,41328,Allianz Stadium,Marco Guida,/en/matches/e730a21b/Juventus-Milan-October-5-2025-Serie-A,,e730a21b,ITA-Serie A,2526,2025-10-05 Juventus-Milan
-6,Sun,2025-10-05 00:00:00.000000000,18:00 (17:00),Napoli,,2â1,,Genoa,50000,Stadio Diego Armando Maradona,Federico La Penna,/en/matches/ed7a3a22/Napoli-Genoa-October-5-2025-Serie-A,,ed7a3a22,ITA-Serie A,2526,2025-10-05 Napoli-Genoa
-6,Sun,2025-10-05 00:00:00.000000000,12:30 (11:30),Udinese,,1â1,,Cagliari,18159,Bluenergy Stadium,Alberto Arena,/en/matches/7a86db95/Udinese-Cagliari-October-5-2025-Serie-A,,7a86db95,ITA-Serie A,2526,2025-10-05 Udinese-Cagliari
-7,Sat,2025-10-18 00:00:00.000000000,15:00 (14:00),Lecce,,0â0,,Sassuolo,25307,Stadio Comunale Ettore Giardiniero,Valerio Crezzini,/en/matches/181b13ba/Lecce-Sassuolo-October-18-2025-Serie-A,,181b13ba,ITA-Serie A,2526,2025-10-18 Lecce-Sassuolo
-7,Sat,2025-10-18 00:00:00.000000000,15:00 (14:00),Pisa,,0â0,,Hellas Verona,11557,Arena Garibaldi - Stadio Romeo Anconetan...,Marco Guida,/en/matches/2a702242/Pisa-Hellas-Verona-October-18-2025-Serie-A,,2a702242,ITA-Serie A,2526,2025-10-18 Pisa-Hellas Verona
-7,Sat,2025-10-18 00:00:00.000000000,20:45 (19:45),Roma,,0â1,,Inter,65849,Stadio Olimpico,Davide Massa,/en/matches/4c6f281b/Roma-Internazionale-October-18-2025-Serie-A,,4c6f281b,ITA-Serie A,2526,2025-10-18 Roma-Inter
-7,Sat,2025-10-18 00:00:00.000000000,18:00 (17:00),Torino,,1â0,,Napoli,26802,Stadio Olimpico Grande Torino,Matteo Marcenaro,/en/matches/a4f462bf/Torino-Napoli-October-18-2025-Serie-A,,a4f462bf,ITA-Serie A,2526,2025-10-18 Torino-Napoli
-7,Sun,2025-10-19 00:00:00.000000000,18:00 (17:00),Atalanta,,0â0,,Lazio,22342,New Balance Arena,Giuseppe Collu,/en/matches/91028675/Atalanta-Lazio-October-19-2025-Serie-A,,91028675,ITA-Serie A,2526,2025-10-19 Atalanta-Lazio
-7,Sun,2025-10-19 00:00:00.000000000,15:00 (14:00),Cagliari,,0â2,,Bologna,16168,Unipol Domus,Matteo Marchetti,/en/matches/fc8bf90c/Cagliari-Bologna-October-19-2025-Serie-A,,fc8bf90c,ITA-Serie A,2526,2025-10-19 Cagliari-Bologna
-7,Sun,2025-10-19 00:00:00.000000000,12:30 (11:30),Como,,2â0,,Juventus,12039,Stadio Giuseppe Sinigaglia,Giovanni Ayroldi,/en/matches/0a3078e3/Como-Juventus-October-19-2025-Serie-A,,0a3078e3,ITA-Serie A,2526,2025-10-19 Como-Juventus
-7,Sun,2025-10-19 00:00:00.000000000,15:00 (14:00),Genoa,,0â0,,Parma,30636,Stadio Comunale Luigi Ferraris,Simone Sozza,/en/matches/c2eeb537/Genoa-Parma-October-19-2025-Serie-A,,c2eeb537,ITA-Serie A,2526,2025-10-19 Genoa-Parma
-7,Sun,2025-10-19 00:00:00.000000000,20:45 (19:45),Milan,,2â1,,Fiorentina,71475,Stadio Giuseppe Meazza,Livio Marinelli,/en/matches/8f89d740/Milan-Fiorentina-October-19-2025-Serie-A,,8f89d740,ITA-Serie A,2526,2025-10-19 Milan-Fiorentina
-7,Mon,2025-10-20 00:00:00.000000000,20:45 (19:45),Cremonese,,1â1,,Udinese,10860,Stadio Giovanni Zini,Michael Fabbri,/en/matches/28d35f76/Cremonese-Udinese-October-20-2025-Serie-A,,28d35f76,ITA-Serie A,2526,2025-10-20 Cremonese-Udinese
-8,Fri,2025-10-24 00:00:00.000000000,20:45 (19:45),Milan,,2â2,,Pisa,72615,Stadio Giuseppe Meazza,Luca Zufferli,/en/matches/2c3918d3/Milan-Pisa-October-24-2025-Serie-A,,2c3918d3,ITA-Serie A,2526,2025-10-24 Milan-Pisa
-8,Sat,2025-10-25 00:00:00.000000000,20:45 (19:45),Cremonese,,1â1,,Atalanta,11052,Stadio Giovanni Zini,Alberto Arena,/en/matches/fdcf0c36/Cremonese-Atalanta-October-25-2025-Serie-A,,fdcf0c36,ITA-Serie A,2526,2025-10-25 Cremonese-Atalanta
-8,Sat,2025-10-25 00:00:00.000000000,18:00 (17:00),Napoli,,3â1,,Inter,54200,Stadio Diego Armando Maradona,Maurizio Mariani,/en/matches/1e975b6e/Napoli-Internazionale-October-25-2025-Serie-A,,1e975b6e,ITA-Serie A,2526,2025-10-25 Napoli-Inter
-8,Sat,2025-10-25 00:00:00.000000000,15:00 (14:00),Parma,,0â0,,Como,18116,Stadio Ennio Tardini,Daniele Chiffi,/en/matches/b4f4cda0/Parma-Como-October-25-2025-Serie-A,,b4f4cda0,ITA-Serie A,2526,2025-10-25 Parma-Como
-8,Sat,2025-10-25 00:00:00.000000000,15:00 (14:00),Udinese,,3â2,,Lecce,21441,Bluenergy Stadium,Ermanno Feliciani,/en/matches/74672e61/Udinese-Lecce-October-25-2025-Serie-A,,74672e61,ITA-Serie A,2526,2025-10-25 Udinese-Lecce
-8,Sun,2025-10-26 00:00:00.000000000,18:00,Fiorentina,,2â2,,Bologna,19445,Stadio Artemio Franchi,Federico La Penna,/en/matches/f56ae8ca/Derby-dellAppennino-Fiorentina-Bologna-October-26-2025-Serie-A,,f56ae8ca,ITA-Serie A,2526,2025-10-26 Fiorentina-Bologna
-8,Sun,2025-10-26 00:00:00.000000000,15:00,Hellas Verona,,2â2,,Cagliari,24344,Stadio Marc'Antonio Bentegodi,Federico Dionisi,/en/matches/117df459/Hellas-Verona-Cagliari-October-26-2025-Serie-A,,117df459,ITA-Serie A,2526,2025-10-26 Hellas Verona-Cagliari
-8,Sun,2025-10-26 00:00:00.000000000,20:45,Lazio,,1â0,,Juventus,54000,Stadio Olimpico,Andrea Colombo,/en/matches/e2c30d84/Lazio-Juventus-October-26-2025-Serie-A,,e2c30d84,ITA-Serie A,2526,2025-10-26 Lazio-Juventus
-8,Sun,2025-10-26 00:00:00.000000000,15:00,Sassuolo,,0â1,,Roma,19674,Mapei Stadium - CittÃ del Tricolore,Gianluca Manganiello,/en/matches/c22f5ded/Sassuolo-Roma-October-26-2025-Serie-A,,c22f5ded,ITA-Serie A,2526,2025-10-26 Sassuolo-Roma
-8,Sun,2025-10-26 00:00:00.000000000,12:30,Torino,,2â1,,Genoa,23365,Stadio Olimpico Grande Torino,Kevin Bonacina,/en/matches/17b6db46/Torino-Genoa-October-26-2025-Serie-A,,17b6db46,ITA-Serie A,2526,2025-10-26 Torino-Genoa
-9,Tue,2025-10-28 00:00:00.000000000,20:45,Atalanta,,1â1,,Milan,23157,New Balance Arena,Daniele Doveri,/en/matches/2018e1c7/Atalanta-Milan-October-28-2025-Serie-A,,2018e1c7,ITA-Serie A,2526,2025-10-28 Atalanta-Milan
-9,Tue,2025-10-28 00:00:00.000000000,18:30,Lecce,,0â1,,Napoli,25569,Stadio Comunale Ettore Giardiniero,Giuseppe Collu,/en/matches/03883326/Lecce-Napoli-October-28-2025-Serie-A,,03883326,ITA-Serie A,2526,2025-10-28 Lecce-Napoli
-9,Wed,2025-10-29 00:00:00.000000000,20:45,Bologna,,0â0,,Torino,25691,Stadio Renato Dall'Ara,Giovanni Ayroldi,/en/matches/549ef1c4/Bologna-Torino-October-29-2025-Serie-A,,549ef1c4,ITA-Serie A,2526,2025-10-29 Bologna-Torino
-9,Wed,2025-10-29 00:00:00.000000000,18:30,Como,,3â1,,Hellas Verona,10167,Stadio Giuseppe Sinigaglia,Matteo Marcenaro,/en/matches/e5fb2641/Como-Hellas-Verona-October-29-2025-Serie-A,,e5fb2641,ITA-Serie A,2526,2025-10-29 Como-Hellas Verona
-9,Wed,2025-10-29 00:00:00.000000000,20:45,Genoa,,0â2,,Cremonese,30083,Stadio Comunale Luigi Ferraris,Rosario Abisso,/en/matches/c68595cb/Genoa-Cremonese-October-29-2025-Serie-A,,c68595cb,ITA-Serie A,2526,2025-10-29 Genoa-Cremonese
-9,Wed,2025-10-29 00:00:00.000000000,20:45,Inter,,3â0,,Fiorentina,71096,Stadio Giuseppe Meazza,Simone Sozza,/en/matches/a087caa6/Internazionale-Fiorentina-October-29-2025-Serie-A,,a087caa6,ITA-Serie A,2526,2025-10-29 Inter-Fiorentina
-9,Wed,2025-10-29 00:00:00.000000000,18:30,Juventus,,3â1,,Udinese,40034,Allianz Stadium,Marco Di Bello,/en/matches/97aaca72/Juventus-Udinese-October-29-2025-Serie-A,,97aaca72,ITA-Serie A,2526,2025-10-29 Juventus-Udinese
-9,Wed,2025-10-29 00:00:00.000000000,18:30,Roma,,2â1,,Parma,61043,Stadio Olimpico,Valerio Crezzini,/en/matches/1fec4552/Roma-Parma-October-29-2025-Serie-A,,1fec4552,ITA-Serie A,2526,2025-10-29 Roma-Parma
-9,Thu,2025-10-30 00:00:00.000000000,18:30,Cagliari,,1â2,,Sassuolo,15563,Unipol Domus,Luca Pairetto,/en/matches/6977986d/Cagliari-Sassuolo-October-30-2025-Serie-A,,6977986d,ITA-Serie A,2526,2025-10-30 Cagliari-Sassuolo
-9,Thu,2025-10-30 00:00:00.000000000,20:45,Pisa,,0â0,,Lazio,10101,Arena Garibaldi - Stadio Romeo Anconetan...,Davide Massa,/en/matches/a30341fc/Pisa-Lazio-October-30-2025-Serie-A,,a30341fc,ITA-Serie A,2526,2025-10-30 Pisa-Lazio
-10,Sat,2025-11-01 00:00:00.000000000,20:45,Cremonese,,1â2,,Juventus,14808,Stadio Giovanni Zini,Daniele Chiffi,/en/matches/4c499de2/Cremonese-Juventus-November-1-2025-Serie-A,,4c499de2,ITA-Serie A,2526,2025-11-01 Cremonese-Juventus
-10,Sat,2025-11-01 00:00:00.000000000,18:00,Napoli,,0â0,,Como,52000,Stadio Diego Armando Maradona,Luca Zufferli,/en/matches/fc09dacb/Napoli-Como-November-1-2025-Serie-A,,fc09dacb,ITA-Serie A,2526,2025-11-01 Napoli-Como
-10,Sat,2025-11-01 00:00:00.000000000,15:00,Udinese,,1â0,,Atalanta,20167,Bluenergy Stadium,Michael Fabbri,/en/matches/a0927a27/Udinese-Atalanta-November-1-2025-Serie-A,,a0927a27,ITA-Serie A,2526,2025-11-01 Udinese-Atalanta
-10,Sun,2025-11-02 00:00:00.000000000,15:00,Fiorentina,,0â1,,Lecce,18184,Stadio Artemio Franchi,Antonio Rapuano,/en/matches/5d7865bc/Fiorentina-Lecce-November-2-2025-Serie-A,,5d7865bc,ITA-Serie A,2526,2025-11-02 Fiorentina-Lecce
-10,Sun,2025-11-02 00:00:00.000000000,12:30,Hellas Verona,,1â2,,Inter,26696,Stadio Marc'Antonio Bentegodi,Daniele Doveri,/en/matches/66df4003/Hellas-Verona-Internazionale-November-2-2025-Serie-A,,66df4003,ITA-Serie A,2526,2025-11-02 Hellas Verona-Inter
-10,Sun,2025-11-02 00:00:00.000000000,20:45,Milan,,1â0,,Roma,75048,Stadio Giuseppe Meazza,Marco Guida,/en/matches/3e236205/Milan-Roma-November-2-2025-Serie-A,,3e236205,ITA-Serie A,2526,2025-11-02 Milan-Roma
-10,Sun,2025-11-02 00:00:00.000000000,18:00,Parma,,1â3,,Bologna,18672,Stadio Ennio Tardini,Kevin Bonacina,/en/matches/fb0da82e/Parma-Bologna-November-2-2025-Serie-A,,fb0da82e,ITA-Serie A,2526,2025-11-02 Parma-Bologna
-10,Sun,2025-11-02 00:00:00.000000000,15:00,Torino,,2â2,,Pisa,20034,Stadio Olimpico Grande Torino,Alberto Arena,/en/matches/237e2dfe/Torino-Pisa-November-2-2025-Serie-A,,237e2dfe,ITA-Serie A,2526,2025-11-02 Torino-Pisa
-10,Mon,2025-11-03 00:00:00.000000000,20:45,Lazio,,2â0,,Cagliari,35000,Stadio Olimpico,Juan Luca Sacchi,/en/matches/cb48c188/Lazio-Cagliari-November-3-2025-Serie-A,,cb48c188,ITA-Serie A,2526,2025-11-03 Lazio-Cagliari
-10,Mon,2025-11-03 00:00:00.000000000,18:30,Sassuolo,,1â2,,Genoa,26696,Mapei Stadium - CittÃ del Tricolore,Ermanno Feliciani,/en/matches/7bc7b76b/Sassuolo-Genoa-November-3-2025-Serie-A,,7bc7b76b,ITA-Serie A,2526,2025-11-03 Sassuolo-Genoa
-11,Fri,2025-11-07 00:00:00.000000000,20:45,Pisa,,1â0,,Cremonese,10728,Arena Garibaldi - Stadio Romeo Anconetan...,Matteo Marcenaro,/en/matches/8b8c12ba/Pisa-Cremonese-November-7-2025-Serie-A,,8b8c12ba,ITA-Serie A,2526,2025-11-07 Pisa-Cremonese
-11,Sat,2025-11-08 00:00:00.000000000,15:00,Como,,0â0,,Cagliari,11517,Stadio Giuseppe Sinigaglia,Ivan Pezzuto,/en/matches/78d4af3f/Como-Cagliari-November-8-2025-Serie-A,,78d4af3f,ITA-Serie A,2526,2025-11-08 Como-Cagliari
-11,Sat,2025-11-08 00:00:00.000000000,18:00,Juventus,,0â0,,Torino,41366,Allianz Stadium,Luca Zufferli,/en/matches/0d208329/Juventus-Torino-November-8-2025-Serie-A,,0d208329,ITA-Serie A,2526,2025-11-08 Juventus-Torino
-11,Sat,2025-11-08 00:00:00.000000000,15:00,Lecce,,0â0,,Hellas Verona,24678,Stadio Comunale Ettore Giardiniero,Rosario Abisso,/en/matches/39665a43/Lecce-Hellas-Verona-November-8-2025-Serie-A,,39665a43,ITA-Serie A,2526,2025-11-08 Lecce-Hellas Verona
-11,Sat,2025-11-08 00:00:00.000000000,20:45,Parma,,2â2,,Milan,22064,Stadio Ennio Tardini,Marco Di Bello,/en/matches/50c9822c/Parma-Milan-November-8-2025-Serie-A,,50c9822c,ITA-Serie A,2526,2025-11-08 Parma-Milan
-11,Sun,2025-11-09 00:00:00.000000000,12:30,Atalanta,,0â3,,Sassuolo,21933,New Balance Arena,Valerio Crezzini,/en/matches/54b07109/Atalanta-Sassuolo-November-9-2025-Serie-A,,54b07109,ITA-Serie A,2526,2025-11-09 Atalanta-Sassuolo
-11,Sun,2025-11-09 00:00:00.000000000,15:00,Bologna,,2â0,,Napoli,33174,Stadio Renato Dall'Ara,Daniele Chiffi,/en/matches/a127befd/Bologna-Napoli-November-9-2025-Serie-A,,a127befd,ITA-Serie A,2526,2025-11-09 Bologna-Napoli
-11,Sun,2025-11-09 00:00:00.000000000,15:00,Genoa,,2â2,,Fiorentina,31449,Stadio Comunale Luigi Ferraris,Marco Guida,/en/matches/287df745/Genoa-Fiorentina-November-9-2025-Serie-A,,287df745,ITA-Serie A,2526,2025-11-09 Genoa-Fiorentina
-11,Sun,2025-11-09 00:00:00.000000000,20:45,Inter,,2â0,,Lazio,71060,Stadio Giuseppe Meazza,Gianluca Manganiello,/en/matches/fe4ac3bc/Internazionale-Lazio-November-9-2025-Serie-A,,fe4ac3bc,ITA-Serie A,2526,2025-11-09 Inter-Lazio
-11,Sun,2025-11-09 00:00:00.000000000,18:00,Roma,,2â0,,Udinese,61684,Stadio Olimpico,Giuseppe Collu,/en/matches/4c0b25fe/Roma-Udinese-November-9-2025-Serie-A,,4c0b25fe,ITA-Serie A,2526,2025-11-09 Roma-Udinese
-12,Sat,2025-11-22 00:00:00.000000000,15:00,Cagliari,,3â3,,Genoa,15575,Unipol Domus,Federico La Penna,/en/matches/3f5f7b00/Cagliari-Genoa-November-22-2025-Serie-A,,3f5f7b00,ITA-Serie A,2526,2025-11-22 Cagliari-Genoa
-12,Sat,2025-11-22 00:00:00.000000000,18:00,Fiorentina,,1â1,,Juventus,22346,Stadio Artemio Franchi,Daniele Doveri,/en/matches/13b835d6/Fiorentina-Juventus-November-22-2025-Serie-A,,13b835d6,ITA-Serie A,2526,2025-11-22 Fiorentina-Juventus
-12,Sat,2025-11-22 00:00:00.000000000,20:45,Napoli,,3â1,,Atalanta,45000,Stadio Diego Armando Maradona,Marco Di Bello,/en/matches/665fced2/Napoli-Atalanta-November-22-2025-Serie-A,,665fced2,ITA-Serie A,2526,2025-11-22 Napoli-Atalanta
-12,Sat,2025-11-22 00:00:00.000000000,15:00,Udinese,,0â3,,Bologna,23756,Bluenergy Stadium,Juan Luca Sacchi,/en/matches/d5f11afb/Udinese-Bologna-November-22-2025-Serie-A,,d5f11afb,ITA-Serie A,2526,2025-11-22 Udinese-Bologna
-12,Sun,2025-11-23 00:00:00.000000000,15:00,Cremonese,,1â3,,Roma,14666,Stadio Giovanni Zini,Giovanni Ayroldi,/en/matches/3b3c9609/Cremonese-Roma-November-23-2025-Serie-A,,3b3c9609,ITA-Serie A,2526,2025-11-23 Cremonese-Roma
-12,Sun,2025-11-23 00:00:00.000000000,12:30,Hellas Verona,,1â2,,Parma,26266,Stadio Marc'Antonio Bentegodi,Luca Pairetto,/en/matches/52e9d094/Hellas-Verona-Parma-November-23-2025-Serie-A,,52e9d094,ITA-Serie A,2526,2025-11-23 Hellas Verona-Parma
-12,Sun,2025-11-23 00:00:00.000000000,20:45,Inter,,0â1,,Milan,75562,Stadio Giuseppe Meazza,Simone Sozza,/en/matches/feebb815/Derby-della-Madonnina-Internazionale-Milan-November-23-2025-Serie-A,,feebb815,ITA-Serie A,2526,2025-11-23 Inter-Milan
-12,Sun,2025-11-23 00:00:00.000000000,18:00,Lazio,,2â0,,Lecce,25000,Stadio Olimpico,Alberto Arena,/en/matches/00b49fb9/Lazio-Lecce-November-23-2025-Serie-A,,00b49fb9,ITA-Serie A,2526,2025-11-23 Lazio-Lecce
-12,Mon,2025-11-24 00:00:00.000000000,20:45,Sassuolo,,2â2,,Pisa,9343,Mapei Stadium - CittÃ del Tricolore,Davide Di Marco,/en/matches/38051b0b/Sassuolo-Pisa-November-24-2025-Serie-A,,38051b0b,ITA-Serie A,2526,2025-11-24 Sassuolo-Pisa
-12,Mon,2025-11-24 00:00:00.000000000,18:30,Torino,,1â5,,Como,22188,Stadio Olimpico Grande Torino,Kevin Bonacina,/en/matches/2feb34d6/Torino-Como-November-24-2025-Serie-A,,2feb34d6,ITA-Serie A,2526,2025-11-24 Torino-Como
-13,Fri,2025-11-28 00:00:00.000000000,20:45,Como,,2â0,,Sassuolo,10243,Stadio Giuseppe Sinigaglia,Matteo Marchetti,/en/matches/d845e989/Como-Sassuolo-November-28-2025-Serie-A,,d845e989,ITA-Serie A,2526,2025-11-28 Como-Sassuolo
-13,Sat,2025-11-29 00:00:00.000000000,15:00,Genoa,,2â1,,Hellas Verona,29916,Stadio Comunale Luigi Ferraris,Michael Fabbri,/en/matches/81cc9094/Genoa-Hellas-Verona-November-29-2025-Serie-A,,81cc9094,ITA-Serie A,2526,2025-11-29 Genoa-Hellas Verona
-13,Sat,2025-11-29 00:00:00.000000000,18:00,Juventus,,2â1,,Cagliari,39282,Allianz Stadium,Valerio Crezzini,/en/matches/daa085f7/Juventus-Cagliari-November-29-2025-Serie-A,,daa085f7,ITA-Serie A,2526,2025-11-29 Juventus-Cagliari
-13,Sat,2025-11-29 00:00:00.000000000,20:45,Milan,,1â0,,Lazio,73156,Stadio Giuseppe Meazza,Giuseppe Collu,/en/matches/b5584701/Milan-Lazio-November-29-2025-Serie-A,,b5584701,ITA-Serie A,2526,2025-11-29 Milan-Lazio
-13,Sat,2025-11-29 00:00:00.000000000,15:00,Parma,,0â2,,Udinese,17232,Stadio Ennio Tardini,Marco Piccinini,/en/matches/ed9302ea/Parma-Udinese-November-29-2025-Serie-A,,ed9302ea,ITA-Serie A,2526,2025-11-29 Parma-Udinese
-13,Sun,2025-11-30 00:00:00.000000000,18:00,Atalanta,,2â0,,Fiorentina,21591,New Balance Arena,Matteo Marcenaro,/en/matches/b14af55c/Atalanta-Fiorentina-November-30-2025-Serie-A,,b14af55c,ITA-Serie A,2526,2025-11-30 Atalanta-Fiorentina
-13,Sun,2025-11-30 00:00:00.000000000,12:30,Lecce,,2â1,,Torino,24776,Stadio Comunale Ettore Giardiniero,Maurizio Mariani,/en/matches/a711b721/Lecce-Torino-November-30-2025-Serie-A,,a711b721,ITA-Serie A,2526,2025-11-30 Lecce-Torino
-13,Sun,2025-11-30 00:00:00.000000000,15:00,Pisa,,0â2,,Inter,12542,Arena Garibaldi - Stadio Romeo Anconetan...,Marco Guida,/en/matches/5b99cf03/Pisa-Internazionale-November-30-2025-Serie-A,,5b99cf03,ITA-Serie A,2526,2025-11-30 Pisa-Inter
-13,Sun,2025-11-30 00:00:00.000000000,20:45,Roma,,0â1,,Napoli,63937,Stadio Olimpico,Davide Massa,/en/matches/1e841830/Derby-del-Sole-Roma-Napoli-November-30-2025-Serie-A,,1e841830,ITA-Serie A,2526,2025-11-30 Roma-Napoli
-13,Mon,2025-12-01 00:00:00.000000000,20:45,Bologna,,1â3,,Cremonese,25277,Stadio Renato Dall'Ara,Ermanno Feliciani,/en/matches/d9f75c93/Bologna-Cremonese-December-1-2025-Serie-A,,d9f75c93,ITA-Serie A,2526,2025-12-01 Bologna-Cremonese
-14,Sat,2025-12-06 00:00:00.000000000,20:45,Hellas Verona,,3â1,,Atalanta,20949,Stadio Marc'Antonio Bentegodi,Maurizio Mariani,/en/matches/486a1a8a/Hellas-Verona-Atalanta-December-6-2025-Serie-A,,486a1a8a,ITA-Serie A,2526,2025-12-06 Hellas Verona-Atalanta
-14,Sat,2025-12-06 00:00:00.000000000,18:00,Inter,,4â0,,Como,75022,Stadio Giuseppe Meazza,Marco Di Bello,/en/matches/aa9864d3/Internazionale-Como-December-6-2025-Serie-A,,aa9864d3,ITA-Serie A,2526,2025-12-06 Inter-Como
-14,Sat,2025-12-06 00:00:00.000000000,15:00,Sassuolo,,3â1,,Fiorentina,14285,Mapei Stadium - CittÃ del Tricolore,Luca Pairetto,/en/matches/b126a8b1/Sassuolo-Fiorentina-December-6-2025-Serie-A,,b126a8b1,ITA-Serie A,2526,2025-12-06 Sassuolo-Fiorentina
-14,Sun,2025-12-07 00:00:00.000000000,15:00,Cagliari,,1â0,,Roma,16255,Unipol Domus,Luca Zufferli,/en/matches/5209fca8/Cagliari-Roma-December-7-2025-Serie-A,,5209fca8,ITA-Serie A,2526,2025-12-07 Cagliari-Roma
-14,Sun,2025-12-07 00:00:00.000000000,12:30,Cremonese,,2â0,,Lecce,13276,Stadio Giovanni Zini,Giuseppe Mucera,/en/matches/7b3d302a/Cremonese-Lecce-December-7-2025-Serie-A,,7b3d302a,ITA-Serie A,2526,2025-12-07 Cremonese-Lecce
-14,Sun,2025-12-07 00:00:00.000000000,18:00,Lazio,,1â1,,Bologna,43325,Stadio Olimpico,Michael Fabbri,/en/matches/8e938dfe/Lazio-Bologna-December-7-2025-Serie-A,,8e938dfe,ITA-Serie A,2526,2025-12-07 Lazio-Bologna
-14,Sun,2025-12-07 00:00:00.000000000,20:45,Napoli,,2â1,,Juventus,53000,Stadio Diego Armando Maradona,Federico La Penna,/en/matches/e5906c49/Napoli-Juventus-December-7-2025-Serie-A,,e5906c49,ITA-Serie A,2526,2025-12-07 Napoli-Juventus
-14,Mon,2025-12-08 00:00:00.000000000,15:00,Pisa,,0â1,,Parma,11626,Arena Garibaldi - Stadio Romeo Anconetan...,Daniele Doveri,/en/matches/ffebf6ec/Pisa-Parma-December-8-2025-Serie-A,,ffebf6ec,ITA-Serie A,2526,2025-12-08 Pisa-Parma
-14,Mon,2025-12-08 00:00:00.000000000,20:45,Torino,,2â3,,Milan,25000,Stadio Olimpico Grande Torino,Daniele Chiffi,/en/matches/19a6d3a8/Torino-Milan-December-8-2025-Serie-A,,19a6d3a8,ITA-Serie A,2526,2025-12-08 Torino-Milan
-14,Mon,2025-12-08 00:00:00.000000000,18:00,Udinese,,1â2,,Genoa,23356,Bluenergy Stadium,Fabio Maresca,/en/matches/cbafce68/Udinese-Genoa-December-8-2025-Serie-A,,cbafce68,ITA-Serie A,2526,2025-12-08 Udinese-Genoa
-15,Fri,2025-12-12 00:00:00.000000000,20:45,Lecce,,1â0,,Pisa,24332,Stadio Comunale Ettore Giardiniero,Juan Luca Sacchi,/en/matches/60dd47e4/Lecce-Pisa-December-12-2025-Serie-A,,60dd47e4,ITA-Serie A,2526,2025-12-12 Lecce-Pisa
-15,Sat,2025-12-13 00:00:00.000000000,20:45,Atalanta,,2â1,,Cagliari,21695,New Balance Arena,Davide Di Marco,/en/matches/fb3babda/Atalanta-Cagliari-December-13-2025-Serie-A,,fb3babda,ITA-Serie A,2526,2025-12-13 Atalanta-Cagliari
-15,Sat,2025-12-13 00:00:00.000000000,18:00,Parma,,0â1,,Lazio,19893,Stadio Ennio Tardini,Matteo Marchetti,/en/matches/c4dc0911/Parma-Lazio-December-13-2025-Serie-A,,c4dc0911,ITA-Serie A,2526,2025-12-13 Parma-Lazio
-15,Sat,2025-12-13 00:00:00.000000000,15:00,Torino,,1â0,,Cremonese,18297,Stadio Olimpico Grande Torino,Livio Marinelli,/en/matches/3f06169e/Torino-Cremonese-December-13-2025-Serie-A,,3f06169e,ITA-Serie A,2526,2025-12-13 Torino-Cremonese
-15,Sun,2025-12-14 00:00:00.000000000,20:45,Bologna,,0â1,,Juventus,30000,Stadio Renato Dall'Ara,Davide Massa,/en/matches/f29b66d2/Bologna-Juventus-December-14-2025-Serie-A,,f29b66d2,ITA-Serie A,2526,2025-12-14 Bologna-Juventus
-15,Sun,2025-12-14 00:00:00.000000000,15:00,Fiorentina,,1â2,,Hellas Verona,20967,Stadio Artemio Franchi,Andrea Colombo,/en/matches/22608109/Fiorentina-Hellas-Verona-December-14-2025-Serie-A,,22608109,ITA-Serie A,2526,2025-12-14 Fiorentina-Hellas Verona
-15,Sun,2025-12-14 00:00:00.000000000,18:00,Genoa,,1â2,,Inter,30000,Stadio Comunale Luigi Ferraris,Daniele Doveri,/en/matches/9fdee884/Genoa-Internazionale-December-14-2025-Serie-A,,9fdee884,ITA-Serie A,2526,2025-12-14 Genoa-Inter
-15,Sun,2025-12-14 00:00:00.000000000,12:30,Milan,,2â2,,Sassuolo,73446,Stadio Giuseppe Meazza,Valerio Crezzini,/en/matches/9b8afc0b/Milan-Sassuolo-December-14-2025-Serie-A,,9b8afc0b,ITA-Serie A,2526,2025-12-14 Milan-Sassuolo
-15,Sun,2025-12-14 00:00:00.000000000,15:00,Udinese,,1â0,,Napoli,24502,Bluenergy Stadium,Simone Sozza,/en/matches/12842820/Udinese-Napoli-December-14-2025-Serie-A,,12842820,ITA-Serie A,2526,2025-12-14 Udinese-Napoli
-15,Mon,2025-12-15 00:00:00.000000000,20:45,Roma,,1â0,,Como,60207,Stadio Olimpico,Ermanno Feliciani,/en/matches/c58e9e49/Roma-Como-December-15-2025-Serie-A,,c58e9e49,ITA-Serie A,2526,2025-12-15 Roma-Como
-16,Sat,2025-12-20 00:00:00.000000000,20:45,Juventus,,2â1,,Roma,41602,Allianz Stadium,Simone Sozza,/en/matches/a155f4a0/Juventus-Roma-December-20-2025-Serie-A,,a155f4a0,ITA-Serie A,2526,2025-12-20 Juventus-Roma
-16,Sat,2025-12-20 00:00:00.000000000,18:00,Lazio,,0â0,,Cremonese,37000,Stadio Olimpico,Luca Pairetto,/en/matches/92579125/Lazio-Cremonese-December-20-2025-Serie-A,,92579125,ITA-Serie A,2526,2025-12-20 Lazio-Cremonese
-16,Sun,2025-12-21 00:00:00.000000000,12:30,Cagliari,,2â2,,Pisa,15880,Unipol Domus,Francesco Fourneau,/en/matches/f8280932/Cagliari-Pisa-December-21-2025-Serie-A,,f8280932,ITA-Serie A,2526,2025-12-21 Cagliari-Pisa
-16,Sun,2025-12-21 00:00:00.000000000,18:00,Fiorentina,,5â1,,Udinese,18405,Stadio Artemio Franchi,Maurizio Mariani,/en/matches/821321ff/Fiorentina-Udinese-December-21-2025-Serie-A,,821321ff,ITA-Serie A,2526,2025-12-21 Fiorentina-Udinese
-16,Sun,2025-12-21 00:00:00.000000000,20:45,Genoa,,0â1,,Atalanta,30460,Stadio Comunale Luigi Ferraris,Rosario Abisso,/en/matches/d4e9b5a6/Genoa-Atalanta-December-21-2025-Serie-A,,d4e9b5a6,ITA-Serie A,2526,2025-12-21 Genoa-Atalanta
-16,Sun,2025-12-21 00:00:00.000000000,15:00,Sassuolo,,0â1,,Torino,12371,Mapei Stadium - CittÃ del Tricolore,Andrea Calzavara,/en/matches/3f14a798/Sassuolo-Torino-December-21-2025-Serie-A,,3f14a798,ITA-Serie A,2526,2025-12-21 Sassuolo-Torino
-17,Sat,2025-12-27 00:00:00.000000000,15:00,Lecce,,0â3,,Como,28277,Stadio Comunale Ettore Giardiniero,Matteo Marchetti,/en/matches/bc7c2198/Lecce-Como-December-27-2025-Serie-A,,bc7c2198,ITA-Serie A,2526,2025-12-27 Lecce-Como
-17,Sat,2025-12-27 00:00:00.000000000,12:30,Parma,,1â0,,Fiorentina,20658,Stadio Ennio Tardini,Marco Guida,/en/matches/b6ae96f2/Parma-Fiorentina-December-27-2025-Serie-A,,b6ae96f2,ITA-Serie A,2526,2025-12-27 Parma-Fiorentina
-17,Sat,2025-12-27 00:00:00.000000000,20:45,Pisa,,0â2,,Juventus,12640,Arena Garibaldi - Stadio Romeo Anconetan...,Fabio Maresca,/en/matches/606743fc/Pisa-Juventus-December-27-2025-Serie-A,,606743fc,ITA-Serie A,2526,2025-12-27 Pisa-Juventus
-17,Sat,2025-12-27 00:00:00.000000000,15:00,Torino,,1â2,,Cagliari,23218,Stadio Olimpico Grande Torino,Daniele Doveri,/en/matches/23f8156a/Torino-Cagliari-December-27-2025-Serie-A,,23f8156a,ITA-Serie A,2526,2025-12-27 Torino-Cagliari
-17,Sat,2025-12-27 00:00:00.000000000,18:00,Udinese,,1â1,,Lazio,24460,Bluenergy Stadium,Andrea Colombo,/en/matches/02faa96e/Udinese-Lazio-December-27-2025-Serie-A,,02faa96e,ITA-Serie A,2526,2025-12-27 Udinese-Lazio
-17,Sun,2025-12-28 00:00:00.000000000,20:45,Atalanta,,0â1,,Inter,23243,New Balance Arena,Federico La Penna,/en/matches/8e0a5911/Atalanta-Internazionale-December-28-2025-Serie-A,,8e0a5911,ITA-Serie A,2526,2025-12-28 Atalanta-Inter
-17,Sun,2025-12-28 00:00:00.000000000,18:00,Bologna,,1â1,,Sassuolo,27832,Stadio Renato Dall'Ara,Juan Luca Sacchi,/en/matches/6603c875/Bologna-Sassuolo-December-28-2025-Serie-A,,6603c875,ITA-Serie A,2526,2025-12-28 Bologna-Sassuolo
-17,Sun,2025-12-28 00:00:00.000000000,15:00,Cremonese,,0â2,,Napoli,14236,Stadio Giovanni Zini,Maurizio Mariani,/en/matches/411b9095/Cremonese-Napoli-December-28-2025-Serie-A,,411b9095,ITA-Serie A,2526,2025-12-28 Cremonese-Napoli
-17,Sun,2025-12-28 00:00:00.000000000,12:30,Milan,,3â0,,Hellas Verona,74618,Stadio Giuseppe Meazza,Michael Fabbri,/en/matches/edd9c430/Milan-Hellas-Verona-December-28-2025-Serie-A,,edd9c430,ITA-Serie A,2526,2025-12-28 Milan-Hellas Verona
-17,Mon,2025-12-29 00:00:00.000000000,20:45,Roma,,3â1,,Genoa,67785,Stadio Olimpico,Marco Di Bello,/en/matches/20344285/Roma-Genoa-December-29-2025-Serie-A,,20344285,ITA-Serie A,2526,2025-12-29 Roma-Genoa
-18,Fri,2026-01-02 00:00:00.000000000,20:45,Cagliari,,0â1,,Milan,16412,Unipol Domus,Rosario Abisso,/en/matches/f8c42ab5/Cagliari-Milan-January-2-2026-Serie-A,,f8c42ab5,ITA-Serie A,2526,2026-01-02 Cagliari-Milan
-18,Sat,2026-01-03 00:00:00.000000000,20:45,Atalanta,,1â0,,Roma,23088,New Balance Arena,Michael Fabbri,/en/matches/ab7ab727/Atalanta-Roma-January-3-2026-Serie-A,,ab7ab727,ITA-Serie A,2526,2026-01-03 Atalanta-Roma
-18,Sat,2026-01-03 00:00:00.000000000,12:30,Como,,1â0,,Udinese,11914,Stadio Giuseppe Sinigaglia,Alberto Arena,/en/matches/70757bff/Como-Udinese-January-3-2026-Serie-A,,70757bff,ITA-Serie A,2526,2026-01-03 Como-Udinese
-18,Sat,2026-01-03 00:00:00.000000000,15:00,Genoa,,1â1,,Pisa,31661,Stadio Comunale Luigi Ferraris,Daniele Chiffi,/en/matches/ec3e7a81/Genoa-Pisa-January-3-2026-Serie-A,,ec3e7a81,ITA-Serie A,2526,2026-01-03 Genoa-Pisa
-18,Sat,2026-01-03 00:00:00.000000000,18:00,Juventus,,1â1,,Lecce,40639,Allianz Stadium,Giuseppe Collu,/en/matches/c4cbed32/Juventus-Lecce-January-3-2026-Serie-A,,c4cbed32,ITA-Serie A,2526,2026-01-03 Juventus-Lecce
-18,Sat,2026-01-03 00:00:00.000000000,15:00,Sassuolo,,1â1,,Parma,12701,Mapei Stadium - CittÃ del Tricolore,Ermanno Feliciani,/en/matches/2fff1551/Sassuolo-Parma-January-3-2026-Serie-A,,2fff1551,ITA-Serie A,2526,2026-01-03 Sassuolo-Parma
-18,Sun,2026-01-04 00:00:00.000000000,15:00,Fiorentina,,1â0,,Cremonese,19827,Stadio Artemio Franchi,Federico La Penna,/en/matches/fcf09893/Fiorentina-Cremonese-January-4-2026-Serie-A,,fcf09893,ITA-Serie A,2526,2026-01-04 Fiorentina-Cremonese
-18,Sun,2026-01-04 00:00:00.000000000,18:00,Hellas Verona,,0â3,,Torino,21860,Stadio Marc'Antonio Bentegodi,Antonio Rapuano,/en/matches/45827894/Hellas-Verona-Torino-January-4-2026-Serie-A,,45827894,ITA-Serie A,2526,2026-01-04 Hellas Verona-Torino
-18,Sun,2026-01-04 00:00:00.000000000,20:45,Inter,,3â1,,Bologna,74710,Stadio Giuseppe Meazza,Marco Guida,/en/matches/89949bf9/Internazionale-Bologna-January-4-2026-Serie-A,,89949bf9,ITA-Serie A,2526,2026-01-04 Inter-Bologna
-18,Sun,2026-01-04 00:00:00.000000000,12:30,Lazio,,0â2,,Napoli,45000,Stadio Olimpico,Davide Massa,/en/matches/8a3786f2/Lazio-Napoli-January-4-2026-Serie-A,,8a3786f2,ITA-Serie A,2526,2026-01-04 Lazio-Napoli
-19,Tue,2026-01-06 00:00:00.000000000,18:00,Lecce,,0â2,,Roma,24715,Stadio Comunale Ettore Giardiniero,Juan Luca Sacchi,/en/matches/53811002/Lecce-Roma-January-6-2026-Serie-A,,53811002,ITA-Serie A,2526,2026-01-06 Lecce-Roma
-19,Tue,2026-01-06 00:00:00.000000000,15:00,Pisa,,0â3,,Como,11202,Arena Garibaldi - Stadio Romeo Anconetan...,Luca Pairetto,/en/matches/922a7b83/Pisa-Como-January-6-2026-Serie-A,,922a7b83,ITA-Serie A,2526,2026-01-06 Pisa-Como
-19,Tue,2026-01-06 00:00:00.000000000,20:45,Sassuolo,,0â3,,Juventus,19488,Mapei Stadium - CittÃ del Tricolore,Luca Zufferli,/en/matches/d645a9c4/Sassuolo-Juventus-January-6-2026-Serie-A,,d645a9c4,ITA-Serie A,2526,2026-01-06 Sassuolo-Juventus
-19,Wed,2026-01-07 00:00:00.000000000,18:30,Bologna,,0â2,,Atalanta,23454,Stadio Renato Dall'Ara,Marco Di Bello,/en/matches/9d80a6fc/Bologna-Atalanta-January-7-2026-Serie-A,,9d80a6fc,ITA-Serie A,2526,2026-01-07 Bologna-Atalanta
-19,Wed,2026-01-07 00:00:00.000000000,20:45,Lazio,,2â2,,Fiorentina,35000,Stadio Olimpico,Simone Sozza,/en/matches/2446ec9d/Lazio-Fiorentina-January-7-2026-Serie-A,,2446ec9d,ITA-Serie A,2526,2026-01-07 Lazio-Fiorentina
-19,Wed,2026-01-07 00:00:00.000000000,18:30,Napoli,,2â2,,Hellas Verona,35000,Stadio Diego Armando Maradona,Matteo Marchetti,/en/matches/b6326fe2/Napoli-Hellas-Verona-January-7-2026-Serie-A,,b6326fe2,ITA-Serie A,2526,2026-01-07 Napoli-Hellas Verona
-19,Wed,2026-01-07 00:00:00.000000000,20:45,Parma,,0â2,,Inter,21601,Stadio Ennio Tardini,Andrea Colombo,/en/matches/f5373154/Parma-Internazionale-January-7-2026-Serie-A,,f5373154,ITA-Serie A,2526,2026-01-07 Parma-Inter
-19,Wed,2026-01-07 00:00:00.000000000,20:45,Torino,,1â2,,Udinese,17982,Stadio Olimpico Grande Torino,Fabio Maresca,/en/matches/971acbc1/Torino-Udinese-January-7-2026-Serie-A,,971acbc1,ITA-Serie A,2526,2026-01-07 Torino-Udinese
-19,Thu,2026-01-08 00:00:00.000000000,18:30,Cremonese,,2â2,,Cagliari,9886,Stadio Giovanni Zini,Kevin Bonacina,/en/matches/e7b40659/Cremonese-Cagliari-January-8-2026-Serie-A,,e7b40659,ITA-Serie A,2526,2026-01-08 Cremonese-Cagliari
-19,Thu,2026-01-08 00:00:00.000000000,20:45,Milan,,1â1,,Genoa,69397,Stadio Giuseppe Meazza,Maurizio Mariani,/en/matches/b0ad0c23/Milan-Genoa-January-8-2026-Serie-A,,b0ad0c23,ITA-Serie A,2526,2026-01-08 Milan-Genoa
-20,Sat,2026-01-10 00:00:00.000000000,20:45,Atalanta,,2â0,,Torino,20918,New Balance Arena,Francesco Fourneau,/en/matches/5079c5aa/Atalanta-Torino-January-10-2026-Serie-A,,5079c5aa,ITA-Serie A,2526,2026-01-10 Atalanta-Torino
-20,Sat,2026-01-10 00:00:00.000000000,15:00,Como,,1â1,,Bologna,11667,Stadio Giuseppe Sinigaglia,Rosario Abisso,/en/matches/2154bb99/Como-Bologna-January-10-2026-Serie-A,,2154bb99,ITA-Serie A,2526,2026-01-10 Como-Bologna
-20,Sat,2026-01-10 00:00:00.000000000,18:00,Roma,,2â0,,Sassuolo,60713,Stadio Olimpico,Matteo Marcenaro,/en/matches/dfb52fac/Roma-Sassuolo-January-10-2026-Serie-A,,dfb52fac,ITA-Serie A,2526,2026-01-10 Roma-Sassuolo
-20,Sat,2026-01-10 00:00:00.000000000,15:00,Udinese,,2â2,,Pisa,23186,Bluenergy Stadium,Giovanni Ayroldi,/en/matches/5a20ef9b/Udinese-Pisa-January-10-2026-Serie-A,,5a20ef9b,ITA-Serie A,2526,2026-01-10 Udinese-Pisa
-20,Sun,2026-01-11 00:00:00.000000000,15:00,Fiorentina,,1â1,,Milan,22171,Stadio Artemio Franchi,Davide Massa,/en/matches/d0e8c67f/Fiorentina-Milan-January-11-2026-Serie-A,,d0e8c67f,ITA-Serie A,2526,2026-01-11 Fiorentina-Milan
-20,Sun,2026-01-11 00:00:00.000000000,18:00,Hellas Verona,,0â1,,Lazio,22029,Stadio Marc'Antonio Bentegodi,Marco Guida,/en/matches/3c16e874/Hellas-Verona-Lazio-January-11-2026-Serie-A,,3c16e874,ITA-Serie A,2526,2026-01-11 Hellas Verona-Lazio
-20,Sun,2026-01-11 00:00:00.000000000,20:45,Inter,,2â2,,Napoli,72567,Stadio Giuseppe Meazza,Daniele Doveri,/en/matches/0078428e/Internazionale-Napoli-January-11-2026-Serie-A,,0078428e,ITA-Serie A,2526,2026-01-11 Inter-Napoli
-20,Sun,2026-01-11 00:00:00.000000000,12:30,Lecce,,1â2,,Parma,24587,Stadio Comunale Ettore Giardiniero,Livio Marinelli,/en/matches/26f6e467/Lecce-Parma-January-11-2026-Serie-A,,26f6e467,ITA-Serie A,2526,2026-01-11 Lecce-Parma
-20,Mon,2026-01-12 00:00:00.000000000,18:30,Genoa,,3â0,,Cagliari,29484,Stadio Comunale Luigi Ferraris,Federico La Penna,/en/matches/649f36e6/Genoa-Cagliari-January-12-2026-Serie-A,,649f36e6,ITA-Serie A,2526,2026-01-12 Genoa-Cagliari
-20,Mon,2026-01-12 00:00:00.000000000,20:45,Juventus,,5â0,,Cremonese,39585,Allianz Stadium,Ermanno Feliciani,/en/matches/5c018808/Juventus-Cremonese-January-12-2026-Serie-A,,5c018808,ITA-Serie A,2526,2026-01-12 Juventus-Cremonese
-16,Wed,2026-01-14 00:00:00.000000000,20:45,Inter,,1â0,,Lecce,69321,Stadio Giuseppe Meazza,Fabio Maresca,/en/matches/9729cc67/Internazionale-Lecce-January-14-2026-Serie-A,,9729cc67,ITA-Serie A,2526,2026-01-14 Inter-Lecce
-16,Wed,2026-01-14 00:00:00.000000000,18:30,Napoli,,0â0,,Parma,40000,Stadio Diego Armando Maradona,Michael Fabbri,/en/matches/7b387043/Napoli-Parma-January-14-2026-Serie-A,,7b387043,ITA-Serie A,2526,2026-01-14 Napoli-Parma
-16,Thu,2026-01-15 00:00:00.000000000,20:45,Como,,1â3,,Milan,11960,Stadio Giuseppe Sinigaglia,Marco Guida,/en/matches/e3bc8464/Como-Milan-January-15-2026-Serie-A,,e3bc8464,ITA-Serie A,2526,2026-01-15 Como-Milan
-16,Thu,2026-01-15 00:00:00.000000000,18:30,Hellas Verona,,2â3,,Bologna,17585,Stadio Marc'Antonio Bentegodi,Maurizio Mariani,/en/matches/a1cf3859/Hellas-Verona-Bologna-January-15-2026-Serie-A,,a1cf3859,ITA-Serie A,2526,2026-01-15 Hellas Verona-Bologna
-21,Fri,2026-01-16 00:00:00.000000000,20:45,Pisa,,1â1,,Atalanta,10372,Arena Garibaldi - Stadio Romeo Anconetan...,Matteo Marchetti,/en/matches/4ab9c719/Pisa-Atalanta-January-16-2026-Serie-A,,4ab9c719,ITA-Serie A,2526,2026-01-16 Pisa-Atalanta
-21,Sat,2026-01-17 00:00:00.000000000,20:45,Cagliari,,1â0,,Juventus,16412,Unipol Domus,Davide Massa,/en/matches/61c3c38f/Cagliari-Juventus-January-17-2026-Serie-A,,61c3c38f,ITA-Serie A,2526,2026-01-17 Cagliari-Juventus
-21,Sat,2026-01-17 00:00:00.000000000,18:00,Napoli,,1â0,,Sassuolo,40000,Stadio Diego Armando Maradona,Francesco Fourneau,/en/matches/126fbd5b/Napoli-Sassuolo-January-17-2026-Serie-A,,126fbd5b,ITA-Serie A,2526,2026-01-17 Napoli-Sassuolo
-21,Sat,2026-01-17 00:00:00.000000000,15:00,Udinese,,0â1,,Inter,24929,Bluenergy Stadium,Marco Di Bello,/en/matches/1b539728/Udinese-Internazionale-January-17-2026-Serie-A,,1b539728,ITA-Serie A,2526,2026-01-17 Udinese-Inter
-21,Sun,2026-01-18 00:00:00.000000000,15:00,Bologna,,1â2,,Fiorentina,27590,Stadio Renato Dall'Ara,Daniele Doveri,/en/matches/26832024/Derby-dellAppennino-Bologna-Fiorentina-January-18-2026-Serie-A,,26832024,ITA-Serie A,2526,2026-01-18 Bologna-Fiorentina
-21,Sun,2026-01-18 00:00:00.000000000,20:45,Milan,,1â0,,Lecce,70591,Stadio Giuseppe Meazza,Luca Zufferli,/en/matches/5798d2c3/Milan-Lecce-January-18-2026-Serie-A,,5798d2c3,ITA-Serie A,2526,2026-01-18 Milan-Lecce
-21,Sun,2026-01-18 00:00:00.000000000,12:30,Parma,,0â0,,Genoa,16433,Stadio Ennio Tardini,Luca Pairetto,/en/matches/1748ba9d/Parma-Genoa-January-18-2026-Serie-A,,1748ba9d,ITA-Serie A,2526,2026-01-18 Parma-Genoa
-21,Sun,2026-01-18 00:00:00.000000000,18:00,Torino,,0â2,,Roma,22138,Stadio Olimpico Grande Torino,Daniele Chiffi,/en/matches/ff1d6ee5/Torino-Roma-January-18-2026-Serie-A,,ff1d6ee5,ITA-Serie A,2526,2026-01-18 Torino-Roma
-21,Mon,2026-01-19 00:00:00.000000000,18:30,Cremonese,,0â0,,Hellas Verona,10877,Stadio Giovanni Zini,Alberto Arena,/en/matches/1ff51148/Cremonese-Hellas-Verona-January-19-2026-Serie-A,,1ff51148,ITA-Serie A,2526,2026-01-19 Cremonese-Hellas Verona
-21,Mon,2026-01-19 00:00:00.000000000,20:45,Lazio,,0â3,,Como,35000,Stadio Olimpico,Michael Fabbri,/en/matches/d3d3efd1/Lazio-Como-January-19-2026-Serie-A,,d3d3efd1,ITA-Serie A,2526,2026-01-19 Lazio-Como
-22,Fri,2026-01-23 00:00:00.000000000,20:45,Inter,,6â2,,Pisa,73594,Stadio Giuseppe Meazza,Matteo Marcenaro,/en/matches/712cf899/Internazionale-Pisa-January-23-2026-Serie-A,,712cf899,ITA-Serie A,2526,2026-01-23 Inter-Pisa
-22,Sat,2026-01-24 00:00:00.000000000,15:00,Como,,6â0,,Torino,11055,Stadio Giuseppe Sinigaglia,Ermanno Feliciani,/en/matches/1daaf5bf/Como-Torino-January-24-2026-Serie-A,,1daaf5bf,ITA-Serie A,2526,2026-01-24 Como-Torino
-22,Sat,2026-01-24 00:00:00.000000000,18:00,Fiorentina,,1â2,,Cagliari,20456,Stadio Artemio Franchi,Marco Guida,/en/matches/bacd7e72/Fiorentina-Cagliari-January-24-2026-Serie-A,,bacd7e72,ITA-Serie A,2526,2026-01-24 Fiorentina-Cagliari
-22,Sat,2026-01-24 00:00:00.000000000,20:45,Lecce,,0â0,,Lazio,24435,Stadio Comunale Ettore Giardiniero,Daniele Chiffi,/en/matches/0c0d6bca/Lecce-Lazio-January-24-2026-Serie-A,,0c0d6bca,ITA-Serie A,2526,2026-01-24 Lecce-Lazio
-22,Sun,2026-01-25 00:00:00.000000000,15:00,Atalanta,,4â0,,Parma,21815,New Balance Arena,Juan Luca Sacchi,/en/matches/8ec92179/Atalanta-Parma-January-25-2026-Serie-A,,8ec92179,ITA-Serie A,2526,2026-01-25 Atalanta-Parma
-22,Sun,2026-01-25 00:00:00.000000000,15:00,Genoa,,3â2,,Bologna,30146,Stadio Comunale Luigi Ferraris,Fabio Maresca,/en/matches/d0bea1d7/Genoa-Bologna-January-25-2026-Serie-A,,d0bea1d7,ITA-Serie A,2526,2026-01-25 Genoa-Bologna
-22,Sun,2026-01-25 00:00:00.000000000,18:00,Juventus,,3â0,,Napoli,41654,Allianz Stadium,Maurizio Mariani,/en/matches/365c3d59/Juventus-Napoli-January-25-2026-Serie-A,,365c3d59,ITA-Serie A,2526,2026-01-25 Juventus-Napoli
-22,Sun,2026-01-25 00:00:00.000000000,20:45,Roma,,1â1,,Milan,63582,Stadio Olimpico,Andrea Colombo,/en/matches/2917fcfc/Roma-Milan-January-25-2026-Serie-A,,2917fcfc,ITA-Serie A,2526,2026-01-25 Roma-Milan
-22,Sun,2026-01-25 00:00:00.000000000,12:30,Sassuolo,,1â0,,Cremonese,11111,Mapei Stadium - CittÃ del Tricolore,Giuseppe Collu,/en/matches/dd088ee8/Sassuolo-Cremonese-January-25-2026-Serie-A,,dd088ee8,ITA-Serie A,2526,2026-01-25 Sassuolo-Cremonese
-22,Mon,2026-01-26 00:00:00.000000000,20:45,Hellas Verona,,1â3,,Udinese,18720,Stadio Marc'Antonio Bentegodi,Gianluca Manganiello,/en/matches/f4f9dc4c/Hellas-Verona-Udinese-January-26-2026-Serie-A,,f4f9dc4c,ITA-Serie A,2526,2026-01-26 Hellas Verona-Udinese
-23,Fri,2026-01-30 00:00:00.000000000,20:45,Lazio,,3â2,,Genoa,5402,Stadio Olimpico,Luca Zufferli,/en/matches/19bfd291/Lazio-Genoa-January-30-2026-Serie-A,,19bfd291,ITA-Serie A,2526,2026-01-30 Lazio-Genoa
-23,Sat,2026-01-31 00:00:00.000000000,20:45,Cagliari,,4â0,,Hellas Verona,15791,Unipol Domus,Kevin Bonacina,/en/matches/ebe92157/Cagliari-Hellas-Verona-January-31-2026-Serie-A,,ebe92157,ITA-Serie A,2526,2026-01-31 Cagliari-Hellas Verona
-23,Sat,2026-01-31 00:00:00.000000000,18:00,Napoli,,2â1,,Fiorentina,40000,Stadio Diego Armando Maradona,Federico La Penna,/en/matches/af26ab60/Napoli-Fiorentina-January-31-2026-Serie-A,,af26ab60,ITA-Serie A,2526,2026-01-31 Napoli-Fiorentina
-23,Sat,2026-01-31 00:00:00.000000000,15:00,Pisa,,1â3,,Sassuolo,10185,Arena Garibaldi - Stadio Romeo Anconetan...,Alberto Arena,/en/matches/7b8e2874/Pisa-Sassuolo-January-31-2026-Serie-A,,7b8e2874,ITA-Serie A,2526,2026-01-31 Pisa-Sassuolo
-23,Sun,2026-02-01 00:00:00.000000000,15:00,Como,,0â0,,Atalanta,11925,Stadio Giuseppe Sinigaglia,Luca Pairetto,/en/matches/a475c135/Como-Atalanta-February-1-2026-Serie-A,,a475c135,ITA-Serie A,2526,2026-02-01 Como-Atalanta
-23,Sun,2026-02-01 00:00:00.000000000,18:00,Cremonese,,0â2,,Inter,14824,Stadio Giovanni Zini,Davide Massa,/en/matches/553127f4/Cremonese-Internazionale-February-1-2026-Serie-A,,553127f4,ITA-Serie A,2526,2026-02-01 Cremonese-Inter
-23,Sun,2026-02-01 00:00:00.000000000,20:45,Parma,,1â4,,Juventus,22017,Stadio Ennio Tardini,Francesco Fourneau,/en/matches/ae9a2099/Parma-Juventus-February-1-2026-Serie-A,,ae9a2099,ITA-Serie A,2526,2026-02-01 Parma-Juventus
-23,Sun,2026-02-01 00:00:00.000000000,12:30,Torino,,1â0,,Lecce,6000,Stadio Olimpico Grande Torino,Simone Sozza,/en/matches/8d6e5794/Torino-Lecce-February-1-2026-Serie-A,,8d6e5794,ITA-Serie A,2526,2026-02-01 Torino-Lecce
-23,Mon,2026-02-02 00:00:00.000000000,20:45,Udinese,,1â0,,Roma,23598,Bluenergy Stadium,Juan Luca Sacchi,/en/matches/dbd98c62/Udinese-Roma-February-2-2026-Serie-A,,dbd98c62,ITA-Serie A,2526,2026-02-02 Udinese-Roma
-23,Tue,2026-02-03 00:00:00.000000000,20:45,Bologna,,0â3,,Milan,30932,Stadio Renato Dall'Ara,Gianluca Manganiello,/en/matches/741729e4/Bologna-Milan-February-3-2026-Serie-A,,741729e4,ITA-Serie A,2526,2026-02-03 Bologna-Milan
-24,Fri,2026-02-06 00:00:00.000000000,20:45,Hellas Verona,,0â0,,Pisa,19470,Stadio Marc'Antonio Bentegodi,Daniele Doveri,/en/matches/5af4fe5c/Hellas-Verona-Pisa-February-6-2026-Serie-A,,5af4fe5c,ITA-Serie A,2526,2026-02-06 Hellas Verona-Pisa
-24,Sat,2026-02-07 00:00:00.000000000,20:45,Fiorentina,,2â2,,Torino,19178,Stadio Artemio Franchi,Andrea Colombo,/en/matches/4ec9b4dd/Fiorentina-Torino-February-7-2026-Serie-A,,4ec9b4dd,ITA-Serie A,2526,2026-02-07 Fiorentina-Torino
-24,Sat,2026-02-07 00:00:00.000000000,18:00,Genoa,,2â3,,Napoli,30748,Stadio Comunale Luigi Ferraris,Davide Massa,/en/matches/3e5710a8/Genoa-Napoli-February-7-2026-Serie-A,,3e5710a8,ITA-Serie A,2526,2026-02-07 Genoa-Napoli
-24,Sun,2026-02-08 00:00:00.000000000,12:30,Bologna,,0â1,,Parma,24823,Stadio Renato Dall'Ara,Giuseppe Collu,/en/matches/da8a8b6a/Bologna-Parma-February-8-2026-Serie-A,,da8a8b6a,ITA-Serie A,2526,2026-02-08 Bologna-Parma
-24,Sun,2026-02-08 00:00:00.000000000,20:45,Juventus,,2â2,,Lazio,41405,Allianz Stadium,Marco Guida,/en/matches/83708428/Juventus-Lazio-February-8-2026-Serie-A,,83708428,ITA-Serie A,2526,2026-02-08 Juventus-Lazio
-24,Sun,2026-02-08 00:00:00.000000000,15:00,Lecce,,2â1,,Udinese,24290,Stadio Comunale Ettore Giardiniero,Antonio Rapuano,/en/matches/dfc54961/Lecce-Udinese-February-8-2026-Serie-A,,dfc54961,ITA-Serie A,2526,2026-02-08 Lecce-Udinese
-24,Sun,2026-02-08 00:00:00.000000000,18:00,Sassuolo,,0â5,,Inter,17653,Mapei Stadium - CittÃ del Tricolore,Daniele Chiffi,/en/matches/2270e573/Sassuolo-Internazionale-February-8-2026-Serie-A,,2270e573,ITA-Serie A,2526,2026-02-08 Sassuolo-Inter
-24,Mon,2026-02-09 00:00:00.000000000,18:30,Atalanta,,2â1,,Cremonese,21796,New Balance Arena,Marco Piccinini,/en/matches/a59b498b/Atalanta-Cremonese-February-9-2026-Serie-A,,a59b498b,ITA-Serie A,2526,2026-02-09 Atalanta-Cremonese
-24,Mon,2026-02-09 00:00:00.000000000,20:45,Roma,,2â0,,Cagliari,60334,Stadio Olimpico,Matteo Marcenaro,/en/matches/1f92e0ad/Roma-Cagliari-February-9-2026-Serie-A,,1f92e0ad,ITA-Serie A,2526,2026-02-09 Roma-Cagliari
-25,Fri,2026-02-13 00:00:00.000000000,20:45,Pisa,,1â2,,Milan,12544,Arena Garibaldi - Stadio Romeo Anconetan...,Michael Fabbri,/en/matches/407f23f8/Pisa-Milan-February-13-2026-Serie-A,,407f23f8,ITA-Serie A,2526,2026-02-13 Pisa-Milan
-25,Sat,2026-02-14 00:00:00.000000000,15:00,Como,,1â2,,Fiorentina,11387,Stadio Giuseppe Sinigaglia,Matteo Marchetti,/en/matches/eceb0406/Como-Fiorentina-February-14-2026-Serie-A,,eceb0406,ITA-Serie A,2526,2026-02-14 Como-Fiorentina
-25,Sat,2026-02-14 00:00:00.000000000,20:45,Inter,,3â2,,Juventus,75515,Stadio Giuseppe Meazza,Federico La Penna,/en/matches/0c7edef9/Derby-dItalia-Internazionale-Juventus-February-14-2026-Serie-A,,0c7edef9,ITA-Serie A,2526,2026-02-14 Inter-Juventus
-25,Sat,2026-02-14 00:00:00.000000000,18:00,Lazio,,0â2,,Atalanta,3400,Stadio Olimpico,Juan Luca Sacchi,/en/matches/9719fbd6/Lazio-Atalanta-February-14-2026-Serie-A,,9719fbd6,ITA-Serie A,2526,2026-02-14 Lazio-Atalanta
-25,Sun,2026-02-15 00:00:00.000000000,15:00,Cremonese,,0â0,,Genoa,13128,Stadio Giovanni Zini,Simone Sozza,/en/matches/63c307df/Cremonese-Genoa-February-15-2026-Serie-A,,63c307df,ITA-Serie A,2526,2026-02-15 Cremonese-Genoa
-25,Sun,2026-02-15 00:00:00.000000000,20:45,Napoli,,2â2,,Roma,52000,Stadio Diego Armando Maradona,Andrea Colombo,/en/matches/03436184/Derby-del-Sole-Napoli-Roma-February-15-2026-Serie-A,,03436184,ITA-Serie A,2526,2026-02-15 Napoli-Roma
-25,Sun,2026-02-15 00:00:00.000000000,15:00,Parma,,2â1,,Hellas Verona,17237,Stadio Ennio Tardini,Luca Pairetto,/en/matches/b1751350/Parma-Hellas-Verona-February-15-2026-Serie-A,,b1751350,ITA-Serie A,2526,2026-02-15 Parma-Hellas Verona
-25,Sun,2026-02-15 00:00:00.000000000,18:00,Torino,,1â2,,Bologna,5000,Stadio Olimpico Grande Torino,Francesco Fourneau,/en/matches/4f5e9d08/Torino-Bologna-February-15-2026-Serie-A,,4f5e9d08,ITA-Serie A,2526,2026-02-15 Torino-Bologna
-25,Sun,2026-02-15 00:00:00.000000000,12:30,Udinese,,1â2,,Sassuolo,21199,Bluenergy Stadium,Maria Sole Ferrieri Caputi,/en/matches/285c0ad0/Udinese-Sassuolo-February-15-2026-Serie-A,,285c0ad0,ITA-Serie A,2526,2026-02-15 Udinese-Sassuolo
-25,Mon,2026-02-16 00:00:00.000000000,20:45,Cagliari,,0â2,,Lecce,16133,Unipol Domus,Ermanno Feliciani,/en/matches/5ab5a400/Cagliari-Lecce-February-16-2026-Serie-A,,5ab5a400,ITA-Serie A,2526,2026-02-16 Cagliari-Lecce
-24,Wed,2026-02-18 00:00:00.000000000,20:45,Milan,,1â1,,Como,75251,Stadio Giuseppe Meazza,Maurizio Mariani,/en/matches/98f181db/Milan-Como-February-18-2026-Serie-A,,98f181db,ITA-Serie A,2526,2026-02-18 Milan-Como
-26,Fri,2026-02-20 00:00:00.000000000,20:45,Sassuolo,,3â0,,Hellas Verona,10641,Mapei Stadium - CittÃ del Tricolore,Livio Marinelli,/en/matches/e8719546/Sassuolo-Hellas-Verona-February-20-2026-Serie-A,,e8719546,ITA-Serie A,2526,2026-02-20 Sassuolo-Hellas Verona
-26,Sat,2026-02-21 00:00:00.000000000,20:45,Cagliari,,0â0,,Lazio,15262,Unipol Domus,Antonio Rapuano,/en/matches/a44f11ed/Cagliari-Lazio-February-21-2026-Serie-A,,a44f11ed,ITA-Serie A,2526,2026-02-21 Cagliari-Lazio
-26,Sat,2026-02-21 00:00:00.000000000,15:00,Juventus,,0â2,,Como,40822,Allianz Stadium,Daniele Doveri,/en/matches/9a4aa40f/Juventus-Como-February-21-2026-Serie-A,,9a4aa40f,ITA-Serie A,2526,2026-02-21 Juventus-Como
-26,Sat,2026-02-21 00:00:00.000000000,18:00,Lecce,,0â2,,Inter,26868,Stadio Comunale Ettore Giardiniero,Gianluca Manganiello,/en/matches/d60f3062/Lecce-Internazionale-February-21-2026-Serie-A,,d60f3062,ITA-Serie A,2526,2026-02-21 Lecce-Inter
-26,Sun,2026-02-22 00:00:00.000000000,15:00,Atalanta,,2â1,,Napoli,22015,New Balance Arena,Daniele Chiffi,/en/matches/25de455c/Atalanta-Napoli-February-22-2026-Serie-A,,25de455c,ITA-Serie A,2526,2026-02-22 Atalanta-Napoli
-26,Sun,2026-02-22 00:00:00.000000000,12:30,Genoa,,3â0,,Torino,31534,Stadio Comunale Luigi Ferraris,Marco Guida,/en/matches/57d5c172/Genoa-Torino-February-22-2026-Serie-A,,57d5c172,ITA-Serie A,2526,2026-02-22 Genoa-Torino
-26,Sun,2026-02-22 00:00:00.000000000,18:00,Milan,,0â1,,Parma,73017,Stadio Giuseppe Meazza,Marco Piccinini,/en/matches/733cdf53/Milan-Parma-February-22-2026-Serie-A,,733cdf53,ITA-Serie A,2526,2026-02-22 Milan-Parma
-26,Sun,2026-02-22 00:00:00.000000000,20:45,Roma,,3â0,,Cremonese,59025,Stadio Olimpico,Marco Di Bello,/en/matches/13185640/Roma-Cremonese-February-22-2026-Serie-A,,13185640,ITA-Serie A,2526,2026-02-22 Roma-Cremonese
-26,Mon,2026-02-23 00:00:00.000000000,20:45,Bologna,,1â0,,Udinese,23238,Stadio Renato Dall'Ara,Matteo Marcenaro,/en/matches/a8ebecb2/Bologna-Udinese-February-23-2026-Serie-A,,a8ebecb2,ITA-Serie A,2526,2026-02-23 Bologna-Udinese
-26,Mon,2026-02-23 00:00:00.000000000,18:30,Fiorentina,,1â0,,Pisa,21896,Stadio Artemio Franchi,Maurizio Mariani,/en/matches/b65741af/Fiorentina-Pisa-February-23-2026-Serie-A,,b65741af,ITA-Serie A,2526,2026-02-23 Fiorentina-Pisa
-27,Fri,2026-02-27 00:00:00.000000000,20:45,Parma,,1â1,,Cagliari,,Stadio Ennio Tardini,Luca Massimi,/en/matches/68636026/Parma-Cagliari-February-27-2026-Serie-A,,68636026,ITA-Serie A,2526,2026-02-27 Parma-Cagliari
-27,Sat,2026-02-28 00:00:00.000000000,15:00,Como,,,,Lecce,,Stadio Giuseppe Sinigaglia,,,,,ITA-Serie A,2526,2026-02-28 Como-Lecce
-27,Sat,2026-02-28 00:00:00.000000000,18:00,Hellas Verona,,,,Napoli,,Stadio Marc'Antonio Bentegodi,,,,,ITA-Serie A,2526,2026-02-28 Hellas Verona-Napoli
-27,Sat,2026-02-28 00:00:00.000000000,20:45,Inter,,,,Genoa,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-02-28 Inter-Genoa
-27,Sun,2026-03-01 00:00:00.000000000,12:30,Cremonese,,,,Milan,,Stadio Giovanni Zini,,,,,ITA-Serie A,2526,2026-03-01 Cremonese-Milan
-27,Sun,2026-03-01 00:00:00.000000000,20:45,Roma,,,,Juventus,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-03-01 Roma-Juventus
-27,Sun,2026-03-01 00:00:00.000000000,15:00,Sassuolo,,,,Atalanta,,Mapei Stadium - CittÃ del Tricolore,,,,,ITA-Serie A,2526,2026-03-01 Sassuolo-Atalanta
-27,Sun,2026-03-01 00:00:00.000000000,18:00,Torino,,,,Lazio,,Stadio Olimpico Grande Torino,,,,,ITA-Serie A,2526,2026-03-01 Torino-Lazio
-27,Mon,2026-03-02 00:00:00.000000000,18:30,Pisa,,,,Bologna,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,,ITA-Serie A,2526,2026-03-02 Pisa-Bologna
-27,Mon,2026-03-02 00:00:00.000000000,20:45,Udinese,,,,Fiorentina,,Bluenergy Stadium,,,,,ITA-Serie A,2526,2026-03-02 Udinese-Fiorentina
-28,Fri,2026-03-06 00:00:00.000000000,20:45,Napoli,,,,Torino,,Stadio Diego Armando Maradona,,,,,ITA-Serie A,2526,2026-03-06 Napoli-Torino
-28,Sat,2026-03-07 00:00:00.000000000,18:00,Atalanta,,,,Udinese,,New Balance Arena,,,,,ITA-Serie A,2526,2026-03-07 Atalanta-Udinese
-28,Sat,2026-03-07 00:00:00.000000000,15:00,Cagliari,,,,Como,,Unipol Domus,,,,,ITA-Serie A,2526,2026-03-07 Cagliari-Como
-28,Sat,2026-03-07 00:00:00.000000000,20:45,Juventus,,,,Pisa,,Allianz Stadium,,,,,ITA-Serie A,2526,2026-03-07 Juventus-Pisa
-28,Sun,2026-03-08 00:00:00.000000000,15:00,Bologna,,,,Hellas Verona,,Stadio Renato Dall'Ara,,,,,ITA-Serie A,2526,2026-03-08 Bologna-Hellas Verona
-28,Sun,2026-03-08 00:00:00.000000000,15:00,Fiorentina,,,,Parma,,Stadio Artemio Franchi,,,,,ITA-Serie A,2526,2026-03-08 Fiorentina-Parma
-28,Sun,2026-03-08 00:00:00.000000000,18:00,Genoa,,,,Roma,,Stadio Comunale Luigi Ferraris,,,,,ITA-Serie A,2526,2026-03-08 Genoa-Roma
-28,Sun,2026-03-08 00:00:00.000000000,12:30,Lecce,,,,Cremonese,,Stadio Comunale Ettore Giardiniero,,,,,ITA-Serie A,2526,2026-03-08 Lecce-Cremonese
-28,Sun,2026-03-08 00:00:00.000000000,20:45,Milan,,,,Inter,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-03-08 Milan-Inter
-28,Mon,2026-03-09 00:00:00.000000000,20:45,Lazio,,,,Sassuolo,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-03-09 Lazio-Sassuolo
-29,Fri,2026-03-13 00:00:00.000000000,20:45,Torino,,,,Parma,,Stadio Olimpico Grande Torino,,,,,ITA-Serie A,2526,2026-03-13 Torino-Parma
-29,Sat,2026-03-14 00:00:00.000000000,15:00,Inter,,,,Atalanta,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-03-14 Inter-Atalanta
-29,Sat,2026-03-14 00:00:00.000000000,18:00,Napoli,,,,Lecce,,Stadio Diego Armando Maradona,,,,,ITA-Serie A,2526,2026-03-14 Napoli-Lecce
-29,Sat,2026-03-14 00:00:00.000000000,20:45,Udinese,,,,Juventus,,Bluenergy Stadium,,,,,ITA-Serie A,2526,2026-03-14 Udinese-Juventus
-29,Sun,2026-03-15 00:00:00.000000000,18:00,Como,,,,Roma,,Stadio Giuseppe Sinigaglia,,,,,ITA-Serie A,2526,2026-03-15 Como-Roma
-29,Sun,2026-03-15 00:00:00.000000000,12:30,Hellas Verona,,,,Genoa,,Stadio Marc'Antonio Bentegodi,,,,,ITA-Serie A,2526,2026-03-15 Hellas Verona-Genoa
-29,Sun,2026-03-15 00:00:00.000000000,20:45,Lazio,,,,Milan,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-03-15 Lazio-Milan
-29,Sun,2026-03-15 00:00:00.000000000,15:00,Pisa,,,,Cagliari,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,,ITA-Serie A,2526,2026-03-15 Pisa-Cagliari
-29,Sun,2026-03-15 00:00:00.000000000,15:00,Sassuolo,,,,Bologna,,Mapei Stadium - CittÃ del Tricolore,,,,,ITA-Serie A,2526,2026-03-15 Sassuolo-Bologna
-29,Mon,2026-03-16 00:00:00.000000000,20:45,Cremonese,,,,Fiorentina,,Stadio Giovanni Zini,,,,,ITA-Serie A,2526,2026-03-16 Cremonese-Fiorentina
-30,Fri,2026-03-20 00:00:00.000000000,18:30,Cagliari,,,,Napoli,,Unipol Domus,,,,,ITA-Serie A,2526,2026-03-20 Cagliari-Napoli
-30,Fri,2026-03-20 00:00:00.000000000,20:45,Genoa,,,,Udinese,,Stadio Comunale Luigi Ferraris,,,,,ITA-Serie A,2526,2026-03-20 Genoa-Udinese
-30,Sat,2026-03-21 00:00:00.000000000,20:45,Juventus,,,,Sassuolo,,Allianz Stadium,,,,,ITA-Serie A,2526,2026-03-21 Juventus-Sassuolo
-30,Sat,2026-03-21 00:00:00.000000000,18:00,Milan,,,,Torino,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-03-21 Milan-Torino
-30,Sat,2026-03-21 00:00:00.000000000,15:00,Parma,,,,Cremonese,,Stadio Ennio Tardini,,,,,ITA-Serie A,2526,2026-03-21 Parma-Cremonese
-30,Sun,2026-03-22 00:00:00.000000000,15:00,Atalanta,,,,Hellas Verona,,New Balance Arena,,,,,ITA-Serie A,2526,2026-03-22 Atalanta-Hellas Verona
-30,Sun,2026-03-22 00:00:00.000000000,15:00,Bologna,,,,Lazio,,Stadio Renato Dall'Ara,,,,,ITA-Serie A,2526,2026-03-22 Bologna-Lazio
-30,Sun,2026-03-22 00:00:00.000000000,12:30,Como,,,,Pisa,,Stadio Giuseppe Sinigaglia,,,,,ITA-Serie A,2526,2026-03-22 Como-Pisa
-30,Sun,2026-03-22 00:00:00.000000000,20:45,Fiorentina,,,,Inter,,Stadio Artemio Franchi,,,,,ITA-Serie A,2526,2026-03-22 Fiorentina-Inter
-30,Sun,2026-03-22 00:00:00.000000000,18:00,Roma,,,,Lecce,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-03-22 Roma-Lecce
-31,Sat,2026-04-04 00:00:00.000000000,,Cremonese,,,,Bologna,,Stadio Giovanni Zini,,,,,ITA-Serie A,2526,2026-04-04 Cremonese-Bologna
-31,Sat,2026-04-04 00:00:00.000000000,,Hellas Verona,,,,Fiorentina,,Stadio Marc'Antonio Bentegodi,,,,,ITA-Serie A,2526,2026-04-04 Hellas Verona-Fiorentina
-31,Sat,2026-04-04 00:00:00.000000000,,Inter,,,,Roma,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-04-04 Inter-Roma
-31,Sat,2026-04-04 00:00:00.000000000,,Juventus,,,,Genoa,,Allianz Stadium,,,,,ITA-Serie A,2526,2026-04-04 Juventus-Genoa
-31,Sat,2026-04-04 00:00:00.000000000,,Lazio,,,,Parma,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-04-04 Lazio-Parma
-31,Sat,2026-04-04 00:00:00.000000000,,Lecce,,,,Atalanta,,Stadio Comunale Ettore Giardiniero,,,,,ITA-Serie A,2526,2026-04-04 Lecce-Atalanta
-31,Sat,2026-04-04 00:00:00.000000000,,Napoli,,,,Milan,,Stadio Diego Armando Maradona,,,,,ITA-Serie A,2526,2026-04-04 Napoli-Milan
-31,Sat,2026-04-04 00:00:00.000000000,,Pisa,,,,Torino,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,,ITA-Serie A,2526,2026-04-04 Pisa-Torino
-31,Sat,2026-04-04 00:00:00.000000000,,Sassuolo,,,,Cagliari,,Mapei Stadium - CittÃ del Tricolore,,,,,ITA-Serie A,2526,2026-04-04 Sassuolo-Cagliari
-31,Sat,2026-04-04 00:00:00.000000000,,Udinese,,,,Como,,Bluenergy Stadium,,,,,ITA-Serie A,2526,2026-04-04 Udinese-Como
-32,Sun,2026-04-12 00:00:00.000000000,,Atalanta,,,,Juventus,,New Balance Arena,,,,,ITA-Serie A,2526,2026-04-12 Atalanta-Juventus
-32,Sun,2026-04-12 00:00:00.000000000,,Bologna,,,,Lecce,,Stadio Renato Dall'Ara,,,,,ITA-Serie A,2526,2026-04-12 Bologna-Lecce
-32,Sun,2026-04-12 00:00:00.000000000,,Cagliari,,,,Cremonese,,Unipol Domus,,,,,ITA-Serie A,2526,2026-04-12 Cagliari-Cremonese
-32,Sun,2026-04-12 00:00:00.000000000,,Como,,,,Inter,,Stadio Giuseppe Sinigaglia,,,,,ITA-Serie A,2526,2026-04-12 Como-Inter
-32,Sun,2026-04-12 00:00:00.000000000,,Fiorentina,,,,Lazio,,Stadio Artemio Franchi,,,,,ITA-Serie A,2526,2026-04-12 Fiorentina-Lazio
-32,Sun,2026-04-12 00:00:00.000000000,,Genoa,,,,Sassuolo,,Stadio Comunale Luigi Ferraris,,,,,ITA-Serie A,2526,2026-04-12 Genoa-Sassuolo
-32,Sun,2026-04-12 00:00:00.000000000,,Milan,,,,Udinese,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-04-12 Milan-Udinese
-32,Sun,2026-04-12 00:00:00.000000000,,Parma,,,,Napoli,,Stadio Ennio Tardini,,,,,ITA-Serie A,2526,2026-04-12 Parma-Napoli
-32,Sun,2026-04-12 00:00:00.000000000,,Roma,,,,Pisa,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-04-12 Roma-Pisa
-32,Sun,2026-04-12 00:00:00.000000000,,Torino,,,,Hellas Verona,,Stadio Olimpico Grande Torino,,,,,ITA-Serie A,2526,2026-04-12 Torino-Hellas Verona
-33,Sun,2026-04-19 00:00:00.000000000,,Cremonese,,,,Torino,,Stadio Giovanni Zini,,,,,ITA-Serie A,2526,2026-04-19 Cremonese-Torino
-33,Sun,2026-04-19 00:00:00.000000000,,Hellas Verona,,,,Milan,,Stadio Marc'Antonio Bentegodi,,,,,ITA-Serie A,2526,2026-04-19 Hellas Verona-Milan
-33,Sun,2026-04-19 00:00:00.000000000,,Inter,,,,Cagliari,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-04-19 Inter-Cagliari
-33,Sun,2026-04-19 00:00:00.000000000,,Juventus,,,,Bologna,,Allianz Stadium,,,,,ITA-Serie A,2526,2026-04-19 Juventus-Bologna
-33,Sun,2026-04-19 00:00:00.000000000,,Lecce,,,,Fiorentina,,Stadio Comunale Ettore Giardiniero,,,,,ITA-Serie A,2526,2026-04-19 Lecce-Fiorentina
-33,Sun,2026-04-19 00:00:00.000000000,,Napoli,,,,Lazio,,Stadio Diego Armando Maradona,,,,,ITA-Serie A,2526,2026-04-19 Napoli-Lazio
-33,Sun,2026-04-19 00:00:00.000000000,,Pisa,,,,Genoa,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,,ITA-Serie A,2526,2026-04-19 Pisa-Genoa
-33,Sun,2026-04-19 00:00:00.000000000,,Roma,,,,Atalanta,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-04-19 Roma-Atalanta
-33,Sun,2026-04-19 00:00:00.000000000,,Sassuolo,,,,Como,,Mapei Stadium - CittÃ del Tricolore,,,,,ITA-Serie A,2526,2026-04-19 Sassuolo-Como
-33,Sun,2026-04-19 00:00:00.000000000,,Udinese,,,,Parma,,Bluenergy Stadium,,,,,ITA-Serie A,2526,2026-04-19 Udinese-Parma
-34,Sun,2026-04-26 00:00:00.000000000,,Bologna,,,,Roma,,Stadio Renato Dall'Ara,,,,,ITA-Serie A,2526,2026-04-26 Bologna-Roma
-34,Sun,2026-04-26 00:00:00.000000000,,Cagliari,,,,Atalanta,,Unipol Domus,,,,,ITA-Serie A,2526,2026-04-26 Cagliari-Atalanta
-34,Sun,2026-04-26 00:00:00.000000000,,Fiorentina,,,,Sassuolo,,Stadio Artemio Franchi,,,,,ITA-Serie A,2526,2026-04-26 Fiorentina-Sassuolo
-34,Sun,2026-04-26 00:00:00.000000000,,Genoa,,,,Como,,Stadio Comunale Luigi Ferraris,,,,,ITA-Serie A,2526,2026-04-26 Genoa-Como
-34,Sun,2026-04-26 00:00:00.000000000,,Hellas Verona,,,,Lecce,,Stadio Marc'Antonio Bentegodi,,,,,ITA-Serie A,2526,2026-04-26 Hellas Verona-Lecce
-34,Sun,2026-04-26 00:00:00.000000000,,Lazio,,,,Udinese,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-04-26 Lazio-Udinese
-34,Sun,2026-04-26 00:00:00.000000000,,Milan,,,,Juventus,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-04-26 Milan-Juventus
-34,Sun,2026-04-26 00:00:00.000000000,,Napoli,,,,Cremonese,,Stadio Diego Armando Maradona,,,,,ITA-Serie A,2526,2026-04-26 Napoli-Cremonese
-34,Sun,2026-04-26 00:00:00.000000000,,Parma,,,,Pisa,,Stadio Ennio Tardini,,,,,ITA-Serie A,2526,2026-04-26 Parma-Pisa
-34,Sun,2026-04-26 00:00:00.000000000,,Torino,,,,Inter,,Stadio Olimpico Grande Torino,,,,,ITA-Serie A,2526,2026-04-26 Torino-Inter
-35,Sun,2026-05-03 00:00:00.000000000,,Atalanta,,,,Genoa,,New Balance Arena,,,,,ITA-Serie A,2526,2026-05-03 Atalanta-Genoa
-35,Sun,2026-05-03 00:00:00.000000000,,Bologna,,,,Cagliari,,Stadio Renato Dall'Ara,,,,,ITA-Serie A,2526,2026-05-03 Bologna-Cagliari
-35,Sun,2026-05-03 00:00:00.000000000,,Como,,,,Napoli,,Stadio Giuseppe Sinigaglia,,,,,ITA-Serie A,2526,2026-05-03 Como-Napoli
-35,Sun,2026-05-03 00:00:00.000000000,,Cremonese,,,,Lazio,,Stadio Giovanni Zini,,,,,ITA-Serie A,2526,2026-05-03 Cremonese-Lazio
-35,Sun,2026-05-03 00:00:00.000000000,,Inter,,,,Parma,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-05-03 Inter-Parma
-35,Sun,2026-05-03 00:00:00.000000000,,Juventus,,,,Hellas Verona,,Allianz Stadium,,,,,ITA-Serie A,2526,2026-05-03 Juventus-Hellas Verona
-35,Sun,2026-05-03 00:00:00.000000000,,Pisa,,,,Lecce,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,,ITA-Serie A,2526,2026-05-03 Pisa-Lecce
-35,Sun,2026-05-03 00:00:00.000000000,,Roma,,,,Fiorentina,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-05-03 Roma-Fiorentina
-35,Sun,2026-05-03 00:00:00.000000000,,Sassuolo,,,,Milan,,Mapei Stadium - CittÃ del Tricolore,,,,,ITA-Serie A,2526,2026-05-03 Sassuolo-Milan
-35,Sun,2026-05-03 00:00:00.000000000,,Udinese,,,,Torino,,Bluenergy Stadium,,,,,ITA-Serie A,2526,2026-05-03 Udinese-Torino
-36,Sun,2026-05-10 00:00:00.000000000,,Cagliari,,,,Udinese,,Unipol Domus,,,,,ITA-Serie A,2526,2026-05-10 Cagliari-Udinese
-36,Sun,2026-05-10 00:00:00.000000000,,Cremonese,,,,Pisa,,Stadio Giovanni Zini,,,,,ITA-Serie A,2526,2026-05-10 Cremonese-Pisa
-36,Sun,2026-05-10 00:00:00.000000000,,Fiorentina,,,,Genoa,,Stadio Artemio Franchi,,,,,ITA-Serie A,2526,2026-05-10 Fiorentina-Genoa
-36,Sun,2026-05-10 00:00:00.000000000,,Hellas Verona,,,,Como,,Stadio Marc'Antonio Bentegodi,,,,,ITA-Serie A,2526,2026-05-10 Hellas Verona-Como
-36,Sun,2026-05-10 00:00:00.000000000,,Lazio,,,,Inter,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-05-10 Lazio-Inter
-36,Sun,2026-05-10 00:00:00.000000000,,Lecce,,,,Juventus,,Stadio Comunale Ettore Giardiniero,,,,,ITA-Serie A,2526,2026-05-10 Lecce-Juventus
-36,Sun,2026-05-10 00:00:00.000000000,,Milan,,,,Atalanta,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-05-10 Milan-Atalanta
-36,Sun,2026-05-10 00:00:00.000000000,,Napoli,,,,Bologna,,Stadio Diego Armando Maradona,,,,,ITA-Serie A,2526,2026-05-10 Napoli-Bologna
-36,Sun,2026-05-10 00:00:00.000000000,,Parma,,,,Roma,,Stadio Ennio Tardini,,,,,ITA-Serie A,2526,2026-05-10 Parma-Roma
-36,Sun,2026-05-10 00:00:00.000000000,,Torino,,,,Sassuolo,,Stadio Olimpico Grande Torino,,,,,ITA-Serie A,2526,2026-05-10 Torino-Sassuolo
-37,Sun,2026-05-17 00:00:00.000000000,,Atalanta,,,,Bologna,,New Balance Arena,,,,,ITA-Serie A,2526,2026-05-17 Atalanta-Bologna
-37,Sun,2026-05-17 00:00:00.000000000,,Cagliari,,,,Torino,,Unipol Domus,,,,,ITA-Serie A,2526,2026-05-17 Cagliari-Torino
-37,Sun,2026-05-17 00:00:00.000000000,,Como,,,,Parma,,Stadio Giuseppe Sinigaglia,,,,,ITA-Serie A,2526,2026-05-17 Como-Parma
-37,Sun,2026-05-17 00:00:00.000000000,,Genoa,,,,Milan,,Stadio Comunale Luigi Ferraris,,,,,ITA-Serie A,2526,2026-05-17 Genoa-Milan
-37,Sun,2026-05-17 00:00:00.000000000,,Inter,,,,Hellas Verona,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-05-17 Inter-Hellas Verona
-37,Sun,2026-05-17 00:00:00.000000000,,Juventus,,,,Fiorentina,,Allianz Stadium,,,,,ITA-Serie A,2526,2026-05-17 Juventus-Fiorentina
-37,Sun,2026-05-17 00:00:00.000000000,,Pisa,,,,Napoli,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,,ITA-Serie A,2526,2026-05-17 Pisa-Napoli
-37,Sun,2026-05-17 00:00:00.000000000,,Roma,,,,Lazio,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-05-17 Roma-Lazio
-37,Sun,2026-05-17 00:00:00.000000000,,Sassuolo,,,,Lecce,,Mapei Stadium - CittÃ del Tricolore,,,,,ITA-Serie A,2526,2026-05-17 Sassuolo-Lecce
-37,Sun,2026-05-17 00:00:00.000000000,,Udinese,,,,Cremonese,,Bluenergy Stadium,,,,,ITA-Serie A,2526,2026-05-17 Udinese-Cremonese
-38,Sun,2026-05-24 00:00:00.000000000,,Bologna,,,,Inter,,Stadio Renato Dall'Ara,,,,,ITA-Serie A,2526,2026-05-24 Bologna-Inter
-38,Sun,2026-05-24 00:00:00.000000000,,Cremonese,,,,Como,,Stadio Giovanni Zini,,,,,ITA-Serie A,2526,2026-05-24 Cremonese-Como
-38,Sun,2026-05-24 00:00:00.000000000,,Fiorentina,,,,Atalanta,,Stadio Artemio Franchi,,,,,ITA-Serie A,2526,2026-05-24 Fiorentina-Atalanta
-38,Sun,2026-05-24 00:00:00.000000000,,Hellas Verona,,,,Roma,,Stadio Marc'Antonio Bentegodi,,,,,ITA-Serie A,2526,2026-05-24 Hellas Verona-Roma
-38,Sun,2026-05-24 00:00:00.000000000,,Lazio,,,,Pisa,,Stadio Olimpico,,,,,ITA-Serie A,2526,2026-05-24 Lazio-Pisa
-38,Sun,2026-05-24 00:00:00.000000000,,Lecce,,,,Genoa,,Stadio Comunale Ettore Giardiniero,,,,,ITA-Serie A,2526,2026-05-24 Lecce-Genoa
-38,Sun,2026-05-24 00:00:00.000000000,,Milan,,,,Cagliari,,Stadio Giuseppe Meazza,,,,,ITA-Serie A,2526,2026-05-24 Milan-Cagliari
-38,Sun,2026-05-24 00:00:00.000000000,,Napoli,,,,Udinese,,Stadio Diego Armando Maradona,,,,,ITA-Serie A,2526,2026-05-24 Napoli-Udinese
-38,Sun,2026-05-24 00:00:00.000000000,,Parma,,,,Sassuolo,,Stadio Ennio Tardini,,,,,ITA-Serie A,2526,2026-05-24 Parma-Sassuolo
-38,Sun,2026-05-24 00:00:00.000000000,,Torino,,,,Juventus,,Stadio Olimpico Grande Torino,,,,,ITA-Serie A,2526,2026-05-24 Torino-Juventus
+1,Sat,2025-08-23,18:30 (17:30),Genoa,0â0,Lecce,32576,Stadio Comunale Luigi Ferraris,Davide Massa,/en/matches/87b7c76e/Genoa-Lecce-August-23-2025-Serie-A,,87b7c76e
+1,Sat,2025-08-23,20:45 (19:45),Milan,1â2,Cremonese,75011,Stadio Giuseppe Meazza,Giuseppe Collu,/en/matches/f12e0a33/Milan-Cremonese-August-23-2025-Serie-A,,f12e0a33
+1,Sat,2025-08-23,20:45 (19:45),Roma,1â0,Bologna,63681,Stadio Olimpico,Luca Zufferli,/en/matches/1d23e909/Roma-Bologna-August-23-2025-Serie-A,,1d23e909
+1,Sat,2025-08-23,18:30 (17:30),Sassuolo,0â2,Napoli,19106,Mapei Stadium - CittÃ del Tricolore,Giovanni Ayroldi,/en/matches/07e76b58/Sassuolo-Napoli-August-23-2025-Serie-A,,07e76b58
+1,Sun,2025-08-24,20:45 (19:45),Atalanta,1â1,Pisa,22235,New Balance Arena,Alberto Arena,/en/matches/3f9d236d/Atalanta-Pisa-August-24-2025-Serie-A,,3f9d236d
+1,Sun,2025-08-24,18:30 (17:30),Cagliari,1â1,Fiorentina,15723,Unipol Domus,Simone Sozza,/en/matches/87bdf9a2/Cagliari-Fiorentina-August-24-2025-Serie-A,,87bdf9a2
+1,Sun,2025-08-24,18:30 (17:30),Como,2â0,Lazio,12055,Stadio Giuseppe Sinigaglia,Gianluca Manganiello,/en/matches/7d1f5f92/Como-Lazio-August-24-2025-Serie-A,,7d1f5f92
+1,Sun,2025-08-24,20:45 (19:45),Juventus,2â0,Parma,41251,Allianz Stadium,Matteo Marcenaro,/en/matches/c81450f5/Juventus-Parma-August-24-2025-Serie-A,,c81450f5
+1,Mon,2025-08-25,20:45 (19:45),Inter,5â0,Torino,72332,Stadio Giuseppe Meazza,Federico La Penna,/en/matches/e31fc71f/Internazionale-Torino-August-25-2025-Serie-A,,e31fc71f
+1,Mon,2025-08-25,18:30 (17:30),Udinese,1â1,Hellas Verona,20706,Bluenergy Stadium,Paride Tremolada,/en/matches/daabb1e7/Udinese-Hellas-Verona-August-25-2025-Serie-A,,daabb1e7
+2,Fri,2025-08-29,18:30 (17:30),Cremonese,3â2,Sassuolo,10300,Stadio Giovanni Zini,Marco Guida,/en/matches/a1a06adb/Cremonese-Sassuolo-August-29-2025-Serie-A,,a1a06adb
+2,Fri,2025-08-29,20:45 (19:45),Lecce,0â2,Milan,28227,Stadio Comunale Ettore Giardiniero,Livio Marinelli,/en/matches/52bcfb92/Lecce-Milan-August-29-2025-Serie-A,,52bcfb92
+2,Sat,2025-08-30,18:30 (17:30),Bologna,1â0,Como,28369,Stadio Renato Dall'Ara,Daniele Doveri,/en/matches/3915059e/Bologna-Como-August-30-2025-Serie-A,,3915059e
+2,Sat,2025-08-30,20:45 (19:45),Napoli,1â0,Cagliari,50497,Stadio Diego Armando Maradona,Kevin Bonacina,/en/matches/3b406c14/Napoli-Cagliari-August-30-2025-Serie-A,,3b406c14
+2,Sat,2025-08-30,18:30 (17:30),Parma,1â1,Atalanta,17212,Stadio Ennio Tardini,Maurizio Mariani,/en/matches/f480af1b/Parma-Atalanta-August-30-2025-Serie-A,,f480af1b
+2,Sat,2025-08-30,20:45 (19:45),Pisa,0â1,Roma,11554,Arena Garibaldi - Stadio Romeo Anconetan...,Giuseppe Collu,/en/matches/320ed988/Pisa-Roma-August-30-2025-Serie-A,,320ed988
+2,Sun,2025-08-31,18:30 (17:30),Genoa,0â1,Juventus,33522,Stadio Comunale Luigi Ferraris,Daniele Chiffi,/en/matches/c32d8523/Genoa-Juventus-August-31-2025-Serie-A,,c32d8523
+2,Sun,2025-08-31,20:45 (19:45),Inter,1â2,Udinese,70796,Stadio Giuseppe Meazza,Matteo Marchetti,/en/matches/b75698d3/Internazionale-Udinese-August-31-2025-Serie-A,,b75698d3
+2,Sun,2025-08-31,20:45 (19:45),Lazio,4â0,Hellas Verona,43603,Stadio Olimpico,Valerio Crezzini,/en/matches/69e1ae6c/Lazio-Hellas-Verona-August-31-2025-Serie-A,,69e1ae6c
+2,Sun,2025-08-31,18:30 (17:30),Torino,0â0,Fiorentina,20127,Stadio Olimpico Grande Torino,Rosario Abisso,/en/matches/783774f4/Torino-Fiorentina-August-31-2025-Serie-A,,783774f4
+3,Sat,2025-09-13,15:00 (14:00),Cagliari,2â0,Parma,16078,Unipol Domus,Francesco Fourneau,/en/matches/5fc86d3a/Cagliari-Parma-September-13-2025-Serie-A,,5fc86d3a
+3,Sat,2025-09-13,20:45 (19:45),Fiorentina,1â3,Napoli,21579,Stadio Artemio Franchi,Luca Zufferli,/en/matches/4ce66016/Fiorentina-Napoli-September-13-2025-Serie-A,,4ce66016
+3,Sat,2025-09-13,18:00 (17:00),Juventus,4â3,Inter,41664,Allianz Stadium,Andrea Colombo,/en/matches/078df490/Derby-dItalia-Juventus-Internazionale-September-13-2025-Serie-A,,078df490
+3,Sun,2025-09-14,15:00 (14:00),Atalanta,4â1,Lecce,21261,New Balance Arena,Gianluca Manganiello,/en/matches/503f0f68/Atalanta-Lecce-September-14-2025-Serie-A,,503f0f68
+3,Sun,2025-09-14,20:45 (19:45),Milan,1â0,Bologna,69593,Stadio Giuseppe Meazza,Matteo Marcenaro,/en/matches/cc788bff/Milan-Bologna-September-14-2025-Serie-A,,cc788bff
+3,Sun,2025-09-14,15:00 (14:00),Pisa,0â1,Udinese,11126,Arena Garibaldi - Stadio Romeo Anconetan...,Davide Massa,/en/matches/1446d418/Pisa-Udinese-September-14-2025-Serie-A,,1446d418
+3,Sun,2025-09-14,12:30 (11:30),Roma,0â1,Torino,62635,Stadio Olimpico,Giovanni Ayroldi,/en/matches/c55daa56/Roma-Torino-September-14-2025-Serie-A,,c55daa56
+3,Sun,2025-09-14,18:00 (17:00),Sassuolo,1â0,Lazio,15016,Mapei Stadium - CittÃ del Tricolore,Paride Tremolada,/en/matches/0eaeb316/Sassuolo-Lazio-September-14-2025-Serie-A,,0eaeb316
+3,Mon,2025-09-15,20:45 (19:45),Como,1â1,Genoa,11858,Stadio Giuseppe Sinigaglia,Marco Piccinini,/en/matches/a483a5a9/Como-Genoa-September-15-2025-Serie-A,,a483a5a9
+3,Mon,2025-09-15,18:30 (17:30),Hellas Verona,0â0,Cremonese,21406,Stadio Marc'Antonio Bentegodi,Alberto Arena,/en/matches/af69bfa1/Hellas-Verona-Cremonese-September-15-2025-Serie-A,,af69bfa1
+4,Fri,2025-09-19,20:45 (19:45),Lecce,1â2,Cagliari,26219,Stadio Comunale Ettore Giardiniero,Luca Zufferli,/en/matches/30bdd9a6/Lecce-Cagliari-September-19-2025-Serie-A,,30bdd9a6
+4,Sat,2025-09-20,15:00 (14:00),Bologna,2â1,Genoa,27976,Stadio Renato Dall'Ara,Giuseppe Collu,/en/matches/2db7ade4/Bologna-Genoa-September-20-2025-Serie-A,,2db7ade4
+4,Sat,2025-09-20,18:00 (17:00),Hellas Verona,1â1,Juventus,27783,Stadio Marc'Antonio Bentegodi,Antonio Rapuano,/en/matches/7ffb9c39/Hellas-Verona-Juventus-September-20-2025-Serie-A,,7ffb9c39
+4,Sat,2025-09-20,20:45 (19:45),Udinese,0â3,Milan,24201,Bluenergy Stadium,Daniele Doveri,/en/matches/b0146cfe/Udinese-Milan-September-20-2025-Serie-A,,b0146cfe
+4,Sun,2025-09-21,15:00 (14:00),Cremonese,0â0,Parma,13548,Stadio Giovanni Zini,Federico La Penna,/en/matches/c8173faf/Cremonese-Parma-September-21-2025-Serie-A,,c8173faf
+4,Sun,2025-09-21,18:00 (17:00),Fiorentina,1â2,Como,21158,Stadio Artemio Franchi,Kevin Bonacina,/en/matches/f504548c/Fiorentina-Como-September-21-2025-Serie-A,,f504548c
+4,Sun,2025-09-21,20:45 (19:45),Inter,2â1,Sassuolo,68852,Stadio Giuseppe Meazza,Livio Marinelli,/en/matches/a11e9855/Internazionale-Sassuolo-September-21-2025-Serie-A,,a11e9855
+4,Sun,2025-09-21,12:30 (11:30),Lazio,0â1,Roma,61000,Stadio Olimpico,Simone Sozza,/en/matches/9bb3234c/Lazio-Roma-September-21-2025-Serie-A,,9bb3234c
+4,Sun,2025-09-21,15:00 (14:00),Torino,0â3,Atalanta,18259,Stadio Olimpico Grande Torino,Andrea Colombo,/en/matches/033d3773/Torino-Atalanta-September-21-2025-Serie-A,,033d3773
+4,Mon,2025-09-22,20:45 (19:45),Napoli,3â2,Pisa,50312,Stadio Diego Armando Maradona,Valerio Crezzini,/en/matches/9c366f0d/Napoli-Pisa-September-22-2025-Serie-A,,9c366f0d
+5,Sat,2025-09-27,20:45 (19:45),Cagliari,0â2,Inter,16282,Unipol Domus,Marco Piccinini,/en/matches/45413eb5/Cagliari-Internazionale-September-27-2025-Serie-A,,45413eb5
+5,Sat,2025-09-27,15:00 (14:00),Como,1â1,Cremonese,10534,Stadio Giuseppe Sinigaglia,Marco Di Bello,/en/matches/53d0ff6b/Como-Cremonese-September-27-2025-Serie-A,,53d0ff6b
+5,Sat,2025-09-27,18:00 (17:00),Juventus,1â1,Atalanta,40893,Allianz Stadium,Simone Sozza,/en/matches/b08d79e5/Juventus-Atalanta-September-27-2025-Serie-A,,b08d79e5
+5,Sun,2025-09-28,18:00 (17:00),Lecce,2â2,Bologna,24548,Stadio Comunale Ettore Giardiniero,Francesco Fourneau,/en/matches/6a9877df/Lecce-Bologna-September-28-2025-Serie-A,,6a9877df
+5,Sun,2025-09-28,20:45 (19:45),Milan,2â1,Napoli,73754,Stadio Giuseppe Meazza,Daniele Chiffi,/en/matches/57465d62/Milan-Napoli-September-28-2025-Serie-A,,57465d62
+5,Sun,2025-09-28,15:00 (14:00),Pisa,0â0,Fiorentina,11210,Arena Garibaldi - Stadio Romeo Anconetan...,Gianluca Manganiello,/en/matches/cbdbd24f/Pisa-Fiorentina-September-28-2025-Serie-A,,cbdbd24f
+5,Sun,2025-09-28,15:00 (14:00),Roma,2â0,Hellas Verona,62334,Stadio Olimpico,Ermanno Feliciani,/en/matches/078aaaeb/Roma-Hellas-Verona-September-28-2025-Serie-A,,078aaaeb
+5,Sun,2025-09-28,12:30 (11:30),Sassuolo,3â1,Udinese,11160,Mapei Stadium - CittÃ del Tricolore,Daniele Perenzoni,/en/matches/67e999eb/Sassuolo-Udinese-September-28-2025-Serie-A,,67e999eb
+5,Mon,2025-09-29,20:45 (19:45),Genoa,0â3,Lazio,30824,Stadio Comunale Luigi Ferraris,Giovanni Ayroldi,/en/matches/5d6a80f9/Genoa-Lazio-September-29-2025-Serie-A,,5d6a80f9
+5,Mon,2025-09-29,18:30 (17:30),Parma,2â1,Torino,17006,Stadio Ennio Tardini,Giuseppe Collu,/en/matches/0e5a5b81/Parma-Torino-September-29-2025-Serie-A,,0e5a5b81
+6,Fri,2025-10-03,20:45 (19:45),Hellas Verona,0â1,Sassuolo,21963,Stadio Marc'Antonio Bentegodi,Francesco Fourneau,/en/matches/60eda0bf/Hellas-Verona-Sassuolo-October-3-2025-Serie-A,,60eda0bf
+6,Sat,2025-10-04,20:45 (19:45),Atalanta,1â1,Como,23042,New Balance Arena,Luca Zufferli,/en/matches/92c1aa5d/Atalanta-Como-October-4-2025-Serie-A,,92c1aa5d
+6,Sat,2025-10-04,18:00 (17:00),Inter,4â1,Cremonese,70750,Stadio Giuseppe Meazza,Ermanno Feliciani,/en/matches/ccebb38d/Internazionale-Cremonese-October-4-2025-Serie-A,,ccebb38d
+6,Sat,2025-10-04,15:00 (14:00),Lazio,3â3,Torino,36000,Stadio Olimpico,Marco Piccinini,/en/matches/05baf688/Lazio-Torino-October-4-2025-Serie-A,,05baf688
+6,Sat,2025-10-04,15:00 (14:00),Parma,0â1,Lecce,19580,Stadio Ennio Tardini,Daniele Doveri,/en/matches/e57e2e5d/Parma-Lecce-October-4-2025-Serie-A,,e57e2e5d
+6,Sun,2025-10-05,15:00 (14:00),Bologna,4â0,Pisa,27972,Stadio Renato Dall'Ara,Rosario Abisso,/en/matches/314efeda/Bologna-Pisa-October-5-2025-Serie-A,,314efeda
+6,Sun,2025-10-05,15:00 (14:00),Fiorentina,1â2,Roma,20548,Stadio Artemio Franchi,Andrea Colombo,/en/matches/a6a044a7/Fiorentina-Roma-October-5-2025-Serie-A,,a6a044a7
+6,Sun,2025-10-05,20:45 (19:45),Juventus,0â0,Milan,41328,Allianz Stadium,Marco Guida,/en/matches/e730a21b/Juventus-Milan-October-5-2025-Serie-A,,e730a21b
+6,Sun,2025-10-05,18:00 (17:00),Napoli,2â1,Genoa,50000,Stadio Diego Armando Maradona,Federico La Penna,/en/matches/ed7a3a22/Napoli-Genoa-October-5-2025-Serie-A,,ed7a3a22
+6,Sun,2025-10-05,12:30 (11:30),Udinese,1â1,Cagliari,18159,Bluenergy Stadium,Alberto Arena,/en/matches/7a86db95/Udinese-Cagliari-October-5-2025-Serie-A,,7a86db95
+7,Sat,2025-10-18,15:00 (14:00),Lecce,0â0,Sassuolo,25307,Stadio Comunale Ettore Giardiniero,Valerio Crezzini,/en/matches/181b13ba/Lecce-Sassuolo-October-18-2025-Serie-A,,181b13ba
+7,Sat,2025-10-18,15:00 (14:00),Pisa,0â0,Hellas Verona,11557,Arena Garibaldi - Stadio Romeo Anconetan...,Marco Guida,/en/matches/2a702242/Pisa-Hellas-Verona-October-18-2025-Serie-A,,2a702242
+7,Sat,2025-10-18,20:45 (19:45),Roma,0â1,Inter,65849,Stadio Olimpico,Davide Massa,/en/matches/4c6f281b/Roma-Internazionale-October-18-2025-Serie-A,,4c6f281b
+7,Sat,2025-10-18,18:00 (17:00),Torino,1â0,Napoli,26802,Stadio Olimpico Grande Torino,Matteo Marcenaro,/en/matches/a4f462bf/Torino-Napoli-October-18-2025-Serie-A,,a4f462bf
+7,Sun,2025-10-19,18:00 (17:00),Atalanta,0â0,Lazio,22342,New Balance Arena,Giuseppe Collu,/en/matches/91028675/Atalanta-Lazio-October-19-2025-Serie-A,,91028675
+7,Sun,2025-10-19,15:00 (14:00),Cagliari,0â2,Bologna,16168,Unipol Domus,Matteo Marchetti,/en/matches/fc8bf90c/Cagliari-Bologna-October-19-2025-Serie-A,,fc8bf90c
+7,Sun,2025-10-19,12:30 (11:30),Como,2â0,Juventus,12039,Stadio Giuseppe Sinigaglia,Giovanni Ayroldi,/en/matches/0a3078e3/Como-Juventus-October-19-2025-Serie-A,,0a3078e3
+7,Sun,2025-10-19,15:00 (14:00),Genoa,0â0,Parma,30636,Stadio Comunale Luigi Ferraris,Simone Sozza,/en/matches/c2eeb537/Genoa-Parma-October-19-2025-Serie-A,,c2eeb537
+7,Sun,2025-10-19,20:45 (19:45),Milan,2â1,Fiorentina,71475,Stadio Giuseppe Meazza,Livio Marinelli,/en/matches/8f89d740/Milan-Fiorentina-October-19-2025-Serie-A,,8f89d740
+7,Mon,2025-10-20,20:45 (19:45),Cremonese,1â1,Udinese,10860,Stadio Giovanni Zini,Michael Fabbri,/en/matches/28d35f76/Cremonese-Udinese-October-20-2025-Serie-A,,28d35f76
+8,Fri,2025-10-24,20:45 (19:45),Milan,2â2,Pisa,72615,Stadio Giuseppe Meazza,Luca Zufferli,/en/matches/2c3918d3/Milan-Pisa-October-24-2025-Serie-A,,2c3918d3
+8,Sat,2025-10-25,20:45 (19:45),Cremonese,1â1,Atalanta,11052,Stadio Giovanni Zini,Alberto Arena,/en/matches/fdcf0c36/Cremonese-Atalanta-October-25-2025-Serie-A,,fdcf0c36
+8,Sat,2025-10-25,18:00 (17:00),Napoli,3â1,Inter,54200,Stadio Diego Armando Maradona,Maurizio Mariani,/en/matches/1e975b6e/Napoli-Internazionale-October-25-2025-Serie-A,,1e975b6e
+8,Sat,2025-10-25,15:00 (14:00),Parma,0â0,Como,18116,Stadio Ennio Tardini,Daniele Chiffi,/en/matches/b4f4cda0/Parma-Como-October-25-2025-Serie-A,,b4f4cda0
+8,Sat,2025-10-25,15:00 (14:00),Udinese,3â2,Lecce,21441,Bluenergy Stadium,Ermanno Feliciani,/en/matches/74672e61/Udinese-Lecce-October-25-2025-Serie-A,,74672e61
+8,Sun,2025-10-26,18:00,Fiorentina,2â2,Bologna,19445,Stadio Artemio Franchi,Federico La Penna,/en/matches/f56ae8ca/Derby-dellAppennino-Fiorentina-Bologna-October-26-2025-Serie-A,,f56ae8ca
+8,Sun,2025-10-26,15:00,Hellas Verona,2â2,Cagliari,24344,Stadio Marc'Antonio Bentegodi,Federico Dionisi,/en/matches/117df459/Hellas-Verona-Cagliari-October-26-2025-Serie-A,,117df459
+8,Sun,2025-10-26,20:45,Lazio,1â0,Juventus,54000,Stadio Olimpico,Andrea Colombo,/en/matches/e2c30d84/Lazio-Juventus-October-26-2025-Serie-A,,e2c30d84
+8,Sun,2025-10-26,15:00,Sassuolo,0â1,Roma,19674,Mapei Stadium - CittÃ del Tricolore,Gianluca Manganiello,/en/matches/c22f5ded/Sassuolo-Roma-October-26-2025-Serie-A,,c22f5ded
+8,Sun,2025-10-26,12:30,Torino,2â1,Genoa,23365,Stadio Olimpico Grande Torino,Kevin Bonacina,/en/matches/17b6db46/Torino-Genoa-October-26-2025-Serie-A,,17b6db46
+9,Tue,2025-10-28,20:45,Atalanta,1â1,Milan,23157,New Balance Arena,Daniele Doveri,/en/matches/2018e1c7/Atalanta-Milan-October-28-2025-Serie-A,,2018e1c7
+9,Tue,2025-10-28,18:30,Lecce,0â1,Napoli,25569,Stadio Comunale Ettore Giardiniero,Giuseppe Collu,/en/matches/03883326/Lecce-Napoli-October-28-2025-Serie-A,,03883326
+9,Wed,2025-10-29,20:45,Bologna,0â0,Torino,25691,Stadio Renato Dall'Ara,Giovanni Ayroldi,/en/matches/549ef1c4/Bologna-Torino-October-29-2025-Serie-A,,549ef1c4
+9,Wed,2025-10-29,18:30,Como,3â1,Hellas Verona,10167,Stadio Giuseppe Sinigaglia,Matteo Marcenaro,/en/matches/e5fb2641/Como-Hellas-Verona-October-29-2025-Serie-A,,e5fb2641
+9,Wed,2025-10-29,20:45,Genoa,0â2,Cremonese,30083,Stadio Comunale Luigi Ferraris,Rosario Abisso,/en/matches/c68595cb/Genoa-Cremonese-October-29-2025-Serie-A,,c68595cb
+9,Wed,2025-10-29,20:45,Inter,3â0,Fiorentina,71096,Stadio Giuseppe Meazza,Simone Sozza,/en/matches/a087caa6/Internazionale-Fiorentina-October-29-2025-Serie-A,,a087caa6
+9,Wed,2025-10-29,18:30,Juventus,3â1,Udinese,40034,Allianz Stadium,Marco Di Bello,/en/matches/97aaca72/Juventus-Udinese-October-29-2025-Serie-A,,97aaca72
+9,Wed,2025-10-29,18:30,Roma,2â1,Parma,61043,Stadio Olimpico,Valerio Crezzini,/en/matches/1fec4552/Roma-Parma-October-29-2025-Serie-A,,1fec4552
+9,Thu,2025-10-30,18:30,Cagliari,1â2,Sassuolo,15563,Unipol Domus,Luca Pairetto,/en/matches/6977986d/Cagliari-Sassuolo-October-30-2025-Serie-A,,6977986d
+9,Thu,2025-10-30,20:45,Pisa,0â0,Lazio,10101,Arena Garibaldi - Stadio Romeo Anconetan...,Davide Massa,/en/matches/a30341fc/Pisa-Lazio-October-30-2025-Serie-A,,a30341fc
+10,Sat,2025-11-01,20:45,Cremonese,1â2,Juventus,14808,Stadio Giovanni Zini,Daniele Chiffi,/en/matches/4c499de2/Cremonese-Juventus-November-1-2025-Serie-A,,4c499de2
+10,Sat,2025-11-01,18:00,Napoli,0â0,Como,52000,Stadio Diego Armando Maradona,Luca Zufferli,/en/matches/fc09dacb/Napoli-Como-November-1-2025-Serie-A,,fc09dacb
+10,Sat,2025-11-01,15:00,Udinese,1â0,Atalanta,20167,Bluenergy Stadium,Michael Fabbri,/en/matches/a0927a27/Udinese-Atalanta-November-1-2025-Serie-A,,a0927a27
+10,Sun,2025-11-02,15:00,Fiorentina,0â1,Lecce,18184,Stadio Artemio Franchi,Antonio Rapuano,/en/matches/5d7865bc/Fiorentina-Lecce-November-2-2025-Serie-A,,5d7865bc
+10,Sun,2025-11-02,12:30,Hellas Verona,1â2,Inter,26696,Stadio Marc'Antonio Bentegodi,Daniele Doveri,/en/matches/66df4003/Hellas-Verona-Internazionale-November-2-2025-Serie-A,,66df4003
+10,Sun,2025-11-02,20:45,Milan,1â0,Roma,75048,Stadio Giuseppe Meazza,Marco Guida,/en/matches/3e236205/Milan-Roma-November-2-2025-Serie-A,,3e236205
+10,Sun,2025-11-02,18:00,Parma,1â3,Bologna,18672,Stadio Ennio Tardini,Kevin Bonacina,/en/matches/fb0da82e/Parma-Bologna-November-2-2025-Serie-A,,fb0da82e
+10,Sun,2025-11-02,15:00,Torino,2â2,Pisa,20034,Stadio Olimpico Grande Torino,Alberto Arena,/en/matches/237e2dfe/Torino-Pisa-November-2-2025-Serie-A,,237e2dfe
+10,Mon,2025-11-03,20:45,Lazio,2â0,Cagliari,35000,Stadio Olimpico,Juan Luca Sacchi,/en/matches/cb48c188/Lazio-Cagliari-November-3-2025-Serie-A,,cb48c188
+10,Mon,2025-11-03,18:30,Sassuolo,1â2,Genoa,26696,Mapei Stadium - CittÃ del Tricolore,Ermanno Feliciani,/en/matches/7bc7b76b/Sassuolo-Genoa-November-3-2025-Serie-A,,7bc7b76b
+11,Fri,2025-11-07,20:45,Pisa,1â0,Cremonese,10728,Arena Garibaldi - Stadio Romeo Anconetan...,Matteo Marcenaro,/en/matches/8b8c12ba/Pisa-Cremonese-November-7-2025-Serie-A,,8b8c12ba
+11,Sat,2025-11-08,15:00,Como,0â0,Cagliari,11517,Stadio Giuseppe Sinigaglia,Ivan Pezzuto,/en/matches/78d4af3f/Como-Cagliari-November-8-2025-Serie-A,,78d4af3f
+11,Sat,2025-11-08,18:00,Juventus,0â0,Torino,41366,Allianz Stadium,Luca Zufferli,/en/matches/0d208329/Juventus-Torino-November-8-2025-Serie-A,,0d208329
+11,Sat,2025-11-08,15:00,Lecce,0â0,Hellas Verona,24678,Stadio Comunale Ettore Giardiniero,Rosario Abisso,/en/matches/39665a43/Lecce-Hellas-Verona-November-8-2025-Serie-A,,39665a43
+11,Sat,2025-11-08,20:45,Parma,2â2,Milan,22064,Stadio Ennio Tardini,Marco Di Bello,/en/matches/50c9822c/Parma-Milan-November-8-2025-Serie-A,,50c9822c
+11,Sun,2025-11-09,12:30,Atalanta,0â3,Sassuolo,21933,New Balance Arena,Valerio Crezzini,/en/matches/54b07109/Atalanta-Sassuolo-November-9-2025-Serie-A,,54b07109
+11,Sun,2025-11-09,15:00,Bologna,2â0,Napoli,33174,Stadio Renato Dall'Ara,Daniele Chiffi,/en/matches/a127befd/Bologna-Napoli-November-9-2025-Serie-A,,a127befd
+11,Sun,2025-11-09,15:00,Genoa,2â2,Fiorentina,31449,Stadio Comunale Luigi Ferraris,Marco Guida,/en/matches/287df745/Genoa-Fiorentina-November-9-2025-Serie-A,,287df745
+11,Sun,2025-11-09,20:45,Inter,2â0,Lazio,71060,Stadio Giuseppe Meazza,Gianluca Manganiello,/en/matches/fe4ac3bc/Internazionale-Lazio-November-9-2025-Serie-A,,fe4ac3bc
+11,Sun,2025-11-09,18:00,Roma,2â0,Udinese,61684,Stadio Olimpico,Giuseppe Collu,/en/matches/4c0b25fe/Roma-Udinese-November-9-2025-Serie-A,,4c0b25fe
+12,Sat,2025-11-22,15:00,Cagliari,3â3,Genoa,15575,Unipol Domus,Federico La Penna,/en/matches/3f5f7b00/Cagliari-Genoa-November-22-2025-Serie-A,,3f5f7b00
+12,Sat,2025-11-22,18:00,Fiorentina,1â1,Juventus,22346,Stadio Artemio Franchi,Daniele Doveri,/en/matches/13b835d6/Fiorentina-Juventus-November-22-2025-Serie-A,,13b835d6
+12,Sat,2025-11-22,20:45,Napoli,3â1,Atalanta,45000,Stadio Diego Armando Maradona,Marco Di Bello,/en/matches/665fced2/Napoli-Atalanta-November-22-2025-Serie-A,,665fced2
+12,Sat,2025-11-22,15:00,Udinese,0â3,Bologna,23756,Bluenergy Stadium,Juan Luca Sacchi,/en/matches/d5f11afb/Udinese-Bologna-November-22-2025-Serie-A,,d5f11afb
+12,Sun,2025-11-23,15:00,Cremonese,1â3,Roma,14666,Stadio Giovanni Zini,Giovanni Ayroldi,/en/matches/3b3c9609/Cremonese-Roma-November-23-2025-Serie-A,,3b3c9609
+12,Sun,2025-11-23,12:30,Hellas Verona,1â2,Parma,26266,Stadio Marc'Antonio Bentegodi,Luca Pairetto,/en/matches/52e9d094/Hellas-Verona-Parma-November-23-2025-Serie-A,,52e9d094
+12,Sun,2025-11-23,20:45,Inter,0â1,Milan,75562,Stadio Giuseppe Meazza,Simone Sozza,/en/matches/feebb815/Derby-della-Madonnina-Internazionale-Milan-November-23-2025-Serie-A,,feebb815
+12,Sun,2025-11-23,18:00,Lazio,2â0,Lecce,25000,Stadio Olimpico,Alberto Arena,/en/matches/00b49fb9/Lazio-Lecce-November-23-2025-Serie-A,,00b49fb9
+12,Mon,2025-11-24,20:45,Sassuolo,2â2,Pisa,9343,Mapei Stadium - CittÃ del Tricolore,Davide Di Marco,/en/matches/38051b0b/Sassuolo-Pisa-November-24-2025-Serie-A,,38051b0b
+12,Mon,2025-11-24,18:30,Torino,1â5,Como,22188,Stadio Olimpico Grande Torino,Kevin Bonacina,/en/matches/2feb34d6/Torino-Como-November-24-2025-Serie-A,,2feb34d6
+13,Fri,2025-11-28,20:45,Como,2â0,Sassuolo,10243,Stadio Giuseppe Sinigaglia,Matteo Marchetti,/en/matches/d845e989/Como-Sassuolo-November-28-2025-Serie-A,,d845e989
+13,Sat,2025-11-29,15:00,Genoa,2â1,Hellas Verona,29916,Stadio Comunale Luigi Ferraris,Michael Fabbri,/en/matches/81cc9094/Genoa-Hellas-Verona-November-29-2025-Serie-A,,81cc9094
+13,Sat,2025-11-29,18:00,Juventus,2â1,Cagliari,39282,Allianz Stadium,Valerio Crezzini,/en/matches/daa085f7/Juventus-Cagliari-November-29-2025-Serie-A,,daa085f7
+13,Sat,2025-11-29,20:45,Milan,1â0,Lazio,73156,Stadio Giuseppe Meazza,Giuseppe Collu,/en/matches/b5584701/Milan-Lazio-November-29-2025-Serie-A,,b5584701
+13,Sat,2025-11-29,15:00,Parma,0â2,Udinese,17232,Stadio Ennio Tardini,Marco Piccinini,/en/matches/ed9302ea/Parma-Udinese-November-29-2025-Serie-A,,ed9302ea
+13,Sun,2025-11-30,18:00,Atalanta,2â0,Fiorentina,21591,New Balance Arena,Matteo Marcenaro,/en/matches/b14af55c/Atalanta-Fiorentina-November-30-2025-Serie-A,,b14af55c
+13,Sun,2025-11-30,12:30,Lecce,2â1,Torino,24776,Stadio Comunale Ettore Giardiniero,Maurizio Mariani,/en/matches/a711b721/Lecce-Torino-November-30-2025-Serie-A,,a711b721
+13,Sun,2025-11-30,15:00,Pisa,0â2,Inter,12542,Arena Garibaldi - Stadio Romeo Anconetan...,Marco Guida,/en/matches/5b99cf03/Pisa-Internazionale-November-30-2025-Serie-A,,5b99cf03
+13,Sun,2025-11-30,20:45,Roma,0â1,Napoli,63937,Stadio Olimpico,Davide Massa,/en/matches/1e841830/Derby-del-Sole-Roma-Napoli-November-30-2025-Serie-A,,1e841830
+13,Mon,2025-12-01,20:45,Bologna,1â3,Cremonese,25277,Stadio Renato Dall'Ara,Ermanno Feliciani,/en/matches/d9f75c93/Bologna-Cremonese-December-1-2025-Serie-A,,d9f75c93
+14,Sat,2025-12-06,20:45,Hellas Verona,3â1,Atalanta,20949,Stadio Marc'Antonio Bentegodi,Maurizio Mariani,/en/matches/486a1a8a/Hellas-Verona-Atalanta-December-6-2025-Serie-A,,486a1a8a
+14,Sat,2025-12-06,18:00,Inter,4â0,Como,75022,Stadio Giuseppe Meazza,Marco Di Bello,/en/matches/aa9864d3/Internazionale-Como-December-6-2025-Serie-A,,aa9864d3
+14,Sat,2025-12-06,15:00,Sassuolo,3â1,Fiorentina,14285,Mapei Stadium - CittÃ del Tricolore,Luca Pairetto,/en/matches/b126a8b1/Sassuolo-Fiorentina-December-6-2025-Serie-A,,b126a8b1
+14,Sun,2025-12-07,15:00,Cagliari,1â0,Roma,16255,Unipol Domus,Luca Zufferli,/en/matches/5209fca8/Cagliari-Roma-December-7-2025-Serie-A,,5209fca8
+14,Sun,2025-12-07,12:30,Cremonese,2â0,Lecce,13276,Stadio Giovanni Zini,Giuseppe Mucera,/en/matches/7b3d302a/Cremonese-Lecce-December-7-2025-Serie-A,,7b3d302a
+14,Sun,2025-12-07,18:00,Lazio,1â1,Bologna,43325,Stadio Olimpico,Michael Fabbri,/en/matches/8e938dfe/Lazio-Bologna-December-7-2025-Serie-A,,8e938dfe
+14,Sun,2025-12-07,20:45,Napoli,2â1,Juventus,53000,Stadio Diego Armando Maradona,Federico La Penna,/en/matches/e5906c49/Napoli-Juventus-December-7-2025-Serie-A,,e5906c49
+14,Mon,2025-12-08,15:00,Pisa,0â1,Parma,11626,Arena Garibaldi - Stadio Romeo Anconetan...,Daniele Doveri,/en/matches/ffebf6ec/Pisa-Parma-December-8-2025-Serie-A,,ffebf6ec
+14,Mon,2025-12-08,20:45,Torino,2â3,Milan,25000,Stadio Olimpico Grande Torino,Daniele Chiffi,/en/matches/19a6d3a8/Torino-Milan-December-8-2025-Serie-A,,19a6d3a8
+14,Mon,2025-12-08,18:00,Udinese,1â2,Genoa,23356,Bluenergy Stadium,Fabio Maresca,/en/matches/cbafce68/Udinese-Genoa-December-8-2025-Serie-A,,cbafce68
+15,Fri,2025-12-12,20:45,Lecce,1â0,Pisa,24332,Stadio Comunale Ettore Giardiniero,Juan Luca Sacchi,/en/matches/60dd47e4/Lecce-Pisa-December-12-2025-Serie-A,,60dd47e4
+15,Sat,2025-12-13,20:45,Atalanta,2â1,Cagliari,21695,New Balance Arena,Davide Di Marco,/en/matches/fb3babda/Atalanta-Cagliari-December-13-2025-Serie-A,,fb3babda
+15,Sat,2025-12-13,18:00,Parma,0â1,Lazio,19893,Stadio Ennio Tardini,Matteo Marchetti,/en/matches/c4dc0911/Parma-Lazio-December-13-2025-Serie-A,,c4dc0911
+15,Sat,2025-12-13,15:00,Torino,1â0,Cremonese,18297,Stadio Olimpico Grande Torino,Livio Marinelli,/en/matches/3f06169e/Torino-Cremonese-December-13-2025-Serie-A,,3f06169e
+15,Sun,2025-12-14,20:45,Bologna,0â1,Juventus,30000,Stadio Renato Dall'Ara,Davide Massa,/en/matches/f29b66d2/Bologna-Juventus-December-14-2025-Serie-A,,f29b66d2
+15,Sun,2025-12-14,15:00,Fiorentina,1â2,Hellas Verona,20967,Stadio Artemio Franchi,Andrea Colombo,/en/matches/22608109/Fiorentina-Hellas-Verona-December-14-2025-Serie-A,,22608109
+15,Sun,2025-12-14,18:00,Genoa,1â2,Inter,30000,Stadio Comunale Luigi Ferraris,Daniele Doveri,/en/matches/9fdee884/Genoa-Internazionale-December-14-2025-Serie-A,,9fdee884
+15,Sun,2025-12-14,12:30,Milan,2â2,Sassuolo,73446,Stadio Giuseppe Meazza,Valerio Crezzini,/en/matches/9b8afc0b/Milan-Sassuolo-December-14-2025-Serie-A,,9b8afc0b
+15,Sun,2025-12-14,15:00,Udinese,1â0,Napoli,24502,Bluenergy Stadium,Simone Sozza,/en/matches/12842820/Udinese-Napoli-December-14-2025-Serie-A,,12842820
+15,Mon,2025-12-15,20:45,Roma,1â0,Como,60207,Stadio Olimpico,Ermanno Feliciani,/en/matches/c58e9e49/Roma-Como-December-15-2025-Serie-A,,c58e9e49
+16,Sat,2025-12-20,20:45,Juventus,2â1,Roma,41602,Allianz Stadium,Simone Sozza,/en/matches/a155f4a0/Juventus-Roma-December-20-2025-Serie-A,,a155f4a0
+16,Sat,2025-12-20,18:00,Lazio,0â0,Cremonese,37000,Stadio Olimpico,Luca Pairetto,/en/matches/92579125/Lazio-Cremonese-December-20-2025-Serie-A,,92579125
+16,Sun,2025-12-21,12:30,Cagliari,2â2,Pisa,15880,Unipol Domus,Francesco Fourneau,/en/matches/f8280932/Cagliari-Pisa-December-21-2025-Serie-A,,f8280932
+16,Sun,2025-12-21,18:00,Fiorentina,5â1,Udinese,18405,Stadio Artemio Franchi,Maurizio Mariani,/en/matches/821321ff/Fiorentina-Udinese-December-21-2025-Serie-A,,821321ff
+16,Sun,2025-12-21,20:45,Genoa,0â1,Atalanta,30460,Stadio Comunale Luigi Ferraris,Rosario Abisso,/en/matches/d4e9b5a6/Genoa-Atalanta-December-21-2025-Serie-A,,d4e9b5a6
+16,Sun,2025-12-21,15:00,Sassuolo,0â1,Torino,12371,Mapei Stadium - CittÃ del Tricolore,Andrea Calzavara,/en/matches/3f14a798/Sassuolo-Torino-December-21-2025-Serie-A,,3f14a798
+17,Sat,2025-12-27,15:00,Lecce,0â3,Como,28277,Stadio Comunale Ettore Giardiniero,Matteo Marchetti,/en/matches/bc7c2198/Lecce-Como-December-27-2025-Serie-A,,bc7c2198
+17,Sat,2025-12-27,12:30,Parma,1â0,Fiorentina,20658,Stadio Ennio Tardini,Marco Guida,/en/matches/b6ae96f2/Parma-Fiorentina-December-27-2025-Serie-A,,b6ae96f2
+17,Sat,2025-12-27,20:45,Pisa,0â2,Juventus,12640,Arena Garibaldi - Stadio Romeo Anconetan...,Fabio Maresca,/en/matches/606743fc/Pisa-Juventus-December-27-2025-Serie-A,,606743fc
+17,Sat,2025-12-27,15:00,Torino,1â2,Cagliari,23218,Stadio Olimpico Grande Torino,Daniele Doveri,/en/matches/23f8156a/Torino-Cagliari-December-27-2025-Serie-A,,23f8156a
+17,Sat,2025-12-27,18:00,Udinese,1â1,Lazio,24460,Bluenergy Stadium,Andrea Colombo,/en/matches/02faa96e/Udinese-Lazio-December-27-2025-Serie-A,,02faa96e
+17,Sun,2025-12-28,20:45,Atalanta,0â1,Inter,23243,New Balance Arena,Federico La Penna,/en/matches/8e0a5911/Atalanta-Internazionale-December-28-2025-Serie-A,,8e0a5911
+17,Sun,2025-12-28,18:00,Bologna,1â1,Sassuolo,27832,Stadio Renato Dall'Ara,Juan Luca Sacchi,/en/matches/6603c875/Bologna-Sassuolo-December-28-2025-Serie-A,,6603c875
+17,Sun,2025-12-28,15:00,Cremonese,0â2,Napoli,14236,Stadio Giovanni Zini,Maurizio Mariani,/en/matches/411b9095/Cremonese-Napoli-December-28-2025-Serie-A,,411b9095
+17,Sun,2025-12-28,12:30,Milan,3â0,Hellas Verona,74618,Stadio Giuseppe Meazza,Michael Fabbri,/en/matches/edd9c430/Milan-Hellas-Verona-December-28-2025-Serie-A,,edd9c430
+17,Mon,2025-12-29,20:45,Roma,3â1,Genoa,67785,Stadio Olimpico,Marco Di Bello,/en/matches/20344285/Roma-Genoa-December-29-2025-Serie-A,,20344285
+18,Fri,2026-01-02,20:45,Cagliari,0â1,Milan,16412,Unipol Domus,Rosario Abisso,/en/matches/f8c42ab5/Cagliari-Milan-January-2-2026-Serie-A,,f8c42ab5
+18,Sat,2026-01-03,20:45,Atalanta,1â0,Roma,23088,New Balance Arena,Michael Fabbri,/en/matches/ab7ab727/Atalanta-Roma-January-3-2026-Serie-A,,ab7ab727
+18,Sat,2026-01-03,12:30,Como,1â0,Udinese,11914,Stadio Giuseppe Sinigaglia,Alberto Arena,/en/matches/70757bff/Como-Udinese-January-3-2026-Serie-A,,70757bff
+18,Sat,2026-01-03,15:00,Genoa,1â1,Pisa,31661,Stadio Comunale Luigi Ferraris,Daniele Chiffi,/en/matches/ec3e7a81/Genoa-Pisa-January-3-2026-Serie-A,,ec3e7a81
+18,Sat,2026-01-03,18:00,Juventus,1â1,Lecce,40639,Allianz Stadium,Giuseppe Collu,/en/matches/c4cbed32/Juventus-Lecce-January-3-2026-Serie-A,,c4cbed32
+18,Sat,2026-01-03,15:00,Sassuolo,1â1,Parma,12701,Mapei Stadium - CittÃ del Tricolore,Ermanno Feliciani,/en/matches/2fff1551/Sassuolo-Parma-January-3-2026-Serie-A,,2fff1551
+18,Sun,2026-01-04,15:00,Fiorentina,1â0,Cremonese,19827,Stadio Artemio Franchi,Federico La Penna,/en/matches/fcf09893/Fiorentina-Cremonese-January-4-2026-Serie-A,,fcf09893
+18,Sun,2026-01-04,18:00,Hellas Verona,0â3,Torino,21860,Stadio Marc'Antonio Bentegodi,Antonio Rapuano,/en/matches/45827894/Hellas-Verona-Torino-January-4-2026-Serie-A,,45827894
+18,Sun,2026-01-04,20:45,Inter,3â1,Bologna,74710,Stadio Giuseppe Meazza,Marco Guida,/en/matches/89949bf9/Internazionale-Bologna-January-4-2026-Serie-A,,89949bf9
+18,Sun,2026-01-04,12:30,Lazio,0â2,Napoli,45000,Stadio Olimpico,Davide Massa,/en/matches/8a3786f2/Lazio-Napoli-January-4-2026-Serie-A,,8a3786f2
+19,Tue,2026-01-06,18:00,Lecce,0â2,Roma,24715,Stadio Comunale Ettore Giardiniero,Juan Luca Sacchi,/en/matches/53811002/Lecce-Roma-January-6-2026-Serie-A,,53811002
+19,Tue,2026-01-06,15:00,Pisa,0â3,Como,11202,Arena Garibaldi - Stadio Romeo Anconetan...,Luca Pairetto,/en/matches/922a7b83/Pisa-Como-January-6-2026-Serie-A,,922a7b83
+19,Tue,2026-01-06,20:45,Sassuolo,0â3,Juventus,19488,Mapei Stadium - CittÃ del Tricolore,Luca Zufferli,/en/matches/d645a9c4/Sassuolo-Juventus-January-6-2026-Serie-A,,d645a9c4
+19,Wed,2026-01-07,18:30,Bologna,0â2,Atalanta,23454,Stadio Renato Dall'Ara,Marco Di Bello,/en/matches/9d80a6fc/Bologna-Atalanta-January-7-2026-Serie-A,,9d80a6fc
+19,Wed,2026-01-07,20:45,Lazio,2â2,Fiorentina,35000,Stadio Olimpico,Simone Sozza,/en/matches/2446ec9d/Lazio-Fiorentina-January-7-2026-Serie-A,,2446ec9d
+19,Wed,2026-01-07,18:30,Napoli,2â2,Hellas Verona,35000,Stadio Diego Armando Maradona,Matteo Marchetti,/en/matches/b6326fe2/Napoli-Hellas-Verona-January-7-2026-Serie-A,,b6326fe2
+19,Wed,2026-01-07,20:45,Parma,0â2,Inter,21601,Stadio Ennio Tardini,Andrea Colombo,/en/matches/f5373154/Parma-Internazionale-January-7-2026-Serie-A,,f5373154
+19,Wed,2026-01-07,20:45,Torino,1â2,Udinese,17982,Stadio Olimpico Grande Torino,Fabio Maresca,/en/matches/971acbc1/Torino-Udinese-January-7-2026-Serie-A,,971acbc1
+19,Thu,2026-01-08,18:30,Cremonese,2â2,Cagliari,9886,Stadio Giovanni Zini,Kevin Bonacina,/en/matches/e7b40659/Cremonese-Cagliari-January-8-2026-Serie-A,,e7b40659
+19,Thu,2026-01-08,20:45,Milan,1â1,Genoa,69397,Stadio Giuseppe Meazza,Maurizio Mariani,/en/matches/b0ad0c23/Milan-Genoa-January-8-2026-Serie-A,,b0ad0c23
+20,Sat,2026-01-10,20:45,Atalanta,2â0,Torino,20918,New Balance Arena,Francesco Fourneau,/en/matches/5079c5aa/Atalanta-Torino-January-10-2026-Serie-A,,5079c5aa
+20,Sat,2026-01-10,15:00,Como,1â1,Bologna,11667,Stadio Giuseppe Sinigaglia,Rosario Abisso,/en/matches/2154bb99/Como-Bologna-January-10-2026-Serie-A,,2154bb99
+20,Sat,2026-01-10,18:00,Roma,2â0,Sassuolo,60713,Stadio Olimpico,Matteo Marcenaro,/en/matches/dfb52fac/Roma-Sassuolo-January-10-2026-Serie-A,,dfb52fac
+20,Sat,2026-01-10,15:00,Udinese,2â2,Pisa,23186,Bluenergy Stadium,Giovanni Ayroldi,/en/matches/5a20ef9b/Udinese-Pisa-January-10-2026-Serie-A,,5a20ef9b
+20,Sun,2026-01-11,15:00,Fiorentina,1â1,Milan,22171,Stadio Artemio Franchi,Davide Massa,/en/matches/d0e8c67f/Fiorentina-Milan-January-11-2026-Serie-A,,d0e8c67f
+20,Sun,2026-01-11,18:00,Hellas Verona,0â1,Lazio,22029,Stadio Marc'Antonio Bentegodi,Marco Guida,/en/matches/3c16e874/Hellas-Verona-Lazio-January-11-2026-Serie-A,,3c16e874
+20,Sun,2026-01-11,20:45,Inter,2â2,Napoli,72567,Stadio Giuseppe Meazza,Daniele Doveri,/en/matches/0078428e/Internazionale-Napoli-January-11-2026-Serie-A,,0078428e
+20,Sun,2026-01-11,12:30,Lecce,1â2,Parma,24587,Stadio Comunale Ettore Giardiniero,Livio Marinelli,/en/matches/26f6e467/Lecce-Parma-January-11-2026-Serie-A,,26f6e467
+20,Mon,2026-01-12,18:30,Genoa,3â0,Cagliari,29484,Stadio Comunale Luigi Ferraris,Federico La Penna,/en/matches/649f36e6/Genoa-Cagliari-January-12-2026-Serie-A,,649f36e6
+20,Mon,2026-01-12,20:45,Juventus,5â0,Cremonese,39585,Allianz Stadium,Ermanno Feliciani,/en/matches/5c018808/Juventus-Cremonese-January-12-2026-Serie-A,,5c018808
+16,Wed,2026-01-14,20:45,Inter,1â0,Lecce,69321,Stadio Giuseppe Meazza,Fabio Maresca,/en/matches/9729cc67/Internazionale-Lecce-January-14-2026-Serie-A,,9729cc67
+16,Wed,2026-01-14,18:30,Napoli,0â0,Parma,40000,Stadio Diego Armando Maradona,Michael Fabbri,/en/matches/7b387043/Napoli-Parma-January-14-2026-Serie-A,,7b387043
+16,Thu,2026-01-15,20:45,Como,1â3,Milan,11960,Stadio Giuseppe Sinigaglia,Marco Guida,/en/matches/e3bc8464/Como-Milan-January-15-2026-Serie-A,,e3bc8464
+16,Thu,2026-01-15,18:30,Hellas Verona,2â3,Bologna,17585,Stadio Marc'Antonio Bentegodi,Maurizio Mariani,/en/matches/a1cf3859/Hellas-Verona-Bologna-January-15-2026-Serie-A,,a1cf3859
+21,Fri,2026-01-16,20:45,Pisa,1â1,Atalanta,10372,Arena Garibaldi - Stadio Romeo Anconetan...,Matteo Marchetti,/en/matches/4ab9c719/Pisa-Atalanta-January-16-2026-Serie-A,,4ab9c719
+21,Sat,2026-01-17,20:45,Cagliari,1â0,Juventus,16412,Unipol Domus,Davide Massa,/en/matches/61c3c38f/Cagliari-Juventus-January-17-2026-Serie-A,,61c3c38f
+21,Sat,2026-01-17,18:00,Napoli,1â0,Sassuolo,40000,Stadio Diego Armando Maradona,Francesco Fourneau,/en/matches/126fbd5b/Napoli-Sassuolo-January-17-2026-Serie-A,,126fbd5b
+21,Sat,2026-01-17,15:00,Udinese,0â1,Inter,24929,Bluenergy Stadium,Marco Di Bello,/en/matches/1b539728/Udinese-Internazionale-January-17-2026-Serie-A,,1b539728
+21,Sun,2026-01-18,15:00,Bologna,1â2,Fiorentina,27590,Stadio Renato Dall'Ara,Daniele Doveri,/en/matches/26832024/Derby-dellAppennino-Bologna-Fiorentina-January-18-2026-Serie-A,,26832024
+21,Sun,2026-01-18,20:45,Milan,1â0,Lecce,70591,Stadio Giuseppe Meazza,Luca Zufferli,/en/matches/5798d2c3/Milan-Lecce-January-18-2026-Serie-A,,5798d2c3
+21,Sun,2026-01-18,12:30,Parma,0â0,Genoa,16433,Stadio Ennio Tardini,Luca Pairetto,/en/matches/1748ba9d/Parma-Genoa-January-18-2026-Serie-A,,1748ba9d
+21,Sun,2026-01-18,18:00,Torino,0â2,Roma,22138,Stadio Olimpico Grande Torino,Daniele Chiffi,/en/matches/ff1d6ee5/Torino-Roma-January-18-2026-Serie-A,,ff1d6ee5
+21,Mon,2026-01-19,18:30,Cremonese,0â0,Hellas Verona,10877,Stadio Giovanni Zini,Alberto Arena,/en/matches/1ff51148/Cremonese-Hellas-Verona-January-19-2026-Serie-A,,1ff51148
+21,Mon,2026-01-19,20:45,Lazio,0â3,Como,35000,Stadio Olimpico,Michael Fabbri,/en/matches/d3d3efd1/Lazio-Como-January-19-2026-Serie-A,,d3d3efd1
+22,Fri,2026-01-23,20:45,Inter,6â2,Pisa,73594,Stadio Giuseppe Meazza,Matteo Marcenaro,/en/matches/712cf899/Internazionale-Pisa-January-23-2026-Serie-A,,712cf899
+22,Sat,2026-01-24,15:00,Como,6â0,Torino,11055,Stadio Giuseppe Sinigaglia,Ermanno Feliciani,/en/matches/1daaf5bf/Como-Torino-January-24-2026-Serie-A,,1daaf5bf
+22,Sat,2026-01-24,18:00,Fiorentina,1â2,Cagliari,20456,Stadio Artemio Franchi,Marco Guida,/en/matches/bacd7e72/Fiorentina-Cagliari-January-24-2026-Serie-A,,bacd7e72
+22,Sat,2026-01-24,20:45,Lecce,0â0,Lazio,24435,Stadio Comunale Ettore Giardiniero,Daniele Chiffi,/en/matches/0c0d6bca/Lecce-Lazio-January-24-2026-Serie-A,,0c0d6bca
+22,Sun,2026-01-25,15:00,Atalanta,4â0,Parma,21815,New Balance Arena,Juan Luca Sacchi,/en/matches/8ec92179/Atalanta-Parma-January-25-2026-Serie-A,,8ec92179
+22,Sun,2026-01-25,15:00,Genoa,3â2,Bologna,30146,Stadio Comunale Luigi Ferraris,Fabio Maresca,/en/matches/d0bea1d7/Genoa-Bologna-January-25-2026-Serie-A,,d0bea1d7
+22,Sun,2026-01-25,18:00,Juventus,3â0,Napoli,41654,Allianz Stadium,Maurizio Mariani,/en/matches/365c3d59/Juventus-Napoli-January-25-2026-Serie-A,,365c3d59
+22,Sun,2026-01-25,20:45,Roma,1â1,Milan,63582,Stadio Olimpico,Andrea Colombo,/en/matches/2917fcfc/Roma-Milan-January-25-2026-Serie-A,,2917fcfc
+22,Sun,2026-01-25,12:30,Sassuolo,1â0,Cremonese,11111,Mapei Stadium - CittÃ del Tricolore,Giuseppe Collu,/en/matches/dd088ee8/Sassuolo-Cremonese-January-25-2026-Serie-A,,dd088ee8
+22,Mon,2026-01-26,20:45,Hellas Verona,1â3,Udinese,18720,Stadio Marc'Antonio Bentegodi,Gianluca Manganiello,/en/matches/f4f9dc4c/Hellas-Verona-Udinese-January-26-2026-Serie-A,,f4f9dc4c
+23,Fri,2026-01-30,20:45,Lazio,3â2,Genoa,5402,Stadio Olimpico,Luca Zufferli,/en/matches/19bfd291/Lazio-Genoa-January-30-2026-Serie-A,,19bfd291
+23,Sat,2026-01-31,20:45,Cagliari,4â0,Hellas Verona,15791,Unipol Domus,Kevin Bonacina,/en/matches/ebe92157/Cagliari-Hellas-Verona-January-31-2026-Serie-A,,ebe92157
+23,Sat,2026-01-31,18:00,Napoli,2â1,Fiorentina,40000,Stadio Diego Armando Maradona,Federico La Penna,/en/matches/af26ab60/Napoli-Fiorentina-January-31-2026-Serie-A,,af26ab60
+23,Sat,2026-01-31,15:00,Pisa,1â3,Sassuolo,10185,Arena Garibaldi - Stadio Romeo Anconetan...,Alberto Arena,/en/matches/7b8e2874/Pisa-Sassuolo-January-31-2026-Serie-A,,7b8e2874
+23,Sun,2026-02-01,15:00,Como,0â0,Atalanta,11925,Stadio Giuseppe Sinigaglia,Luca Pairetto,/en/matches/a475c135/Como-Atalanta-February-1-2026-Serie-A,,a475c135
+23,Sun,2026-02-01,18:00,Cremonese,0â2,Inter,14824,Stadio Giovanni Zini,Davide Massa,/en/matches/553127f4/Cremonese-Internazionale-February-1-2026-Serie-A,,553127f4
+23,Sun,2026-02-01,20:45,Parma,1â4,Juventus,22017,Stadio Ennio Tardini,Francesco Fourneau,/en/matches/ae9a2099/Parma-Juventus-February-1-2026-Serie-A,,ae9a2099
+23,Sun,2026-02-01,12:30,Torino,1â0,Lecce,6000,Stadio Olimpico Grande Torino,Simone Sozza,/en/matches/8d6e5794/Torino-Lecce-February-1-2026-Serie-A,,8d6e5794
+23,Mon,2026-02-02,20:45,Udinese,1â0,Roma,23598,Bluenergy Stadium,Juan Luca Sacchi,/en/matches/dbd98c62/Udinese-Roma-February-2-2026-Serie-A,,dbd98c62
+23,Tue,2026-02-03,20:45,Bologna,0â3,Milan,30932,Stadio Renato Dall'Ara,Gianluca Manganiello,/en/matches/741729e4/Bologna-Milan-February-3-2026-Serie-A,,741729e4
+24,Fri,2026-02-06,20:45,Hellas Verona,0â0,Pisa,19470,Stadio Marc'Antonio Bentegodi,Daniele Doveri,/en/matches/5af4fe5c/Hellas-Verona-Pisa-February-6-2026-Serie-A,,5af4fe5c
+24,Sat,2026-02-07,20:45,Fiorentina,2â2,Torino,19178,Stadio Artemio Franchi,Andrea Colombo,/en/matches/4ec9b4dd/Fiorentina-Torino-February-7-2026-Serie-A,,4ec9b4dd
+24,Sat,2026-02-07,18:00,Genoa,2â3,Napoli,30748,Stadio Comunale Luigi Ferraris,Davide Massa,/en/matches/3e5710a8/Genoa-Napoli-February-7-2026-Serie-A,,3e5710a8
+24,Sun,2026-02-08,12:30,Bologna,0â1,Parma,24823,Stadio Renato Dall'Ara,Giuseppe Collu,/en/matches/da8a8b6a/Bologna-Parma-February-8-2026-Serie-A,,da8a8b6a
+24,Sun,2026-02-08,20:45,Juventus,2â2,Lazio,41405,Allianz Stadium,Marco Guida,/en/matches/83708428/Juventus-Lazio-February-8-2026-Serie-A,,83708428
+24,Sun,2026-02-08,15:00,Lecce,2â1,Udinese,24290,Stadio Comunale Ettore Giardiniero,Antonio Rapuano,/en/matches/dfc54961/Lecce-Udinese-February-8-2026-Serie-A,,dfc54961
+24,Sun,2026-02-08,18:00,Sassuolo,0â5,Inter,17653,Mapei Stadium - CittÃ del Tricolore,Daniele Chiffi,/en/matches/2270e573/Sassuolo-Internazionale-February-8-2026-Serie-A,,2270e573
+24,Mon,2026-02-09,18:30,Atalanta,2â1,Cremonese,21796,New Balance Arena,Marco Piccinini,/en/matches/a59b498b/Atalanta-Cremonese-February-9-2026-Serie-A,,a59b498b
+24,Mon,2026-02-09,20:45,Roma,2â0,Cagliari,60334,Stadio Olimpico,Matteo Marcenaro,/en/matches/1f92e0ad/Roma-Cagliari-February-9-2026-Serie-A,,1f92e0ad
+25,Fri,2026-02-13,20:45,Pisa,1â2,Milan,12544,Arena Garibaldi - Stadio Romeo Anconetan...,Michael Fabbri,/en/matches/407f23f8/Pisa-Milan-February-13-2026-Serie-A,,407f23f8
+25,Sat,2026-02-14,15:00,Como,1â2,Fiorentina,11387,Stadio Giuseppe Sinigaglia,Matteo Marchetti,/en/matches/eceb0406/Como-Fiorentina-February-14-2026-Serie-A,,eceb0406
+25,Sat,2026-02-14,20:45,Inter,3â2,Juventus,75515,Stadio Giuseppe Meazza,Federico La Penna,/en/matches/0c7edef9/Derby-dItalia-Internazionale-Juventus-February-14-2026-Serie-A,,0c7edef9
+25,Sat,2026-02-14,18:00,Lazio,0â2,Atalanta,3400,Stadio Olimpico,Juan Luca Sacchi,/en/matches/9719fbd6/Lazio-Atalanta-February-14-2026-Serie-A,,9719fbd6
+25,Sun,2026-02-15,15:00,Cremonese,0â0,Genoa,13128,Stadio Giovanni Zini,Simone Sozza,/en/matches/63c307df/Cremonese-Genoa-February-15-2026-Serie-A,,63c307df
+25,Sun,2026-02-15,20:45,Napoli,2â2,Roma,52000,Stadio Diego Armando Maradona,Andrea Colombo,/en/matches/03436184/Derby-del-Sole-Napoli-Roma-February-15-2026-Serie-A,,03436184
+25,Sun,2026-02-15,15:00,Parma,2â1,Hellas Verona,17237,Stadio Ennio Tardini,Luca Pairetto,/en/matches/b1751350/Parma-Hellas-Verona-February-15-2026-Serie-A,,b1751350
+25,Sun,2026-02-15,18:00,Torino,1â2,Bologna,5000,Stadio Olimpico Grande Torino,Francesco Fourneau,/en/matches/4f5e9d08/Torino-Bologna-February-15-2026-Serie-A,,4f5e9d08
+25,Sun,2026-02-15,12:30,Udinese,1â2,Sassuolo,21199,Bluenergy Stadium,Maria Sole Ferrieri Caputi,/en/matches/285c0ad0/Udinese-Sassuolo-February-15-2026-Serie-A,,285c0ad0
+25,Mon,2026-02-16,20:45,Cagliari,0â2,Lecce,16133,Unipol Domus,Ermanno Feliciani,/en/matches/5ab5a400/Cagliari-Lecce-February-16-2026-Serie-A,,5ab5a400
+24,Wed,2026-02-18,20:45,Milan,1â1,Como,75251,Stadio Giuseppe Meazza,Maurizio Mariani,/en/matches/98f181db/Milan-Como-February-18-2026-Serie-A,,98f181db
+26,Fri,2026-02-20,20:45,Sassuolo,3â0,Hellas Verona,10641,Mapei Stadium - CittÃ del Tricolore,Livio Marinelli,/en/matches/e8719546/Sassuolo-Hellas-Verona-February-20-2026-Serie-A,,e8719546
+26,Sat,2026-02-21,20:45,Cagliari,0â0,Lazio,15262,Unipol Domus,Antonio Rapuano,/en/matches/a44f11ed/Cagliari-Lazio-February-21-2026-Serie-A,,a44f11ed
+26,Sat,2026-02-21,15:00,Juventus,0â2,Como,40822,Allianz Stadium,Daniele Doveri,/en/matches/9a4aa40f/Juventus-Como-February-21-2026-Serie-A,,9a4aa40f
+26,Sat,2026-02-21,18:00,Lecce,0â2,Inter,26868,Stadio Comunale Ettore Giardiniero,Gianluca Manganiello,/en/matches/d60f3062/Lecce-Internazionale-February-21-2026-Serie-A,,d60f3062
+26,Sun,2026-02-22,15:00,Atalanta,2â1,Napoli,22015,New Balance Arena,Daniele Chiffi,/en/matches/25de455c/Atalanta-Napoli-February-22-2026-Serie-A,,25de455c
+26,Sun,2026-02-22,12:30,Genoa,3â0,Torino,31534,Stadio Comunale Luigi Ferraris,Marco Guida,/en/matches/57d5c172/Genoa-Torino-February-22-2026-Serie-A,,57d5c172
+26,Sun,2026-02-22,18:00,Milan,0â1,Parma,73017,Stadio Giuseppe Meazza,Marco Piccinini,/en/matches/733cdf53/Milan-Parma-February-22-2026-Serie-A,,733cdf53
+26,Sun,2026-02-22,20:45,Roma,3â0,Cremonese,59025,Stadio Olimpico,Marco Di Bello,/en/matches/13185640/Roma-Cremonese-February-22-2026-Serie-A,,13185640
+26,Mon,2026-02-23,20:45,Bologna,1â0,Udinese,23238,Stadio Renato Dall'Ara,Matteo Marcenaro,/en/matches/a8ebecb2/Bologna-Udinese-February-23-2026-Serie-A,,a8ebecb2
+26,Mon,2026-02-23,18:30,Fiorentina,1â0,Pisa,21896,Stadio Artemio Franchi,Maurizio Mariani,/en/matches/b65741af/Fiorentina-Pisa-February-23-2026-Serie-A,,b65741af
+27,Fri,2026-02-27,20:45,Parma,1â1,Cagliari,17134,Stadio Ennio Tardini,Luca Massimi,/en/matches/68636026/Parma-Cagliari-February-27-2026-Serie-A,,68636026
+27,Sat,2026-02-28,15:00,Como,3â1,Lecce,10817,Stadio Giuseppe Sinigaglia,Francesco Fourneau,/en/matches/01043f45/Como-Lecce-February-28-2026-Serie-A,,01043f45
+27,Sat,2026-02-28,18:00,Hellas Verona,1â2,Napoli,21027,Stadio Marc'Antonio Bentegodi,Andrea Colombo,/en/matches/b89883dd/Hellas-Verona-Napoli-February-28-2026-Serie-A,,b89883dd
+27,Sat,2026-02-28,20:45,Inter,2â0,Genoa,72945,Stadio Giuseppe Meazza,Michael Fabbri,/en/matches/dfa38c5d/Internazionale-Genoa-February-28-2026-Serie-A,,dfa38c5d
+27,Sun,2026-03-01,12:30,Cremonese,0â2,Milan,14711,Stadio Giovanni Zini,Davide Massa,/en/matches/4b784773/Cremonese-Milan-March-1-2026-Serie-A,,4b784773
+27,Sun,2026-03-01,20:45,Roma,3â3,Juventus,65870,Stadio Olimpico,Simone Sozza,/en/matches/c8c4a593/Roma-Juventus-March-1-2026-Serie-A,,c8c4a593
+27,Sun,2026-03-01,15:00,Sassuolo,2â1,Atalanta,13260,Mapei Stadium - CittÃ del Tricolore,Matteo Marchetti,/en/matches/49286eaa/Sassuolo-Atalanta-March-1-2026-Serie-A,,49286eaa
+27,Sun,2026-03-01,18:00,Torino,2â0,Lazio,4800,Stadio Olimpico Grande Torino,Rosario Abisso,/en/matches/aa1cb826/Torino-Lazio-March-1-2026-Serie-A,,aa1cb826
+27,Mon,2026-03-02,18:30,Pisa,0â1,Bologna,9604,Arena Garibaldi - Stadio Romeo Anconetan...,Ermanno Feliciani,/en/matches/4e692fd7/Pisa-Bologna-March-2-2026-Serie-A,,4e692fd7
+27,Mon,2026-03-02,20:45,Udinese,3â0,Fiorentina,18265,Bluenergy Stadium,Luca Pairetto,/en/matches/0edb34cc/Udinese-Fiorentina-March-2-2026-Serie-A,,0edb34cc
+28,Fri,2026-03-06,20:45,Napoli,2â1,Torino,49000,Stadio Diego Armando Maradona,Michael Fabbri,/en/matches/fa6f583d/Napoli-Torino-March-6-2026-Serie-A,,fa6f583d
+28,Sat,2026-03-07,18:00,Atalanta,2â2,Udinese,22101,New Balance Arena,Antonio Rapuano,/en/matches/5a2ad279/Atalanta-Udinese-March-7-2026-Serie-A,,5a2ad279
+28,Sat,2026-03-07,15:00,Cagliari,1â2,Como,16128,Unipol Domus,Livio Marinelli,/en/matches/5c49f36e/Cagliari-Como-March-7-2026-Serie-A,,5c49f36e
+28,Sat,2026-03-07,20:45,Juventus,4â0,Pisa,38252,Allianz Stadium,Juan Luca Sacchi,/en/matches/61137304/Juventus-Pisa-March-7-2026-Serie-A,,61137304
+28,Sun,2026-03-08,15:00,Bologna,1â2,Hellas Verona,27063,Stadio Renato Dall'Ara,Giuseppe Mucera,/en/matches/eb7f38de/Bologna-Hellas-Verona-March-8-2026-Serie-A,,eb7f38de
+28,Sun,2026-03-08,15:00,Fiorentina,0â0,Parma,20534,Stadio Artemio Franchi,Luca Zufferli,/en/matches/4c50b479/Fiorentina-Parma-March-8-2026-Serie-A,,4c50b479
+28,Sun,2026-03-08,18:00,Genoa,2â1,Roma,30758,Stadio Comunale Luigi Ferraris,Andrea Colombo,/en/matches/d19943e3/Genoa-Roma-March-8-2026-Serie-A,,d19943e3
+28,Sun,2026-03-08,12:30,Lecce,2â1,Cremonese,27705,Stadio Comunale Ettore Giardiniero,Simone Sozza,/en/matches/829cafcc/Lecce-Cremonese-March-8-2026-Serie-A,,829cafcc
+28,Sun,2026-03-08,20:45,Milan,1â0,Inter,75627,Stadio Giuseppe Meazza,Daniele Doveri,/en/matches/ad71117c/Derby-della-Madonnina-Milan-Internazionale-March-8-2026-Serie-A,,ad71117c
+28,Mon,2026-03-09,20:45,Lazio,2â1,Sassuolo,2000,Stadio Olimpico,Alberto Arena,/en/matches/d3d05df3/Lazio-Sassuolo-March-9-2026-Serie-A,,d3d05df3
+29,Fri,2026-03-13,20:45,Torino,4â1,Parma,,Stadio Olimpico Grande Torino,Fabio Maresca,/en/matches/0fb34d23/Torino-Parma-March-13-2026-Serie-A,,0fb34d23
+29,Sat,2026-03-14,15:00,Inter,,Atalanta,,Stadio Giuseppe Meazza,,,,
+29,Sat,2026-03-14,18:00,Napoli,,Lecce,,Stadio Diego Armando Maradona,,,,
+29,Sat,2026-03-14,20:45,Udinese,,Juventus,,Bluenergy Stadium,,,,
+29,Sun,2026-03-15,18:00,Como,,Roma,,Stadio Giuseppe Sinigaglia,,,,
+29,Sun,2026-03-15,12:30,Hellas Verona,,Genoa,,Stadio Marc'Antonio Bentegodi,,,,
+29,Sun,2026-03-15,20:45,Lazio,,Milan,,Stadio Olimpico,,,,
+29,Sun,2026-03-15,15:00,Pisa,,Cagliari,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,
+29,Sun,2026-03-15,15:00,Sassuolo,,Bologna,,Mapei Stadium - CittÃ del Tricolore,,,,
+29,Mon,2026-03-16,20:45,Cremonese,,Fiorentina,,Stadio Giovanni Zini,,,,
+30,Fri,2026-03-20,18:30,Cagliari,,Napoli,,Unipol Domus,,,,
+30,Fri,2026-03-20,20:45,Genoa,,Udinese,,Stadio Comunale Luigi Ferraris,,,,
+30,Sat,2026-03-21,20:45,Juventus,,Sassuolo,,Allianz Stadium,,,,
+30,Sat,2026-03-21,18:00,Milan,,Torino,,Stadio Giuseppe Meazza,,,,
+30,Sat,2026-03-21,15:00,Parma,,Cremonese,,Stadio Ennio Tardini,,,,
+30,Sun,2026-03-22,15:00,Atalanta,,Hellas Verona,,New Balance Arena,,,,
+30,Sun,2026-03-22,15:00,Bologna,,Lazio,,Stadio Renato Dall'Ara,,,,
+30,Sun,2026-03-22,12:30,Como,,Pisa,,Stadio Giuseppe Sinigaglia,,,,
+30,Sun,2026-03-22,20:45,Fiorentina,,Inter,,Stadio Artemio Franchi,,,,
+30,Sun,2026-03-22,18:00,Roma,,Lecce,,Stadio Olimpico,,,,
+31,Sat,2026-04-04,18:00 (17:00),Hellas Verona,,Fiorentina,,Stadio Marc'Antonio Bentegodi,,,,
+31,Sat,2026-04-04,20:45 (19:45),Lazio,,Parma,,Stadio Olimpico,,,,
+31,Sat,2026-04-04,15:00 (14:00),Lecce,,Atalanta,,Stadio Comunale Ettore Giardiniero,,,,
+31,Sat,2026-04-04,15:00 (14:00),Sassuolo,,Cagliari,,Mapei Stadium - CittÃ del Tricolore,,,,
+31,Sun,2026-04-05,15:00 (14:00),Cremonese,,Bologna,,Stadio Giovanni Zini,,,,
+31,Sun,2026-04-05,20:45 (19:45),Inter,,Roma,,Stadio Giuseppe Meazza,,,,
+31,Sun,2026-04-05,18:00 (17:00),Pisa,,Torino,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,
+31,Mon,2026-04-06,18:00 (17:00),Juventus,,Genoa,,Allianz Stadium,,,,
+31,Mon,2026-04-06,20:45 (19:45),Napoli,,Milan,,Stadio Diego Armando Maradona,,,,
+31,Mon,2026-04-06,15:00 (14:00),Udinese,,Como,,Bluenergy Stadium,,,,
+32,Sun,2026-04-12,,Atalanta,,Juventus,,New Balance Arena,,,,
+32,Sun,2026-04-12,,Bologna,,Lecce,,Stadio Renato Dall'Ara,,,,
+32,Sun,2026-04-12,,Cagliari,,Cremonese,,Unipol Domus,,,,
+32,Sun,2026-04-12,,Como,,Inter,,Stadio Giuseppe Sinigaglia,,,,
+32,Sun,2026-04-12,,Fiorentina,,Lazio,,Stadio Artemio Franchi,,,,
+32,Sun,2026-04-12,,Genoa,,Sassuolo,,Stadio Comunale Luigi Ferraris,,,,
+32,Sun,2026-04-12,,Milan,,Udinese,,Stadio Giuseppe Meazza,,,,
+32,Sun,2026-04-12,,Parma,,Napoli,,Stadio Ennio Tardini,,,,
+32,Sun,2026-04-12,,Roma,,Pisa,,Stadio Olimpico,,,,
+32,Sun,2026-04-12,,Torino,,Hellas Verona,,Stadio Olimpico Grande Torino,,,,
+33,Sun,2026-04-19,,Cremonese,,Torino,,Stadio Giovanni Zini,,,,
+33,Sun,2026-04-19,,Hellas Verona,,Milan,,Stadio Marc'Antonio Bentegodi,,,,
+33,Sun,2026-04-19,,Inter,,Cagliari,,Stadio Giuseppe Meazza,,,,
+33,Sun,2026-04-19,,Juventus,,Bologna,,Allianz Stadium,,,,
+33,Sun,2026-04-19,,Lecce,,Fiorentina,,Stadio Comunale Ettore Giardiniero,,,,
+33,Sun,2026-04-19,,Napoli,,Lazio,,Stadio Diego Armando Maradona,,,,
+33,Sun,2026-04-19,,Pisa,,Genoa,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,
+33,Sun,2026-04-19,,Roma,,Atalanta,,Stadio Olimpico,,,,
+33,Sun,2026-04-19,,Sassuolo,,Como,,Mapei Stadium - CittÃ del Tricolore,,,,
+33,Sun,2026-04-19,,Udinese,,Parma,,Bluenergy Stadium,,,,
+34,Sun,2026-04-26,,Bologna,,Roma,,Stadio Renato Dall'Ara,,,,
+34,Sun,2026-04-26,,Cagliari,,Atalanta,,Unipol Domus,,,,
+34,Sun,2026-04-26,,Fiorentina,,Sassuolo,,Stadio Artemio Franchi,,,,
+34,Sun,2026-04-26,,Genoa,,Como,,Stadio Comunale Luigi Ferraris,,,,
+34,Sun,2026-04-26,,Hellas Verona,,Lecce,,Stadio Marc'Antonio Bentegodi,,,,
+34,Sun,2026-04-26,,Lazio,,Udinese,,Stadio Olimpico,,,,
+34,Sun,2026-04-26,,Milan,,Juventus,,Stadio Giuseppe Meazza,,,,
+34,Sun,2026-04-26,,Napoli,,Cremonese,,Stadio Diego Armando Maradona,,,,
+34,Sun,2026-04-26,,Parma,,Pisa,,Stadio Ennio Tardini,,,,
+34,Sun,2026-04-26,,Torino,,Inter,,Stadio Olimpico Grande Torino,,,,
+35,Sun,2026-05-03,,Atalanta,,Genoa,,New Balance Arena,,,,
+35,Sun,2026-05-03,,Bologna,,Cagliari,,Stadio Renato Dall'Ara,,,,
+35,Sun,2026-05-03,,Como,,Napoli,,Stadio Giuseppe Sinigaglia,,,,
+35,Sun,2026-05-03,,Cremonese,,Lazio,,Stadio Giovanni Zini,,,,
+35,Sun,2026-05-03,,Inter,,Parma,,Stadio Giuseppe Meazza,,,,
+35,Sun,2026-05-03,,Juventus,,Hellas Verona,,Allianz Stadium,,,,
+35,Sun,2026-05-03,,Pisa,,Lecce,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,
+35,Sun,2026-05-03,,Roma,,Fiorentina,,Stadio Olimpico,,,,
+35,Sun,2026-05-03,,Sassuolo,,Milan,,Mapei Stadium - CittÃ del Tricolore,,,,
+35,Sun,2026-05-03,,Udinese,,Torino,,Bluenergy Stadium,,,,
+36,Sun,2026-05-10,,Cagliari,,Udinese,,Unipol Domus,,,,
+36,Sun,2026-05-10,,Cremonese,,Pisa,,Stadio Giovanni Zini,,,,
+36,Sun,2026-05-10,,Fiorentina,,Genoa,,Stadio Artemio Franchi,,,,
+36,Sun,2026-05-10,,Hellas Verona,,Como,,Stadio Marc'Antonio Bentegodi,,,,
+36,Sun,2026-05-10,,Lazio,,Inter,,Stadio Olimpico,,,,
+36,Sun,2026-05-10,,Lecce,,Juventus,,Stadio Comunale Ettore Giardiniero,,,,
+36,Sun,2026-05-10,,Milan,,Atalanta,,Stadio Giuseppe Meazza,,,,
+36,Sun,2026-05-10,,Napoli,,Bologna,,Stadio Diego Armando Maradona,,,,
+36,Sun,2026-05-10,,Parma,,Roma,,Stadio Ennio Tardini,,,,
+36,Sun,2026-05-10,,Torino,,Sassuolo,,Stadio Olimpico Grande Torino,,,,
+37,Sun,2026-05-17,,Atalanta,,Bologna,,New Balance Arena,,,,
+37,Sun,2026-05-17,,Cagliari,,Torino,,Unipol Domus,,,,
+37,Sun,2026-05-17,,Como,,Parma,,Stadio Giuseppe Sinigaglia,,,,
+37,Sun,2026-05-17,,Genoa,,Milan,,Stadio Comunale Luigi Ferraris,,,,
+37,Sun,2026-05-17,,Inter,,Hellas Verona,,Stadio Giuseppe Meazza,,,,
+37,Sun,2026-05-17,,Juventus,,Fiorentina,,Allianz Stadium,,,,
+37,Sun,2026-05-17,,Pisa,,Napoli,,Arena Garibaldi - Stadio Romeo Anconetan...,,,,
+37,Sun,2026-05-17,,Roma,,Lazio,,Stadio Olimpico,,,,
+37,Sun,2026-05-17,,Sassuolo,,Lecce,,Mapei Stadium - CittÃ del Tricolore,,,,
+37,Sun,2026-05-17,,Udinese,,Cremonese,,Bluenergy Stadium,,,,
+38,Sun,2026-05-24,,Bologna,,Inter,,Stadio Renato Dall'Ara,,,,
+38,Sun,2026-05-24,,Cremonese,,Como,,Stadio Giovanni Zini,,,,
+38,Sun,2026-05-24,,Fiorentina,,Atalanta,,Stadio Artemio Franchi,,,,
+38,Sun,2026-05-24,,Hellas Verona,,Roma,,Stadio Marc'Antonio Bentegodi,,,,
+38,Sun,2026-05-24,,Lazio,,Pisa,,Stadio Olimpico,,,,
+38,Sun,2026-05-24,,Lecce,,Genoa,,Stadio Comunale Ettore Giardiniero,,,,
+38,Sun,2026-05-24,,Milan,,Cagliari,,Stadio Giuseppe Meazza,,,,
+38,Sun,2026-05-24,,Napoli,,Udinese,,Stadio Diego Armando Maradona,,,,
+38,Sun,2026-05-24,,Parma,,Sassuolo,,Stadio Ennio Tardini,,,,
+38,Sun,2026-05-24,,Torino,,Juventus,,Stadio Olimpico Grande Torino,,,,

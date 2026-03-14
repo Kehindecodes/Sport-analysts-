@@ -33,7 +33,7 @@ class SeleniumFBref(FBref):
         no_cache: bool = False,
         no_store: bool = False,
         data_dir: Path = FBREF_DATADIR,
-        headless: bool = False, # Default to False to allow CAPTCHA solving
+        headless: bool = True, # Default to True for server environments (Render)
     ):
         BaseReader.__init__(
             self,
@@ -89,9 +89,11 @@ class SeleniumFBref(FBref):
                 start_time = time.time()
                 while time.time() - start_time < max_wait:
                     source = self._driver.page_source
-                    if "Just a moment" not in self._driver.title and "Challenge Validation" not in source:
+                    # Wait while Cloudflare challenge or security verification text is present
+                    if "cloudflare" not in source.lower() and "security verification" not in source.lower() and "just a moment" not in self._driver.title.lower():
                         break
                     time.sleep(1)
+
 
                 if var is None:
                     response = self._driver.execute_script(
@@ -156,15 +158,22 @@ class SeleniumFBref(FBref):
         # We only need to provide info for the seasons we are interested in (2122-2526)
         requested_seasons = self.seasons if isinstance(self.seasons, list) else [self.seasons]
 
-        # requested_seasons might be something like ['2425', '2526']
+
         for league in self.leagues:
             for season in requested_seasons:
                 id_val = read_leagues_id_map(league)
+                # Convert 2526 to 2025-2026
+                if len(str(season)) == 4:
+                    s_str = str(season)
+                    full_season = f"20{s_str[:2]}-20{s_str[2:]}"
+                else:
+                    full_season = season
+                
                 all_seasons.append({
                     "league": league,
                     "season": season,
-                    "url": f"/en/comps/{id_val}/{season}/{season}-Stats",
-                    "format": "round-robin"
+                    "url": f"/en/comps/{id_val}/{full_season}/{full_season}-Stats",
+                    "format": "group"
                 })
 
         df = pd.DataFrame(all_seasons)

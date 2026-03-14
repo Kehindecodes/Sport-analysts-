@@ -206,16 +206,16 @@ week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,re
 23,Sun,2026-02-22,17:15,Nantes,,2â0,,Le Havre,23341,Stade de la Beaujoire - Louis Fonteneau,JÃ©rÃ©mie Pignard,/en/matches/2b2f68a6/Nantes-Le-Havre-February-22-2026-Ligue-1,,2b2f68a6,FRA-Ligue 1,2526,2026-02-22 Nantes-Le Havre
 23,Sun,2026-02-22,17:15,Nice,,3â3,,Lorient,18083,Allianz Riviera,Jeremy Stinat,/en/matches/5608e801/Nice-Lorient-February-22-2026-Ligue-1,,5608e801,FRA-Ligue 1,2526,2026-02-22 Nice-Lorient
 23,Sun,2026-02-22,20:45,Strasbourg,,3â1,,Lyon,29000,Stade de la Meinau,Ruddy Buquet,/en/matches/1c22b8d6/Strasbourg-Lyon-February-22-2026-Ligue-1,,1c22b8d6,FRA-Ligue 1,2526,2026-02-22 Strasbourg-Lyon
-24,Fri,2026-02-27,20:45,Strasbourg,,1â1,,Lens,,Stade de la Meinau,ClÃ©ment Turpin,/en/matches/aeb4b406/Strasbourg-Lens-February-27-2026-Ligue-1,,aeb4b406,FRA-Ligue 1,2526,2026-02-27 Strasbourg-Lens
-24,Sat,2026-02-28,21:05,Le Havre,,,,Paris Saint-Germain,,Stade OcÃ©ane,,,,,FRA-Ligue 1,2526,2026-02-28 Le Havre-Paris Saint-Germain
-24,Sat,2026-02-28,19:00,Monaco,,,,Angers,,Stade Louis II,,,,,FRA-Ligue 1,2526,2026-02-28 Monaco-Angers
-24,Sat,2026-02-28,17:00,Rennes,,,,Toulouse,,Roazhon Park,,,,,FRA-Ligue 1,2526,2026-02-28 Rennes-Toulouse
-24,Sun,2026-03-01,17:15,Lille,,,,Nantes,,Decathlon Arena - Stade Pierre-Mauroy,,,,,FRA-Ligue 1,2526,2026-03-01 Lille-Nantes
-24,Sun,2026-03-01,17:15,Lorient,,,,Auxerre,,Stade Yves Allainmat,,,,,FRA-Ligue 1,2526,2026-03-01 Lorient-Auxerre
-24,Sun,2026-03-01,20:45,Marseille,,,,Lyon,,Orange VÃ©lodrome,,,,,FRA-Ligue 1,2526,2026-03-01 Marseille-Lyon
-24,Sun,2026-03-01,17:15,Metz,,,,Brest,,Stade Saint-Symphorien,,,,,FRA-Ligue 1,2526,2026-03-01 Metz-Brest
-24,Sun,2026-03-01,15:00,Paris FC,,,,Nice,,Stade Jean-Bouin,,,,,FRA-Ligue 1,2526,2026-03-01 Paris FC-Nice
-25,Fri,2026-03-06,20:45,Paris Saint-Germain,,,,Monaco,,Parc des Princes,,,,,FRA-Ligue 1,2526,2026-03-06 Paris Saint-Germain-Monaco
+24,Fri,2026-02-27,20:45,Strasbourg,,1â1,,Lens,29000,Stade de la Meinau,ClÃ©ment Turpin,/en/matches/aeb4b406/Strasbourg-Lens-February-27-2026-Ligue-1,,aeb4b406,FRA-Ligue 1,2526,2026-02-27 Strasbourg-Lens
+24,Sat,2026-02-28,21:05,Le Havre,,0â1,,Paris Saint-Germain,23569,Stade OcÃ©ane,Marc Bollengier,/en/matches/87a753e0/Le-Havre-Paris-Saint-Germain-February-28-2026-Ligue-1,,87a753e0,FRA-Ligue 1,2526,2026-02-28 Le Havre-Paris Saint-Germain
+24,Sat,2026-02-28,19:00,Monaco,,2â0,,Angers,5186,Stade Louis II,Guillaume Paradis,/en/matches/a594ae3b/Monaco-Angers-February-28-2026-Ligue-1,,a594ae3b,FRA-Ligue 1,2526,2026-02-28 Monaco-Angers
+24,Sat,2026-02-28,17:00,Rennes,,1â0,,Toulouse,28060,Roazhon Park,StÃ©phanie Frappart,/en/matches/e7e6586e/Rennes-Toulouse-February-28-2026-Ligue-1,,e7e6586e,FRA-Ligue 1,2526,2026-02-28 Rennes-Toulouse
+24,Sun,2026-03-01,17:15,Lille,,1â0,,Nantes,39161,Decathlon Arena - Stade Pierre-Mauroy,Thomas LÃ©onard,/en/matches/f80cf619/Lille-Nantes-March-1-2026-Ligue-1,,f80cf619,FRA-Ligue 1,2526,2026-03-01 Lille-Nantes
+24,Sun,2026-03-01,17:15,Lorient,,2â2,,Auxerre,16071,Stade Yves Allainmat,Ruddy Buquet,/en/matches/02026b4a/Lorient-Auxerre-March-1-2026-Ligue-1,,02026b4a,FRA-Ligue 1,2526,2026-03-01 Lorient-Auxerre
+24,Sun,2026-03-01,20:45,Marseille,,3â2,,Lyon,66225,Orange VÃ©lodrome,JÃ©rÃ´me Brisard,/en/matches/a58bb25d/Choc-des-Olympiques-Marseille-Lyon-March-1-2026-Ligue-1,,a58bb25d,FRA-Ligue 1,2526,2026-03-01 Marseille-Lyon
+24,Sun,2026-03-01,17:15,Metz,,0â1,,Brest,19705,Stade Saint-Symphorien,Jeremy Stinat,/en/matches/6ac2fad0/Metz-Brest-March-1-2026-Ligue-1,,6ac2fad0,FRA-Ligue 1,2526,2026-03-01 Metz-Brest
+24,Sun,2026-03-01,15:00,Paris FC,,1â0,,Nice,14879,Stade Jean-Bouin,Hakim Ben El Hadj Salem,/en/matches/6125e93c/Paris-FC-Nice-March-1-2026-Ligue-1,,6125e93c,FRA-Ligue 1,2526,2026-03-01 Paris FC-Nice
+25,Fri,2026-03-06,20:45,Paris Saint-Germain,,1â3,,Monaco,,Parc des Princes,Ruddy Buquet,/en/matches/c463c3cc/Paris-Saint-Germain-Monaco-March-6-2026-Ligue-1,,c463c3cc,FRA-Ligue 1,2526,2026-03-06 Paris Saint-Germain-Monaco
 25,Sat,2026-03-07,19:00,Auxerre,,,,Strasbourg,,Stade de l'AbbÃ© Deschamps,,,,,FRA-Ligue 1,2526,2026-03-07 Auxerre-Strasbourg
 25,Sat,2026-03-07,17:00,Nantes,,,,Angers,,Stade de la Beaujoire - Louis Fonteneau,,,,,FRA-Ligue 1,2526,2026-03-07 Nantes-Angers
 25,Sat,2026-03-07,21:05,Toulouse,,,,Marseille,,Stadium de Toulouse,,,,,FRA-Ligue 1,2526,2026-03-07 Toulouse-Marseille
@@ -230,27 +230,27 @@ week,day,date,time,home_team,home_xg,score,away_xg,away_team,attendance,venue,re
 26,Sat,2026-03-14,21:05,Monaco,,,,Brest,,Stade Louis II,,,,,FRA-Ligue 1,2526,2026-03-14 Monaco-Brest
 26,Sun,2026-03-15,17:15,Le Havre,,,,Lyon,,Stade OcÃ©ane,,,,,FRA-Ligue 1,2526,2026-03-15 Le Havre-Lyon
 26,Sun,2026-03-15,17:15,Metz,,,,Toulouse,,Stade Saint-Symphorien,,,,,FRA-Ligue 1,2526,2026-03-15 Metz-Toulouse
-26,Sun,2026-03-15,,Paris Saint-Germain,,,,Nantes,,Parc des Princes,,,,,FRA-Ligue 1,2526,2026-03-15 Paris Saint-Germain-Nantes
+26,Sun,2026-03-15,,Paris Saint-Germain,,,,Nantes,,Parc des Princes,,,Match Postponed,,FRA-Ligue 1,2526,2026-03-15 Paris Saint-Germain-Nantes
 26,Sun,2026-03-15,20:45,Rennes,,,,Lille,,Roazhon Park,,,,,FRA-Ligue 1,2526,2026-03-15 Rennes-Lille
 26,Sun,2026-03-15,15:00,Strasbourg,,,,Paris FC,,Stade de la Meinau,,,,,FRA-Ligue 1,2526,2026-03-15 Strasbourg-Paris FC
-27,Sun,2026-03-22,,Auxerre,,,,Brest,,Stade de l'AbbÃ© Deschamps,,,,,FRA-Ligue 1,2526,2026-03-22 Auxerre-Brest
-27,Sun,2026-03-22,,Lens,,,,Angers,,Stade Bollaert-Delelis,,,,,FRA-Ligue 1,2526,2026-03-22 Lens-Angers
-27,Sun,2026-03-22,,Lyon,,,,Monaco,,Groupama Stadium,,,,,FRA-Ligue 1,2526,2026-03-22 Lyon-Monaco
-27,Sun,2026-03-22,,Marseille,,,,Lille,,Orange VÃ©lodrome,,,,,FRA-Ligue 1,2526,2026-03-22 Marseille-Lille
-27,Sun,2026-03-22,,Nantes,,,,Strasbourg,,Stade de la Beaujoire - Louis Fonteneau,,,,,FRA-Ligue 1,2526,2026-03-22 Nantes-Strasbourg
-27,Sun,2026-03-22,,Nice,,,,Paris Saint-Germain,,Allianz Riviera,,,,,FRA-Ligue 1,2526,2026-03-22 Nice-Paris Saint-Germain
-27,Sun,2026-03-22,,Paris FC,,,,Le Havre,,Stade Jean-Bouin,,,,,FRA-Ligue 1,2526,2026-03-22 Paris FC-Le Havre
-27,Sun,2026-03-22,,Rennes,,,,Metz,,Roazhon Park,,,,,FRA-Ligue 1,2526,2026-03-22 Rennes-Metz
-27,Sun,2026-03-22,,Toulouse,,,,Lorient,,Stadium de Toulouse,,,,,FRA-Ligue 1,2526,2026-03-22 Toulouse-Lorient
-28,Sun,2026-04-05,,Angers,,,,Lyon,,Stade Raymond Kopa,,,,,FRA-Ligue 1,2526,2026-04-05 Angers-Lyon
-28,Sun,2026-04-05,,Brest,,,,Rennes,,Stade Francis-Le BlÃ©,,,,,FRA-Ligue 1,2526,2026-04-05 Brest-Rennes
-28,Sun,2026-04-05,,Le Havre,,,,Auxerre,,Stade OcÃ©ane,,,,,FRA-Ligue 1,2526,2026-04-05 Le Havre-Auxerre
-28,Sun,2026-04-05,,Lille,,,,Lens,,Decathlon Arena - Stade Pierre-Mauroy,,,,,FRA-Ligue 1,2526,2026-04-05 Lille-Lens
-28,Sun,2026-04-05,,Lorient,,,,Paris FC,,Stade Yves Allainmat,,,,,FRA-Ligue 1,2526,2026-04-05 Lorient-Paris FC
-28,Sun,2026-04-05,,Metz,,,,Nantes,,Stade Saint-Symphorien,,,,,FRA-Ligue 1,2526,2026-04-05 Metz-Nantes
-28,Sun,2026-04-05,,Monaco,,,,Marseille,,Stade Louis II,,,,,FRA-Ligue 1,2526,2026-04-05 Monaco-Marseille
-28,Sun,2026-04-05,,Paris Saint-Germain,,,,Toulouse,,Parc des Princes,,,,,FRA-Ligue 1,2526,2026-04-05 Paris Saint-Germain-Toulouse
-28,Sun,2026-04-05,,Strasbourg,,,,Nice,,Stade de la Meinau,,,,,FRA-Ligue 1,2526,2026-04-05 Strasbourg-Nice
+27,Fri,2026-03-20,20:45,Lens,,,,Angers,,Stade Bollaert-Delelis,,,,,FRA-Ligue 1,2526,2026-03-20 Lens-Angers
+27,Sat,2026-03-21,19:00,Auxerre,,,,Brest,,Stade de l'AbbÃ© Deschamps,,,,,FRA-Ligue 1,2526,2026-03-21 Auxerre-Brest
+27,Sat,2026-03-21,21:05,Nice,,,,Paris Saint-Germain,,Allianz Riviera,,,,,FRA-Ligue 1,2526,2026-03-21 Nice-Paris Saint-Germain
+27,Sat,2026-03-21,17:00,Toulouse,,,,Lorient,,Stadium de Toulouse,,,,,FRA-Ligue 1,2526,2026-03-21 Toulouse-Lorient
+27,Sun,2026-03-22,15:00,Lyon,,,,Monaco,,Groupama Stadium,,,,,FRA-Ligue 1,2526,2026-03-22 Lyon-Monaco
+27,Sun,2026-03-22,17:15,Marseille,,,,Lille,,Orange VÃ©lodrome,,,,,FRA-Ligue 1,2526,2026-03-22 Marseille-Lille
+27,Sun,2026-03-22,20:45,Nantes,,,,Strasbourg,,Stade de la Beaujoire - Louis Fonteneau,,,,,FRA-Ligue 1,2526,2026-03-22 Nantes-Strasbourg
+27,Sun,2026-03-22,17:15,Paris FC,,,,Le Havre,,Stade Jean-Bouin,,,,,FRA-Ligue 1,2526,2026-03-22 Paris FC-Le Havre
+27,Sun,2026-03-22,17:15,Rennes,,,,Metz,,Roazhon Park,,,,,FRA-Ligue 1,2526,2026-03-22 Rennes-Metz
+28,Fri,2026-04-03,20:45 (19:45),Paris Saint-Germain,,,,Toulouse,,Parc des Princes,,,,,FRA-Ligue 1,2526,2026-04-03 Paris Saint-Germain-Toulouse
+28,Sat,2026-04-04,19:00 (18:00),Brest,,,,Rennes,,Stade Francis-Le BlÃ©,,,,,FRA-Ligue 1,2526,2026-04-04 Brest-Rennes
+28,Sat,2026-04-04,21:05 (20:05),Lille,,,,Lens,,Decathlon Arena - Stade Pierre-Mauroy,,,,,FRA-Ligue 1,2526,2026-04-04 Lille-Lens
+28,Sat,2026-04-04,17:00 (16:00),Strasbourg,,,,Nice,,Stade de la Meinau,,,,,FRA-Ligue 1,2526,2026-04-04 Strasbourg-Nice
+28,Sun,2026-04-05,15:00 (14:00),Angers,,,,Lyon,,Stade Raymond Kopa,,,,,FRA-Ligue 1,2526,2026-04-05 Angers-Lyon
+28,Sun,2026-04-05,17:15 (16:15),Le Havre,,,,Auxerre,,Stade OcÃ©ane,,,,,FRA-Ligue 1,2526,2026-04-05 Le Havre-Auxerre
+28,Sun,2026-04-05,17:15 (16:15),Lorient,,,,Paris FC,,Stade Yves Allainmat,,,,,FRA-Ligue 1,2526,2026-04-05 Lorient-Paris FC
+28,Sun,2026-04-05,17:15 (16:15),Metz,,,,Nantes,,Stade Saint-Symphorien,,,,,FRA-Ligue 1,2526,2026-04-05 Metz-Nantes
+28,Sun,2026-04-05,20:45 (19:45),Monaco,,,,Marseille,,Stade Louis II,,,,,FRA-Ligue 1,2526,2026-04-05 Monaco-Marseille
 29,Sun,2026-04-12,,Auxerre,,,,Nantes,,Stade de l'AbbÃ© Deschamps,,,,,FRA-Ligue 1,2526,2026-04-12 Auxerre-Nantes
 29,Sun,2026-04-12,,Brest,,,,Strasbourg,,Stade Francis-Le BlÃ©,,,,,FRA-Ligue 1,2526,2026-04-12 Brest-Strasbourg
 29,Sun,2026-04-12,,Lens,,,,Paris Saint-Germain,,Stade Bollaert-Delelis,,,,,FRA-Ligue 1,2526,2026-04-12 Lens-Paris Saint-Germain

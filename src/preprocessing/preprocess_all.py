@@ -18,11 +18,11 @@ def main():
     # 0. Merge local schedules into historical_schedules.csv
     run_script("merge_local_schedules.py")
 
-    # 1. Preprocess Shots (preprocessing.py)
-    run_script("preprocessing.py")
+    # 1. Preprocess Shots (preprocessing.py) - DISABLED due to missing player_stats.csv
+    # run_script("preprocessing.py")
 
-    # 2. Preprocess Passes
-    run_script("preprocessing_passes.py")
+    # 2. Preprocess Passes - DISABLED due to missing player_stats.csv
+    # run_script("preprocessing_passes.py")
 
     # 3. Preprocess BTTS
     run_script("preprocessing_btts.py")

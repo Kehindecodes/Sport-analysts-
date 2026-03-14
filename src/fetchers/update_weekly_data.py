@@ -94,177 +94,202 @@ def update_league(league: str, seasons=None, fbref_instance: Optional[SeleniumFB
         logging.info(f"--- Processing {league} - Season {season} ---")
         should_quit = False
         try:
-            # Use SeleniumFBref with headless=True for stability in background
-            fbref = SeleniumFBref(leagues=[league], seasons=[season], headless=True, no_cache=True)
+            # Use SeleniumFBref with headless=False to pass Cloudflare
+            fbref = SeleniumFBref(leagues=[league], seasons=[season], headless=False, no_cache=True)
             should_quit = True
         except Exception as e:
              logging.error(f"Failed to initialize FBref for {season}: {e}")
              continue
 
         try:
-            # 1. Schedule
+            # 1. Match Schedule
             schedule_path = os.path.join(raw_data_dir, "schedule.csv")
             logging.info(f"Fetching schedule for {season}...")
-            schedule = fbref.read_schedule()
-            if not schedule.empty:
-                # Deduplicate only for the specific season
-                if os.path.exists(schedule_path):
-                    try:
-                        existing = pd.read_csv(schedule_path)
-                        if 'date' in existing.columns:
-                            existing['date'] = pd.to_datetime(existing['date'], errors='coerce')
-                            # Simple date-based filter for recent seasons
-                            if season == "2526":
-                                cutoff = pd.Timestamp("2025-07-01")
-                                existing = existing[existing['date'] < cutoff]
-                            elif season == "2425":
-                                start_dt = pd.Timestamp("2024-07-01")
-                                end_dt = pd.Timestamp("2025-07-01")
-                                existing = existing[~((existing['date'] >= start_dt) & (existing['date'] < end_dt))]
-                            # For older seasons, more complex logic or just overwrite?
-                            # For now, focus on the user's need for latest/consistent data
-                            existing.to_csv(schedule_path, index=False)
-                    except Exception as e:
-                        logging.warning(f"Could not filter schedule: {e}")
+            if os.path.exists(schedule_path) and os.path.getsize(schedule_path) > 1000:
+                logging.info(f"Skipping schedule for {season} as it already exists.")
+            else:
+                try:
+                    schedule = fbref.read_schedule()
+                    if not schedule.empty:
+                        # Deduplicate: Remove existing rows for this season before appending
+                        try:
+                            if os.path.exists(schedule_path):
+                                existing = pd.read_csv(schedule_path)
+                                existing['date'] = pd.to_datetime(existing['date'], errors='coerce')
+                                
+                                # Basic approach: determine season date bounds
+                                if season == "2324":
+                                    start_dt = pd.Timestamp("2023-07-01")
+                                    end_dt = pd.Timestamp("2024-07-01")
+                                    existing = existing[~((existing['date'] >= start_dt) & (existing['date'] < end_dt))]
+                                elif season == "2425":
+                                    start_dt = pd.Timestamp("2024-07-01")
+                                    end_dt = pd.Timestamp("2025-07-01")
+                                    existing = existing[~((existing['date'] >= start_dt) & (existing['date'] < end_dt))]
+                                # For older seasons, more complex logic or just overwrite?
+                                # For now, focus on the user's need for latest/consistent data
+                                existing.to_csv(schedule_path, index=False)
+                        except Exception as e:
+                            logging.warning(f"Could not filter schedule: {e}")
 
-                schedule.to_csv(schedule_path, mode='a', header=not os.path.exists(schedule_path), index=False)
-                logging.info(f"Saved {len(schedule)} schedule rows for {season}.")
+                    schedule.to_csv(schedule_path, mode='a', header=not os.path.exists(schedule_path), index=False)
+                    logging.info(f"Saved {len(schedule)} schedule rows for {season}.")
+                except Exception as e:
+                    logging.error(f"Error fetching schedule: {e}")
 
+                time.sleep(5)
             time.sleep(5)
 
             # 2. Team Possession Stats
             team_poss_path = os.path.join(raw_data_dir, "team_possession_stats.csv")
             logging.info(f"Fetching team possession for {season}...")
-            try:
-                poss = fbref.read_team_match_stats(stat_type="possession")
-                if not poss.empty:
-                    # Deduplicate using text-based matching (robust for multi-header CSVs)
-                    try:
-                        if os.path.exists(team_poss_path):
-                            with open(team_poss_path, 'r') as f:
-                                lines = f.readlines()
-                            headers = lines[:3]
-                            data_lines = lines[3:]
-                            season_str = f",{season},"
-                            filtered_lines = [l for l in data_lines if season_str not in l]
-                            with open(team_poss_path, 'w') as f:
-                                f.writelines(headers + filtered_lines)
-                    except Exception as e:
-                        logging.warning(f"Error deduplicating {os.path.basename(team_poss_path)}: {e}")
+            if os.path.exists(team_poss_path) and os.path.getsize(team_poss_path) > 1000:
+                logging.info(f"Skipping team possession for {season} as it already exists.")
+            else:
+                try:
+                    poss = fbref.read_team_match_stats(stat_type="possession")
+                    if not poss.empty:
+                        # Deduplicate using text-based matching (robust for multi-header CSVs)
+                        try:
+                            if os.path.exists(team_poss_path):
+                                with open(team_poss_path, 'r') as f:
+                                    lines = f.readlines()
+                                headers = lines[:3]
+                                data_lines = lines[3:]
+                                season_str = f",{season},"
+                                filtered_lines = [l for l in data_lines if season_str not in l]
+                                with open(team_poss_path, 'w') as f:
+                                    f.writelines(headers + filtered_lines)
+                        except Exception as e:
+                            logging.warning(f"Error deduplicating {os.path.basename(team_poss_path)}: {e}")
 
-                    header_needed = not os.path.exists(team_poss_path)
-                    poss.to_csv(team_poss_path, mode='a', header=header_needed)
-                    logging.info(f"Saved {len(poss)} possession rows.")
-            except Exception as e:
-                logging.error(f"Error fetching possession: {e}")
+                        header_needed = not os.path.exists(team_poss_path)
+                        poss.to_csv(team_poss_path, mode='a', header=header_needed)
+                        logging.info(f"Saved {len(poss)} possession rows.")
+                except Exception as e:
+                    logging.error(f"Error fetching possession: {e}")
 
-            time.sleep(5)
+                time.sleep(5)
 
             # 3. Team Passing Stats
             team_pass_path = os.path.join(raw_data_dir, "team_passing_stats.csv")
             logging.info(f"Fetching team passing for {season}...")
-            try:
-                passing = fbref.read_team_match_stats(stat_type="passing")
-                if not passing.empty:
-                    try:
-                        if os.path.exists(team_pass_path):
-                            with open(team_pass_path, 'r') as f:
-                                lines = f.readlines()
-                            headers = lines[:3]
-                            data_lines = lines[3:]
-                            season_str = f",{season},"
-                            filtered_lines = [l for l in data_lines if season_str not in l]
-                            with open(team_pass_path, 'w') as f:
-                                f.writelines(headers + filtered_lines)
-                    except Exception as e:
-                        logging.warning(f"Error deduplicating {os.path.basename(team_pass_path)}: {e}")
+            
+            # Skip logic: if the file exists and has a decent size, we assume it's fetched for this run
+            # To be more exact, we might want to check the actual data, but since we are resuming a failed run:
+            if os.path.exists(team_pass_path) and os.path.getsize(team_pass_path) > 1000:
+                logging.info(f"Skipping team passing for {season} as it already exists.")
+            else:
+                try:
+                    passing = fbref.read_team_match_stats(stat_type="passing")
+                    if not passing.empty:
+                        try:
+                            if os.path.exists(team_pass_path):
+                                with open(team_pass_path, 'r') as f:
+                                    lines = f.readlines()
+                                headers = lines[:3]
+                                data_lines = lines[3:]
+                                season_str = f",{season},"
+                                filtered_lines = [l for l in data_lines if season_str not in l]
+                                with open(team_pass_path, 'w') as f:
+                                    f.writelines(headers + filtered_lines)
+                        except Exception as e:
+                            logging.warning(f"Error deduplicating {os.path.basename(team_pass_path)}: {e}")
 
-                    header_needed = not os.path.exists(team_pass_path)
-                    passing.to_csv(team_pass_path, mode='a', header=header_needed, index=False)
-                    logging.info(f"Saved {len(passing)} passing rows.")
-            except Exception as e:
-                logging.error(f"Error fetching passing: {e}")
+                        header_needed = not os.path.exists(team_pass_path)
+                        passing.to_csv(team_pass_path, mode='a', header=header_needed, index=False)
+                        logging.info(f"Saved {len(passing)} passing rows.")
+                except Exception as e:
+                    logging.error(f"Error fetching passing: {e}")
 
-            time.sleep(5)
+                time.sleep(5)
 
-            # 4. Player Stats
-            player_stats_path = os.path.join(raw_data_dir, "player_summary_stats.csv")
-            logging.info(f"Fetching player summary stats for {season}...")
-            try:
-                player_stats = fbref.read_player_match_stats(stat_type="summary")
-                if not player_stats.empty:
-                    try:
-                        if os.path.exists(player_stats_path):
-                            with open(player_stats_path, 'r') as f:
-                                lines = f.readlines()
-                            headers = lines[:3]
-                            data_lines = lines[3:]
-                            season_str = f",{season},"
-                            filtered_lines = [l for l in data_lines if season_str not in l]
-                            with open(player_stats_path, 'w') as f:
-                                f.writelines(headers + filtered_lines)
-                    except Exception as e:
-                        logging.warning(f"Error deduplicating {os.path.basename(player_stats_path)}: {e}")
+            # # 4. Player Stats (temporarily disabled due to FBref table structure changes causing unpack errors)
+            # player_stats_path = os.path.join(raw_data_dir, "player_stats.csv")
+            # logging.info(f"Fetching player stats for {season}...")
+            # try:
+            #     player_stats = fbref.read_player_season_stats()
+            #     if not player_stats.empty:
+            #         try:
+            #             if os.path.exists(player_stats_path):
+            #                 with open(player_stats_path, 'r') as f:
+            #                     lines = f.readlines()
+            #                 headers = lines[:3]
+            #                 data_lines = lines[3:]
+            #                 season_str = f",{season},"
+            #                 filtered_lines = [l for l in data_lines if season_str not in l]
+            #                 with open(player_stats_path, 'w') as f:
+            #                     f.writelines(headers + filtered_lines)
+            #         except Exception as e:
+            #             logging.warning(f"Error deduplicating {os.path.basename(player_stats_path)}: {e}")
 
-                    header_needed = not os.path.exists(player_stats_path)
-                    player_stats.to_csv(player_stats_path, mode='a', header=header_needed)
-                    logging.info(f"Saved {len(player_stats)} player stats rows.")
-            except Exception as e:
-                logging.error(f"Error fetching player stats: {e}")
+            #         header_needed = not os.path.exists(player_stats_path)
+            #         player_stats.to_csv(player_stats_path, mode='a', header=header_needed)
+            #         logging.info(f"Saved {len(player_stats)} player stats rows.")
+            # except Exception as e:
+            #     logging.error(f"Error fetching player stats: {e}")
 
-            time.sleep(5)
+            # time.sleep(5)
 
             # 5. Team Shooting Stats
             team_shooting_path = os.path.join(raw_data_dir, "team_shooting_stats.csv")
             logging.info(f"Fetching team shooting for {season}...")
-            try:
-                shooting = fbref.read_team_match_stats(stat_type="shooting")
-                if not shooting.empty:
-                    try:
-                        if os.path.exists(team_shooting_path):
-                            with open(team_shooting_path, 'r') as f:
-                                lines = f.readlines()
-                            headers = lines[:3]
-                            data_lines = lines[3:]
-                            season_str = f",{season},"
-                            filtered_lines = [l for l in data_lines if season_str not in l]
-                            with open(team_shooting_path, 'w') as f:
-                                f.writelines(headers + filtered_lines)
-                    except Exception as e:
-                        logging.warning(f"Error deduplicating {os.path.basename(team_shooting_path)}: {e}")
+            if os.path.exists(team_shooting_path) and os.path.getsize(team_shooting_path) > 1000:
+                logging.info(f"Skipping team shooting for {season} as it already exists.")
+            else:
+                try:
+                    shooting = fbref.read_team_match_stats(stat_type="shooting")
+                    if not shooting.empty:
+                        try:
+                            if os.path.exists(team_shooting_path):
+                                with open(team_shooting_path, 'r') as f:
+                                    lines = f.readlines()
+                                headers = lines[:3]
+                                data_lines = lines[3:]
+                                season_str = f",{season},"
+                                filtered_lines = [l for l in data_lines if season_str not in l]
+                                with open(team_shooting_path, 'w') as f:
+                                    f.writelines(headers + filtered_lines)
+                        except Exception as e:
+                            logging.warning(f"Error deduplicating {os.path.basename(team_shooting_path)}: {e}")
 
-                    header_needed = not os.path.exists(team_shooting_path)
-                    shooting.to_csv(team_shooting_path, mode='a', header=header_needed)
-                    logging.info(f"Saved {len(shooting)} shooting rows.")
-            except Exception as e:
-                logging.error(f"Error fetching shooting: {e}")
+                        header_needed = not os.path.exists(team_shooting_path)
+                        shooting.to_csv(team_shooting_path, mode='a', header=header_needed, index=False)
+                        logging.info(f"Saved {len(shooting)} shooting rows.")
+                except Exception as e:
+                    logging.error(f"Error fetching shooting: {e}")
 
-            time.sleep(5)
+                time.sleep(5)
 
             # 6. Team Passing Types Stats
             team_passing_types_path = os.path.join(raw_data_dir, "team_passing_types_stats.csv")
             logging.info(f"Fetching team passing types for {season}...")
-            try:
-                passing_types = fbref.read_team_match_stats(stat_type="passing_types")
-                if not passing_types.empty:
-                    try:
-                        if os.path.exists(team_passing_types_path):
-                            with open(team_passing_types_path, 'r') as f:
-                                lines = f.readlines()
-                            headers = lines[:3]
-                            data_lines = lines[3:]
-                            season_str = f",{season},"
-                            filtered_lines = [l for l in data_lines if season_str not in l]
-                            with open(team_passing_types_path, 'w') as f:
-                                f.writelines(headers + filtered_lines)
-                    except Exception as e:
-                        logging.warning(f"Error deduplicating {os.path.basename(team_passing_types_path)}: {e}")
+            if os.path.exists(team_passing_types_path) and os.path.getsize(team_passing_types_path) > 1000:
+                logging.info(f"Skipping team passing types for {season} as it already exists.")
+            else:
+                try:
+                    passing_types = fbref.read_team_match_stats(stat_type="passing_types")
+                    if not passing_types.empty:
+                        try:
+                            if os.path.exists(team_passing_types_path):
+                                with open(team_passing_types_path, 'r') as f:
+                                    lines = f.readlines()
+                                headers = lines[:3]
+                                data_lines = lines[3:]
+                                season_str = f",{season},"
+                                filtered_lines = [l for l in data_lines if season_str not in l]
+                                with open(team_passing_types_path, 'w') as f:
+                                    f.writelines(headers + filtered_lines)
+                        except Exception as e:
+                            logging.warning(f"Error deduplicating {os.path.basename(team_passing_types_path)}: {e}")
 
-                    header_needed = not os.path.exists(team_passing_types_path)
-                    passing_types.to_csv(team_passing_types_path, mode='a', header=header_needed)
-                    logging.info(f"Saved {len(passing_types)} passing types rows.")
-            except Exception as e:
-                logging.error(f"Error fetching passing types: {e}")
+                        header_needed = not os.path.exists(team_passing_types_path)
+                        passing_types.to_csv(team_passing_types_path, mode='a', header=header_needed, index=False)
+                        logging.info(f"Saved {len(passing_types)} passing types rows.")
+                except Exception as e:
+                    logging.error(f"Error fetching passing types: {e}")
+
+                time.sleep(5)
 
             logging.info(f"Completed {league} - {season}.")
 
