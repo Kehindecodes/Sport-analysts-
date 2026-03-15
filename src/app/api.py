@@ -505,6 +505,18 @@ def _process_match_parallel(match_data, date, odds_data):
     league_name = match_data['league_name']
     match_time = match_data['time']
     row_date = match_data['row_date']
+    
+    # Safeguard for column shift issues (especially EPL) where venue name is in away_team
+    stadium_keywords = ['Stadium', 'Park', 'Ground', 'Trafford', 'Anfield', 'Bridge', 'Cottage', 'Meadow', 'Road', 'Lane']
+    if league_name == "Premier League" and any(kw in str(away_team) for kw in stadium_keywords):
+        # Check if the 'score' field (which we often don't have for future matches in raw data) 
+        # or another field might have the real away team. 
+        # In our corrupted schedule.csv, the team name was in the 'score' column.
+        # match_data passed from get_matches includes the raw 'row' data
+        potential_team = match_data.get('raw_score')
+        if potential_team and not any(char.isdigit() for char in str(potential_team)):
+            away_team = potential_team
+            print(f"Corrected shifted away team for {home_team}: {away_team}")
 
     try:
         predictor = get_predictor()
@@ -721,7 +733,8 @@ def get_matches(date: str):
                                     "league_name": league_name,
                                     "time": row['time'] if pd.notna(row.get('time')) else '00:00',
                                     "row_date": row.get('date', date),
-                                    "odds_data": odds_data
+                                    "odds_data": odds_data,
+                                    "raw_score": row.get('score') # Keep for safeguard
                                 })
                 except Exception as e:
                     print(f"Error reading schedule for {league_name}: {e}")
