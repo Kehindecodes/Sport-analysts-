@@ -1,31 +1,31 @@
 # Model Performance Report
-Generated on: 2026-02-28 21:43:09
+Generated on: 2026-04-25 11:30:14
 ## Correct Score Model
-**Exact Score Accuracy**: 14.2%
-**BTTS Accuracy (Derived)**: 61.7%
-**Outcome Accuracy (Derived)**: 59.4%
-**Over 2.5 Accuracy (Derived)**: 67.5%
-**Total Test matches**: 1568
+**Exact Score Accuracy**: 14.6%
+**BTTS Accuracy (Derived)**: 65.6%
+**Outcome Accuracy (Derived)**: 58.6%
+**Over 2.5 Accuracy (Derived)**: 67.6%
+**Total Test matches**: 608
 ## Match Outcome Model
-**Overall Accuracy**: 0.4684
+**Overall Accuracy**: 0.8111
 
 ## Asian Handicap Model
-**Overall MAE**: 1.2387
-**Overall RMSE**: 1.6001
+**Overall MAE**: 1.0780
+**Overall RMSE**: 1.3651
 
 ### Performance by League
-| League | Metric | Value | Count || :--- | :--- | :--- | :--- || ESP_La_Liga | MAE | 1.1300 | 354 || GER_Bundesliga | MAE | 1.3839 | 274 || ITA_Serie_A | MAE | 1.0664 | 319 || FRA_Ligue_1 | MAE | 1.3588 | 283 || ENG_Premier_League | MAE | 1.2962 | 341 |
+| League | Metric | Value | Count || :--- | :--- | :--- | :--- || ENG_Premier_League | MAE | 1.1059 | 369 || ESP_La_Liga | MAE | 1.0502 | 370 |
 ## BTTS Model
-**Overall Accuracy**: 0.5519
+**Overall Accuracy**: 0.6509
 
 ### Performance by League
-| League | Metric | Value | Count || :--- | :--- | :--- | :--- || ESP_La_Liga | Accuracy | 0.5452 | 354 || GER_Bundesliga | Accuracy | 0.6058 | 274 || ITA_Serie_A | Accuracy | 0.5831 | 319 || FRA_Ligue_1 | Accuracy | 0.5265 | 283 || ENG_Premier_League | Accuracy | 0.5073 | 341 |
+| League | Metric | Value | Count || :--- | :--- | :--- | :--- || ENG_Premier_League | Accuracy | 0.6883 | 369 || ESP_La_Liga | Accuracy | 0.6135 | 370 |
 ## Goals Model
-**Overall MAE**: 1.2934
-**Overall RMSE**: 1.6160
+**Overall MAE**: 1.2372
+**Overall RMSE**: 1.5517
 
 ### Performance by League
-| League | Metric | Value | Count || :--- | :--- | :--- | :--- || ESP_La_Liga | MAE | 1.2238 | 354 || GER_Bundesliga | MAE | 1.3979 | 274 || ITA_Serie_A | MAE | 1.2212 | 319 || FRA_Ligue_1 | MAE | 1.4127 | 283 || ENG_Premier_League | MAE | 1.2502 | 341 |
+| League | Metric | Value | Count || :--- | :--- | :--- | :--- || ENG_Premier_League | MAE | 1.2980 | 369 || ESP_La_Liga | MAE | 1.1766 | 370 |
 ## Shot Prediction Model
 **Overall MAE**: 0.1099
 **Overall RMSE**: 0.1870

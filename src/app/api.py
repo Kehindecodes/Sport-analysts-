@@ -505,12 +505,12 @@ def _process_match_parallel(match_data, date, odds_data):
     league_name = match_data['league_name']
     match_time = match_data['time']
     row_date = match_data['row_date']
-    
+
     # Safeguard for column shift issues (especially EPL) where venue name is in away_team
     stadium_keywords = ['Stadium', 'Park', 'Ground', 'Trafford', 'Anfield', 'Bridge', 'Cottage', 'Meadow', 'Road', 'Lane']
     if league_name == "Premier League" and any(kw in str(away_team) for kw in stadium_keywords):
-        # Check if the 'score' field (which we often don't have for future matches in raw data) 
-        # or another field might have the real away team. 
+        # Check if the 'score' field (which we often don't have for future matches in raw data)
+        # or another field might have the real away team.
         # In our corrupted schedule.csv, the team name was in the 'score' column.
         # match_data passed from get_matches includes the raw 'row' data
         potential_team = match_data.get('raw_score')
@@ -699,18 +699,19 @@ def get_matches(date: str):
         target_date = datetime.strptime(date, "%Y-%m-%d").date()
         all_matches_to_process = []
 
-        # 2. Collect all matches across leagues
-        for dir_name, league_name in LEAGUE_DIRS.items():
-            schedule_path = os.path.join(base_dir, "data", "raw", dir_name, "schedule.csv")
-            if os.path.exists(schedule_path):
-                try:
-                    df = pd.read_csv(schedule_path)
-                    if 'date' in df.columns:
-                        # Use format='mixed' or dayfirst=False to be safer with YYYY-MM-DD
-                        df['date_obj'] = pd.to_datetime(df['date'], errors='coerce').dt.date
-                        day_fixtures = df[df['date_obj'] == target_date]
+        # 2. Collect all matches across leagues from database
+        from src.utils.raw_db import get_connection
+        from src.utils.csv_to_raw_db import LEAGUE_DISPLAY
 
-                        if not day_fixtures.empty:
+        with get_connection() as conn:
+            for dir_name, league_name in LEAGUE_DIRS.items():
+                league_display = LEAGUE_DISPLAY.get(dir_name, dir_name)
+                try:
+                    # Query matches from database for the target date
+                    query = "SELECT * FROM matches WHERE league = ? AND date = ?"
+                    df = pd.read_sql_query(query, conn, params=(league_display, target_date))
+
+                    if not df.empty:
                             # Fetch Odds for this league once
                             league_key_map = {
                                 "ENG_Premier_League": "soccer_epl",
@@ -726,7 +727,7 @@ def get_matches(date: str):
                                 print(f"Error fetching odds for {dir_name}: {e}")
                                 odds_data = {}
 
-                            for _, row in day_fixtures.iterrows():
+                            for _, row in df.iterrows():
                                 all_matches_to_process.append({
                                     "home_team": row['home_team'],
                                     "away_team": row['away_team'],
@@ -734,7 +735,7 @@ def get_matches(date: str):
                                     "time": row['time'] if pd.notna(row.get('time')) else '00:00',
                                     "row_date": row.get('date', date),
                                     "odds_data": odds_data,
-                                    "raw_score": row.get('score') # Keep for safeguard
+                                    "raw_score": f"{row.get('home_score', '')}-{row.get('away_score', '')}" if row.get('home_score') is not None and row.get('away_score') is not None else None
                                 })
                 except Exception as e:
                     print(f"Error reading schedule for {league_name}: {e}")
@@ -858,7 +859,7 @@ def get_final_predictions_api(date: str):
 
 # NBA Endpoints
 @api_router.post("/nba/predict", response_model=NBASpreadPredictionResponse)
-def predict_nba_spread(request: NBAMatchRequest):
+# def predict_nba_spread(request: NBAMatchRequest):
     """Predict NBA point spread"""
     try:
         predictor = get_nba_predictor()
@@ -901,7 +902,7 @@ def predict_nba_spread(request: NBAMatchRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-def predict_handicap_outcome(predicted_margin, vegas_spread):
+# def predict_handicap_outcome(predicted_margin, vegas_spread):
     """
     Determines purely which side is statistically likely to win the handicap.
     Ignores odds/value.
@@ -950,10 +951,10 @@ def predict_handicap_outcome(predicted_margin, vegas_spread):
 # ODDS API INTEGRATION
 # -------------------------------------------------------------------
 
-_odds_cache = {
-    "data": None,
-    "last_fetched": None
-}
+# _odds_cache = {
+#     "data": None,
+#     "last_fetched": None
+# }
 
 def _load_nba_odds_cache():
     """Load NBA odds cache from disk on startup."""
