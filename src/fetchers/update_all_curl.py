@@ -15,7 +15,39 @@ import pandas as pd
 
 # Add src directory to path so we can import from fetchers
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from improved_selenium_fbref import ImprovedSeleniumFBref
+from curl_cffi_fbref import CurlFBref
+
+# --- Monkey-patch soccerdata's _parse_table to fix lxml getparent() bug ---
+def _patched_parse_table(html_table):
+    from lxml import etree as lxml_etree
+    import pandas as pd
+    from lxml import html as _html
+
+    # remove icons — use RELATIVE xpath (.//span) and check parent exists
+    for elem in html_table.xpath(".//span[contains(@class, 'f-i')]"):
+        parent = elem.getparent()
+        if parent is not None:
+            lxml_etree.strip_elements(parent, "span", with_tail=False)
+    # remove sep rows
+    for elem in html_table.xpath(".//tbody/tr[contains(@class, 'spacer')]"):
+        parent = elem.getparent()
+        if parent is not None:
+            parent.remove(elem)
+    # remove thead rows in the table body
+    for elem in html_table.xpath(".//tbody/tr[contains(@class, 'thead')]"):
+        parent = elem.getparent()
+        if parent is not None:
+            parent.remove(elem)
+    # parse HTML to dataframe
+    try:
+        (df_table,) = pd.read_html(_html.tostring(html_table), flavor="lxml")
+        return df_table.convert_dtypes()
+    except Exception:
+        return pd.DataFrame()
+
+# Apply the monkey-patch
+import soccerdata.fbref as _fbref_mod
+_fbref_mod._parse_table = _patched_parse_table
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -23,6 +55,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(BASE_DIR, "data", "raw")
 
 LEAGUES = {
+    "ENG-Premier League": "ENG_Premier_League",
     "ESP-La Liga": "ESP_La_Liga",
     "FRA-Ligue 1": "FRA_Ligue_1",
     "GER-Bundesliga": "GER_Bundesliga",
@@ -243,11 +276,10 @@ def main():
 
         fbref = None
         try:
-            fbref = ImprovedSeleniumFBref(
+            fbref = CurlFBref(
                 leagues=[league_name],
                 seasons=[SEASON],
                 no_cache=True,
-                headless=False,
             )
             update_league(fbref, league_name, league_dir)
         except Exception as e:

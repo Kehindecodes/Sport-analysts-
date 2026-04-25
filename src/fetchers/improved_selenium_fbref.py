@@ -53,8 +53,17 @@ def _patched_parse_table(html_table):
         if parent is not None:
             parent.remove(elem)
     # parse HTML to dataframe
+    # fbref's cached HTML lacks a charset declaration, so lxml decodes it
+    # as latin-1 and mangles UTF-8 chars (e.g. "–" becomes "â\x80\x93").
+    # Round-trip via latin-1 bytes → utf-8 recovers the original string.
     from lxml import html as _html
-    (df_table,) = pd.read_html(_html.tostring(html_table), flavor="lxml")
+    from io import StringIO
+    html_str = _html.tostring(html_table, encoding="unicode")
+    try:
+        html_str = html_str.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        pass
+    (df_table,) = pd.read_html(StringIO(html_str), flavor="lxml")
     return df_table.convert_dtypes()
 
 
