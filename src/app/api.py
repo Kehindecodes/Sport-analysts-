@@ -858,7 +858,7 @@ def get_final_predictions_api(date: str):
 #         raise HTTPException(status_code=500, detail=str(e))
 
 # NBA Endpoints
-@api_router.post("/nba/predict", response_model=NBASpreadPredictionResponse)
+# @api_router.post("/nba/predict", response_model=NBASpreadPredictionResponse)
 # def predict_nba_spread(request: NBAMatchRequest):
     """Predict NBA point spread"""
     try:
