@@ -92,10 +92,6 @@ This endpoint is the hot path and drives several performance choices that propag
 
 When editing prediction code, preserve: lazy model loading, per-thread SQLite connections (`inference.py:_get_conn`), and the cache contract. Don't eagerly load models at import.
 
-### `/api/predictions/final`
-
-Thin wrapper over `get_matches` that strips everything except the ensemble outcome/BTTS/O2.5 — designed for 3rd-party consumption. It calls `get_matches` directly (sync) to reuse the cache, so they share fate.
-
 ### `/api/scout/predictions`
 
 SCOUT_AI-shaped adapter. Same call pattern as `/api/predictions/final` — reuses `get_matches` (and therefore the cache + thread pool). Per-match payload: ensemble `model_probabilities` triplet, `model_pick`/`model_confidence`, `derived_markets` (BTTS, O2.5, goals, corners, AH), `model_agreement` (max-min spread between the 1X2 model and Dixon-Coles matrix per outcome — surface model disagreement to the agent without making it do math), plus empty `player_props`/`assumed_lineups` placeholders for the player-prop codebase to fill later. Auth via `X-API-Key` header against `SCOUT_AI_API_KEY` env var (no-op if unset).

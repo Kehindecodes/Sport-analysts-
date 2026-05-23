@@ -6,7 +6,6 @@ import sys
 import os
 from .inference import ShotPredictor, MatchOutcomePredictor, NBAPredictor, NBATotalsPredictor
 
-from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 import pandas as pd
 import json
@@ -22,11 +21,6 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 
-PREDICTION_STATUS = {
-    "status": "idle", # idle, processing, ready, no_matches
-    "message": ""
-}
-
 # Persistent cache file path (survives server restarts)
 CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "cache")
 os.makedirs(CACHE_DIR, exist_ok=True)
@@ -35,16 +29,7 @@ os.makedirs(MATCHES_CACHE_DIR, exist_ok=True)
 FOOTBALL_ODDS_CACHE_FILE = os.path.join(CACHE_DIR, "football_odds_cache.json")
 NBA_ODDS_CACHE_FILE = os.path.join(CACHE_DIR, "nba_odds_cache.json")
 
-app = FastAPI(title="Football Shot Predictor API")
-
-# Enable CORS for frontend
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Allow all origins for development
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+app = FastAPI(title="Football Predictions API")
 
 # Lazy loading: Don't initialize predictors at startup
 # They will be loaded on first use to reduce memory footprint
@@ -886,52 +871,6 @@ def get_matches(date: str):
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-
-@api_router.get("/predictions/final")
-def get_final_predictions_api(date: str):
-    """
-    Returns only the final ensemble predictions for all matches on a given date.
-    Intended for seamless 3rd party consumption.
-    """
-    try:
-        # Strip potential quotation marks from URL
-        date = date.strip('\"').strip('\'')
-
-        # Call the existing matches endpoint to reuse caching and parallel loading logic
-        all_matches_data = get_matches(date)
-
-        if all_matches_data.get("status") == "no_matches":
-            return {"date": date, "count": 0, "matches": [], "message": all_matches_data.get("message")}
-
-        final_predictions_list = []
-        for match in all_matches_data.get("matches", []):
-            preds = match.get("predictions", {})
-            score_matrix = preds.get("score_matrix", {})
-            ensemble = score_matrix.get("ensemble_probabilities") if score_matrix else None
-
-            if ensemble:
-                final_predictions_list.append({
-                    "league": match.get("league"),
-                    "home_team": match.get("home_team"),
-                    "away_team": match.get("away_team"),
-                    "time": match.get("time"),
-                    "prediction": {
-                        "match_outcome": ensemble.get("match_outcome"), # "home_win", "away_win", or "draw"
-                        "btts_prob": round(ensemble.get("btts", 0), 4),
-                        "over_2_5_prob": round(ensemble.get("over_2_5", 0), 4),
-                        "btts_yes": ensemble.get("btts", 0) >= 0.5,
-                        "over_2_5_yes": ensemble.get("over_2_5", 0) >= 0.5
-                    }
-                })
-
-        return {
-            "date": date,
-            "count": len(final_predictions_list),
-            "matches": final_predictions_list
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
 
 def require_scout_api_key(x_api_key: str = Header(None)):
     """Shared-secret auth for SCOUT_AI endpoints. No-op if SCOUT_AI_API_KEY is unset (dev)."""
