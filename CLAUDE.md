@@ -30,6 +30,7 @@ python -m src.app.api                   # API on :8000 (no reload)
 
 - `ODDS_API_KEY` — The Odds API key (football + NBA). If unset, odds fetching is skipped (predictions still work, just without bookmaker comparison).
 - `SCOUT_AI_API_KEY` — shared secret enforced on `/api/scout/*` via `X-API-Key` header. If unset, the endpoint is open (dev mode).
+- `ALLOWED_ORIGINS` — CORS allow-list, comma-separated. Defaults to `null` (file://) + localhost dev ports for the SCOUT_AI browser consumer. Set to `*` to disable the allow-list entirely (don't do this in prod).
 
 ### Data pipeline (run in order)
 

@@ -1,5 +1,6 @@
 import asyncio
 from fastapi import FastAPI, HTTPException, APIRouter, Depends, BackgroundTasks, Request, Header
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 import sys
@@ -30,6 +31,21 @@ FOOTBALL_ODDS_CACHE_FILE = os.path.join(CACHE_DIR, "football_odds_cache.json")
 NBA_ODDS_CACHE_FILE = os.path.join(CACHE_DIR, "nba_odds_cache.json")
 
 app = FastAPI(title="Football Predictions API")
+
+# CORS for SCOUT_AI (browser consumer). Defaults to local file:// + localhost dev origins.
+# Override with ALLOWED_ORIGINS env (comma-separated) or "*" to disable the allow-list.
+_default_origins = "null,http://localhost:5173,http://localhost:8000,http://127.0.0.1:5173,http://127.0.0.1:8000"
+_origins_env = os.environ.get("ALLOWED_ORIGINS", _default_origins)
+if _origins_env.strip() == "*":
+    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+else:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[o.strip() for o in _origins_env.split(",") if o.strip()],
+        allow_credentials=True,
+        allow_methods=["GET", "POST"],
+        allow_headers=["*"],
+    )
 
 # Lazy loading: Don't initialize predictors at startup
 # They will be loaded on first use to reduce memory footprint
