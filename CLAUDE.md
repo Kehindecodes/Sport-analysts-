@@ -121,6 +121,10 @@ fbref and odds APIs disagree on team names. `inference.py:TEAM_ALIASES` and `src
 
 Single-stage Docker image (root `Dockerfile`) — Python 3.9-slim, copies `src/` and `football.db`, runs uvicorn. Render config in `render.yaml`. No frontend, no static serving.
 
+## Known issues
+
+- **Corners model is poisoned by NaN-fill-zero (2026-05-23).** [preprocessing_corners.py:181](src/preprocessing/preprocessing_corners.py#L181) does `team_matches.fillna(0)`, which turns missing `PassTypes_CK` into "team had 0 corners." Source CSVs have CK populated for only ~29% (EPL) / ~40% (La Liga) of rows, so ~67% of training labels are fake zeros. Model systematically under-predicts (~1.5 vs true ~5). The `predicted_corners_total` field in `/api/scout/predictions` is not trustworthy. Fix path: either swap the source to `raw.db.team_passing_types` (which has proper coverage) or `dropna(subset=['CK'])` before fill — and investigate why the CSV fetcher dropped CK for 70% of rows (probably an fbref schema change).
+
 ## Gotchas
 
 - Two venvs: don't `pip install` scraper deps into `.venv` or vice versa.
