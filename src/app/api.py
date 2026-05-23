@@ -972,10 +972,25 @@ def _shape_for_scout(match):
 
 
 @api_router.get("/scout/predictions", dependencies=[Depends(require_scout_api_key)])
-def get_scout_predictions(date: str):
-    """SCOUT_AI-shaped prediction feed for a given date. Reuses /api/matches cache."""
+def get_scout_predictions(date: str, league: str = None):
+    """SCOUT_AI-shaped prediction feed for a given date.
+
+    Optional `league` filter accepts a LEAGUE_DIRS key (e.g. ESP_La_Liga). Unknown
+    keys return 400. The underlying get_matches cache is date-keyed and computes
+    all leagues; this filter narrows the response post-hoc.
+    """
     try:
         date = date.strip('"').strip("'")
+
+        league_display = None
+        if league is not None:
+            if league not in LEAGUE_DIRS:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Unknown league '{league}'. Valid keys: {sorted(LEAGUE_DIRS)}",
+                )
+            league_display = LEAGUE_DIRS[league]
+
         all_matches_data = get_matches(date)
 
         if all_matches_data.get("status") == "no_matches":
@@ -983,10 +998,14 @@ def get_scout_predictions(date: str):
 
         shaped = []
         for m in all_matches_data.get("matches", []):
+            if league_display is not None and m.get("league") != league_display:
+                continue
             if (m.get("predictions") or {}).get("score_matrix"):
                 shaped.append(_shape_for_scout(m))
 
         return {"date": date, "count": len(shaped), "matches": shaped}
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
