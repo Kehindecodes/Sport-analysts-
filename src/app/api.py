@@ -1009,6 +1009,41 @@ def get_scout_predictions(date: str, league: str = None):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+# get single match by match team and date for example(chelsea vs man city on 2025-10-20)
+@api_router.get("/scout/predictions/{league}/{match_team}/{date}", dependencies=[Depends(require_scout_api_key)])
+def get_scout_prediction(match_team: str, date: str, league: str):
+    """Get a single match prediction by match team and date."""
+    try:
+        match = get_match_by_team_and_date(match_team, date, league)
+        if not match:
+            raise HTTPException(status_code=404, detail="Match not found")
+        return _shape_for_scout(match)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+def get_match_by_team_and_date(team: str, date: str, league: str):
+    """Get a single predicted match by team and date — reuses get_matches so inference + cache are shared."""
+    date = date.strip('"').strip("'")
+    home_team, away_team = [t.strip() for t in team.split("vs", 1)]
+
+    if league not in LEAGUE_DIRS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unknown league '{league}'. Valid keys: {sorted(LEAGUE_DIRS)}",
+        )
+    league_display = LEAGUE_DIRS[league]
+
+    all_matches_data = get_matches(date) or {}
+    for m in all_matches_data.get("matches", []):
+        if m.get("league") != league_display:
+            continue
+        if (home_team.lower() in m.get("home_team", "").lower()
+                and away_team.lower() in m.get("away_team", "").lower()):
+            return m
+    return None
 
 # @api_router.post("/update-results")
 # def update_results(date: str, db: Session = Depends(get_db)):
