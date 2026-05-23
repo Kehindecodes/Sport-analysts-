@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Sports analytics and prediction platform for Football (EPL, La Liga, Serie A, Bundesliga, Ligue 1), NBA, and NHL. FastAPI backend serves ML predictions (1X2, BTTS, Over/Under goals, corners, Asian handicap, player shots/passes) to a React/Vite frontend.
+API-only prediction service for Football (EPL, La Liga, Serie A, Bundesliga, Ligue 1), NBA, and NHL. FastAPI backend serves ML predictions (1X2, BTTS, Over/Under goals, corners, Asian handicap, player shots/passes). Consumed by the SCOUT_AI agent (separate repo) via `/api/scout/predictions`; player-prop predictions are owned by a separate codebase.
 
 ## Environment
 
@@ -22,12 +22,14 @@ Python scripts are invoked as modules from the repo root (e.g. `python -m src.ap
 ### Run app
 
 ```bash
-uvicorn src.app.api:app --reload        # backend on :8000 (dev)
-python -m src.app.api                   # backend on :8000 (no reload)
-cd web && npm run dev                   # frontend on :5173 (Vite proxies /api → :8000)
-cd web && npm run build                 # tsc -b && vite build
-cd web && npm run lint                  # eslint
+uvicorn src.app.api:app --reload        # API on :8000 (dev)
+python -m src.app.api                   # API on :8000 (no reload)
 ```
+
+### Environment variables
+
+- `ODDS_API_KEY` — The Odds API key (football + NBA). If unset, odds fetching is skipped (predictions still work, just without bookmaker comparison).
+- `SCOUT_AI_API_KEY` — shared secret enforced on `/api/scout/*` via `X-API-Key` header. If unset, the endpoint is open (dev mode).
 
 ### Data pipeline (run in order)
 
@@ -94,6 +96,10 @@ When editing prediction code, preserve: lazy model loading, per-thread SQLite co
 
 Thin wrapper over `get_matches` that strips everything except the ensemble outcome/BTTS/O2.5 — designed for 3rd-party consumption. It calls `get_matches` directly (sync) to reuse the cache, so they share fate.
 
+### `/api/scout/predictions`
+
+SCOUT_AI-shaped adapter. Same call pattern as `/api/predictions/final` — reuses `get_matches` (and therefore the cache + thread pool). Per-match payload: ensemble `model_probabilities` triplet, `model_pick`/`model_confidence`, `derived_markets` (BTTS, O2.5, goals, corners, AH), `model_agreement` (max-min spread between the 1X2 model and Dixon-Coles matrix per outcome — surface model disagreement to the agent without making it do math), plus empty `player_props`/`assumed_lineups` placeholders for the player-prop codebase to fill later. Auth via `X-API-Key` header against `SCOUT_AI_API_KEY` env var (no-op if unset).
+
 ### ML model layout
 
 - `src/preprocessing/` — one module per target (btts, goals, corners, passes, match_outcome, asian_handicap). Orchestrated by `preprocess_all.py`. Outputs `src/data/processed/training_data_*.csv`.
@@ -115,13 +121,9 @@ Per-league `raw.db` coverage (last validated 2026-04-25): EPL ✅ all 5 seasons,
 
 fbref and odds APIs disagree on team names. `inference.py:TEAM_ALIASES` and `src/fetchers/reconcile_team_names.py` handle the mapping — extend these when adding teams/leagues rather than patching at the call site.
 
-### Frontend
-
-`web/src/App.tsx` routes homepage (`Dashboard` for football, `NBADashboard` for NBA) and `/match/...` details. API base is `import.meta.env.VITE_API_URL || "/api"`, so dev relies on Vite's proxy (`vite.config.ts`) and prod relies on `VITE_API_URL` set by Render.
-
 ### Deployment
 
-Single Docker image (root `Dockerfile`) builds the frontend, then copies `web/dist` into `/app/static` inside the Python image. `src/app/api.py` mounts that dir and serves the SPA as a catch-all route — so in production, frontend and backend are one service. Render config in `render.yaml`. Local-only compose (`docker-compose.yml`, `Dockerfile.backend`) runs them as separate containers.
+Single-stage Docker image (root `Dockerfile`) — Python 3.9-slim, copies `src/` and `football.db`, runs uvicorn. Render config in `render.yaml`. No frontend, no static serving.
 
 ## Gotchas
 

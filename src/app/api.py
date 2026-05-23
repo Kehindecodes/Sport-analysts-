@@ -1,7 +1,6 @@
 import asyncio
-from fastapi import FastAPI, HTTPException, APIRouter, Depends, BackgroundTasks, Request
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import FastAPI, HTTPException, APIRouter, Depends, BackgroundTasks, Request, Header
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 import sys
 import os
@@ -560,36 +559,130 @@ def _process_match_parallel(match_data, date, odds_data):
         handicap_line = match_odds.get('handicap_line', 0) if match_odds else 0
         asian_handicap_pred = predictor.predict_asian_handicap(home_team, away_team, date, handicap_line, league_name)
 
-        if match_odds and match_outcome_pred:
-            # Match Winner Value
+        # Build unified candidate list (model_prob always present; odds optional).
+        # Drives value_bets, best_pick, and best_edge so the three stay consistent.
+        candidates = []
+
+        if match_outcome_pred:
             for key, prob in [('home_win', match_outcome_pred.get('home_win', 0)),
-                            ('away_win', match_outcome_pred.get('away_win', 0)),
-                            ('draw', match_outcome_pred.get('draw', 0))]:
-                odd = match_odds.get(key)
-                if odd:
-                    edge = prob - (1/odd)
-                    if edge > 0.05:
-                        value_bets.append({
-                            "market": "Match Winner",
-                            "selection": home_team if key == 'home_win' else (away_team if key == 'away_win' else "Draw"),
-                            "odds": odd,
-                            "edge": round(edge * 100, 1),
-                            "model_prob": round(prob * 100, 1)
-                        })
-            # Goals Value
-            if goals_pred:
-                prob_over_25 = goals_pred.get('prob_over_2_5', 0)
-                over_odd = match_odds.get('over_2_5')
-                if over_odd:
-                    edge = prob_over_25 - (1/over_odd)
-                    if edge > 0.05:
-                        value_bets.append({
-                            "market": "Goals",
-                            "selection": "Over 2.5 Goals",
-                            "odds": over_odd,
-                            "edge": round(edge * 100, 1),
-                            "model_prob": round(prob_over_25 * 100, 1)
-                        })
+                              ('draw',     match_outcome_pred.get('draw', 0)),
+                              ('away_win', match_outcome_pred.get('away_win', 0))]:
+                candidates.append({
+                    "market": "Match Winner",
+                    "selection": home_team if key == 'home_win' else (away_team if key == 'away_win' else "Draw"),
+                    "model_prob": float(prob),
+                    "odds": match_odds.get(key) if match_odds else None,
+                })
+
+        if goals_pred:
+            p_over = float(goals_pred.get('prob_over_2_5', 0))
+            candidates.append({
+                "market": "Goals",
+                "selection": "Over 2.5",
+                "model_prob": p_over,
+                "odds": match_odds.get('over_2_5') if match_odds else None,
+            })
+            candidates.append({
+                "market": "Goals",
+                "selection": "Under 2.5",
+                "model_prob": 1 - p_over,
+                "odds": match_odds.get('under_2_5') if match_odds else None,
+            })
+
+        if btts_pred:
+            p_btts = float(btts_pred.get('btts_prob', 0))
+            candidates.append({
+                "market": "BTTS",
+                "selection": "Yes",
+                "model_prob": p_btts,
+                "odds": match_odds.get('btts_yes') if match_odds else None,
+            })
+            candidates.append({
+                "market": "BTTS",
+                "selection": "No",
+                "model_prob": 1 - p_btts,
+                "odds": match_odds.get('btts_no') if match_odds else None,
+            })
+
+        # Group by market for per-market de-vigging and ranking.
+        # Expected outcome counts per market (used to detect full coverage for de-vig).
+        MARKET_OUTCOMES = {"Match Winner": 3, "Goals": 2, "BTTS": 2}
+        by_market = {}
+        for c in candidates:
+            by_market.setdefault(c["market"], []).append(c)
+
+        # De-vig odds per market: when we have all sides priced, normalise so
+        # implied probs sum to 1 (strips the bookie's over-round). edge = model_prob - fair_implied.
+        # If the market is only partially priced, fall back to raw 1/odds.
+        for market_name, market_cands in by_market.items():
+            priced = [c for c in market_cands if c["odds"]]
+            full_coverage = len(priced) == MARKET_OUTCOMES.get(market_name, len(market_cands))
+            overround = sum(1 / c["odds"] for c in priced) if priced else 0
+
+            for c in market_cands:
+                if not c["odds"]:
+                    c["fair_implied"] = None
+                    c["edge"] = None
+                elif full_coverage and overround > 0:
+                    c["fair_implied"] = (1 / c["odds"]) / overround
+                    c["edge"] = c["model_prob"] - c["fair_implied"]
+                else:
+                    c["fair_implied"] = 1 / c["odds"]
+                    c["edge"] = c["model_prob"] - c["fair_implied"]
+
+        # value_bets: anything with positive de-vigged edge >= 3%.
+        # Threshold lowered from 5% because de-vigging removes the vig component
+        # that the old 5% floor was implicitly absorbing.
+        value_bets = [
+            {
+                "market": c["market"],
+                "selection": c["selection"],
+                "odds": c["odds"],
+                "edge": round(c["edge"] * 100, 1),
+                "model_prob": round(c["model_prob"] * 100, 1),
+            }
+            for c in candidates
+            if c["edge"] is not None and c["edge"] >= 0.03
+        ]
+
+        # best_picks: one pick PER MARKET — highest model_prob within each market,
+        # gated by a market-specific floor. 1X2 candidates sit near 33% by nature,
+        # so a global floor would exclude them and bias picks toward binary markets.
+        PICK_FLOORS = {"Match Winner": 0.40, "Goals": 0.55, "BTTS": 0.55}
+        best_picks = {}
+        market_keys = {"Match Winner": "match_winner", "Goals": "goals", "BTTS": "btts"}
+        for market_name, market_cands in by_market.items():
+            floor = PICK_FLOORS.get(market_name, 0.50)
+            qualified = [c for c in market_cands if c["model_prob"] >= floor]
+            key = market_keys.get(market_name, market_name.lower().replace(" ", "_"))
+            if not qualified:
+                best_picks[key] = None
+                continue
+            top = max(qualified, key=lambda c: c["model_prob"])
+            best_picks[key] = {
+                "market": top["market"],
+                "selection": top["selection"],
+                "model_prob": round(top["model_prob"] * 100, 1),
+                "odds": top["odds"],
+            }
+
+        # best_edge: highest de-vigged edge across all markets, gated to keep longshots out.
+        edge_pool = [
+            c for c in candidates
+            if c["edge"] is not None and c["edge"] >= 0.03 and c["model_prob"] >= 0.40
+        ]
+        best_edge = None
+        if edge_pool:
+            top = max(edge_pool, key=lambda c: c["edge"])
+            best_edge = {
+                "market": top["market"],
+                "selection": top["selection"],
+                "model_prob": round(top["model_prob"] * 100, 1),
+                "odds": top["odds"],
+                "fair_odds": round(1 / top["fair_implied"], 2) if top["fair_implied"] else None,
+                "edge": round(top["edge"] * 100, 1),
+                "ev": round((top["model_prob"] * top["odds"] - 1) * 100, 1),
+            }
 
         predictions = {
             "match_outcome": {
@@ -660,7 +753,11 @@ def _process_match_parallel(match_data, date, odds_data):
                     "goals": "Over 2.5" if ensemble_result['final_probabilities']['over_2_5'] >= 0.5 else "Under 2.5",
                     "btts": "Yes" if ensemble_result['final_probabilities']['btts'] >= 0.5 else "No"
                 },
-                "ensemble_probabilities": ensemble_result['final_probabilities'] # Export the new pure ensemble for the UI to use if it wants
+                "ensemble_probabilities": ensemble_result['final_probabilities'], # Export the new pure ensemble for the UI to use if it wants
+                "model_components": {
+                    "model_probabilities": ensemble_result.get('model_probabilities'),
+                    "matrix_probabilities": ensemble_result.get('matrix_probabilities'),
+                }
             }
         except Exception as e:
             print(f"Error computing ensemble for {home_team} vs {away_team}: {e}")
@@ -674,7 +771,9 @@ def _process_match_parallel(match_data, date, odds_data):
             "time": match_time,
             "status": "NS",
             "score": None,
-            "predictions": predictions
+            "predictions": predictions,
+            "best_picks": best_picks,
+            "best_edge": best_edge,
         }
     except Exception as e:
         print(f"Error processing match in thread: {e}")
@@ -699,46 +798,48 @@ def get_matches(date: str):
         target_date = datetime.strptime(date, "%Y-%m-%d").date()
         all_matches_to_process = []
 
-        # 2. Collect all matches across leagues from database
-        from src.utils.raw_db import get_connection
-        from src.utils.csv_to_raw_db import LEAGUE_DISPLAY
+        # 2. Collect all matches across leagues from schedule.csv files.
+        # CSV is the source of truth for upcoming fixtures because raw.db drops
+        # rows without a fbref game_id (only minted post-match).
+        schedules_root = os.path.join(base_dir, "data", "raw")
+        league_key_map = {
+            "ENG_Premier_League": "soccer_epl",
+            "ESP_La_Liga": "soccer_spain_la_liga",
+            "FRA_Ligue_1": "soccer_france_ligue_one",
+            "GER_Bundesliga": "soccer_germany_bundesliga",
+            "ITA_Serie_A": "soccer_italy_serie_a",
+        }
 
-        with get_connection() as conn:
-            for dir_name, league_name in LEAGUE_DIRS.items():
-                league_display = LEAGUE_DISPLAY.get(dir_name, dir_name)
+        for dir_name, league_name in LEAGUE_DIRS.items():
+            schedule_path = os.path.join(schedules_root, dir_name, "schedule.csv")
+            if not os.path.exists(schedule_path):
+                continue
+            try:
+                df = pd.read_csv(schedule_path)
+                df["date"] = pd.to_datetime(df["date"], format="ISO8601", errors="coerce").dt.date
+                df = df[df["date"] == target_date]
+                if df.empty:
+                    continue
+
+                api_league_key = league_key_map.get(dir_name)
                 try:
-                    # Query matches from database for the target date
-                    query = "SELECT * FROM matches WHERE league = ? AND date = ?"
-                    df = pd.read_sql_query(query, conn, params=(league_display, target_date))
-
-                    if not df.empty:
-                            # Fetch Odds for this league once
-                            league_key_map = {
-                                "ENG_Premier_League": "soccer_epl",
-                                "ESP_La_Liga": "soccer_spain_la_liga",
-                                "FRA_Ligue_1": "soccer_france_ligue_one",
-                                "GER_Bundesliga": "soccer_germany_bundesliga",
-                                "ITA_Serie_A": "soccer_italy_serie_a"
-                            }
-                            api_league_key = league_key_map.get(dir_name)
-                            try:
-                                odds_data = fetch_football_odds(api_league_key) if api_league_key else {}
-                            except Exception as e:
-                                print(f"Error fetching odds for {dir_name}: {e}")
-                                odds_data = {}
-
-                            for _, row in df.iterrows():
-                                all_matches_to_process.append({
-                                    "home_team": row['home_team'],
-                                    "away_team": row['away_team'],
-                                    "league_name": league_name,
-                                    "time": row['time'] if pd.notna(row.get('time')) else '00:00',
-                                    "row_date": row.get('date', date),
-                                    "odds_data": odds_data,
-                                    "raw_score": f"{row.get('home_score', '')}-{row.get('away_score', '')}" if row.get('home_score') is not None and row.get('away_score') is not None else None
-                                })
+                    odds_data = fetch_football_odds(api_league_key) if api_league_key else {}
                 except Exception as e:
-                    print(f"Error reading schedule for {league_name}: {e}")
+                    print(f"Error fetching odds for {dir_name}: {e}")
+                    odds_data = {}
+
+                for _, row in df.iterrows():
+                    all_matches_to_process.append({
+                        "home_team": row["home_team"],
+                        "away_team": row["away_team"],
+                        "league_name": league_name,
+                        "time": row["time"] if pd.notna(row.get("time")) else "00:00",
+                        "row_date": str(row["date"]),
+                        "odds_data": odds_data,
+                        "raw_score": row.get("score") if pd.notna(row.get("score")) else None,
+                    })
+            except Exception as e:
+                print(f"Error reading schedule for {league_name}: {e}")
 
         if not all_matches_to_process:
             result = {"matches": [], "status": "no_matches", "message": f"No matches scheduled for {date}."}
@@ -830,6 +931,110 @@ def get_final_predictions_api(date: str):
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+def require_scout_api_key(x_api_key: str = Header(None)):
+    """Shared-secret auth for SCOUT_AI endpoints. No-op if SCOUT_AI_API_KEY is unset (dev)."""
+    expected = os.environ.get("SCOUT_AI_API_KEY")
+    if expected and x_api_key != expected:
+        raise HTTPException(status_code=401, detail="Invalid or missing X-API-Key")
+
+
+_COMPETITION_LABELS = {
+    "Premier League": "Premier League",
+    "La Liga": "La Liga",
+    "Serie A": "Serie A",
+    "Bundesliga": "Bundesliga",
+    "Ligue 1": "Ligue 1",
+}
+
+_OUTCOME_LABEL = {"home_win": "Home Win", "draw": "Draw", "away_win": "Away Win"}
+
+
+def _spread(*values):
+    """Max-min of provided floats, ignoring None. Returns None if <2 values."""
+    nums = [v for v in values if v is not None]
+    if len(nums) < 2:
+        return None
+    return round(max(nums) - min(nums), 4)
+
+
+def _shape_for_scout(match):
+    """Reshape a /api/matches row into SCOUT_AI's JSON-input schema."""
+    preds = match.get("predictions") or {}
+    score_matrix = preds.get("score_matrix") or {}
+    ensemble = score_matrix.get("ensemble_probabilities") or {}
+    components = score_matrix.get("model_components") or {}
+    model_probs = (components.get("model_probabilities") or {}).get("match_outcome") or {}
+    matrix_probs = (components.get("matrix_probabilities") or {}).get("match_outcome") or {}
+
+    triplet = ensemble.get("match_outcome_probs") or {}
+    picked_key = ensemble.get("match_outcome")
+
+    btts_ens = ensemble.get("btts")
+    over_ens = ensemble.get("over_2_5")
+    btts_model = (components.get("model_probabilities") or {}).get("btts")
+    btts_matrix = (components.get("matrix_probabilities") or {}).get("btts")
+    over_model = (components.get("model_probabilities") or {}).get("over_2_5")
+    over_matrix = (components.get("matrix_probabilities") or {}).get("over_2_5")
+
+    goals = preds.get("goals") or {}
+    corners = preds.get("corners") or {}
+    ah = preds.get("asian_handicap") or {}
+
+    return {
+        "match": f"{match.get('home_team')} vs {match.get('away_team')}",
+        "kickoff_date": match.get("date"),
+        "kickoff_time": match.get("time"),
+        "competition": _COMPETITION_LABELS.get(match.get("league"), match.get("league")),
+        "model_pick": _OUTCOME_LABEL.get(picked_key),
+        "model_confidence": round(triplet.get(picked_key, 0), 4) if picked_key else None,
+        "model_probabilities": {
+            "home_win": round(triplet.get("home_win", 0), 4),
+            "draw": round(triplet.get("draw", 0), 4),
+            "away_win": round(triplet.get("away_win", 0), 4),
+        },
+        "derived_markets": {
+            "btts_yes_prob": round(btts_ens, 4) if btts_ens is not None else None,
+            "over_2_5_prob": round(over_ens, 4) if over_ens is not None else None,
+            "predicted_goals": goals.get("predicted_goals"),
+            "predicted_corners_total": corners.get("total_predicted"),
+            "asian_handicap": {
+                "line": ah.get("handicap_line"),
+                "predicted_margin": ah.get("predicted_margin"),
+            },
+        },
+        "model_agreement": {
+            "home_win_spread": _spread(model_probs.get("home_win"), matrix_probs.get("home_win")),
+            "draw_spread": _spread(model_probs.get("draw"), matrix_probs.get("draw")),
+            "away_win_spread": _spread(model_probs.get("away_win"), matrix_probs.get("away_win")),
+            "btts_spread": _spread(btts_model, btts_matrix),
+            "over_2_5_spread": _spread(over_model, over_matrix),
+        },
+        "player_props": [],
+        "assumed_lineups": {"home": [], "away": []},
+    }
+
+
+@api_router.get("/scout/predictions", dependencies=[Depends(require_scout_api_key)])
+def get_scout_predictions(date: str):
+    """SCOUT_AI-shaped prediction feed for a given date. Reuses /api/matches cache."""
+    try:
+        date = date.strip('"').strip("'")
+        all_matches_data = get_matches(date)
+
+        if all_matches_data.get("status") == "no_matches":
+            return {"date": date, "count": 0, "matches": [], "message": all_matches_data.get("message")}
+
+        shaped = []
+        for m in all_matches_data.get("matches", []):
+            if (m.get("predictions") or {}).get("score_matrix"):
+                shaped.append(_shape_for_scout(m))
+
+        return {"date": date, "count": len(shaped), "matches": shaped}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 
 # @api_router.post("/update-results")
 # def update_results(date: str, db: Session = Depends(get_db)):
@@ -993,7 +1198,10 @@ def fetch_nba_odds():
     """
     global _odds_cache
 
-    API_KEY = "7c4d9f560e9f4d919f3a49c253dc2087"
+    API_KEY = os.environ.get("ODDS_API_KEY", "")
+    if not API_KEY:
+        print("Warning: ODDS_API_KEY not set; NBA odds disabled.")
+        return _odds_cache["data"] or {"spreads": {}, "totals": {}}
     SPORT = "basketball_nba"
     REGIONS = "us" # us | uk | eu | au
     MARKETS = "spreads,totals"  # Fetch BOTH spreads and totals
@@ -1120,10 +1328,13 @@ def fetch_football_odds(league_key="soccer_epl"):
     """
     global _football_odds_cache
 
-    API_KEY = "6bda176877330c9749ea832064c132bd"
+    API_KEY = os.environ.get("ODDS_API_KEY", "")
+    if not API_KEY:
+        print(f"Warning: ODDS_API_KEY not set; football odds disabled for {league_key}.")
+        return league_cache["data"] or {}
     SPORT = league_key # e.g. 'soccer_epl'
     REGIONS = "uk,us,eu" # Need multiple regions for spreads data availability
-    MARKETS = "h2h,totals,spreads" # Match Winner, Over/Under, and Asian Handicap
+    MARKETS = "h2h,totals,spreads,btts" # Match Winner, Over/Under, Asian Handicap, Both Teams To Score
     ODDS_FORMAT = "decimal"
 
     now = datetime.now()
@@ -1204,6 +1415,14 @@ def fetch_football_odds(league_key="soccer_epl"):
                                     game_odds['over_2_5'] = outcome['price']
                                 elif outcome['name'] == 'Under':
                                     game_odds['under_2_5'] = outcome['price']
+
+                    # BTTS (Both Teams To Score)
+                    elif market['key'] == 'btts' and 'btts_yes' not in game_odds:
+                        for outcome in market['outcomes']:
+                            if outcome['name'] == 'Yes':
+                                game_odds['btts_yes'] = outcome['price']
+                            elif outcome['name'] == 'No':
+                                game_odds['btts_no'] = outcome['price']
 
                     # Spreads (Asian Handicap)
                     elif market['key'] == 'spreads' and 'handicap_line' not in game_odds:
@@ -1434,21 +1653,6 @@ def get_nba_matches(date: str):
         raise HTTPException(status_code=500, detail=str(e))
 
 app.include_router(api_router)
-
-# Serve Static Files (Frontend)
-static_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
-if not os.path.exists(static_dir):
-    static_dir = "/app/static"
-
-if os.path.exists(static_dir):
-    app.mount("/assets", StaticFiles(directory=os.path.join(static_dir, "assets")), name="assets")
-
-    @app.get("/{full_path:path}")
-    async def serve_spa(full_path: str):
-        file_path = os.path.join(static_dir, full_path)
-        if os.path.isfile(file_path):
-            return FileResponse(file_path)
-        return FileResponse(os.path.join(static_dir, "index.html"))
 
 if __name__ == "__main__":
     import uvicorn

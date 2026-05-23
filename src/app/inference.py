@@ -460,6 +460,7 @@ class EnsemblePredictor:
         return {
             "final_probabilities": {
                 "match_outcome": best_outcome,
+                "match_outcome_probs": final_1x2,
                 "btts": float(final_btts),
                 "over_2_5": float(final_over25)
             },
