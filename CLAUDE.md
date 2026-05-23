@@ -125,6 +125,8 @@ Single-stage Docker image (root `Dockerfile`) — Python 3.9-slim, copies `src/`
 
 - **Corners model is poisoned by NaN-fill-zero (2026-05-23).** [preprocessing_corners.py:181](src/preprocessing/preprocessing_corners.py#L181) does `team_matches.fillna(0)`, which turns missing `PassTypes_CK` into "team had 0 corners." Source CSVs have CK populated for only ~29% (EPL) / ~40% (La Liga) of rows, so ~67% of training labels are fake zeros. Model systematically under-predicts (~1.5 vs true ~5). The `predicted_corners_total` field in `/api/scout/predictions` is not trustworthy. Fix path: either swap the source to `raw.db.team_passing_types` (which has proper coverage) or `dropna(subset=['CK'])` before fill — and investigate why the CSV fetcher dropped CK for 70% of rows (probably an fbref schema change).
 
+- **Fetcher→preprocessing data gap (2026-05-23).** `update_weekly_db` / `fetch_to_raw_db` write to `raw.db` only, but preprocessing scripts (btts, goals, match_outcome, corners, asian_handicap) still read from the legacy per-league CSVs in `src/data/raw/<league>/`. New rows fetched via the DB path therefore do **not** reach training data. Applies to all leagues. Off-season migration task: either (a) migrate preprocessing to read from `raw.db`, or (b) write a one-off raw.db→CSV exporter to run after each fetch. Until then, retraining after a `update_weekly_db` run will silently reuse stale CSV-vintage data.
+
 ## Gotchas
 
 - Two venvs: don't `pip install` scraper deps into `.venv` or vice versa.
