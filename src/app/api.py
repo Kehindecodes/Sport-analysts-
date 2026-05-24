@@ -1036,12 +1036,13 @@ def get_match_by_team_and_date(team: str, date: str, league: str):
         )
     league_display = LEAGUE_DIRS[league]
 
+    a, b = home_team.lower(), away_team.lower()
     all_matches_data = get_matches(date) or {}
     for m in all_matches_data.get("matches", []):
         if m.get("league") != league_display:
             continue
-        if (home_team.lower() in m.get("home_team", "").lower()
-                and away_team.lower() in m.get("away_team", "").lower()):
+        mh, ma = m.get("home_team", "").lower(), m.get("away_team", "").lower()
+        if (a in mh and b in ma) or (a in ma and b in mh):
             return m
     return None
 
