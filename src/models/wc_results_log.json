@@ -1,0 +1,36 @@
+[
+  {
+    "team_a": "Mexico",
+    "team_b": "South Africa",
+    "host": "Mexico",
+    "score_a": 2,
+    "score_b": 0,
+    "p_a_win": 0.6339286495391415,
+    "p_draw": 0.22928315225324486,
+    "p_b_win": 0.13678819820761345,
+    "btts": 0.49509302341308553,
+    "over_2.5": 0.5321516886806853,
+    "lambda_a": 1.9844,
+    "lambda_b": 0.8244000000000001,
+    "modal_score": "2-0",
+    "actual_score_prob": 0.11880559892837204,
+    "actual_score_rank": 1
+  },
+  {
+    "team_a": "Korea Republic",
+    "team_b": "Czechia",
+    "host": null,
+    "score_a": 2,
+    "score_b": 1,
+    "p_a_win": 0.4370172937586742,
+    "p_draw": 0.2827913813671759,
+    "p_b_win": 0.2801913248741499,
+    "btts": 0.5469236625688492,
+    "over_2.5": 0.4967232870030023,
+    "lambda_a": 1.5006,
+    "lambda_b": 1.1606,
+    "modal_score": "1-1",
+    "actual_score_prob": 0.09131130554344294,
+    "actual_score_rank": 3
+  }
+]

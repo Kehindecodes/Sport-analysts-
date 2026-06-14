@@ -1,0 +1,51 @@
+{
+  "_note": "Sample football-data.org /competitions/WC/matches payload for offline testing of fetch_worldcup.py. Two finished group games + two upcoming fixtures.",
+  "competition": {"code": "WC", "name": "FIFA World Cup"},
+  "matches": [
+    {
+      "utcDate": "2026-06-11T20:00:00Z",
+      "status": "FINISHED",
+      "stage": "GROUP_STAGE",
+      "group": "Group A",
+      "homeTeam": {"name": "Mexico"},
+      "awayTeam": {"name": "Croatia"},
+      "score": {"fullTime": {"home": 1, "away": 2}}
+    },
+    {
+      "utcDate": "2026-06-12T17:00:00Z",
+      "status": "FINISHED",
+      "stage": "GROUP_STAGE",
+      "group": "Group B",
+      "homeTeam": {"name": "United States"},
+      "awayTeam": {"name": "South Korea"},
+      "score": {"fullTime": {"home": 2, "away": 0}}
+    },
+    {
+      "utcDate": "2026-06-15T19:00:00Z",
+      "status": "SCHEDULED",
+      "stage": "GROUP_STAGE",
+      "group": "Group A",
+      "homeTeam": {"name": "Mexico"},
+      "awayTeam": {"name": "Argentina"},
+      "score": {"fullTime": {"home": null, "away": null}}
+    },
+    {
+      "utcDate": "2026-06-15T22:00:00Z",
+      "status": "TIMED",
+      "stage": "GROUP_STAGE",
+      "group": "Group B",
+      "homeTeam": {"name": "France"},
+      "awayTeam": {"name": "Czech Republic"},
+      "score": {"fullTime": {"home": null, "away": null}}
+    },
+    {
+      "utcDate": "2026-07-05T19:00:00Z",
+      "status": "SCHEDULED",
+      "stage": "LAST_16",
+      "group": null,
+      "homeTeam": {"name": "Argentina"},
+      "awayTeam": {"name": "Netherlands"},
+      "score": {"fullTime": {"home": null, "away": null}}
+    }
+  ]
+}

@@ -1662,6 +1662,123 @@ def get_nba_matches(date: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+# --------------------------------------------------------------------------- #
+# World Cup endpoints (IMPLEMENTATION_PLAN(world-cup) §5 item 3)
+# Rating-driven international model; independent of the club raw.db pipeline.
+# --------------------------------------------------------------------------- #
+_wc_engine = None
+_wc_lock = threading.Lock()
+
+
+def _get_wc_engine():
+    """Lazy singleton engine seeded from wc_elo_ratings.json (no tournament
+    state). The /predictions route layers played results on a fresh copy so a
+    stateless single-fixture query never mutates the shared ratings."""
+    global _wc_engine
+    if _wc_engine is None:
+        with _wc_lock:
+            if _wc_engine is None:
+                from ..models.wc_lambda_engine import WorldCupLambdaEngine
+                _wc_engine = WorldCupLambdaEngine.from_ratings_file()
+    return _wc_engine
+
+
+@api_router.get("/worldcup/predict", dependencies=[Depends(require_scout_api_key)])
+def worldcup_predict(home: str, away: str, neutral: bool = True,
+                     host: str = None, knockout: bool = False):
+    """Single-fixture World Cup prediction (1X2 / BTTS / O-U / Asian handicap /
+    top scorelines) from current engine ratings. Neutral venue by default.
+    Set `knockout=true` for a knockout tie — adds ET/penalty advance probs."""
+    try:
+        from ..models.wc_predict import predict_fixture
+        return predict_fixture(_get_wc_engine(), home, away,
+                               neutral=neutral, host=host, knockout=knockout)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@api_router.get("/worldcup/predictions", dependencies=[Depends(require_scout_api_key)])
+def worldcup_predictions(date: str = None, source: str = None,
+                         competition: str = "WC", year: int = 2026):
+    """Predict upcoming World Cup fixtures with ratings advanced through every
+    result played so far.
+
+    Default source is **openfootball** (edition `year`) — no key needed, carries
+    live results. `date` filters to one YYYY-MM-DD. Pass `source=local:<path>` or
+    set FOOTBALL_DATA_API_KEY to use the football-data.org feed instead."""
+    try:
+        from ..models.wc_predict import (
+            build_engine_with_state, build_engine_openfootball, predict_fixture,
+            is_placeholder_team,
+        )
+        from ..fetchers.fetch_worldcup import upcoming
+        if source is not None:
+            engine, matches = build_engine_with_state(source=source, competition=competition)
+            src_name = source
+        else:
+            engine, matches = build_engine_openfootball(year=year)
+            src_name = f"openfootball:{year}"
+        fixtures = upcoming(matches, date)
+        # Drop unresolved knockout bracket slots ("2A v 2B") — not real teams yet.
+        fixtures = [m for m in fixtures
+                    if not is_placeholder_team(m["home"])
+                    and not is_placeholder_team(m["away"])]
+        played = sum(1 for m in matches if m["played"])
+        return {
+            "source": src_name,
+            "date": date,
+            "results_ingested": played,
+            "count": len(fixtures),
+            "matches": [
+                predict_fixture(engine, m["home"], m["away"],
+                                neutral=m["neutral"], host=m["host"],
+                                knockout=m.get("knockout", False))
+                for m in fixtures
+            ],
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@api_router.get("/worldcup/agent", dependencies=[Depends(require_scout_api_key)])
+def worldcup_agent(home: str, away: str, neutral: bool = True, host: str = None,
+                   knockout: bool = False, stage: str = "group_1",
+                   low_block_home: bool = False, low_block_away: bool = False,
+                   draw_proneness_home: float = 0.0, draw_proneness_away: float = 0.0,
+                   high_line_home: bool = False, high_line_away: bool = False,
+                   must_win_home: bool = False, must_win_away: bool = False,
+                   home_needs: str = None, away_needs: str = None,
+                   dead_rubber: bool = False):
+    """SCOUT_AI agent payload for one World Cup fixture (Appendix B contract:
+    model_pick + model_probabilities + expected_goals + markets +
+    tournament_context; player_props always []). The Phase 2.5 context features
+    (low_block / draw_proneness) and Phase 4 BTTS-openness inputs
+    (high_line / must_win) are optional query params; omitting them reproduces
+    the pure rating-driven prediction."""
+    try:
+        from ..models.wc_serialize import build_agent_payload
+        from ..models.wc_context import build_match_context
+        # Auto-derive context from the curated profiles, then let explicit query
+        # flags STRENGTHEN it (flags can add low_block / raise draw_proneness;
+        # they never silently weaken the data-driven base).
+        ctx = build_match_context(home, away, knockout=knockout, host=host, stage=stage)
+        ctx.low_block_a = ctx.low_block_a or low_block_home
+        ctx.low_block_b = ctx.low_block_b or low_block_away
+        ctx.draw_proneness_a = max(ctx.draw_proneness_a, draw_proneness_home)
+        ctx.draw_proneness_b = max(ctx.draw_proneness_b, draw_proneness_away)
+        ctx.high_line_a = ctx.high_line_a or high_line_home
+        ctx.high_line_b = ctx.high_line_b or high_line_away
+        ctx.must_win_a = must_win_home
+        ctx.must_win_b = must_win_away
+        return build_agent_payload(
+            _get_wc_engine(), home, away, neutral=neutral, host=host,
+            knockout=knockout, ctx=ctx, stage=stage,
+            home_needs=home_needs, away_needs=away_needs, dead_rubber=dead_rubber,
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 app.include_router(api_router)
 
 if __name__ == "__main__":

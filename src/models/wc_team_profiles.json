@@ -1,0 +1,15 @@
+{
+  "_note": "MANUAL low_block seeds for the Phase 2.3 factory (wc_context.py). Per the chosen design (2026-06-14): low_block is SEEDED here by hand (the proper signal — high opponent shot volume but low opponent xG/shot, i.e. possession/shots-conceded — needs shot/xG data that is NOT ingested). Live current-WC results may only ADJUST a seeded flag (e.g. downgrade a block that is shipping goals), never DISCOVER a new low_block team — that is what keeps the USA-Paraguay guard rail intact: an unseeded underdog is always treated as OPEN. draw_proneness is NOT set here; it is computed from match history (wc_context.derive_draw_proneness) and refreshes as results land.",
+  "_provenance": "low_block seeds are evidence-based hand judgements, not fitted. high_line optional.",
+  "defaults": {"low_block": false, "high_line": false},
+  "profiles": {
+    "Bosnia and Herzegovina": {
+      "low_block": true,
+      "_evidence": "Deep compact block; held Canada to 1-1 conceding 13 shots / 1.25 xG (volume, not quality)."
+    },
+    "Qatar": {
+      "low_block": true,
+      "_evidence": "Held favourite Switzerland to 1-1 from a low block (fav dominated possession, not chances)."
+    }
+  }
+}

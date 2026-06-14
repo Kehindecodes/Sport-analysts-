@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "source": "World Football Elo (eloratings.net), approximate snapshot as of just before the 2022 FIFA World Cup (mid-Nov 2022)",
+    "purpose": "Frozen pre-tournament seed for the 2022 backtest. Using these (not the 2026 file) avoids look-ahead bias: ratings reflect only what was known before the tournament, then walk forward via engine.apply_results.",
+    "caveat": "Hand-entered from known historical values; absolute numbers are approximate, relative ordering is the signal being tested."
+  },
+  "ratings": {
+    "Brazil": 2169,
+    "Argentina": 2073,
+    "Spain": 2048,
+    "Netherlands": 2040,
+    "Portugal": 2003,
+    "Belgium": 1998,
+    "France": 2005,
+    "Denmark": 1971,
+    "Germany": 1963,
+    "Croatia": 1898,
+    "Uruguay": 1894,
+    "Switzerland": 1879,
+    "Serbia": 1850,
+    "England": 1929,
+    "Japan": 1809,
+    "Mexico": 1809,
+    "USA": 1798,
+    "Iran": 1797,
+    "Wales": 1791,
+    "Ecuador": 1789,
+    "Poland": 1786,
+    "Korea Republic": 1785,
+    "Morocco": 1752,
+    "Costa Rica": 1745,
+    "Cameroon": 1739,
+    "Senegal": 1726,
+    "Canada": 1726,
+    "Australia": 1719,
+    "Tunisia": 1687,
+    "Qatar": 1684,
+    "Ghana": 1652,
+    "Saudi Arabia": 1635
+  }
+}
