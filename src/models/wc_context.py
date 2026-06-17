@@ -52,6 +52,14 @@ LOW_BLOCK_RELAX_AVG_GA = 2.0       # live adjust: relax a seeded block shipping 
 FORM_WINDOW = 5                    # Term 3: short-window form lookback (internationals)
 FORM_PRIOR_GAMES = 3.0             # Term 3: shrink the form ratio toward 1.0 for
                                    # small samples (only ~5 games -> do not over-react)
+# Task 1.1 — form-gated low_block classification.
+LOW_BLOCK_DEFENCE_COLLAPSE_RATIO = 1.4  # a reputation block whose recent defence_form
+                                   # (Term-3 ratio) spikes above this is conceding far
+                                   # more than expected -> no longer a LIVE block; veto
+                                   # the seed (Tunisia 5-0 to Belgium, leaking all over).
+LOW_BLOCK_XGPS_MAX = 0.09          # box-score fingerprint: a true low block denies
+                                   # shot QUALITY -> opponent xG-per-shot <= ~0.09 even
+                                   # while conceding shot VOLUME (Cape Verde 0.085).
 
 _profiles_cache: Optional[Dict] = None
 
@@ -176,8 +184,23 @@ def derive_form(
     no-op, which is also what preserves the ctx=None == pure-rating contract.
     Ratios are shrunk toward 1.0 for small samples (FORM_PRIOR_GAMES) so a single
     fluke result cannot swing λ. Zero event-data dependency (final scores only)."""
+    atk, dfn, _ = _form_ratios(team, results, engine=engine, n_recent=n_recent)
+    return atk, dfn
+
+
+def _form_ratios(
+    team: str,
+    results: List[Dict],
+    engine=None,
+    n_recent: int = FORM_WINDOW,
+) -> "tuple[float, float, int]":
+    """Core of `derive_form`, but also returns `used` — the number of historical
+    games that produced a usable opponent-adjusted expectation. `used == 0` means
+    the (1.0, 1.0) ratios are a DEFAULT (no data), not a COMPUTED 1.0 — the Task
+    8.3 input-completeness guard relies on this distinction to tell a genuinely
+    neutral team from one that silently fell back to the base model."""
     if engine is None:
-        return 1.0, 1.0
+        return 1.0, 1.0, 0
 
     rows = []
     for r in results:
@@ -192,7 +215,7 @@ def derive_form(
         rows = rows[-n_recent:]
     g = len(rows)
     if g == 0:
-        return 1.0, 1.0
+        return 1.0, 1.0, 0
 
     gf = ga = exp_gf = exp_ga = 0.0
     used = 0
@@ -210,23 +233,29 @@ def derive_form(
         used += 1
 
     if used == 0 or exp_gf <= 0.0 or exp_ga <= 0.0:
-        return 1.0, 1.0
+        return 1.0, 1.0, 0
 
     atk = gf / exp_gf
     dfn = ga / exp_ga
     shrink = used / (used + FORM_PRIOR_GAMES)
     atk = 1.0 + shrink * (atk - 1.0)
     dfn = 1.0 + shrink * (dfn - 1.0)
-    return float(atk), float(dfn)
+    return float(atk), float(dfn), used
 
 
 # --------------------------------------------------------------- low_block (tiered)
 def low_block_box_score_proxy(stats: Optional[Dict]) -> Optional[bool]:
-    """Tier 2: approximate low_block from cheap box-score data — low possession,
-    many shots conceded, few goals conceded. Returns None when the required
-    stats are absent (the case today: possession/shots-against are NOT ingested),
-    so callers fall back to the manual seed. `stats` keys: possession (%),
-    shots_against, goals_against, games."""
+    """Tier 2: approximate low_block from cheap box-score data — the deep-block
+    FINGERPRINT (Task 1.1 confirm): low own possession, high opponent shot VOLUME
+    but low opponent shot QUALITY and few goals conceded. A minnow can fit this and
+    be a live block DESPITE a big Elo gap (Cape Verde: 5-man block, 0.085 xG/shot),
+    so this confirms the flag independently of reputation/Elo.
+
+    Returns None when the required stats are absent (the case today: possession/
+    shots-against are NOT ingested), so callers fall back to the manual seed.
+    `stats` keys: possession (%), shots_against, goals_against, games, and the
+    optional `xg_against` (when present, opponent xG-per-shot must be <= the
+    fingerprint threshold — the shot-QUALITY-denial signal)."""
     if not stats:
         return None
     needed = ("possession", "shots_against", "goals_against", "games")
@@ -234,9 +263,24 @@ def low_block_box_score_proxy(stats: Optional[Dict]) -> Optional[bool]:
         return None
     g = stats["games"] or 1
     poss = stats["possession"]
-    sa = stats["shots_against"] / g
+    shots_against = stats["shots_against"]
+    sa = shots_against / g
     ga = stats["goals_against"] / g
-    return bool(poss < 45.0 and sa >= 13.0 and ga <= 1.2)
+    fingerprint = poss < 45.0 and sa >= 13.0 and ga <= 1.2
+    # Shot-QUALITY denial: if an xG-against feed exists, require a low opponent
+    # xG-per-shot too (volume conceded, quality denied). Absent xG -> volume proxy.
+    xg_against = stats.get("xg_against")
+    if xg_against is not None and shots_against:
+        fingerprint = fingerprint and (xg_against / shots_against) <= LOW_BLOCK_XGPS_MAX
+    return bool(fingerprint)
+
+
+def recent_defence_collapse(defence_form: Optional[float]) -> bool:
+    """Task 1.1 veto: a reputation low block whose recent defence has spiked is no
+    longer a LIVE block. Reuses the Term-3 defence_form ratio (>1 = conceding more
+    than expected); above LOW_BLOCK_DEFENCE_COLLAPSE_RATIO the seed is deactivated.
+    `None` (no usable recent form) means no veto — fall back to the seed."""
+    return defence_form is not None and defence_form > LOW_BLOCK_DEFENCE_COLLAPSE_RATIO
 
 
 def _adjust_low_block(seeded: bool, team: str, current_results: Optional[List[Dict]]) -> bool:
@@ -263,13 +307,29 @@ def resolve_low_block(
     profiles: Dict,
     boxscore: Optional[Dict] = None,
     current_results: Optional[List[Dict]] = None,
+    defence_form: Optional[float] = None,
 ) -> bool:
-    """Combine the tiers: manual seed OR box-score proxy (discovery sources),
-    then a live downgrade-only adjustment. Guaranteed to resolve from the manual
-    seed alone when no box-score/event data exists."""
+    """Task 1.1: a team is a LIVE low block iff it is confirmed by reputation/
+    box-score AND its recent defence has not collapsed —
+    `is_live_low_block = (seed OR box-score fingerprint) AND NOT recent_defence_collapse`.
+
+    The seed/proxy are the discovery sources (a minnow CAN be a block — most are
+    vs elite sides, so the box-score fingerprint confirms it even at a big Elo
+    gap). The form veto (`defence_form`, the Term-3 ratio) overrides the seed when
+    a reputation block is leaking (Tunisia 5-0 to Belgium): form can deactivate
+    the flag, which is what stops Term 1 from dampening the wrong favourite. This
+    veto is resolved at context-build time, i.e. BEFORE the engine applies Term
+    1/2/3 (LAMBDA_CORRECTIONS_PLAN Task 1.2 order of operations). Finally a live
+    downgrade-only adjustment relaxes a block shipping goals in-tournament.
+    Guaranteed to resolve from the manual seed alone when no box-score/form data
+    exists."""
     seed = _profile_for(team, profiles)["low_block"]
     proxy = low_block_box_score_proxy(boxscore.get(team) if boxscore else None)
     flag = bool(seed) or (proxy is True)
+    if not flag:
+        return False
+    if recent_defence_collapse(defence_form):
+        return False  # form veto: a leaking "block" is not a live block
     return _adjust_low_block(flag, team, current_results)
 
 
@@ -282,12 +342,15 @@ def build_profiles(
     boxscore: Optional[Dict] = None,
     teams: Optional[set] = None,
     profiles_path: str = PROFILES_PATH,
+    form_window: int = FORM_WINDOW,
 ) -> Dict:
     """Batch-compute a full profiles dict (same shape as the file) from data:
     data-driven draw_proneness over `history` (+ current_results), tiered
     low_block. Pass `teams` to restrict the (potentially expensive) computation
     to a known set — e.g. just the current fixtures' sides; the seeded teams are
-    always included. Pass the result to `build_match_context(..., profiles=...)`."""
+    always included. `form_window` is the Term-3 lookback (a tunable discrete
+    hyperparameter, default FORM_WINDOW) — how many recent internationals
+    `derive_form` averages. Pass the result to `build_match_context(..., profiles=...)`."""
     base = load_profiles(profiles_path)
     history = list(history or [])
     pooled = history + list(current_results or [])
@@ -303,16 +366,70 @@ def build_profiles(
 
     out = {}
     for t in want:
-        atk_form, dfn_form = derive_form(t, pooled, engine=engine)
+        # Task 1.2 order of operations: resolve the form-gated low_block FIRST (the
+        # defence_form ratio vetoes a leaking seed), so the flag the engine reads is
+        # already form-corrected before it applies Term 1/2, then Term 3.
+        atk_form, dfn_form, used = _form_ratios(t, pooled, engine=engine,
+                                                n_recent=form_window)
         out[t] = {
             "draw_proneness": derive_draw_proneness(t, pooled, engine=engine),
             "attack_form": atk_form,
             "defence_form": dfn_form,
             "low_block": resolve_low_block(t, base, boxscore=boxscore,
-                                           current_results=current_results),
+                                           current_results=current_results,
+                                           defence_form=dfn_form),
             "high_line": _profile_for(t, base)["high_line"],
+            # Task 8.3 provenance: "computed" means form was derived from real
+            # games; "defaulted" means it fell back to the neutral 1.0 because no
+            # usable history existed (engine missing / unrated opponents). The
+            # input-completeness guard treats defaulted form as INCOMPLETE so a
+            # fixture can never silently ship the base model (Sweden–Tunisia bug).
+            "form_source": "computed" if used > 0 else "defaulted",
+            # Whether this team is a MANUAL low-block seed (hard-gated case): an
+            # unresolved flag on a seeded block is an error, not a warning.
+            "low_block_seeded": bool(_profile_for(t, base)["low_block"]),
         }
     return {"profiles": out, "defaults": base.get("defaults", {})}
+
+
+# ----------------------------------------------------- Task 8.3: input-completeness
+def _slug(team: str) -> str:
+    """Compact identifier for an input_warnings entry, e.g. 'tunisia'."""
+    return (team or "?").strip().lower().replace(" ", "_")
+
+
+def check_input_completeness(home: str, away: str, profiles: Optional[Dict]) -> Dict:
+    """Task 8.3 guard. Before a prediction is emitted, verify each side's
+    correction INPUTS are resolved from real data rather than silently defaulted —
+    the failure that let Sweden–Tunisia and Ivory Coast–Ecuador run as the base
+    model on exactly the fixtures the corrections were built for.
+
+    Returns ``{"warnings": [...], "errors": [...]}``:
+    - WARNING — a side's form is `defaulted` (no usable history), so Term 3 (and
+      the form-veto on low_block) silently no-op'd for it.
+    - ERROR (hard-gate) — a side that is a MANUAL low-block seed has defaulted
+      form: its low_block flag could not be form-vetoed, so Term 1 would dampen
+      the favourite on an UNVERIFIED block. The caller should block/flag rather
+      than ship the number.
+
+    A profiles dict from the FILE (no `form_source`) is treated as defaulted, so
+    the no-data emit path also surfaces warnings instead of shipping silently."""
+    profiles = profiles if profiles is not None else load_profiles()
+    warnings: List[str] = []
+    errors: List[str] = []
+    for team, side in ((home, "home"), (away, "away")):
+        p = profiles.get("profiles", {}).get(team, {})
+        form_source = p.get("form_source", "defaulted")
+        seeded = bool(p.get("low_block_seeded", p.get("low_block", False)))
+        slug = _slug(team)
+        if form_source != "computed":
+            warnings.append(f"{slug}.form defaulted")
+            if seeded:
+                errors.append(
+                    f"{slug}.low_block unresolved "
+                    f"(seeded block, form defaulted — veto untested)"
+                )
+    return {"warnings": warnings, "errors": errors}
 
 
 def build_match_context(

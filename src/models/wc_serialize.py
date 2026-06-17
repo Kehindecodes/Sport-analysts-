@@ -20,11 +20,11 @@ from typing import Dict, Optional
 try:  # normal package import
     from src.models.wc_lambda_engine import WorldCupLambdaEngine, MatchContext
     from src.models.wc_select import select_pick
-    from src.models.wc_context import build_match_context
+    from src.models.wc_context import build_match_context, check_input_completeness
 except ImportError:  # fallback when run from within src/models
     from wc_lambda_engine import WorldCupLambdaEngine, MatchContext
     from wc_select import select_pick
-    from wc_context import build_match_context
+    from wc_context import build_match_context, check_input_completeness
 
 
 def _r(x: float, n: int = 4) -> float:
@@ -61,18 +61,27 @@ def build_agent_payload(
     home_needs: Optional[str] = None,
     away_needs: Optional[str] = None,
     dead_rubber: bool = False,
+    profiles: Optional[Dict] = None,
 ) -> Dict:
     """Produce the Appendix-B agent payload for one fixture. `team_a==home` is
     the home axis of the score matrix. When `ctx` is None and `auto_context` is
     True the Phase 2.3 factory derives context from the curated team profiles,
     so the agent contract gets the Phase 2.5 features without the caller having
-    to supply flags."""
+    to supply flags.
+
+    Pass `profiles` (from `wc_predict.build_data_profiles`) so the Task 8.3
+    input-completeness guard can tell computed form from defaulted form; without
+    it the file profiles are used and any defaulted-form side surfaces an
+    `input_warnings` entry rather than silently shipping the base model."""
     if ctx is None and auto_context:
         ctx = build_match_context(home, away, knockout=knockout, host=host, stage=stage)
     pred = engine.match_probabilities(home, away, neutral=neutral, host=host, ctx=ctx)
     p_h, p_d, p_a = pred["p_a_win"], pred["p_draw"], pred["p_b_win"]
 
     pick = select_pick(pred, knockout=knockout)
+
+    gate = check_input_completeness(home, away, profiles)
+    input_warnings = [f"ERROR: {e}" for e in gate["errors"]] + gate["warnings"]
 
     tg = pred["total_goals_lines"]
     fh = pred["first_half"]
@@ -113,4 +122,8 @@ def build_agent_payload(
             "away_needs": away_needs,
             "dead_rubber": bool(dead_rubber),
         },
+        # Task 8.3: empty when every correction input resolved from real data; a
+        # populated list (ERROR-prefixed for hard-gated seeded blocks) means the
+        # fixture would otherwise have silently run as the base model.
+        "input_warnings": input_warnings,
     }

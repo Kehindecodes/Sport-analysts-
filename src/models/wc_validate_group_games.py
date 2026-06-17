@@ -111,21 +111,32 @@ METRIC_KEYS = ("result_hit", "result_ll", "topscore_hit",
                "ou_hit", "ou_err", "btts_hit", "btts_err")
 
 
-def prepare_data(as_of: Optional[str] = None) -> Tuple[List[Dict], Dict]:
-    """The 10 group games + leakage-free context profiles (form / draw_proneness
-    from history strictly BEFORE the first kickoff; low_block from the seed)."""
+def fetch_games_and_history(as_of: Optional[str] = None) -> Tuple[List[Dict], set, List[Dict]]:
+    """The 10 group games, their teams, and the leakage-free pre-tournament
+    history (martj42 internationals strictly BEFORE the first kickoff). Split out
+    so the tuner can fetch ONCE and rebuild profiles per FORM_WINDOW candidate
+    without re-hitting the network."""
     games = completed_group_games(as_of)
     teams = {t for g in games for t in (g["home"], g["away"])}
-
     first_kick = min((g["date"] for g in games), default="2026-06-11")
     history = recent_international_results(years_back=4, as_of=first_kick)
     history = [h for h in history if h["date"] < first_kick]
+    return games, teams, history
+
+
+def prepare_data(as_of: Optional[str] = None,
+                 form_window: Optional[int] = None) -> Tuple[List[Dict], Dict]:
+    """The 10 group games + leakage-free context profiles (form / draw_proneness
+    from history strictly BEFORE the first kickoff; low_block from the seed).
+    `form_window` overrides the Term-3 lookback (None -> the wc_context default)."""
+    games, teams, history = fetch_games_and_history(as_of)
 
     # Engine for the form/draw_proneness expectations: pre-tournament ratings,
     # no results applied (so the context inputs cannot see the games we score).
     profile_engine = WorldCupLambdaEngine.from_ratings_file()
+    kw = {} if form_window is None else {"form_window": form_window}
     profiles = build_profiles(history, engine=profile_engine,
-                              current_results=None, teams=teams)
+                              current_results=None, teams=teams, **kw)
     return games, profiles
 
 

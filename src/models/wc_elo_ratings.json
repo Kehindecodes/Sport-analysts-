@@ -2,7 +2,7 @@
   "_meta": {
     "source": "World Football Elo (eloratings.net) approximate values",
     "as_of": "2026-06",
-    "note": "Seed ratings for the WorldCupLambdaEngine. Refresh from a live feed for production. Values are approximate and meant for demonstration/calibration starting points."
+    "note": "Seed ratings for the WorldCupLambdaEngine. Refresh from a live feed for production. Values are approximate and meant for demonstration/calibration starting points. Iraq (1618) and DR Congo (1652) added 2026-06-17 from eloratings.net via web lookup."
   },
   "ratings": {
     "Argentina": 2140,
@@ -46,12 +46,14 @@
     "Czechia": 1670,
     "Cameroon": 1665,
     "Ivory Coast": 1660,
+    "DR Congo": 1652,
     "Tunisia": 1650,
     "Scotland": 1645,
     "Canada": 1640,
     "Paraguay": 1635,
     "Ghana": 1625,
     "Mali": 1620,
+    "Iraq": 1618,
     "Costa Rica": 1610,
     "Saudi Arabia": 1600,
     "Qatar": 1595,

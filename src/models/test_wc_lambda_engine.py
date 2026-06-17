@@ -20,18 +20,20 @@ try:
     from src.models.wc_serialize import build_agent_payload
     from src.models.wc_context import (
         build_match_context, derive_draw_proneness, derive_form,
-        resolve_low_block, load_profiles,
+        resolve_low_block, load_profiles, recent_defence_collapse,
+        low_block_box_score_proxy, build_profiles, check_input_completeness,
     )
-    from src.models.wc_predict import predict_fixture
+    from src.models.wc_predict import predict_fixture, InputIncomplete
 except ImportError:
     from wc_lambda_engine import WorldCupLambdaEngine, MatchContext
     from wc_select import select_pick
     from wc_serialize import build_agent_payload
     from wc_context import (
         build_match_context, derive_draw_proneness, derive_form,
-        resolve_low_block, load_profiles,
+        resolve_low_block, load_profiles, recent_defence_collapse,
+        low_block_box_score_proxy, build_profiles, check_input_completeness,
     )
-    from wc_predict import predict_fixture
+    from wc_predict import predict_fixture, InputIncomplete
 
 
 def _engine() -> WorldCupLambdaEngine:
@@ -303,6 +305,75 @@ def test_low_block_resolves_from_seed_without_any_data():
     assert resolve_low_block("Paraguay", profiles) is False  # unseeded -> open
 
 
+# ------------------------------ LAMBDA_CORRECTIONS Task 1.1/1.2: live low_block
+def test_defence_form_collapse_vetoes_a_seeded_low_block():
+    # Task 1.1 veto: Tunisia "is a block" by reputation, but its recent defence has
+    # collapsed (5-0 to Belgium) -> defence_form spikes above the threshold -> NOT a
+    # live block. Without the form signal the seed still wins.
+    profiles = load_profiles()
+    assert resolve_low_block("Qatar", profiles) is True          # seed alone
+    assert resolve_low_block("Qatar", profiles, defence_form=1.0) is True   # holding
+    assert resolve_low_block("Qatar", profiles, defence_form=1.8) is False  # leaking
+
+
+def test_recent_defence_collapse_threshold():
+    assert recent_defence_collapse(None) is False     # no form -> no veto
+    assert recent_defence_collapse(1.0) is False      # exactly as expected
+    assert recent_defence_collapse(1.39) is False     # below threshold
+    assert recent_defence_collapse(1.5) is True       # collapse
+
+
+def test_form_veto_does_not_promote_an_unseeded_team():
+    # The veto can only DEACTIVATE a flag, never discover one (USA-Paraguay guard
+    # rail): an unseeded team stays open whatever its defence_form.
+    profiles = load_profiles()
+    assert resolve_low_block("Paraguay", profiles, defence_form=0.5) is False
+
+
+def test_box_score_fingerprint_confirms_a_minnow_block():
+    # Task 1.1 confirm: a minnow with the deep-block fingerprint (low possession,
+    # high shot volume conceded, low xG/shot, few goals) resolves to low_block True
+    # even with NO seed and a big Elo gap (Cape Verde analogue).
+    empty = {"profiles": {}, "defaults": {"low_block": False, "high_line": False}}
+    cv_stats = {"Minnow": {"possession": 38.0, "shots_against": 18,
+                           "goals_against": 0, "games": 1, "xg_against": 1.5}}
+    assert low_block_box_score_proxy(cv_stats["Minnow"]) is True
+    assert resolve_low_block("Minnow", empty, boxscore=cv_stats) is True
+
+
+def test_box_score_fingerprint_rejects_high_xg_per_shot():
+    # Volume conceded but high xG/shot (1.8 / 9 = 0.2 > 0.09) is NOT a low block:
+    # the opponent is getting quality chances, not just shots.
+    stats = {"possession": 40.0, "shots_against": 9, "goals_against": 1,
+             "games": 1, "xg_against": 1.8}
+    assert low_block_box_score_proxy(stats) is False
+
+
+def test_box_score_proxy_none_without_data():
+    # No stats / missing fields -> None, so callers fall back to the manual seed.
+    assert low_block_box_score_proxy(None) is None
+    assert low_block_box_score_proxy({"possession": 40.0}) is None
+
+
+def test_build_profiles_form_vetoes_seeded_block():
+    # End-to-end: a seeded block (Qatar) that has leaked badly in its recent
+    # history comes out of build_profiles with low_block=False (form veto wired in).
+    eng = _engine()
+    eng.ratings["Qatar"] = 1500.0
+    # Qatar gets thrashed repeatedly -> defence_form >> 1.0 (enough games that the
+    # small-sample shrink toward 1.0 still leaves it above the veto threshold).
+    history = [
+        {"home": "Qatar", "away": "Strong", "hs": 0, "as_": 6, "date": "2025-01-01"},
+        {"home": "Strong2", "away": "Qatar", "hs": 6, "as_": 0, "date": "2025-02-01"},
+        {"home": "Qatar", "away": "Mid", "hs": 0, "as_": 5, "date": "2025-03-01"},
+        {"home": "Strong", "away": "Qatar", "hs": 6, "as_": 0, "date": "2025-04-01"},
+        {"home": "Qatar", "away": "Strong2", "hs": 0, "as_": 6, "date": "2025-05-01"},
+    ]
+    profiles = build_profiles(history, engine=eng, teams={"Qatar"})
+    assert profiles["profiles"]["Qatar"]["defence_form"] > 1.4
+    assert profiles["profiles"]["Qatar"]["low_block"] is False
+
+
 # ------------------------------------------ LAMBDA_CORRECTIONS Term 2: gap boost
 def _flat_engine() -> WorldCupLambdaEngine:
     """Same ratings as _engine() but with Term 2 disabled (gap_boost_coef=0), so
@@ -454,6 +525,70 @@ def test_predict_fixture_auto_context_no_op_for_open_underdog():
     auto = predict_fixture(eng, "USA", "Paraguay")
     off = predict_fixture(eng, "USA", "Paraguay", auto_context=False)
     assert auto["expected_total_goals"] == off["expected_total_goals"], (auto, off)
+
+
+# ----------------------------------------- Task 8.3: input-completeness guard
+def test_build_profiles_marks_form_computed_vs_defaulted():
+    eng = _engine()
+    history = [
+        {"home": "Strong", "away": "Weak", "hs": 3, "as_": 0, "date": "2025-01-01"},
+        {"home": "Mid", "away": "Strong", "hs": 0, "as_": 2, "date": "2025-02-01"},
+    ]
+    # Strong has usable history -> computed; an engine-less call -> defaulted.
+    prof = build_profiles(history, engine=eng, teams={"Strong"})
+    assert prof["profiles"]["Strong"]["form_source"] == "computed"
+    prof_no_engine = build_profiles(history, engine=None, teams={"Strong"})
+    assert prof_no_engine["profiles"]["Strong"]["form_source"] == "defaulted"
+
+
+def test_check_input_completeness_warns_on_defaulted_form():
+    # No profiles dict -> file profiles (no form_source) -> defaulted -> warn.
+    gate = check_input_completeness("Strong", "Weak", profiles=None)
+    assert any("strong.form defaulted" == w for w in gate["warnings"]), gate
+    assert any("weak.form defaulted" == w for w in gate["warnings"]), gate
+
+
+def test_check_input_completeness_errors_on_seeded_block_defaulted_form():
+    # Hard-gate: a MANUAL low-block seed with defaulted form can't be form-vetoed,
+    # so Term 1 would fire on an unverified block -> ERROR, not just a warning.
+    gate = check_input_completeness("Strong", "Bosnia and Herzegovina", profiles=None)
+    assert any("bosnia" in e and "low_block unresolved" in e for e in gate["errors"]), gate
+
+
+def test_check_input_completeness_clean_when_form_computed():
+    eng = _engine()
+    history = [
+        {"home": "Strong", "away": "Weak", "hs": 2, "as_": 1, "date": "2025-01-01"},
+        {"home": "Weak", "away": "Strong", "hs": 0, "as_": 1, "date": "2025-02-01"},
+        {"home": "Strong", "away": "Mid", "hs": 1, "as_": 1, "date": "2025-03-01"},
+        {"home": "Mid", "away": "Weak", "hs": 1, "as_": 0, "date": "2025-04-01"},
+    ]
+    prof = build_profiles(history, engine=eng, teams={"Strong", "Weak"})
+    gate = check_input_completeness("Strong", "Weak", profiles=prof)
+    assert gate["warnings"] == [] and gate["errors"] == [], gate
+
+
+def test_predict_fixture_surfaces_input_warnings():
+    eng = WorldCupLambdaEngine(ratings={"Strong": 2000.0, "Bosnia and Herzegovina": 1500.0})
+    pred = predict_fixture(eng, "Strong", "Bosnia and Herzegovina")  # profiles=None
+    assert "input_warnings" in pred
+    assert any(w.startswith("ERROR:") for w in pred["input_warnings"]), pred["input_warnings"]
+
+
+def test_predict_fixture_strict_blocks_seeded_unresolved():
+    eng = WorldCupLambdaEngine(ratings={"Strong": 2000.0, "Bosnia and Herzegovina": 1500.0})
+    try:
+        predict_fixture(eng, "Strong", "Bosnia and Herzegovina", strict_inputs=True)
+    except InputIncomplete:
+        return
+    raise AssertionError("strict_inputs must block a seeded block with defaulted form")
+
+
+def test_agent_payload_carries_input_warnings():
+    eng = WorldCupLambdaEngine(ratings={"Strong": 2000.0, "Bosnia and Herzegovina": 1500.0})
+    payload = build_agent_payload(eng, "Strong", "Bosnia and Herzegovina")
+    assert "input_warnings" in payload
+    assert any(w.startswith("ERROR:") for w in payload["input_warnings"]), payload["input_warnings"]
 
 
 def _run_all():

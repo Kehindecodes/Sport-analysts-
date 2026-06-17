@@ -9,8 +9,16 @@ can be compared to the unfitted seeds and the no-correction baseline.
 
 Tuned coefficients (Term 2 + Term 3 + Term 1):
     gap_boost_threshold, gap_boost_coef, gap_boost_convexity,   (Term 2)
-    form_weight,                                                (Term 3)
+    form_weight,                                                (Term 3 — strength)
     low_block_fav_lambda_mult, draw_proneness_supremacy_compression  (Term 1)
+
+plus FORM_WINDOW (Term 3 — lookback) as a DISCRETE outer grid: unlike the six
+continuous coefficients above (which only touch `lambdas_from_elo` on a frozen
+context), the window changes the context ITSELF (it sets how many recent games
+`derive_form` averages at ingestion), so it can't ride the inner optimiser. The
+tuner therefore loops over candidate windows, rebuilds the form-derived profiles
+for each, runs the inner continuous fit, and keeps the (window, coefficients)
+pair with the lowest loss — i.e. all of Term 3 is fit jointly, not in isolation.
 
 Objective = weighted negative log-likelihood of the ACTUAL exact scoreline under
 the Dixon-Coles matrix built WITH context. One principled objective that balances
@@ -43,16 +51,23 @@ from scipy.stats import poisson
 
 try:
     from src.models.wc_lambda_engine import WorldCupLambdaEngine
-    from src.models.wc_context import build_match_context
+    from src.models.wc_context import build_match_context, build_profiles, FORM_WINDOW
     from src.models.wc_validate_group_games import (
-        prepare_data, walk_forward, DOWNWEIGHT_PAIRS, DOWNWEIGHT_FACTOR, METRIC_KEYS,
+        prepare_data, fetch_games_and_history, walk_forward,
+        DOWNWEIGHT_PAIRS, DOWNWEIGHT_FACTOR, METRIC_KEYS,
     )
 except ImportError:  # running from within src/
     from wc_lambda_engine import WorldCupLambdaEngine
-    from wc_context import build_match_context
+    from wc_context import build_match_context, build_profiles, FORM_WINDOW
     from wc_validate_group_games import (
-        prepare_data, walk_forward, DOWNWEIGHT_PAIRS, DOWNWEIGHT_FACTOR, METRIC_KEYS,
+        prepare_data, fetch_games_and_history, walk_forward,
+        DOWNWEIGHT_PAIRS, DOWNWEIGHT_FACTOR, METRIC_KEYS,
     )
+
+# Term 3 lookback candidates (discrete outer grid). Wide around the seed (5) per
+# the plan's "wide search bounds"; the inner reg on form_weight can still drive
+# form to OFF, in which case the window choice barely matters and the seed wins.
+FORM_WINDOW_GRID = (3, 4, 5, 6, 7, 8)
 
 # (name, neutral/off value, lower, upper, regularisation scale). Bounds are wide;
 # the neutral is where the regulariser pulls each term absent evidence.
@@ -189,14 +204,38 @@ def _objective_market(x: np.ndarray, pc: List[Dict], reg: float) -> float:
     return loss + reg * float(np.sum(((x - NEUTRAL) / SCALE) ** 2))
 
 
-def tune(reg: float = 1.5, objective: str = "market",
-         xg_totals: Optional[Dict[tuple, float]] = None):
-    games, profiles = prepare_data()
+def _fit_one_window(fn, x0, reg, games, history, teams, profile_engine, fw, xg_totals):
+    """Inner continuous fit of the six coefficients for ONE FORM_WINDOW: rebuild
+    the form-derived profiles at that window, freeze the per-game inputs, optimise."""
+    profiles = build_profiles(history, engine=profile_engine,
+                              current_results=None, teams=teams, form_window=fw)
     pc = _precompute(games, profiles, xg_totals=xg_totals)
+    res = minimize(fn, x0=x0, args=(pc, reg), method="Powell", bounds=BOUNDS)
+    return res
+
+
+def tune(reg: float = 1.5, objective: str = "market",
+         xg_totals: Optional[Dict[tuple, float]] = None,
+         form_windows: tuple = FORM_WINDOW_GRID):
+    """Joint fit: a discrete outer grid over FORM_WINDOW wrapping the inner
+    continuous Powell fit of the six coefficients. The pre-tournament history is
+    fetched ONCE; only the form-derived profiles are rebuilt per window. Returns
+    (fitted_coeffs, best_result, best_form_window)."""
+    games, teams, history = fetch_games_and_history()
+    profile_engine = WorldCupLambdaEngine.from_ratings_file()
     fn = _objective_market if objective == "market" else _objective_score
     x0 = np.array([SEED[n] for n in NAMES])
-    res = minimize(fn, x0=x0, args=(pc, reg), method="Powell", bounds=BOUNDS)
-    return {n: float(v) for n, v in zip(NAMES, res.x)}, res
+
+    best_res = best_fw = None
+    for fw in form_windows:
+        res = _fit_one_window(fn, x0, reg, games, history, teams,
+                              profile_engine, fw, xg_totals)
+        # Tie-break toward the seed window so an indifferent grid doesn't drift.
+        better = best_res is None or res.fun < best_res.fun - 1e-9 or (
+            abs(res.fun - best_res.fun) <= 1e-9 and fw == FORM_WINDOW)
+        if better:
+            best_res, best_fw = res, fw
+    return {n: float(v) for n, v in zip(NAMES, best_res.x)}, best_res, best_fw
 
 
 def _agg_line(label, key, seed_agg, tuned_agg, base_agg, w, pct=True, lower_better=False):
@@ -209,12 +248,15 @@ def _agg_line(label, key, seed_agg, tuned_agg, base_agg, w, pct=True, lower_bett
 
 
 def main(reg: float = 1.5, objective: str = "market") -> None:
-    fitted, res = tune(reg=reg, objective=objective)
-    games, profiles = prepare_data()
+    fitted, res, fw = tune(reg=reg, objective=objective)
+    # base/seed use the default FORM_WINDOW (current engine behaviour); the tuned
+    # variant uses the profiles rebuilt at the fitted window.
+    games, profiles_seed = prepare_data()
+    _, profiles_tuned = prepare_data(form_window=fw)
 
-    base = walk_forward(games, profiles, use_ctx=False)
-    seed = walk_forward(games, profiles, use_ctx=True)              # current defaults
-    tuned = walk_forward(games, profiles, engine_params=fitted, use_ctx=True)
+    base = walk_forward(games, profiles_seed, use_ctx=False)
+    seed = walk_forward(games, profiles_seed, use_ctx=True)         # current defaults
+    tuned = walk_forward(games, profiles_tuned, engine_params=fitted, use_ctx=True)
     w = seed["wsum"]
 
     print("=" * 78)
@@ -225,6 +267,8 @@ def main(reg: float = 1.5, objective: str = "market") -> None:
     for n in NAMES:
         print(f"    {n:<38} {SEED[n]:6.3f} -> {fitted[n]:6.3f}   "
               f"(neutral {dict(zip(NAMES, NEUTRAL))[n]:.2f})")
+    print(f"    {'form_window (Term 3 lookback, grid)':<38} {FORM_WINDOW:6d} -> {fw:6d}   "
+          f"(grid {FORM_WINDOW_GRID})")
 
     print("\n  Market scores  base = no corrections | seed = unfitted | tuned:")
     print("  WORKING MARKETS (must not fall vs seed):")
@@ -248,7 +292,7 @@ def main(reg: float = 1.5, objective: str = "market") -> None:
         print(f"    {r['match']:<34} [{r['control']}]  "
               f"{seed_rows[r['match']]['total']} -> {r['total']}")
     print("=" * 78)
-    print("  ⚠ In-sample fit on N=10 (overfit risk). Directional only; confirm on "
+    print(f"  ⚠ In-sample fit on N={seed['n']} (overfit risk). Directional only; confirm on "
           "held-out\n    future matchdays before promoting any value into the engine "
           "defaults.")
 

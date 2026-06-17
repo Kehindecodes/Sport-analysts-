@@ -29,7 +29,9 @@ from typing import Dict, List, Optional
 
 try:
     from src.models.wc_lambda_engine import WorldCupLambdaEngine, MatchContext
-    from src.models.wc_context import build_match_context, build_profiles
+    from src.models.wc_context import (
+        build_match_context, build_profiles, check_input_completeness,
+    )
     from src.fetchers.fetch_worldcup import (
         fetch_worldcup_matches, played_results, upcoming,
     )
@@ -38,7 +40,9 @@ try:
     from src.fetchers.fetch_martj42 import recent_international_results
 except ImportError:  # running from within src/
     from wc_lambda_engine import WorldCupLambdaEngine, MatchContext
-    from wc_context import build_match_context, build_profiles
+    from wc_context import (
+        build_match_context, build_profiles, check_input_completeness,
+    )
     import sys, os
     sys.path.append(os.path.join(os.path.dirname(__file__), "..", "fetchers"))
     from fetch_worldcup import fetch_worldcup_matches, played_results, upcoming
@@ -154,12 +158,19 @@ def build_engine_rezarahiminia(
     return engine, matches
 
 
+class InputIncomplete(RuntimeError):
+    """Task 8.3: raised in strict mode when a fixture's correction inputs are
+    unresolved for a hard-gated (manual low-block seed) team — block the
+    prediction rather than silently shipping the base-model numbers."""
+
+
 def predict_fixture(engine: WorldCupLambdaEngine, home: str, away: str,
                     neutral: bool = True, host: Optional[str] = None,
                     knockout: bool = False,
                     ctx: Optional[MatchContext] = None,
                     auto_context: bool = True,
-                    profiles: Optional[Dict] = None) -> Dict:
+                    profiles: Optional[Dict] = None,
+                    strict_inputs: bool = False) -> Dict:
     # Phase 2.5 factory: auto-derive the prediction-time context (low_block,
     # draw_proneness, ...) so the features fire in the default path. Pass
     # `profiles` (from build_data_profiles) for data-driven draw_proneness;
@@ -207,6 +218,18 @@ def predict_fixture(engine: WorldCupLambdaEngine, home: str, away: str,
             "defence_form": {"home": r(ctx.defence_form_a), "away": r(ctx.defence_form_b)},
             "stage": ctx.stage,
         }
+    # Task 8.3 input-completeness guard: never silently ship the base model on a
+    # fixture whose correction inputs (form / low_block) were left unresolved.
+    if auto_context:
+        gate = check_input_completeness(home, away, profiles)
+        if gate["errors"] and strict_inputs:
+            raise InputIncomplete(
+                f"{home} vs {away}: " + "; ".join(gate["errors"])
+            )
+        warns = [f"ERROR: {e}" for e in gate["errors"]] + gate["warnings"]
+        if warns:
+            out["input_warnings"] = warns
+
     # In a knockout, a draw isn't a result — add who progresses (ET + penalties).
     if knockout:
         p_h_adv, p_a_adv = engine.knockout_win_probability(
@@ -231,6 +254,8 @@ def _print(pred: Dict) -> None:
           f"push {ah['push']:.1%} away {ah['away_cover']:.1%}")
     print("  scores: " + ", ".join(f"{s['score']} {s['prob']:.0%}"
                                     for s in pred["top_scorelines"]))
+    if pred.get("input_warnings"):
+        print("  ⚠ INPUT WARNINGS: " + "; ".join(pred["input_warnings"]))
 
 
 def _cli() -> None:
