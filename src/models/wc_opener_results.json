@@ -1,0 +1,52 @@
+{
+  "_note": "Task 7.4 seed: the 2026 World Cup opener results as the first live validation cases for the backtest / tuner. quality = clean | downweight (downweight = process-invalid, e.g. red cards — the tuner MUST exclude or down-weight these in its objective). control flags the two guard-rail cases the tuner must not break.",
+  "_controls": {
+    "low_block_positive": "Favourite held by a deep block; totals/supremacy SHOULD drop toward observed once the dampener is tuned.",
+    "negative_open_underdog": "USA-Paraguay: open underdog — LOW_BLOCK_FAV_LAMBDA_MULT must NOT fire (Paraguay is not low_block), or the 4-1 romp is wrecked.",
+    "negative_open_draw": "Brazil-Morocco: a priced/parity draw the model already called (Brazil 50.6%, 1-1 top) — DRAW_PRONENESS_SUPREMACY_COMPRESSION must NOT be cranked globally to 'explain' it, or open even games get mis-called."
+  },
+  "games": [
+    {
+      "match": "Mexico vs South Africa", "date": "2026-06-11",
+      "home": "Mexico", "away": "South Africa", "home_score": 2, "away_score": 0,
+      "quality": "downweight", "low_block": false, "control": null,
+      "model_said": "Over 2.5 53%, 2-0 top", "actual": "2-0, Under",
+      "note": "3 red cards, 11v9; result right but process invalid"
+    },
+    {
+      "match": "Korea Republic vs Czechia", "date": "2026-06-11",
+      "home": "Korea Republic", "away": "Czechia", "home_score": 2, "away_score": 1,
+      "quality": "clean", "low_block": false, "control": null,
+      "model_said": "Korea lean, BTTS Yes, Over neutral", "actual": "2-1, all landed",
+      "note": "clean — full weight"
+    },
+    {
+      "match": "Canada vs Bosnia and Herzegovina", "date": "2026-06-12",
+      "home": "Canada", "away": "Bosnia and Herzegovina", "home_score": 1, "away_score": 1,
+      "quality": "clean", "low_block": true, "control": "low_block_positive",
+      "model_said": "Canada win 63%, Over 53%, xG tot 2.8", "actual": "1-1, xG 1.25-0.98 (2.23)",
+      "note": "POSITIVE low-block case; blind-spot draw the features must fix"
+    },
+    {
+      "match": "Qatar vs Switzerland", "date": "2026-06-13",
+      "home": "Qatar", "away": "Switzerland", "home_score": 1, "away_score": 1,
+      "quality": "clean", "low_block": true, "control": "low_block_positive",
+      "model_said": "SUI win 58%, Over 52%, 1-1 top", "actual": "1-1, fav dominated & drew",
+      "note": "POSITIVE low-block case (favourite held by a deep block)"
+    },
+    {
+      "match": "USA vs Paraguay", "date": "2026-06-12",
+      "home": "USA", "away": "Paraguay", "home_score": 4, "away_score": 1,
+      "quality": "clean", "low_block": false, "control": "negative_open_underdog",
+      "model_said": "USA win 65%, -1.0 cover, Over 54%", "actual": "4-1, fav romped",
+      "note": "NEGATIVE CONTROL #1: dampener must NOT fire (Paraguay open)"
+    },
+    {
+      "match": "Brazil vs Morocco", "date": "2026-06-13",
+      "home": "Brazil", "away": "Morocco", "home_score": 1, "away_score": 1,
+      "quality": "clean", "low_block": false, "control": "negative_open_draw",
+      "model_said": "Brazil 50.6%, 1-1 top, Over 50.9%", "actual": "1-1, open & even (shots 13-14)",
+      "note": "NEGATIVE CONTROL #2: priced draw already called; do NOT crank draw_proneness"
+    }
+  ]
+}
