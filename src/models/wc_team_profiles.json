@@ -1,19 +1,31 @@
 {
-  "_note": "MANUAL low_block seeds for the Phase 2.3 factory (wc_context.py). Per the chosen design (2026-06-14): low_block is SEEDED here by hand (the proper signal — high opponent shot volume but low opponent xG/shot, i.e. possession/shots-conceded — needs shot/xG data that is NOT ingested). Live current-WC results may only ADJUST a seeded flag (e.g. downgrade a block that is shipping goals), never DISCOVER a new low_block team — that is what keeps the USA-Paraguay guard rail intact: an unseeded underdog is always treated as OPEN. draw_proneness is NOT set here; it is computed from match history (wc_context.derive_draw_proneness) and refreshes as results land.",
-  "_provenance": "low_block seeds are evidence-based hand judgements, not fitted. high_line optional.",
+  "_last_updated": "2026-06-18 (after Matchday 2). This file MUST be refreshed each matchday — a low_block seed reflects a team's last observed game, and a side that was a block in MD1 can be torn open in MD2 (Qatar: 1-1 Switzerland → 6-0 Canada). Stale flags dampen the wrong fixtures. The agent Pass-0 read and the computed proxy both override this file; it only bites on cold-start, so keeping it current matters most early in a team's tournament before live data accrues.",
+
+  "_note": "FALLBACK low_block seeds for the Phase 2.3 factory (wc_context.py). This file is NO LONGER the source of truth — it is the COLD-START / lowest-priority tier. Resolution precedence for low_block (highest first): (1) agent Pass-0 tactical_read (web: pressers, previews, formations) when confidence >= MED; (2) computed proxy ladder (SoT-per-shot, then box-score, then result-pattern) when shot data is ingested; (3) THIS seed file (cold-start: a team's first match / thin-data minnow); (4) default open. A higher tier always OVERRIDES this file. Every prediction records dampening_source so you can see which tier set the flag.",
+
+  "_meaning_of_low_block": "low_block here means 'this team tends to set up to defend deep WHEN IT IS THE UNDERDOG' — it is a MATCHUP behaviour, not a fixed team trait. The flag is FIXTURE-ACTIVATED: it only takes effect when this team is the significant underdog in the specific match (base goal-supremacy against them > LOW_BLOCK_ACTIVATION_THRESHOLD ~0.8). Example: Cape Verde is a low block vs Spain (huge gap) but DORMANT vs a near-peer. The flag is also FORM-VETOED: a seeded block whose recent goals-against / opponent-xG-per-shot has spiked is downgraded to open (see Qatar below).",
+
+  "_provenance": "Seeds are evidence-based hand judgements, not fitted. All evidence below is OPPONENT-SPECIFIC (bunkered AS AN UNDERDOG) — do NOT read these as 'always parks the bus'. draw_proneness is NOT set here; it is computed from match history (wc_context.derive_draw_proneness) and refreshes as results land. high_line optional.",
+
+  "_seeding_bar": "Keep this list SPARSE and conservative. A false positive (flagging an open team) wrongly dampens its favourite and is the USA-Paraguay / Spain-Cape-Verde failure mode; a false negative just leaves the model at baseline. When unsure, leave it OUT and let the agent or proxy turn it on with live evidence.",
+
   "defaults": {"low_block": false, "high_line": false},
+
   "profiles": {
     "Bosnia and Herzegovina": {
       "low_block": true,
-      "_evidence": "Deep compact block; held Canada to 1-1 conceding 13 shots / 1.25 xG (volume, not quality)."
+      "_evidence": "Bunkers WHEN OUTMATCHED: held Canada to 1-1 conceding 13 shots / 1.25 xG (volume, not quality). Activate only when underdog.",
+      "_form_state": "WATCH — conceded 4 to Switzerland (lost 4-1) on Matchday 2. Defensive solidity now in question; if the next sample also leaks, form-veto the flag. Prefer agent Pass-0 read."
     },
     "Qatar": {
-      "low_block": true,
-      "_evidence": "Held favourite Switzerland to 1-1 from a low block (fav dominated possession, not chances)."
+      "low_block": false,
+      "_form_veto": "FLAG VETOED 2026-06-18: lost 6-0 to Canada (David hat-trick), now bottom of Group B at -6 GD. A team conceding SIX is not a live low block — the defensive-form veto fires unambiguously. The Matchday-1 'held Switzerland 1-1' evidence is superseded. Do NOT dampen Qatar's next opponent (Bosnia, Jun 24). Re-seed only if a future match restores the block fingerprint.",
+      "_evidence_historical": "MD1: held favourite Switzerland to 1-1 from a low block — now overridden by MD2 collapse."
     },
     "Cape Verde": {
       "low_block": true,
-      "_evidence": "Deep 5-man block; pre-tournament 0-0 Iran, 1-1 Egypt, 1-1 Finland, then 0.085 opponent xG/shot vs Spain (volume conceded, quality denied). A minnow (Elo ~1485) that is a TRUE low block — flagged DESPITE the Elo gap (Task 1.1 confirm)."
+      "_evidence": "Bunkers WHEN OUTMATCHED: deep 5-man block; pre-tournament 0-0 Iran, 1-1 Egypt, 1-1 Finland, then 0.085 opponent xG/shot vs Spain (volume conceded, quality denied). A minnow (Elo ~1485) that is a TRUE low block — flag DESPITE the Elo gap. Activate only when underdog (dormant vs near-peers).",
+      "_form_state": "in-form block as of Spain 0-0 (MD1). Re-verify against MD2 result before relying on it."
     }
   }
 }

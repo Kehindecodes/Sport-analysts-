@@ -10,7 +10,8 @@ can be compared to the unfitted seeds and the no-correction baseline.
 Tuned coefficients (Term 2 + Term 3 + Term 1):
     gap_boost_threshold, gap_boost_coef, gap_boost_convexity,   (Term 2)
     form_weight,                                                (Term 3 — strength)
-    low_block_fav_lambda_mult, draw_proneness_supremacy_compression  (Term 1)
+    low_block_fav_lambda_mult, low_block_activation_threshold,
+    draw_proneness_supremacy_compression                        (Term 1)
 
 plus FORM_WINDOW (Term 3 — lookback) as a DISCRETE outer grid: unlike the six
 continuous coefficients above (which only touch `lambdas_from_elo` on a frozen
@@ -80,6 +81,11 @@ PARAM_SPECS = [
     ("gap_boost_convexity",                  1.5, 1.0, 2.5, 0.5),
     ("form_weight",                          0.0, 0.0, 0.6, 0.2),
     ("low_block_fav_lambda_mult",            1.0, 0.6, 1.0, 0.15),
+    # Task 1.3 activation gate: the supremacy (goals) above which a low_block flag
+    # becomes ACTIVE. Neutral == the seed (0.5), NOT an off-switch — Term 1's on/off
+    # is owned by low_block_fav_lambda_mult (→1.0), so the regulariser here stays
+    # agnostic about WHERE the gate sits rather than double-counting "Term 1 off".
+    ("low_block_activation_threshold",       0.5, 0.0, 1.5, 0.4),
     ("draw_proneness_supremacy_compression", 0.0, 0.0, 0.6, 0.2),
 ]
 NAMES = [s[0] for s in PARAM_SPECS]
@@ -91,6 +97,7 @@ SCALE = np.array([s[4] for s in PARAM_SPECS])
 SEED = {
     "gap_boost_threshold": 1.0, "gap_boost_coef": 0.35, "gap_boost_convexity": 1.5,
     "form_weight": 0.25, "low_block_fav_lambda_mult": 0.88,
+    "low_block_activation_threshold": 0.5,
     "draw_proneness_supremacy_compression": 0.35,
 }
 

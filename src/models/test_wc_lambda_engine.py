@@ -20,8 +20,9 @@ try:
     from src.models.wc_serialize import build_agent_payload
     from src.models.wc_context import (
         build_match_context, derive_draw_proneness, derive_form,
-        resolve_low_block, load_profiles, recent_defence_collapse,
-        low_block_box_score_proxy, build_profiles, check_input_completeness,
+        resolve_low_block, resolve_low_block_with_source, load_profiles,
+        recent_defence_collapse, low_block_box_score_proxy, build_profiles,
+        check_input_completeness, apply_tactical_read,
     )
     from src.models.wc_predict import predict_fixture, InputIncomplete
 except ImportError:
@@ -30,8 +31,9 @@ except ImportError:
     from wc_serialize import build_agent_payload
     from wc_context import (
         build_match_context, derive_draw_proneness, derive_form,
-        resolve_low_block, load_profiles, recent_defence_collapse,
-        low_block_box_score_proxy, build_profiles, check_input_completeness,
+        resolve_low_block, resolve_low_block_with_source, load_profiles,
+        recent_defence_collapse, low_block_box_score_proxy, build_profiles,
+        check_input_completeness, apply_tactical_read,
     )
     from wc_predict import predict_fixture, InputIncomplete
 
@@ -589,6 +591,116 @@ def test_agent_payload_carries_input_warnings():
     payload = build_agent_payload(eng, "Strong", "Bosnia and Herzegovina")
     assert "input_warnings" in payload
     assert any(w.startswith("ERROR:") for w in payload["input_warnings"]), payload["input_warnings"]
+
+
+# ------------------------ LAMBDA_CORRECTIONS Task 1.3: fixture-activation + blend
+def test_low_block_dormant_below_activation_threshold():
+    # The flag is matchup behaviour: at a small gap (supremacy 0.4 < 0.5 threshold)
+    # a low_block underdog is DORMANT -> the favourite is NOT dampened (Cape Verde
+    # vs a near-peer). An exact no-op, like an open underdog.
+    eng = WorldCupLambdaEngine(ratings={"Fav": 1600.0, "Dog": 1500.0})  # supremacy 0.4
+    base = eng.expected_goals("Fav", "Dog")
+    dormant = eng.expected_goals("Fav", "Dog", ctx=MatchContext(low_block_b=True))
+    assert dormant == base, (base, dormant)
+
+
+def test_low_block_active_above_activation_threshold():
+    # At a clear gap (supremacy 1.2 > threshold) the same flag is ACTIVE and dampens.
+    eng = WorldCupLambdaEngine(ratings={"Fav": 1800.0, "Dog": 1500.0})
+    base_a, _ = eng.expected_goals("Fav", "Dog")
+    damp_a, _ = eng.expected_goals("Fav", "Dog", ctx=MatchContext(low_block_b=True))
+    assert damp_a < base_a, (base_a, damp_a)
+
+
+def test_low_block_likelihood_blends_monotonically():
+    # The soft likelihood blends Term 1 (dampen) against Term 2 (boost): the
+    # favourite's λ falls monotonically as the underdog's block likelihood rises.
+    eng = WorldCupLambdaEngine(ratings={"Fav": 1800.0, "Dog": 1500.0})
+    base_a, _ = eng.expected_goals("Fav", "Dog", ctx=MatchContext())            # ll 0
+    half_a, _ = eng.expected_goals("Fav", "Dog", ctx=MatchContext(low_block_likelihood_b=0.5))
+    full_a, _ = eng.expected_goals("Fav", "Dog", ctx=MatchContext(low_block_likelihood_b=1.0))
+    assert full_a < half_a < base_a, (base_a, half_a, full_a)
+    # ll == 1.0 is identical to the boolean flag.
+    bool_a, _ = eng.expected_goals("Fav", "Dog", ctx=MatchContext(low_block_b=True))
+    assert abs(full_a - bool_a) < 1e-12, (full_a, bool_a)
+
+
+def test_low_block_likelihood_overrides_boolean():
+    # likelihood (when set) wins over the boolean: a 0.0 likelihood neutralises a
+    # True flag, so the favourite behaves exactly as vs an open underdog.
+    eng = WorldCupLambdaEngine(ratings={"Fav": 1800.0, "Dog": 1500.0})
+    open_a, _ = eng.expected_goals("Fav", "Dog", ctx=MatchContext())
+    override_a, _ = eng.expected_goals(
+        "Fav", "Dog", ctx=MatchContext(low_block_b=True, low_block_likelihood_b=0.0))
+    assert override_a == open_a, (open_a, override_a)
+
+
+# ------------------------------ LAMBDA_CORRECTIONS Task 1.1 §A.3: flag provenance
+def test_resolve_low_block_with_source_provenance():
+    profiles = load_profiles()
+    flag, src = resolve_low_block_with_source("Bosnia and Herzegovina", profiles)
+    assert flag is True and src == "seed_coldstart", (flag, src)
+    flag, src = resolve_low_block_with_source("Paraguay", profiles)
+    assert flag is False and src == "default_open", (flag, src)
+    # Box-score data present -> the flag is COMPUTED, not seeded.
+    empty = {"profiles": {}, "defaults": {"low_block": False, "high_line": False}}
+    cv = {"Minnow": {"possession": 38.0, "shots_against": 18, "goals_against": 0,
+                     "games": 1, "xg_against": 1.5}}
+    flag, src = resolve_low_block_with_source("Minnow", empty, boxscore=cv)
+    assert flag is True and src == "computed", (flag, src)
+
+
+# --------------------------------- LAMBDA_CORRECTIONS interface I.1/I.2/I.5: agent
+def test_apply_tactical_read_low_confidence_falls_back():
+    # A low-confidence read is IGNORED -> proxy ladder kept (graceful degradation).
+    ctx = MatchContext(low_block_b=True)
+    out, notes = apply_tactical_read(ctx, "Fav", "Dog",
+                                     {"low_block_likelihood": 0.1, "confidence": "low"})
+    assert out.low_block_likelihood_b is None
+    assert any("proxy ladder" in n for n in notes), notes
+
+
+def test_apply_tactical_read_confident_overrides_low_block_and_form():
+    # A confident read OVERRIDES the proxy ladder: sets the underdog likelihood on
+    # both axes (engine routes to the underdog), tags provenance, and re-sources form.
+    ctx = MatchContext(low_block_b=True, low_block_source_b="seed_coldstart")
+    tr = {"low_block_likelihood": 0.2, "confidence": "high",
+          "attack_form": {"Dog": 0.55}, "defence_form": {"Fav": 1.1}}
+    out, notes = apply_tactical_read(ctx, "Fav", "Dog", tr)
+    assert out.low_block_likelihood_a == 0.2 and out.low_block_likelihood_b == 0.2
+    assert out.low_block_source_b == "agent"
+    assert out.attack_form_b == 0.55   # Dog is the away axis (b)
+    assert out.defence_form_a == 1.1   # Fav is the home axis (a)
+
+
+def test_build_match_context_applies_tactical_read():
+    # End-to-end through the factory: a confident read sets the likelihood field.
+    ctx = build_match_context("USA", "Paraguay",
+                              tactical_read={"low_block_likelihood": 0.7,
+                                             "confidence": "medium"})
+    assert ctx.low_block_likelihood_b == 0.7
+    assert ctx.low_block_source_b == "agent"
+
+
+# ---------------------------------- LAMBDA_CORRECTIONS interface I.2: read drives λ
+def test_agent_payload_applies_tactical_read_when_confident():
+    eng = WorldCupLambdaEngine(ratings={"Strong": 2000.0, "Weak": 1500.0})
+    tr = {"low_block_likelihood": 0.9, "confidence": "high"}
+    base = build_agent_payload(eng, "Strong", "Weak")
+    live = build_agent_payload(eng, "Strong", "Weak", tactical_read=tr)
+    assert live["expected_goals"]["home"] < base["expected_goals"]["home"], (live, base)
+    assert live["tactical_read"]["applied"] is True
+    assert live["tactical_read"]["low_block_source"]["away"] == "agent"
+
+
+def test_agent_payload_expected_read_missing_warns():
+    # I.5 no-silent-revert: when a read was expected but absent, warn loudly.
+    eng = WorldCupLambdaEngine(ratings={"Strong": 2000.0, "Weak": 1500.0})
+    payload = build_agent_payload(eng, "Strong", "Weak", expect_tactical_read=True)
+    assert any("tactical_read expected but missing" in w for w in payload["input_warnings"])
+    # The default path (not expecting a read) stays clean of that warning.
+    clean = build_agent_payload(eng, "Strong", "Weak")
+    assert not any("tactical_read expected" in w for w in clean["input_warnings"])
 
 
 def _run_all():
