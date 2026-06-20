@@ -60,6 +60,12 @@ LOW_BLOCK_DEFENCE_COLLAPSE_RATIO = 1.4  # a reputation block whose recent defenc
 LOW_BLOCK_XGPS_MAX = 0.09          # box-score fingerprint: a true low block denies
                                    # shot QUALITY -> opponent xG-per-shot <= ~0.09 even
                                    # while conceding shot VOLUME (Cape Verde 0.085).
+# Agent->model interface (LAMBDA_CORRECTIONS_PLAN Task I.2/I.5). A tactical_read is
+# only allowed to OVERRIDE the proxy ladder when the agent is confident enough; a
+# low-confidence read (thin-coverage minnow) falls back to the proxy ladder — the
+# graceful-degradation guard rail. The model DETECTS nothing here: it just RESPONDS
+# to the agent's pre-match web read by populating the existing MatchContext fields.
+TACTICAL_READ_MIN_CONFIDENCE = {"medium", "high"}
 
 _profiles_cache: Optional[Dict] = None
 
@@ -100,6 +106,13 @@ def _profile_for(team: str, profiles: Dict) -> Dict:
         for k in float_keys + bool_keys:
             if k in p:
                 merged[k] = float(p[k]) if k in float_keys else bool(p[k])
+    # Provenance (Task 1.1 §A.3). A computed profiles dict (build_profiles) carries
+    # an explicit low_block_source; a raw FILE profile does not, so derive it from
+    # the seed (a True flag in the file is a manual reputation seed -> cold-start).
+    src = (p or {}).get("low_block_source")
+    if src is None:
+        src = "seed_coldstart" if merged["low_block"] else "default_open"
+    merged["low_block_source"] = src
     return merged
 
 
@@ -302,6 +315,43 @@ def _adjust_low_block(seeded: bool, team: str, current_results: Optional[List[Di
     return True
 
 
+def resolve_low_block_with_source(
+    team: str,
+    profiles: Dict,
+    boxscore: Optional[Dict] = None,
+    current_results: Optional[List[Dict]] = None,
+    defence_form: Optional[float] = None,
+) -> "tuple[bool, str]":
+    """Like `resolve_low_block`, but also returns the PROVENANCE of the flag
+    (LAMBDA_CORRECTIONS_PLAN Task 1.1 §A.3) ∈ {computed, seed_coldstart,
+    default_open}:
+
+    - ``computed``      — box-score shot-quality data was available and drove the
+                          flag (the mature, opponent-relative, self-updating path);
+    - ``seed_coldstart``— no computed signal, so the manual reputation seed was used
+                          (cold-start fallback for a thin-data / first-match team);
+    - ``default_open``  — neither: an unseeded, un-computed underdog is OPEN.
+
+    The audit line on each prediction surfaces this so a reader can tell whether the
+    flag came from data or from the fallback list. The boolean is computed exactly
+    as `resolve_low_block` (the source is orthogonal to the value)."""
+    seed = _profile_for(team, profiles)["low_block"]
+    proxy = low_block_box_score_proxy(boxscore.get(team) if boxscore else None)
+    if proxy is not None:
+        source = "computed"
+    elif seed:
+        source = "seed_coldstart"
+    else:
+        source = "default_open"
+
+    flag = bool(seed) or (proxy is True)
+    if not flag:
+        return False, source
+    if recent_defence_collapse(defence_form):
+        return False, source  # form veto: a leaking "block" is not a live block
+    return _adjust_low_block(flag, team, current_results), source
+
+
 def resolve_low_block(
     team: str,
     profiles: Dict,
@@ -322,15 +372,10 @@ def resolve_low_block(
     1/2/3 (LAMBDA_CORRECTIONS_PLAN Task 1.2 order of operations). Finally a live
     downgrade-only adjustment relaxes a block shipping goals in-tournament.
     Guaranteed to resolve from the manual seed alone when no box-score/form data
-    exists."""
-    seed = _profile_for(team, profiles)["low_block"]
-    proxy = low_block_box_score_proxy(boxscore.get(team) if boxscore else None)
-    flag = bool(seed) or (proxy is True)
-    if not flag:
-        return False
-    if recent_defence_collapse(defence_form):
-        return False  # form veto: a leaking "block" is not a live block
-    return _adjust_low_block(flag, team, current_results)
+    exists. See `resolve_low_block_with_source` for the flag's provenance tag."""
+    return resolve_low_block_with_source(
+        team, profiles, boxscore=boxscore,
+        current_results=current_results, defence_form=defence_form)[0]
 
 
 # ---------------------------------------------------------------- profile assembly
@@ -371,13 +416,16 @@ def build_profiles(
         # already form-corrected before it applies Term 1/2, then Term 3.
         atk_form, dfn_form, used = _form_ratios(t, pooled, engine=engine,
                                                 n_recent=form_window)
+        low_block, low_block_source = resolve_low_block_with_source(
+            t, base, boxscore=boxscore, current_results=current_results,
+            defence_form=dfn_form)
         out[t] = {
             "draw_proneness": derive_draw_proneness(t, pooled, engine=engine),
             "attack_form": atk_form,
             "defence_form": dfn_form,
-            "low_block": resolve_low_block(t, base, boxscore=boxscore,
-                                           current_results=current_results,
-                                           defence_form=dfn_form),
+            "low_block": low_block,
+            # Task 1.1 §A.3 provenance: {computed, seed_coldstart, default_open}.
+            "low_block_source": low_block_source,
             "high_line": _profile_for(t, base)["high_line"],
             # Task 8.3 provenance: "computed" means form was derived from real
             # games; "defaulted" means it fell back to the neutral 1.0 because no
@@ -432,6 +480,70 @@ def check_input_completeness(home: str, away: str, profiles: Optional[Dict]) -> 
     return {"warnings": warnings, "errors": errors}
 
 
+def apply_tactical_read(
+    ctx: MatchContext,
+    home: str,
+    away: str,
+    tactical_read: Optional[Dict],
+) -> "tuple[MatchContext, List[str]]":
+    """Overlay an agent Pass-0 `tactical_read` onto a proxy-ladder MatchContext
+    (LAMBDA_CORRECTIONS_PLAN agent interface I.1/I.2/I.5). The agent DETECTS (reads
+    pre-match web text); the model RESPONDS — this only re-sources the EXISTING
+    MatchContext fields, it adds no new pathway.
+
+    Schema (Task I.1):
+        {"low_block_likelihood": 0.20,          # underdog's deep-block PROBABILITY
+         "attack_form":  {"Canada": 1.00, ...}, # per-team form ratios (centred 1.0)
+         "defence_form": {"Canada": 1.00, ...},
+         "confidence": "low|medium|high",
+         "sources": [...]}
+
+    Precedence (Task I.2 — EXCLUSIVE, one owner per fixture): a confident read
+    (confidence >= medium) OVERRIDES the proxy ladder; the proxy/computed path does
+    NOT also fire. A low-confidence read falls back to the proxy ladder untouched
+    (Task I.5 graceful degradation). Returns (ctx, notes); `notes` is the audit
+    trail (what was overridden, or why the read was ignored)."""
+    notes: List[str] = []
+    if not tactical_read:
+        notes.append("tactical_read: none (proxy ladder)")
+        return ctx, notes
+
+    conf = str(tactical_read.get("confidence", "")).lower()
+    if conf not in TACTICAL_READ_MIN_CONFIDENCE:
+        # Never force an override on a guess — fall back to the proxy ladder.
+        notes.append(f"tactical_read: confidence '{conf or '?'}' < medium -> proxy ladder")
+        return ctx, notes
+
+    # low_block: the read's likelihood is the UNDERDOG's deep-block probability.
+    # Set it on BOTH sides — the engine reads only the underdog's, so the favourite's
+    # copy is inert; this avoids threading Elo/supremacy into the context builder.
+    ll = tactical_read.get("low_block_likelihood")
+    if ll is not None:
+        ll = float(min(max(float(ll), 0.0), 1.0))
+        ctx.low_block_likelihood_a = ll
+        ctx.low_block_likelihood_b = ll
+        ctx.low_block_source_a = "agent"
+        ctx.low_block_source_b = "agent"
+        notes.append(f"low_block_likelihood={ll:.2f} (agent, conf={conf})")
+
+    # form: agent ratios replace the computed-from-history ratios for any named side.
+    atk = tactical_read.get("attack_form") or {}
+    dfn = tactical_read.get("defence_form") or {}
+    for team, set_atk, set_dfn in (
+        (home, lambda v: setattr(ctx, "attack_form_a", v),
+               lambda v: setattr(ctx, "defence_form_a", v)),
+        (away, lambda v: setattr(ctx, "attack_form_b", v),
+               lambda v: setattr(ctx, "defence_form_b", v)),
+    ):
+        if team in atk:
+            set_atk(float(atk[team]))
+        if team in dfn:
+            set_dfn(float(dfn[team]))
+    if atk or dfn:
+        notes.append(f"form overridden (agent): {sorted(set(atk) | set(dfn))}")
+    return ctx, notes
+
+
 def build_match_context(
     home: str,
     away: str,
@@ -442,17 +554,24 @@ def build_match_context(
     must_win_home: bool = False,
     must_win_away: bool = False,
     profiles: Optional[Dict] = None,
+    tactical_read: Optional[Dict] = None,
 ) -> MatchContext:
     """Assemble a MatchContext for `home` (axis A) vs `away` (axis B). Pass a
     `profiles` dict from `build_profiles` for data-driven draw_proneness; omitting
-    it uses the file (manual low_block seeds; draw_proneness 0 until computed)."""
+    it uses the file (manual low_block seeds; draw_proneness 0 until computed).
+
+    An optional `tactical_read` (agent Pass-0 output) is overlaid LAST via
+    `apply_tactical_read` — a confident read overrides the proxy-ladder low_block /
+    form; a low-confidence or absent read leaves the proxy values intact."""
     profiles = profiles if profiles is not None else load_profiles()
     pa = _profile_for(home, profiles)
     pb = _profile_for(away, profiles)
 
-    return MatchContext(
+    ctx = MatchContext(
         low_block_a=pa["low_block"],
         low_block_b=pb["low_block"],
+        low_block_source_a=pa["low_block_source"],
+        low_block_source_b=pb["low_block_source"],
         draw_proneness_a=pa["draw_proneness"],
         draw_proneness_b=pb["draw_proneness"],
         high_line_a=pa["high_line"],
@@ -465,3 +584,6 @@ def build_match_context(
         defence_form_b=pb["defence_form"],
         stage="knockout" if knockout else stage,
     )
+    if tactical_read is not None:
+        ctx, _ = apply_tactical_read(ctx, home, away, tactical_read)
+    return ctx

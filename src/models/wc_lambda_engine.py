@@ -84,9 +84,22 @@ class MatchContext:
     toward 1.0 for small samples. <1 = misfiring / tight, >1 = hot / leaky. They
     fade each team's attack λ toward its current form; all-1.0 (the default) is an
     exact no-op, so an omitted/neutral context never changes the rating λ.
+
+    `low_block_likelihood_{a,b}` ∈ [0,1] (LAMBDA_CORRECTIONS_PLAN Task 1.3 / agent
+    interface I.1) is the PROBABILITY the side sets up a deep block in THIS match —
+    the honest, soft form of the boolean above. When set (not None) it OVERRIDES the
+    boolean and blends the two mutually-exclusive corrections: Term 1 dampens the
+    favourite × likelihood, Term 2 boosts × (1 − likelihood). `None` falls back to
+    the boolean (True == 1.0, False == 0.0). `low_block_source_{a,b}` is an audit
+    tag for where the flag came from ({computed, seed_coldstart, default_open,
+    agent}); it never affects the math.
     """
     low_block_a: bool = False
     low_block_b: bool = False
+    low_block_likelihood_a: Optional[float] = None
+    low_block_likelihood_b: Optional[float] = None
+    low_block_source_a: str = "default_open"
+    low_block_source_b: str = "default_open"
     draw_proneness_a: float = 0.0
     draw_proneness_b: float = 0.0
     high_line_a: bool = False
@@ -145,6 +158,18 @@ class WorldCupLambdaEngine:
     #   and magnitude so the pipeline + acceptance tests can run end to end.
     low_block_fav_lambda_mult: float = 0.88   # GUESS: cut the FAVOURITE's lambda
                                               # ~12% vs a low-block underdog.
+    low_block_activation_threshold: float = 0.5  # CALIBRATE (Task 1.3): a low block
+                                              # is matchup behaviour, not a team trait —
+                                              # the flag is only ACTIVE when the side is
+                                              # a significant underdog (|supremacy| above
+                                              # this, in goals). Below it the flag is
+                                              # DORMANT (treated as open): Cape Verde
+                                              # bunkers vs Spain (gap 2.4), not vs a
+                                              # near-peer (Saudi, gap 0.46). Seeded at
+                                              # 0.5 — keeps the documented true-positive
+                                              # Canada–Bosnia (0.56) live while killing
+                                              # near-peers; the plan's 0.8 guess would
+                                              # wrongly deactivate Canada–Bosnia.
     draw_proneness_supremacy_compression: float = 0.35  # GUESS: shrink supremacy
                                               # up to 35% at draw_proneness == 1.
     first_half_lambda_fraction: float = 0.43  # within the plan's stated empirical
@@ -198,6 +223,26 @@ class WorldCupLambdaEngine:
             style_ratings=load_style_ratings(style_path),
             **kwargs,
         )
+
+    @staticmethod
+    def _underdog_low_block_likelihood(
+        ctx: Optional["MatchContext"], underdog_is_a: bool
+    ) -> float:
+        """Resolve the UNDERDOG's low-block likelihood ∈ [0,1] (Task 1.3 blend).
+
+        Prefers the soft `low_block_likelihood_{a,b}` probability when the context
+        carries it (the agent-interface I.1 path / honest long-term form), otherwise
+        falls back to the boolean flag (True == 1.0, False == 0.0). `ctx=None` => 0.0,
+        so the rating-only path is untouched."""
+        if ctx is None:
+            return 0.0
+        if underdog_is_a:
+            ll, flag = ctx.low_block_likelihood_a, ctx.low_block_a
+        else:
+            ll, flag = ctx.low_block_likelihood_b, ctx.low_block_b
+        if ll is not None:
+            return float(min(max(ll, 0.0), 1.0))
+        return 1.0 if flag else 0.0
 
     def elo(self, team: str) -> float:
         """Look up a team's Elo, defaulting to 1500 for unknown sides."""
@@ -379,21 +424,32 @@ class WorldCupLambdaEngine:
         elo_diff_eff = (elo_a - elo_b) + home_field
         supremacy = self.goal_supremacy_scale * elo_diff_eff / 100.0
 
-        # Term 2: non-linear quality-gap boost. Triggered off the BASE (rating-
-        # driven) supremacy so no Elo needs threading into MatchContext. Fires only
-        # on a clear mismatch AND only when the UNDERDOG is not a low block (a deep
-        # block is Term 1's case). Convex in the excess gap; lifts the total more
-        # mildly than the margin. Rating-driven => fires even when ctx is None
-        # (then there is no low_block info to suppress it).
+        # Task 1.3 — resolve the UNDERDOG's low-block likelihood, FIXTURE-ACTIVATED.
+        # A low block is a matchup behaviour, not a team trait: the flag only matters
+        # when the side is a SIGNIFICANT underdog in THIS match (|base supremacy| over
+        # the activation threshold). Below it the flag is DORMANT (treated as open) —
+        # Cape Verde bunkers vs Spain, not vs a near-peer. The resulting likelihood
+        # ∈ [0,1] then BLENDS the two mutually-exclusive corrections below: Term 1
+        # dampens × ll, Term 2 boosts × (1 − ll). A hard boolean is just ll ∈ {0,1}.
+        fav_is_a = supremacy >= 0
+        underdog_ll = self._underdog_low_block_likelihood(ctx, underdog_is_a=not fav_is_a)
+        if abs(supremacy) <= self.low_block_activation_threshold:
+            underdog_ll = 0.0  # dormant: not a significant-enough underdog this match
+
+        # Term 2: non-linear quality-gap boost. Triggered off the BASE (rating-driven)
+        # supremacy so no Elo needs threading into MatchContext. Fires on a clear
+        # mismatch; a deep-block underdog earns Term 1, not Term 2, so the boost is
+        # faded out by the block likelihood (ll == 1 fully suppresses it — the old
+        # boolean skip; ll == 0 leaves the full boost). Convex in the excess gap;
+        # lifts the total more mildly than the margin. Rating-driven => fires even
+        # when ctx is None (then underdog_ll == 0, so nothing suppresses it).
         gap_boost_factor = 0.0
         if self.gap_boost_coef != 0.0:
             s = abs(supremacy)
-            underdog_low_block = False
-            if ctx is not None:
-                underdog_low_block = ctx.low_block_b if supremacy > 0 else ctx.low_block_a
-            if s > self.gap_boost_threshold and not underdog_low_block:
+            if s > self.gap_boost_threshold:
                 excess = s - self.gap_boost_threshold
-                gap_boost_factor = self.gap_boost_coef * (excess ** self.gap_boost_convexity)
+                raw = self.gap_boost_coef * (excess ** self.gap_boost_convexity)
+                gap_boost_factor = raw * (1.0 - underdog_ll)
                 supremacy *= (1.0 + gap_boost_factor)
 
         # Phase 2.5: a draw-prone team in the tie pulls the result toward level,
@@ -430,15 +486,19 @@ class WorldCupLambdaEngine:
             lambda_b *= (1.0 + w * (ctx.attack_form_b - 1.0))
             lambda_b *= (1.0 + w * (ctx.defence_form_a - 1.0))
 
-        # Phase 2.5: low-block dampener. The favourite (higher-supremacy side)
-        # dominates shot COUNT but not QUALITY against a deep block — cut its
-        # lambda. Fires ONLY when the *underdog* is flagged low_block, so an open
-        # underdog (USA-Paraguay) leaves the favourite's lambda untouched.
-        if apply_low_block and ctx is not None and self.low_block_fav_lambda_mult != 1.0:
-            if supremacy > 0 and ctx.low_block_b:        # team_a favourite, B parks bus
-                lambda_a *= self.low_block_fav_lambda_mult
-            elif supremacy < 0 and ctx.low_block_a:      # team_b favourite, A parks bus
-                lambda_b *= self.low_block_fav_lambda_mult
+        # Phase 2.5 / Task 1.3: low-block dampener. The favourite (higher-supremacy
+        # side) dominates shot COUNT but not QUALITY against a deep block — cut its
+        # lambda, scaled by the fixture-activated UNDERDOG low-block likelihood. An
+        # open underdog (USA-Paraguay, ll == 0) leaves the favourite's lambda
+        # untouched; a dormant flag (gap below the activation threshold) likewise. At
+        # ll == 1 this is the original full dampener.
+        if (apply_low_block and underdog_ll > 0.0
+                and self.low_block_fav_lambda_mult != 1.0):
+            dampen = 1.0 - (1.0 - self.low_block_fav_lambda_mult) * underdog_ll
+            if fav_is_a:
+                lambda_a *= dampen      # team_a favourite, B parks the bus
+            else:
+                lambda_b *= dampen      # team_b favourite, A parks the bus
 
         lambda_a = float(np.clip(lambda_a, self.lambda_min, self.lambda_max))
         lambda_b = float(np.clip(lambda_b, self.lambda_min, self.lambda_max))

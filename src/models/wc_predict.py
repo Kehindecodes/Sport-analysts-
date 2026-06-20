@@ -32,6 +32,9 @@ try:
     from src.models.wc_context import (
         build_match_context, build_profiles, check_input_completeness,
     )
+    from src.models.wc_orchestrator import (
+        resolution_from_read, build_dampening_source, low_block_activated,
+    )
     from src.fetchers.fetch_worldcup import (
         fetch_worldcup_matches, played_results, upcoming,
     )
@@ -42,6 +45,9 @@ except ImportError:  # running from within src/
     from wc_lambda_engine import WorldCupLambdaEngine, MatchContext
     from wc_context import (
         build_match_context, build_profiles, check_input_completeness,
+    )
+    from wc_orchestrator import (
+        resolution_from_read, build_dampening_source, low_block_activated,
     )
     import sys, os
     sys.path.append(os.path.join(os.path.dirname(__file__), "..", "fetchers"))
@@ -170,15 +176,17 @@ def predict_fixture(engine: WorldCupLambdaEngine, home: str, away: str,
                     ctx: Optional[MatchContext] = None,
                     auto_context: bool = True,
                     profiles: Optional[Dict] = None,
-                    strict_inputs: bool = False) -> Dict:
+                    strict_inputs: bool = False,
+                    tactical_read: Optional[Dict] = None) -> Dict:
     # Phase 2.5 factory: auto-derive the prediction-time context (low_block,
     # draw_proneness, ...) so the features fire in the default path. Pass
     # `profiles` (from build_data_profiles) for data-driven draw_proneness;
     # pass `ctx` to override, or `auto_context=False` to opt out (reproduces the
-    # pre-factory rating-only prediction).
+    # pre-factory rating-only prediction). An optional `tactical_read` (agent
+    # Pass-0 output) overrides the proxy-ladder low_block / form when confident.
     if ctx is None and auto_context:
         ctx = build_match_context(home, away, knockout=knockout, host=host,
-                                  profiles=profiles)
+                                  profiles=profiles, tactical_read=tactical_read)
     p = engine.match_probabilities(home, away, neutral=neutral, host=host, ctx=ctx)
     ah = p["asian_handicap"]
 
@@ -211,13 +219,41 @@ def predict_fixture(engine: WorldCupLambdaEngine, home: str, away: str,
     }
     # Surface which context flags fired so the dampener's effect is auditable.
     if ctx is not None:
+        def _ll(flag, likelihood):  # effective low-block likelihood (audit only)
+            return r(likelihood) if likelihood is not None else (1.0 if flag else 0.0)
         out["context"] = {
             "low_block": {"home": ctx.low_block_a, "away": ctx.low_block_b},
+            "low_block_likelihood": {
+                "home": _ll(ctx.low_block_a, ctx.low_block_likelihood_a),
+                "away": _ll(ctx.low_block_b, ctx.low_block_likelihood_b),
+            },
+            "low_block_source": {"home": ctx.low_block_source_a,
+                                 "away": ctx.low_block_source_b},
             "draw_proneness": {"home": ctx.draw_proneness_a, "away": ctx.draw_proneness_b},
             "attack_form": {"home": r(ctx.attack_form_a), "away": r(ctx.attack_form_b)},
             "defence_form": {"home": r(ctx.defence_form_a), "away": r(ctx.defence_form_b)},
             "stage": ctx.stage,
         }
+        # Task O.5: dampening_source provenance — REQUIRED on every prediction, so a
+        # dampened number is always traceable to the tier that produced it. The
+        # `tactical_read` (if any) drove ctx via build_match_context; absent one this
+        # is the proxy ladder by design (not a degraded failure).
+        resolution = resolution_from_read(tactical_read)
+        pmap = (profiles or {}).get("profiles", {})
+
+        def _src(team):
+            p = pmap.get(team, {})
+            return (p.get("form_source", "defaulted"),
+                    bool(p.get("low_block_seeded", p.get("low_block", False))))
+
+        fs_h, seed_h = _src(home)
+        fs_a, seed_a = _src(away)
+        out["dampening_source"] = build_dampening_source(
+            ctx, resolution,
+            underdog_is_home=p["p_a_win"] < p["p_b_win"],
+            activated=low_block_activated(engine, home, away, ctx, neutral, host),
+            form_source_home=fs_h, form_source_away=fs_a,
+            form_seeded_home=seed_h, form_seeded_away=seed_a)
     # Task 8.3 input-completeness guard: never silently ship the base model on a
     # fixture whose correction inputs (form / low_block) were left unresolved.
     if auto_context:

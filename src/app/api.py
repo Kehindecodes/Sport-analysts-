@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException, APIRouter, Depends, BackgroundTasks,
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from typing import Optional
 import sys
 import os
 from .inference import ShotPredictor, MatchOutcomePredictor, NBAPredictor, NBATotalsPredictor
@@ -1774,6 +1775,65 @@ def worldcup_agent(home: str, away: str, neutral: bool = True, host: str = None,
             _get_wc_engine(), home, away, neutral=neutral, host=host,
             knockout=knockout, ctx=ctx, stage=stage,
             home_needs=home_needs, away_needs=away_needs, dead_rubber=dead_rubber,
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+class WorldCupAgentRequest(BaseModel):
+    """POST body for the agent->model interface (LAMBDA_CORRECTIONS_PLAN I.3).
+
+    Backward-compatible: the GET /worldcup/agent route is unchanged and still
+    falls back to the proxy ladder. This POST variant additionally accepts the
+    agent's Pass-0 `tactical_read` (interface I.1). A confident read drives the
+    MatchContext (low_block likelihood / form); a low-confidence or absent read
+    degrades gracefully to the proxy ladder."""
+    home: str
+    away: str
+    neutral: bool = True
+    host: Optional[str] = None
+    knockout: bool = False
+    stage: str = "group_1"
+    must_win_home: bool = False
+    must_win_away: bool = False
+    home_needs: Optional[str] = None
+    away_needs: Optional[str] = None
+    dead_rubber: bool = False
+    tactical_read: Optional[dict] = None
+    # Task O.4: SCOUT_AI sets this when its Pass-0 agent HARD-FAILED (retries
+    # exhausted) and it is asking the model to price on the proxy ladder anyway.
+    # The model ships the prediction but tags dampening_source.low_block as
+    # FAILED_fallback_proxy and adds a LOUD input_warnings entry (degrade, not block).
+    degraded: bool = False
+
+
+@api_router.post("/worldcup/agent", dependencies=[Depends(require_scout_api_key)])
+def worldcup_agent_post(req: WorldCupAgentRequest):
+    """Agent payload for one World Cup fixture, accepting an optional Pass-0
+    `tactical_read` (interface I.1/I.3). The agent DETECTS the low block / form
+    from pre-match web text; the model RESPONDS — the read only re-sources the
+    existing MatchContext fields, the calibrated suppression math is unchanged.
+
+    A confident read (confidence >= medium) drives the MatchContext and therefore
+    every market; a low-confidence or absent read leaves the proxy-ladder numbers
+    intact. `degraded=true` (Pass-0 hard fail) ships the proxy ladder but tags it
+    FAILED_fallback_proxy with a loud input_warnings entry (Task O.4)."""
+    try:
+        from ..models.wc_serialize import build_agent_payload
+        from ..models.wc_context import build_match_context
+        # Build the proxy-ladder context first (incl. must_win), WITHOUT the read —
+        # build_agent_payload overlays a confident tactical_read onto it.
+        ctx = build_match_context(
+            req.home, req.away, knockout=req.knockout, host=req.host,
+            stage=req.stage, must_win_home=req.must_win_home,
+            must_win_away=req.must_win_away)
+        return build_agent_payload(
+            _get_wc_engine(), req.home, req.away,
+            neutral=req.neutral, host=req.host, knockout=req.knockout,
+            stage=req.stage, ctx=ctx, home_needs=req.home_needs,
+            away_needs=req.away_needs, dead_rubber=req.dead_rubber,
+            tactical_read=req.tactical_read,
+            expect_tactical_read=True, degraded=req.degraded,
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
